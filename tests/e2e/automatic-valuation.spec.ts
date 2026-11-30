@@ -10,6 +10,42 @@ test.beforeEach(async ({ page }) => {
   await serveCvm2025(page);
 });
 
+test('abre o Valuation pela ficha e mantém a companhia ao reabrir o endereço', async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  await page.goto('./#/empresas');
+
+  const companies = page.getByRole('region', { name: 'Comparar empresas' });
+  await companies.getByRole('searchbox', { name: 'Buscar empresa' }).fill('C&A MODAS');
+  await companies.getByRole('button', { name: 'Ver cálculo de C&A MODAS S.A.' }).click();
+  await companies.getByRole('link', { name: 'Abrir Valuation' }).click();
+
+  const valuation = page.getByRole('region', { name: 'Valuation automático' });
+  const picker = valuation.getByRole('combobox', { name: 'Companhia', exact: true });
+  await expect(page).toHaveURL(/#\/valuation\?empresa=C%26A\+MODAS\+S\.A\.$/);
+  await expect(picker).toHaveValue('C&A MODAS S.A.');
+  await expect(valuation.getByRole('heading', { name: 'C&A MODAS S.A. · DCF' })).toBeVisible();
+  await page.reload();
+  await expect(picker).toHaveValue('C&A MODAS S.A.');
+
+  await picker.selectOption('BRADSAÚDE S.A.');
+  await expect(page).toHaveURL(/empresa=BRADSA%C3%9ADE\+S\.A\.$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/empresas$/);
+  await page.goForward();
+  await expect(picker).toHaveValue('BRADSAÚDE S.A.');
+
+  await page.goto('./#/valuation?empresa=Companhia+fora+da+sele%C3%A7%C3%A3o');
+  await expect(
+    valuation.getByText('A companhia do link está fora da seleção atual.'),
+  ).toBeVisible();
+  await expect(picker).toHaveValue('');
+  await picker.selectOption('C&A MODAS S.A.');
+  await expect(valuation.getByText('A companhia do link está fora da seleção atual.')).toHaveCount(
+    0,
+  );
+});
+
 test('projeta DCF e DDM da DFP com taxas datadas e sem preencher premissas', async ({ page }) => {
   await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
   await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));

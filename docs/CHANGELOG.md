@@ -1,5 +1,9 @@
 # Changelog
 
+## Atalho para o Valuation
+
+- Em **Empresas**, o painel **Ver cálculo** abre o Valuation automático com a companhia selecionada. O endereço pode ser compartilhado ou reaberto com a mesma seleção.
+
 ## Contas conciliadas nas demonstrações auditadas
 
 - O DCF separa depreciação e amortização das perdas de ativos quando as duas contas da DVA conciliam exatamente a rubrica combinada da DFC.

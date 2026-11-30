@@ -1,5 +1,6 @@
 import type { SectorLeverageSnapshot, SectorReinvestmentSnapshot } from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ipcaRateUrl } from '../../shared/data-client/inflationRate';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
@@ -7,6 +8,7 @@ import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestm
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useInflationRate } from '../../shared/data-client/useInflationRate';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
+import { valuationCompanyParam } from '../../shared/navigation/valuation';
 import { Button, Input, Panel, Select, Table } from '../../shared/ui';
 import { RiskFreeRatePanel } from '../../shared/ui/RiskFreeRatePanel';
 import {
@@ -220,12 +222,14 @@ export function AutomaticValuation({
   const { state: ipca, reload: reloadIpca } = useInflationRate();
   const data = useValuationData();
   const [query, setQuery] = useState('');
-  const [name, setName] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const name = searchParams.get(valuationCompanyParam);
+  const companies = data?.comparison.companies;
+  const company = companies?.find((entry) => entry.name === name);
   const search = normalizeSearch(query);
-  const matches = data?.comparison.companies.filter((company) =>
-    normalizeSearch(company.name).includes(search),
+  const matches = companies?.filter(
+    (entry) => entry === company || normalizeSearch(entry.name).includes(search),
   );
-  const company = matches?.find((entry) => entry.name === name);
   const year = data?.comparison.roic.years.at(-1);
   const source = company && year && data ? buildBase(company, year, data) : null;
   const context = company && year ? annualComparisonContext(company, year) : null;
@@ -233,6 +237,13 @@ export function AutomaticValuation({
     source?.status === 'ready' && ipca.status === 'ready' && cdi.status === 'ready' && !context
       ? evaluateAutomaticValuation(source.base, ipca.rate.value, cdi.rate.value)
       : null;
+
+  function selectCompany(value: string) {
+    const params = new URLSearchParams(searchParams);
+    if (value) params.set(valuationCompanyParam, value);
+    else params.delete(valuationCompanyParam);
+    setSearchParams(params, { replace: true });
+  }
 
   return (
     <>
@@ -274,6 +285,9 @@ export function AutomaticValuation({
         </p>
         {data === undefined && <p role="status">Carregando as companhias e os balanços da CVM…</p>}
         {data === null && <p role="status">Comparativos anuais da CVM indisponíveis.</p>}
+        {data && name && !company && (
+          <p role="status">A companhia do link está fora da seleção atual.</p>
+        )}
         {matches && (
           <div className="valuation-premises-grid">
             <Input
@@ -283,15 +297,15 @@ export function AutomaticValuation({
               value={query}
               onChange={(event) => {
                 setQuery(event.currentTarget.value);
-                setName('');
+                if (name) selectCompany('');
               }}
             />
             <Select
               id="valuation-automatic-company"
               label="Companhia"
-              value={name}
+              value={company?.name ?? ''}
               disabled={matches.length === 0}
-              onChange={(event) => setName(event.currentTarget.value)}
+              onChange={(event) => selectCompany(event.currentTarget.value)}
             >
               <option value="">
                 {matches.length === 0 ? 'Nenhuma companhia encontrada' : 'Selecione uma companhia'}

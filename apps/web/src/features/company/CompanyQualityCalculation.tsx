@@ -4,7 +4,8 @@ import type {
   SectorRoicObservation,
 } from '@moat/data-contracts';
 import { useEffect, useRef } from 'react';
-import { Table } from '../../shared/ui';
+import { companyValuationPath } from '../../shared/navigation/valuation';
+import { ButtonLink, Table } from '../../shared/ui';
 import {
   annualComparisonContext,
   annualObservation,
@@ -161,6 +162,11 @@ export function CompanyCalculation({
       <h3 id={calculationHeadingId}>
         {company.name} · {year}
       </h3>
+      <div>
+        <ButtonLink to={companyValuationPath(company.name)} variant="quiet">
+          Abrir Valuation
+        </ButtonLink>
+      </div>
       {comparisonSector(company) !== company.sector && (
         <p>Setor cadastral na CVM · {company.sector}</p>
       )}
