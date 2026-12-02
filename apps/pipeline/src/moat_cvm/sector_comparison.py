@@ -381,8 +381,15 @@ def year_comparison(
 def create_sector_comparison(
     selection: dict, directory: dict, fca_archives: list[Path], dfp_archives: dict[int, Path],
 ) -> dict:
-    years = comparison_years(dfp_archives)
     by_code, archives = comparison_identities(selection, directory, fca_archives)
+    return create_sector_comparison_from_catalog(selection["asOf"], by_code, archives, dfp_archives)
+
+
+def create_sector_comparison_from_catalog(
+    as_of: str, by_code: dict[int, dict], fca_archives: list[dict], dfp_archives: dict[int, Path],
+) -> dict:
+    years = comparison_years(dfp_archives)
+    archives = list(fca_archives)
     identities = {
         f"{code:06d}": {**identity, "comparisonGroup": group}
         for code, identity in by_code.items()
@@ -409,7 +416,7 @@ def create_sector_comparison(
         "manifest": {
             "schemaVersion": "1.0.0",
             "methodologyVersion": METHODOLOGY,
-            "asOf": selection["asOf"],
+            "asOf": as_of,
             "generatedAt": datetime.now(UTC).isoformat(timespec="seconds"),
             "years": list(years),
             "source": SOURCE,

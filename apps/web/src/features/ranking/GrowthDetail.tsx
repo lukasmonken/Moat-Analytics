@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Button, Table } from '../../shared/ui';
+import { companyValuationPath } from '../../shared/navigation/valuation';
+import { Button, ButtonLink, Table } from '../../shared/ui';
 import { formatRate } from '../company/QualityHistory';
 import { formatCurrency } from '../company/financialPresentation';
 import type { FundamentalRow } from './fundamentalRanks';
@@ -40,9 +41,14 @@ export function GrowthDetail({
     >
       <div className="growth-detail__header">
         <h3 id={headingId}>Crescimento de {row.name}</h3>
-        <Button variant="quiet" onClick={onClose}>
-          Fechar diagnóstico
-        </Button>
+        <div className="growth-detail__actions">
+          <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
+            Abrir Valuation
+          </ButtonLink>
+          <Button variant="quiet" onClick={onClose}>
+            Fechar diagnóstico
+          </Button>
+        </div>
       </div>
       <dl className="growth-detail__summary">
         <div>

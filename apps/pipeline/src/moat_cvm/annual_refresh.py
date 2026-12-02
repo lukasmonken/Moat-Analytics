@@ -7,12 +7,11 @@ from pathlib import Path
 from ..moat_sector_reinvestment import create_sector_reinvestment
 from .archives import acquire_archive, archive_sha256
 from .dfp import ORIGIN as DFP_ORIGIN
-from .fca import ORIGIN as FCA_ORIGIN
-from .refresh_selection import build_refresh_selection
-from .sector_comparison import annual_window, create_sector_comparison
+from .refresh_selection import read_selection_fca
+from .sector_comparison import annual_window, create_sector_comparison_from_catalog
 from .sector_leverage import create_sector_leverage
 from .sector_margins import create_sector_margins
-from .sector_roic import create_sector_roic
+from .sector_roic import create_sector_roic_from_catalog
 
 ROE = "cvm-sector-comparison.json"
 ROIC = "cvm-sector-roic.json"
@@ -45,11 +44,32 @@ def _keep_source_date(path: Path, source: dict | None) -> None:
         os.utime(path, (verified_at, verified_at))
 
 
+def _validate_published_fca(
+    as_of: str, previous: dict, identities: dict[int, dict], archives: list[dict],
+) -> None:
+    by_name = {identity["name"]: identity for identity in identities.values()}
+    for name in (ROE, ROIC):
+        snapshot = previous[name]
+        manifest = snapshot["manifest"]
+        if manifest.get("asOf") != as_of:
+            continue
+        original = [archive for archive in manifest["archives"] if archive["kind"] == "fca"]
+        if archives != original or any(
+            company["name"] not in by_name
+            or company["sector"] != by_name[company["name"]]["sector"]
+            or ("classification" in company
+                and company["classification"] != by_name[company["name"]]["classification"])
+            for company in snapshot["companies"]
+        ):
+            raise ValueError("O cadastro congelado diverge da fonte e dos setores publicados para a seleção.")
+
+
 def refresh_annual_snapshots(
     directory: dict,
     previous: dict,
     raw_dir: Path,
     *,
+    selection_fca: dict,
     target_year: int,
     offline: bool,
     verified_on: str | None = None,
@@ -60,33 +80,31 @@ def refresh_annual_snapshots(
         or previous[ROE]["manifest"]["years"] != previous[ROIC]["manifest"]["years"]
     ):
         raise ValueError("As janelas publicadas são incompatíveis ou o exercício solicitado é anterior.")
-    sources = {
-        (item["kind"], item["year"]): item for item in previous[ROIC]["manifest"]["archives"]
-    }
+    as_of = directory["asOf"]
+    identities, fca_archives = read_selection_fca(directory, selection_fca)
+    _validate_published_fca(as_of, previous, identities, fca_archives)
+    sources = {item["year"]: item for item in previous[ROIC]["manifest"]["archives"] if item["kind"] == "dfp"}
     archives = {}
 
-    def prepare(kind: str, year: int) -> Path:
-        key = kind, year
-        if key not in archives:
-            filename = f"{kind}_cia_aberta_{year}.zip"
-            origin = FCA_ORIGIN if kind == "fca" else DFP_ORIGIN
+    def prepare(year: int) -> Path:
+        if year not in archives:
+            filename = f"dfp_cia_aberta_{year}.zip"
             path = acquire_archive(
                 raw_dir,
                 filename,
-                f"{origin}{filename}",
+                f"{DFP_ORIGIN}{filename}",
                 offline=offline,
                 refresh=not offline,
             )
-            _keep_source_date(path, sources.get(key))
-            archives[key] = path
-        return archives[key]
+            _keep_source_date(path, sources.get(year))
+            archives[year] = path
+        return archives[year]
 
-    fca = [prepare("fca", int(directory["asOf"][:4]))]
-    selection = build_refresh_selection(directory, fca)
+    selection = selection_fca
     for end_year in range(target_year, floor - 1, -1):
-        dfp = {year: prepare("dfp", year) for year in annual_window(end_year)}
-        roe = create_sector_comparison(selection, directory, fca, dfp)
-        roic = create_sector_roic(selection, directory, fca, dfp)
+        dfp = {year: prepare(year) for year in annual_window(end_year)}
+        roe = create_sector_comparison_from_catalog(as_of, identities, fca_archives, dfp)
+        roic = create_sector_roic_from_catalog(as_of, identities, fca_archives, dfp)
         _validate_cohort(directory, roe, roic)
         if _has_observation(roe, "roe", end_year) or _has_observation(roic, "roic", end_year):
             break

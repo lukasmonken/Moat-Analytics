@@ -9,6 +9,7 @@
 }
 
 .growth-detail__header,
+.growth-detail__actions,
 .growth-detail__summary {
   display: flex;
   flex-wrap: wrap;

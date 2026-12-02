@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '23 20 * * 1-5'
       timezone: America/Sao_Paulo
+    - cron: '37 6 * * 2-6'
+      timezone: America/Sao_Paulo
   workflow_dispatch:
 
 permissions: {}
@@ -21,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: read
     steps:
       - name: Obter pipeline e comparativos publicados do Moat
@@ -29,21 +32,58 @@ jobs:
           repository: lukasmonken/Moat-Analytics
           ref: main
           persist-credentials: false
+      - name: Conferir se o fechamento está pendente
+        id: pending
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          trade_date=$(python3 apps/pipeline/run_market_caps.py --print-trade-date)
+          if [[ -z "$trade_date" ]]; then
+            echo "Sem pregão esperado. O último lote continua disponível."
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            actions="repos/$GITHUB_REPOSITORY/actions"
+            if candidates=$(gh api --method GET --paginate --slurp "$actions/artifacts" -F per_page=100 \
+              | jq -r --arg branch "$GITHUB_REF_NAME" --arg date "$trade_date" '
+                .[].artifacts[]
+                | select(.expired == false and .workflow_run.head_branch == $branch)
+                | select(.name | endswith("-" + $date))
+                | (.name | capture("^market-caps-(?<run>[0-9]+)-(?<attempt>[0-9]+)-[0-9]{4}-[0-9]{2}-[0-9]{2}$")) as $key
+                | select($key.run == (.workflow_run.id | tostring))
+                | [$key.run, $key.attempt] | @tsv'); then
+              while IFS=$'\t' read -r run attempt; do
+                [[ -n "$run" ]] || continue
+                if completed=$(gh api "$actions/runs/$run/attempts/$attempt" --jq '
+                  (.path | split("@")[0]) == ".github/workflows/market-caps.yml" and .conclusion == "success"') \
+                    && [[ "$completed" == true ]]; then
+                  echo "Pregão $trade_date já coletado em uma execução concluída."
+                  exit 0
+                fi
+              done <<< "$candidates"
+            else
+              echo "::warning::Não foi possível conferir os artefatos anteriores. A coleta pode prosseguir."
+            fi
+          fi
+          echo "trade_date=$trade_date" >> "$GITHUB_OUTPUT"
       - name: Atualizar capitalizações de mercado
+        if: steps.pending.outputs.trade_date != ''
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
           MOAT_MARKET_CAP_UNIVERSE: ${{ secrets.MOAT_MARKET_CAP_UNIVERSE }}
+          EXPECTED_TRADE_DATE: ${{ steps.pending.outputs.trade_date }}
         run: |
           if [[ -z "$BRAPI_TOKEN" || -z "$MOAT_MARKET_CAP_UNIVERSE" ]]; then
             echo "::error::Configure os secrets BRAPI_TOKEN e MOAT_MARKET_CAP_UNIVERSE no repositório privado."
             exit 1
           fi
-          python3 apps/pipeline/run_market_caps.py
+          python3 apps/pipeline/run_market_caps.py --expect-trade-date "$EXPECTED_TRADE_DATE"
       - name: Guardar lote privado
-        if: hashFiles('data/processed/market-caps/latest.json') != ''
+        if: steps.pending.outputs.trade_date != '' && hashFiles('data/processed/market-caps/latest.json') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: market-caps-${{ github.run_id }}-${{ github.run_attempt }}
+          name: market-caps-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.pending.outputs.trade_date }}
           path: data/processed/market-caps/latest.json
           if-no-files-found: error
           retention-days: 90

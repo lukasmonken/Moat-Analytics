@@ -1,13 +1,14 @@
-"""Reconstitui a entrada contábil da seleção pública por nome oficial no FCA."""
+"""Preserva a identidade contábil da seleção com o FCA válido na data-base."""
 
-from datetime import date
+import re
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from ..moat_universe import FCA_FILENAME, parse_cnpj, parse_cvm_code
 from .archives import read_archive
-from .comparison_identity import classification_url
-from .fca import declaration_order, declarations
+from .comparison_identity import classification_url, comparison_identities, selected_companies
+from .fca import ORIGIN, SOURCE, declaration_order, declarations
 
 SAO_PAULO = ZoneInfo("America/Sao_Paulo")
 
@@ -77,3 +78,68 @@ def build_refresh_selection(directory: dict, fca_archives: list[Path]) -> dict:
         "asOf": as_of,
         "companies": [{"cvmCode": codes_by_name[name], "name": name} for name in names],
     }
+
+
+def freeze_selection_fca(directory: dict, fca_archives: list[Path]) -> dict:
+    """Guarda apenas os campos cadastrais necessários para as próximas DFPs."""
+    selection = build_refresh_selection(directory, fca_archives)
+    identities, archives = comparison_identities(selection, directory, fca_archives)
+    return {
+        "schemaVersion": "1.0.0",
+        "asOf": selection["asOf"],
+        "source": SOURCE,
+        "archives": archives,
+        "companies": [{"cvmCode": code, **identity} for code, identity in identities.items()],
+    }
+
+
+def read_selection_fca(directory: dict, reference: dict) -> tuple[dict[int, dict], list[dict]]:
+    """Valida o cadastro congelado contra a seleção e a proveniência do FCA original."""
+    if not isinstance(reference, dict):
+        raise ValueError("Cadastro congelado incompatível com o diretório da seleção.")
+    cutoff, names = selected_companies(reference, directory)
+    if reference.get("source") != SOURCE:
+        raise ValueError("Fonte do cadastro congelado incompatível com o FCA da CVM.")
+    archives = reference.get("archives")
+    if not isinstance(archives, list) or not archives or any(not isinstance(archive, dict) for archive in archives):
+        raise ValueError("Originais do FCA ausentes no cadastro congelado.")
+
+    collected_by_year = {}
+    for archive in archives:
+        year = archive.get("year")
+        if (
+            type(year) is not int or year < 1 or year in collected_by_year or archive.get("kind") != "fca"
+            or archive.get("url") != f"{ORIGIN}fca_cia_aberta_{year}.zip"
+            or not re.fullmatch(r"[a-f0-9]{64}", archive.get("sha256", ""))
+        ):
+            raise ValueError("Original do FCA incompatível com o cadastro congelado.")
+        collected = datetime.fromisoformat(archive["retrievedAt"])
+        if collected.utcoffset() is None:
+            raise ValueError("Instante de coleta sem fuso no cadastro congelado.")
+        collected_by_year[year] = collected.astimezone(SAO_PAULO).date()
+
+    identities = {}
+    for company in reference["companies"]:
+        code = company["cvmCode"]
+        filing = company["classification"]
+        if not isinstance(filing, dict):
+            raise ValueError(f"CVM {code}: formulário inválido no cadastro congelado.")
+        reference_date = date.fromisoformat(filing["referenceDate"])
+        received = date.fromisoformat(filing["receivedAt"])
+        collected = collected_by_year.get(filing["archiveYear"])
+        sector = company.get("sector")
+        if (
+            collected is None or not reference_date <= received <= min(cutoff, collected)
+            or type(filing.get("version")) is not int or filing["version"] < 1
+            or classification_url(filing["filingUrl"]) != filing["filingUrl"]
+            or parse_cnpj(company.get("cnpj")) is None
+            or not isinstance(sector, str) or not sector or sector.strip() != sector
+        ):
+            raise ValueError(f"CVM {code}: identidade ou data incompatível no cadastro congelado.")
+        identities[code] = {
+            "name": names[code],
+            "sector": sector,
+            "cnpj": company["cnpj"],
+            "classification": filing,
+        }
+    return dict(sorted(identities.items())), sorted(archives, key=lambda archive: archive["year"])

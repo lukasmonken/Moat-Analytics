@@ -2,9 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { parseIndexUniverse } from './packages/data-contracts/src/index-universe.ts';
 import { parseMarketCloseSnapshot } from './packages/data-contracts/src/market-close.ts';
+import { createMarketCapsSync } from './scripts/market-caps-sync.ts';
 
 const privateUniverse = new URL(
   './data/processed/index-universe/index-universe.json',
@@ -14,6 +15,7 @@ const publicUniverse = new URL('./data/public/index-universe.json', import.meta.
 const privateCloses = new URL('./data/processed/market-closes/market-closes.json', import.meta.url);
 const publicCloses = new URL('./data/public/market-closes.json', import.meta.url);
 const privateYields = new URL('./data/processed/market-caps/latest.json', import.meta.url);
+const publicCompanyDirectory = new URL('./data/public/cvm-company-selection.json', import.meta.url);
 const privateHistory = new URL('./data/processed/market-history/latest.json', import.meta.url);
 const loopbackAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 
@@ -28,7 +30,16 @@ async function readOptionalFile(url: URL) {
   }
 }
 
-function serveLocalSnapshot(name: string, file: URL): Plugin {
+function serveLocalSnapshot(name: string, file: URL, synchronize?: () => Promise<void>): Plugin {
+  async function localPayload() {
+    const current = await readOptionalFile(file);
+    if (!synchronize) return current;
+    const refresh = synchronize();
+    if (current !== null) return current;
+    await refresh;
+    return readOptionalFile(file);
+  }
+
   return {
     name: 'moat-local-' + name,
     apply: 'serve',
@@ -42,7 +53,7 @@ function serveLocalSnapshot(name: string, file: URL): Plugin {
           response.end();
           return;
         }
-        void readOptionalFile(file).then(
+        void localPayload().then(
           (payload) => {
             if (payload === null) {
               response.statusCode = 404;
@@ -63,7 +74,7 @@ function serveLocalSnapshot(name: string, file: URL): Plugin {
   };
 }
 
-export default defineConfig(async ({ command }) => {
+export default defineConfig(async ({ command, mode }) => {
   if (command === 'build') {
     const [payload, closes] = await Promise.all([
       readOptionalFile(publicUniverse),
@@ -86,6 +97,16 @@ export default defineConfig(async ({ command }) => {
       );
     }
   }
+  const syncPrivateCaps =
+    command === 'serve' &&
+    loadEnv(mode, fileURLToPath(new URL('./', import.meta.url)), 'MOAT_').MOAT_SYNC_PRIVATE_CAPS ===
+      '1'
+      ? createMarketCapsSync({
+          file: fileURLToPath(privateYields),
+          directoryFile: fileURLToPath(publicCompanyDirectory),
+          log: (message) => console.info(`[Moat] ${message}`),
+        })
+      : undefined;
 
   return {
     root: fileURLToPath(new URL('./apps/web', import.meta.url)),
@@ -95,7 +116,7 @@ export default defineConfig(async ({ command }) => {
       tailwindcss(),
       serveLocalSnapshot('index-universe', privateUniverse),
       serveLocalSnapshot('market-closes', privateCloses),
-      serveLocalSnapshot('market-yields', privateYields),
+      serveLocalSnapshot('market-yields', privateYields, syncPrivateCaps),
       serveLocalSnapshot('market-history', privateHistory),
     ],
     server: {

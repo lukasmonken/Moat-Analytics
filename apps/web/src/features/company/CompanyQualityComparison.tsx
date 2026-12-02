@@ -528,6 +528,12 @@ function ComparisonResults({
       )}
       <CompareHistory companies={companies} years={roe.years} />
       <p className="company-source-links">
+        {yieldSnapshot && (
+          <span>
+            Dados de mercado do pregão de{' '}
+            <time dateTime={yieldSnapshot.tradeDate}>{formatDate(yieldSnapshot.tradeDate)}</time>
+          </span>
+        )}
         <span>
           Seleção de <time dateTime={roe.asOf}>{formatDate(roe.asOf)}</time>
         </span>

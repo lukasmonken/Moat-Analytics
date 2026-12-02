@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from apps.pipeline.src.moat_cvm.comparison_identity import comparison_identities
+from apps.pipeline.src.moat_cvm.refresh_selection import freeze_selection_fca, read_selection_fca
 
 
 def as_csv(rows: list[dict]) -> bytes:
@@ -18,7 +19,7 @@ def as_csv(rows: list[dict]) -> bytes:
         return text.getvalue().encode("latin1")
 
 
-def sample_fca(path: Path, first_sector: str = "Energia Elétrica"):
+def sample_fca(path: Path, first_sector: str | None = "Energia Elétrica"):
     filings = []
     general = []
     for code, cnpj, name, sector, version, received in (
@@ -39,6 +40,8 @@ def sample_fca(path: Path, first_sector: str = "Energia Elétrica"):
             "CATEG_DOC": "FCA",
             "LINK_DOC": f"http://www.rad.cvm.gov.br/ENETCONSULTA/{document}",
         })
+        if sector is None:
+            continue
         general.append({
             "Codigo_CVM": code,
             "CNPJ_Companhia": cnpj,
@@ -109,6 +112,28 @@ class ComparisonIdentityTest(unittest.TestCase):
         sample_fca(self.archive, first_sector="")
         with self.assertRaisesRegex(ValueError, "CVM 111.*setor cadastral indisponível"):
             self.load()
+
+
+    def test_frozen_selection_preserves_the_sector_removed_from_a_later_zip(self):
+        original = freeze_selection_fca(self.directory, [self.archive])
+        expected = self.load()
+        sample_fca(self.archive, first_sector=None)
+        # A seção geral da versão anterior some, mas a declaração continua no índice.
+        with self.assertRaisesRegex(ValueError, "CVM 111.*setor cadastral indisponível"):
+            freeze_selection_fca(self.directory, [self.archive])
+        self.assertEqual(read_selection_fca(self.directory, original), expected)
+
+    def test_frozen_selection_rejects_a_changed_company_cohort(self):
+        reference = freeze_selection_fca(self.directory, [self.archive])
+        self.directory["companies"] = ["Banco de Teste", "Companhia diferente"]
+        with self.assertRaisesRegex(ValueError, "nomes.*divergem"):
+            read_selection_fca(self.directory, reference)
+
+    def test_frozen_selection_rejects_an_fca_after_the_selection_date(self):
+        reference = freeze_selection_fca(self.directory, [self.archive])
+        reference["companies"][0]["classification"]["receivedAt"] = "2024-06-01"
+        with self.assertRaisesRegex(ValueError, "CVM 111.*data incompatível"):
+            read_selection_fca(self.directory, reference)
 
 
 if __name__ == "__main__":

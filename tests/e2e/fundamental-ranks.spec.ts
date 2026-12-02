@@ -1,5 +1,16 @@
 import { expect, test } from '@playwright/test';
+import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
+import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
 import { serveCvm2025 } from './annual-fixtures';
+
+test.beforeEach(async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) =>
+    route.fulfill({ json: [{ data: '01/10/2025', valor: '4.63' }] }),
+  );
+  await page.route(cdiRateUrl, (route) =>
+    route.fulfill({ json: [{ data: '26/11/2025', valor: '14.15' }] }),
+  );
+});
 
 test('compara crescimento por grupo e permite ligar e desligar os dois filtros de dados', async ({
   page,
@@ -93,6 +104,10 @@ test('abre pelos atalhos, combina faixas e inspeciona a evolução anual', async
   await expect(financial.getByRole('table')).toBeVisible();
   await expect(financial.getByText(/Base inicial baixa/)).toBeVisible();
   await expect(financial.getByRole('row', { name: /2025/ })).toContainText('9.017.329.000');
+  await financial.getByRole('link', { name: 'Abrir Valuation' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'BB SEGURIDADE PARTICIPAÇÕES S.A. · DDM', exact: true }),
+  ).toBeVisible();
 });
 
 test('compara companhias do mesmo grupo mesmo quando os filtros do ranking mudam', async ({
@@ -122,6 +137,9 @@ test('compara companhias do mesmo grupo mesmo quando os filtros do ranking mudam
   await expect(
     comparison.getByRole('columnheader', { name: 'VALE S.A.', exact: true }),
   ).toBeVisible();
+  await expect(
+    comparison.getByRole('link', { name: 'Abrir Valuation de VALE S.A.', exact: true }),
+  ).toHaveAttribute('href', /#\/valuation\?empresa=VALE\+S\.A\.$/);
   const roic = comparison.getByRole('row', { name: /^ROIC\b/ });
   await expect(roic.getByRole('cell').nth(0)).toContainText('29,15%');
   await expect(roic.getByRole('cell').nth(0)).toContainText('Z-score');
@@ -181,4 +199,11 @@ test('compara companhias do mesmo grupo mesmo quando os filtros do ranking mudam
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+  await comparison
+    .getByRole('link', { name: 'Abrir Valuation de ITAU UNIBANCO HOLDING S.A.' })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'ITAU UNIBANCO HOLDING S.A. · DDM', exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

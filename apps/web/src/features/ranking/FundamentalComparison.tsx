@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { Select, Table } from '../../shared/ui';
+import { companyValuationPath } from '../../shared/navigation/valuation';
+import { ButtonLink, Select, Table } from '../../shared/ui';
 import { compareNames, formatDate } from '../screener/presentation';
 import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
 import { formatRankingScore, formatRankingValue, rankingFactorLabels } from './rankingPresentation';
@@ -165,6 +166,20 @@ export function FundamentalComparison({
                       })}
                     </tr>
                   )}
+                  <tr>
+                    <th scope="row">Valuation</th>
+                    {selected.map(({ name }) => (
+                      <td key={name}>
+                        <ButtonLink
+                          to={companyValuationPath(name)}
+                          variant="quiet"
+                          aria-label={`Abrir Valuation de ${name}`}
+                        >
+                          Abrir Valuation
+                        </ButtonLink>
+                      </td>
+                    ))}
+                  </tr>
                 </tbody>
               </Table>
             </div>

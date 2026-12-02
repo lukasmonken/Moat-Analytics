@@ -1,8 +1,15 @@
 # Changelog
 
+## Recuperação das atualizações automáticas
+
+- A conferência semanal da CVM usa o cadastro congelado na data da seleção. Se a coleta falhar, a validação do site roda com os indicadores publicados e a falha fica registrada no GitHub Actions.
+- A coleta privada de valor de mercado ganhou uma segunda janela às 6h37 de Brasília, de terça a sábado. Ela consulta a brapi se ainda houver um fechamento pendente.
+- O app local pode sincronizar o último lote válido do GitHub, com cópia de segurança local e data do pregão em Empresas.
+
 ## Atalho para o Valuation
 
 - Em **Empresas**, o painel **Ver cálculo** abre o Valuation automático com a companhia selecionada. O endereço pode ser compartilhado ou reaberto com a mesma seleção.
+- No **Screener**, o diagnóstico de crescimento e a comparação lado a lado também oferecem o atalho **Abrir Valuation**.
 
 ## Contas conciliadas nas demonstrações auditadas
 

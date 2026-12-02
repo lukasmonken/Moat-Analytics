@@ -128,6 +128,31 @@ class MarketCapTests(unittest.TestCase):
             self.assertNotIn("segredo", stderr.getvalue())
             self.assertNotIn("EMPRESA A", stderr.getvalue())
 
+    def test_prints_target_before_reading_provider_credentials(self):
+        for trade_date, expected in ((TRADE_DATE, "2026-11-25\n"), (None, "")):
+            with (
+                self.subTest(trade_date=trade_date),
+                patch.object(sys, "argv", ["run_market_caps.py", "--print-trade-date"]),
+                patch.object(run_market_caps, "completed_b3_trade_date", return_value=trade_date),
+                patch.object(run_market_caps, "brapi_quote_reader") as provider,
+                patch.dict(os.environ, {}, clear=True),
+                contextlib.redirect_stdout(io.StringIO()) as stdout,
+            ):
+                self.assertEqual(run_market_caps.main(), 0)
+                self.assertEqual(stdout.getvalue(), expected)
+                provider.assert_not_called()
+
+    def test_does_not_query_provider_if_target_changed_after_preflight(self):
+        with (
+            patch.object(sys, "argv", ["run_market_caps.py", "--expect-trade-date", "2026-11-24"]),
+            patch.object(run_market_caps, "completed_b3_trade_date", return_value=TRADE_DATE),
+            patch.object(run_market_caps, "brapi_quote_reader") as provider,
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            self.assertEqual(run_market_caps.main(), 1)
+            self.assertIn("O pregão esperado mudou", stderr.getvalue())
+            provider.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

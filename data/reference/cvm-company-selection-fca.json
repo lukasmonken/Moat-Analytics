@@ -1,0 +1,1893 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-11-18",
+  "source": {
+    "name": "Comissão de Valores Mobiliários (CVM) · FCA",
+    "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-fca",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "archives": [
+    {
+      "kind": "fca",
+      "year": 2026,
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_2026.zip",
+      "sha256": "338821f7109fea415bab2e56bc1f04dc47f9c1854355372478eaac2c085ba9d6",
+      "retrievedAt": "2026-11-18T10:16:25+00:00"
+    }
+  ],
+  "companies": [
+    {
+      "cvmCode": 906,
+      "name": "BCO BRADESCO S.A.",
+      "sector": "Bancos",
+      "cnpj": "60.746.948/0001-12",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158989",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 1023,
+      "name": "BCO BRASIL S.A.",
+      "sector": "Bancos",
+      "cnpj": "00.000.000/0001-91",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-13",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160576",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 1210,
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "sector": "Bancos",
+      "cnpj": "92.702.067/0001-96",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156166",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 2429,
+      "name": "IRANI PAPEL E EMBALAGEM S.A.",
+      "sector": "Embalagens",
+      "cnpj": "92.791.243/0001-03",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156623",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 2437,
+      "name": "AXIA ENERGIA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "cnpj": "00.001.180/0001-26",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-07-31",
+        "version": 4,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159987",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 2453,
+      "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+      "sector": "Energia Elétrica",
+      "cnpj": "17.155.730/0001-64",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-12",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159067",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 3069,
+      "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+      "sector": "Metalurgia e Siderurgia",
+      "cnpj": "15.141.799/0001-03",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162139",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 3980,
+      "name": "GERDAU S.A.",
+      "sector": "Metalurgia e Siderurgia",
+      "cnpj": "33.611.500/0001-19",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159016",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 4030,
+      "name": "CIA SIDERURGICA NACIONAL",
+      "sector": "Metalurgia e Siderurgia",
+      "cnpj": "33.042.730/0001-04",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-10",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162208",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 4170,
+      "name": "VALE S.A.",
+      "sector": "Extração Mineral",
+      "cnpj": "33.592.510/0001-54",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-17",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156281",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 4669,
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "08.402.943/0001-52",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158197",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 5258,
+      "name": "RAIA DROGASIL S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "61.585.865/0001-51",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158356",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 5410,
+      "name": "WEG S.A.",
+      "sector": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+      "cnpj": "84.429.695/0001-11",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158276",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 6211,
+      "name": "FRASLE MOBILITY S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "88.610.126/0001-29",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158178",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 6343,
+      "name": "TUPY S.A.",
+      "sector": "Metalurgia e Siderurgia",
+      "cnpj": "84.683.374/0001-49",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-10",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160338",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 7617,
+      "name": "ITAÚSA S.A.",
+      "sector": "Emp. Adm. Part. - Intermediação Financeira",
+      "cnpj": "61.532.644/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158571",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 7870,
+      "name": "KEPLER WEBER S.A.",
+      "sector": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+      "cnpj": "91.983.056/0001-69",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158248",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 8133,
+      "name": "LOJAS RENNER S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "92.754.738/0001-62",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-08",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156945",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 8451,
+      "name": "MARCOPOLO S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "88.611.835/0001-29",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-01-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154526",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 8575,
+      "name": "MAHLE METAL LEVE S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "60.476.884/0001-87",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155342",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 8656,
+      "name": "METALURGICA GERDAU S.A.",
+      "sector": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+      "cnpj": "92.690.783/0001-09",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159017",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 8672,
+      "name": "IGUATEMI S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "cnpj": "60.543.816/0001-93",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158558",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 9342,
+      "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "92.665.611/0001-77",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158873",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 9512,
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "sector": "Petróleo e Gás",
+      "cnpj": "33.000.167/0001-01",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-17",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156276",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 10456,
+      "name": "ALPARGATAS S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "61.079.117/0001-05",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-23",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155583",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 11592,
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "sector": "Petroquímicos e Borracha",
+      "cnpj": "33.958.695/0001-78",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-29",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161500",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 11762,
+      "name": "VULCABRAS S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "50.926.955/0001-42",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155006",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 11932,
+      "name": "IOCHPE MAXION S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "61.156.113/0001-75",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-03",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160109",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 12653,
+      "name": "KLABIN S.A.",
+      "sector": "Papel e Celulose",
+      "cnpj": "89.637.490/0001-45",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162053",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 13986,
+      "name": "SUZANO S.A.",
+      "sector": "Papel e Celulose",
+      "cnpj": "16.404.287/0001-55",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158196",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 14109,
+      "name": "RANDONCORP S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "89.086.144/0001-16",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158094",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 14311,
+      "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+      "sector": "Energia Elétrica",
+      "cnpj": "76.483.817/0001-20",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-21",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157848",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 14320,
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "sector": "Metalurgia e Siderurgia",
+      "cnpj": "60.894.730/0001-05",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-02-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154567",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 14443,
+      "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "cnpj": "43.776.517/0001-80",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-26",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157967",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 14460,
+      "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "73.178.600/0001-18",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-01-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154270",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 15253,
+      "name": "ENERGISA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "cnpj": "00.864.214/0001-06",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-30",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161925",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 16659,
+      "name": "PORTO SEGURO S.A.",
+      "sector": "Seguradoras e Corretoras",
+      "cnpj": "02.149.205/0001-69",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158299",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 17329,
+      "name": "ENGIE BRASIL ENERGIA S.A.",
+      "sector": "Energia Elétrica",
+      "cnpj": "02.474.103/0001-19",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155081",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 17450,
+      "name": "RUMO S.A.",
+      "sector": "Emp. Adm. Part. - Serviços Transporte e Logística",
+      "cnpj": "02.387.241/0001-60",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157181",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 17671,
+      "name": "TELEFÔNICA BRASIL S.A",
+      "sector": "Telecomunicações",
+      "cnpj": "02.558.157/0001-62",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156170",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 17973,
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "sector": "Emp. Adm. Part. - Educação",
+      "cnpj": "02.800.026/0001-40",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156605",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18376,
+      "name": "ISA ENERGIA BRASIL",
+      "sector": "Energia Elétrica",
+      "cnpj": "02.998.611/0001-04",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156608",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18465,
+      "name": "ULTRAPAR PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Petróleo e Gás",
+      "cnpj": "33.256.439/0001-39",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-19",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157754",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18627,
+      "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "cnpj": "76.484.013/0001-45",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-22",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159163",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18660,
+      "name": "CPFL ENERGIA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "cnpj": "02.429.144/0001-93",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-20",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157771",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18724,
+      "name": "BRADESPAR S.A.",
+      "sector": "Emp. Adm. Part. - Extração Mineral",
+      "cnpj": "03.847.461/0001-92",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156684",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 18821,
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "sector": "Emp. Adm. Part. - Serviços Transporte e Logística",
+      "cnpj": "02.846.056/0001-97",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-07-29",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159767",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19348,
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "sector": "Bancos",
+      "cnpj": "60.872.504/0001-23",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-08",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156921",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19445,
+      "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "cnpj": "17.281.106/0001-03",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-11",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162328",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19453,
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "04.149.454/0001-80",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158060",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19550,
+      "name": "NATURA COSMÉTICOS S.A.",
+      "sector": "Farmacêutico e Higiene",
+      "cnpj": "71.673.990/0001-77",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158216",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19615,
+      "name": "GRENDENE S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "89.850.341/0001-60",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-11",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157032",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19623,
+      "name": "DIAGNOSTICOS DA AMERICA S.A.",
+      "sector": "Serviços médicos",
+      "cnpj": "61.486.650/0001-83",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160621",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19739,
+      "name": "LOCALIZA RENT A CAR S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "16.670.085/0001-55",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-01-08",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154190",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19836,
+      "name": "COSAN S.A.",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "cnpj": "50.746.577/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-01",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161172",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 19992,
+      "name": "TOTVS S.A.",
+      "sector": "Comunicação e Informática",
+      "cnpj": "53.113.791/0001-22",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161277",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20010,
+      "name": "EQUATORIAL S.A.",
+      "sector": "Energia Elétrica",
+      "cnpj": "03.220.438/0001-73",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-19",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157743",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20028,
+      "name": "VALID SOLUÇÕES S.A.",
+      "sector": "Comunicação e Informática",
+      "cnpj": "33.113.309/0001-47",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-07-06",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159362",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20087,
+      "name": "EMBRAER S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "cnpj": "07.689.002/0001-89",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-15",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156228",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20125,
+      "name": "BRADSAÚDE S.A.",
+      "sector": "Serviços médicos",
+      "cnpj": "58.119.199/0001-51",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-06",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156733",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20257,
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "cnpj": "07.859.971/0001-30",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158852",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20338,
+      "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+      "sector": "Alimentos",
+      "cnpj": "07.206.816/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155093",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20362,
+      "name": "POSITIVO TECNOLOGIA S.A.",
+      "sector": "Comunicação e Informática",
+      "cnpj": "81.243.735/0001-48",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-02-24",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154850",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20516,
+      "name": "SAO MARTINHO S.A.",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "cnpj": "51.466.860/0001-56",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158133",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20524,
+      "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "43.470.988/0001-65",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158222",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20532,
+      "name": "BCO SANTANDER (BRASIL) S.A.",
+      "sector": "Bancos",
+      "cnpj": "90.400.888/0001-42",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-14",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156191",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20567,
+      "name": "BCO PINE S.A",
+      "sector": "Bancos",
+      "cnpj": "62.144.175/0001-20",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-14",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157361",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20605,
+      "name": "JHSF PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "cnpj": "08.294.224/0001-65",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159009",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20745,
+      "name": "SLC AGRICOLA S.A.",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "cnpj": "89.096.457/0001-55",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-03",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161937",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20770,
+      "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "cnpj": "08.312.229/0001-73",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158144",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20788,
+      "name": "MARFRIG GLOBAL FOODS S.A.",
+      "sector": "Alimentos",
+      "cnpj": "03.853.896/0001-40",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158008",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20800,
+      "name": "TEGMA GESTAO LOGISTICA S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "02.351.144/0001-18",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156431",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20915,
+      "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "08.343.492/0001-20",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156504",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20931,
+      "name": "MINERVA S.A.",
+      "sector": "Alimentos",
+      "cnpj": "67.620.377/0001-14",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158318",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20958,
+      "name": "BCO ABC BRASIL S.A.",
+      "sector": "Bancos",
+      "cnpj": "28.195.667/0001-06",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-07-17",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159557",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 20982,
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "cnpj": "07.816.890/0001-53",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156517",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21016,
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Educação",
+      "cnpj": "08.807.432/0001-10",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-03",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161203",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21067,
+      "name": "MOURA DUBEUX ENGENHARIA S/A",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "12.049.631/0001-84",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156117",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21091,
+      "name": "DEXCO S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "97.837.181/0001-47",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156619",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21148,
+      "name": "CONSTRUTORA TENDA S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "71.476.527/0001-35",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156038",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21237,
+      "name": "ENEVA S.A",
+      "sector": "Energia Elétrica",
+      "cnpj": "04.423.567/0001-21",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-13",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162618",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21350,
+      "name": "DIRECIONAL ENGENHARIA S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "16.614.075/0001-00",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158806",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21431,
+      "name": "HYPERA S.A.",
+      "sector": "Farmacêutico e Higiene",
+      "cnpj": "02.932.074/0001-91",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-19",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160980",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21490,
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "cnpj": "08.364.948/0001-38",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-23",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161432",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21610,
+      "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "sector": "Bolsas de Valores/Mercadorias e Futuros",
+      "cnpj": "09.346.601/0001-25",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158175",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 21881,
+      "name": "FLEURY S.A.",
+      "sector": "Serviços médicos",
+      "cnpj": "60.840.055/0001-31",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-01-08",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154175",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22012,
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "27.093.558/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-11-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162600",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22020,
+      "name": "JSL S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "52.548.435/0001-79",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161638",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22187,
+      "name": "PRIO S.A.",
+      "sector": "Petróleo e Gás",
+      "cnpj": "10.629.105/0001-68",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158353",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22349,
+      "name": "AZZAS 2154 S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "16.590.234/0001-76",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156640",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22357,
+      "name": "ALLOS S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "cnpj": "05.878.397/0001-32",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155836",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22470,
+      "name": "MAGAZINE LUIZA S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "47.960.950/0001-21",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158557",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22497,
+      "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "sector": "Seguradoras e Corretoras",
+      "cnpj": "11.992.680/0001-93",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-02-25",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154902",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22608,
+      "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "06.626.253/0001-51",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158430",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22616,
+      "name": "BCO BTG PACTUAL S.A.",
+      "sector": "Bancos",
+      "cnpj": "30.306.294/0001-45",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158545",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 22675,
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "12.648.327/0001-53",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158495",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23159,
+      "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+      "sector": "Emp. Adm. Part. - Seguradoras e Corretoras",
+      "cnpj": "17.344.597/0001-94",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158326",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23221,
+      "name": "SER EDUCACIONAL S.A.",
+      "sector": "Educação",
+      "cnpj": "04.986.320/0001-13",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-02",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154982",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23248,
+      "name": "ANIMA HOLDING S.A.",
+      "sector": "Educação",
+      "cnpj": "09.288.252/0001-32",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-03-17",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155428",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23264,
+      "name": "AMBEV S.A.",
+      "sector": "Bebidas e Fumo",
+      "cnpj": "07.526.557/0001-00",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158398",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23272,
+      "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "09.041.168/0001-10",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-31",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158660",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23310,
+      "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
+      "sector": "Hospedagem e Turismo",
+      "cnpj": "10.760.260/0001-19",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157984",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23795,
+      "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+      "sector": "Emp. Adm. Part. - Seguradoras e Corretoras",
+      "cnpj": "22.543.331/0001-00",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-09-01",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161183",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 23825,
+      "name": "MOVIDA PARTICIPACOES SA",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "21.314.559/0001-66",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158531",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24180,
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "sector": "Seguradoras e Corretoras",
+      "cnpj": "33.376.989/0001-91",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158534",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24228,
+      "name": "CAMIL ALIMENTOS S.A.",
+      "sector": "Alimentos",
+      "cnpj": "64.904.295/0001-03",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157988",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24236,
+      "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "18.593.815/0001-97",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-01-15",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154327",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24260,
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "sector": "Brinquedos e Lazer",
+      "cnpj": "07.594.978/0001-78",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158448",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24295,
+      "name": "VIBRA ENERGIA S/A",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "34.274.233/0001-02",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-21",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161787",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24392,
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "sector": "Serviços médicos",
+      "cnpj": "05.197.443/0001-38",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157227",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24600,
+      "name": "BANCO BMG S/A",
+      "sector": "Bancos",
+      "cnpj": "61.186.680/0001-74",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158209",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24694,
+      "name": "GRUPO SBF S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "13.217.485/0001-11",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-17",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160941",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24716,
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "23.373.000/0001-32",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-29",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161912",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24805,
+      "name": "VIVARA PARTICIPAÇÕES S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "33.839.910/0001-11",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158847",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24821,
+      "name": "REDE D'OR SÃO LUIZ S.A.",
+      "sector": "Serviços médicos",
+      "cnpj": "06.047.087/0001-39",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158834",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24848,
+      "name": "C&A MODAS S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "45.242.914/0001-05",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-16",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156253",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24910,
+      "name": "LWSA S/A",
+      "sector": "Comunicação e Informática",
+      "cnpj": "02.351.877/0001-52",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158129",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 24929,
+      "name": "TIM S.A.",
+      "sector": "Telecomunicações",
+      "cnpj": "02.421.421/0001-11",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158518",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25003,
+      "name": "SIMPAR S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "07.415.333/0001-20",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-22",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157863",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25038,
+      "name": "LOJAS QUERO QUERO S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "96.418.264/0218-02",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158764",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25062,
+      "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "26.462.693/0001-28",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158718",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25070,
+      "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "24.230.275/0001-80",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-18",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157701",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25100,
+      "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "cnpj": "08.797.760/0001-83",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-02-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154685",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25186,
+      "name": "GRUPO MATEUS S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "cnpj": "24.990.777/0001-09",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158141",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25208,
+      "name": "TRACK & FIELD CO S.A.",
+      "sector": "Têxtil e Vestuário",
+      "cnpj": "59.418.806/0001-47",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158119",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25232,
+      "name": "MÉLIUZ S.A.",
+      "sector": "Comunicação e Informática",
+      "cnpj": "14.110.585/0001-07",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156718",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25291,
+      "name": "BRAVA ENERGIA S.A.",
+      "sector": "Petróleo e Gás",
+      "cnpj": "12.091.809/0001-55",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-27",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161113",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25372,
+      "name": "SENDAS DISTRIBUIDORA S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "06.057.223/0001-71",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-08-17",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160933",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25453,
+      "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "82.901.000/0001-27",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158313",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25500,
+      "name": "BEMOBI MOBILE TECH S.A.",
+      "sector": "Comunicação e Informática",
+      "cnpj": "09.042.817/0001-05",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-17",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156275",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25534,
+      "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
+      "sector": "Petróleo e Gás",
+      "cnpj": "09.114.805/0001-30",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-22",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156325",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25550,
+      "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "cnpj": "11.421.994/0001-36",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157093",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25585,
+      "name": "CSN MINERAÇÃO S.A.",
+      "sector": "Extração Mineral",
+      "cnpj": "08.902.291/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-06-01",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158711",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25704,
+      "name": "BOA SAFRA SEMENTES S.A.",
+      "sector": "Alimentos",
+      "cnpj": "10.807.374/0001-77",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-04-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156395",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25712,
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "cnpj": "09.229.201/0001-30",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158104",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25780,
+      "name": "PETRORECÔNCAVO S.A.",
+      "sector": "Emp. Adm. Part. - Petróleo e Gás",
+      "cnpj": "03.342.704/0001-30",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158366",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25860,
+      "name": "BRBI BR PARTNERS S.A",
+      "sector": "Emp. Adm. Part. - Bancos",
+      "cnpj": "10.739.356/0001-03",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-15",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157515",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25950,
+      "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "cnpj": "94.813.102/0001-70",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158304",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 25984,
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "sector": "Extração Mineral",
+      "cnpj": "61.409.892/0001-73",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157985",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 26026,
+      "name": "DESKTOP S.A.",
+      "sector": "Telecomunicações",
+      "cnpj": "08.170.849/0001-15",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161633",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 26069,
+      "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "cnpj": "00.242.184/0001-04",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157263",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 26620,
+      "name": "AUREN ENERGIA S.A.",
+      "sector": "Energia Elétrica",
+      "cnpj": "28.594.234/0001-23",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-05-20",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157784",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 27057,
+      "name": "VITRU EDUCAÇÃO S.A.",
+      "sector": "Educação",
+      "cnpj": "20.512.706/0001-40",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-10-14",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161687",
+        "archiveYear": 2026
+      }
+    },
+    {
+      "cvmCode": 27766,
+      "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "cnpj": "53.153.938/0001-08",
+      "classification": {
+        "referenceDate": "2026-01-01",
+        "receivedAt": "2026-02-19",
+        "version": 4,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154793",
+        "archiveYear": 2026
+      }
+    }
+  ]
+}

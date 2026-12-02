@@ -19,6 +19,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=REPO / "data/raw/cvm")
     parser.add_argument("--public-dir", type=Path, default=PUBLIC)
+    parser.add_argument(
+        "--selection-fca", type=Path,
+        default=REPO / "data/reference/cvm-company-selection-fca.json",
+        help="Referencial do FCA congelado na data-base da seleção.",
+    )
     parser.add_argument("--output-dir", type=Path, default=REPO / "data/processed/annual-refresh")
     parser.add_argument("--offline", action="store_true", help="Usa só os ZIPs locais da CVM.")
     parser.add_argument("--end-year", type=int, help="Define o exercício fiscal máximo a procurar.")
@@ -33,12 +38,14 @@ def main() -> int:
 
         directory = read("cvm-company-selection.json")
         previous = {name: read(name) for name in SNAPSHOTS}
+        selection_fca = json.loads(options.selection_fca.read_text(encoding="utf-8"))
         today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
         latest = previous[ROIC]["manifest"]["years"][-1]
         snapshots = refresh_annual_snapshots(
             directory,
             previous,
             options.raw_dir,
+            selection_fca=selection_fca,
             target_year=options.end_year if options.end_year is not None else max(latest, today.year - 1),
             offline=options.offline,
             verified_on=None if options.offline else today.isoformat(),

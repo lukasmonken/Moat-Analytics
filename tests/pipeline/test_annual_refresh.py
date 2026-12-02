@@ -1,19 +1,23 @@
 import sys
 import unittest
+from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / 'apps/pipeline'), str(REPO / 'packages/finance-core/src')]
 
 from src.moat_cvm import annual_refresh as refresh
+from src.moat_cvm.refresh_selection import freeze_selection_fca
+from test_comparison_identity import sample_fca
 
-DIRECTORY = {"asOf": "2026-11-18", "companies": ["EMPRESA A", "BANCO B"]}
-YEARS = list(range(2021, 2026))
-PREVIOUS = {
-    name: {"manifest": {"years": YEARS, "archives": []}}
-    for name in (refresh.ROE, refresh.ROIC)
+DIRECTORY = {
+    "schemaVersion": "1.0.0",
+    "asOf": "2024-05-01",
+    "companies": ["Banco de Teste", "Companhia de Teste"],
 }
+YEARS = list(range(2021, 2026))
 
 
 def snapshot(name, metric, archives, available):
@@ -31,26 +35,51 @@ def snapshot(name, metric, archives, available):
 
 
 class AnnualRefreshTest(unittest.TestCase):
+    def setUp(self):
+        storage = TemporaryDirectory()
+        self.addCleanup(storage.cleanup)
+        self.base = Path(storage.name)
+        original = self.base / 'fca_cia_aberta_2024.zip'
+        sample_fca(original)
+        self.reference = freeze_selection_fca(DIRECTORY, [original])
+        original.unlink()
+
+        bank, company = sorted(self.reference['companies'], key=lambda issuer: issuer['name'])
+        self.previous = {
+            snapshot_name: {
+                'manifest': {'asOf': DIRECTORY['asOf'], 'years': YEARS, 'archives': self.reference['archives']},
+                'companies': [{key: issuer[key] for key in ('name', 'sector', 'classification')}],
+            }
+            for snapshot_name, issuer in ((refresh.ROE, bank), (refresh.ROIC, company))
+        }
+
     def generate(self, upcoming_available: bool):
-        base = Path('/armazem')
         filings = {2025, 2026} if upcoming_available else {2025}
         with (
             patch.object(refresh, 'acquire_archive', side_effect=lambda directory, name, *_args, **_kwargs: directory / name) as acquire,
-            patch.object(refresh, 'build_refresh_selection', return_value={}),
-            patch.object(refresh, 'create_sector_comparison', side_effect=lambda *args: snapshot('BANCO B', 'roe', args[-1], {2025})),
-            patch.object(refresh, 'create_sector_roic', side_effect=lambda *args: snapshot('EMPRESA A', 'roic', args[-1], filings)),
+            patch.object(refresh, 'create_sector_comparison_from_catalog', side_effect=lambda *_args: snapshot('Banco de Teste', 'roe', _args[-1], {2025})) as roe,
+            patch.object(refresh, 'create_sector_roic_from_catalog', side_effect=lambda *_args: snapshot('Companhia de Teste', 'roic', _args[-1], filings)) as roic,
             patch.object(refresh, 'create_sector_leverage', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
             patch.object(refresh, 'create_sector_margins', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
             patch.object(refresh, 'create_sector_reinvestment', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
         ):
             snapshots = refresh.refresh_annual_snapshots(
-                DIRECTORY, PREVIOUS, base, target_year=2026, offline=False, verified_on='2027-03-02',
+                DIRECTORY, self.previous, self.base, selection_fca=self.reference,
+                target_year=2026, offline=False, verified_on='2027-03-02',
             )
         calls = {call.args[1]: call.args[2] for call in acquire.call_args_list}
         self.assertEqual(acquire.call_count, len(calls))
-        self.assertEqual(calls['fca_cia_aberta_2026.zip'], refresh.FCA_ORIGIN + 'fca_cia_aberta_2026.zip')
+        self.assertTrue(all(filename.startswith('dfp_') for filename in calls))
         self.assertEqual(calls['dfp_cia_aberta_2026.zip'], refresh.DFP_ORIGIN + 'dfp_cia_aberta_2026.zip')
         self.assertEqual(set(snapshots), set(refresh.SNAPSHOTS))
+
+        identities = {
+            issuer['cvmCode']: {key: value for key, value in issuer.items() if key != 'cvmCode'}
+            for issuer in self.reference['companies']
+        }
+        for builder in (roe, roic):
+            for call in builder.call_args_list:
+                self.assertEqual(call.args[:3], (DIRECTORY['asOf'], identities, self.reference['archives']))
         return snapshots, calls
 
     def test_advances_all_outputs_together_when_the_first_result_is_available(self):
@@ -69,9 +98,29 @@ class AnnualRefreshTest(unittest.TestCase):
         self.assertEqual(snapshots[refresh.ROE]['manifest']['verifiedOn'], '2027-03-02')
         self.assertTrue(all(snapshots[name]['year'] == 2025 for name in (refresh.LEV, refresh.MARGINS, refresh.REINVESTMENT)))
 
+    def test_rejects_drift_from_the_published_source_or_sector_before_acquiring_dfp(self):
+        for key, value in (('sha256', '0' * 64), ('sector', 'Outro setor'), ('version', 3)):
+            with self.subTest(field=key), patch.object(refresh, 'acquire_archive') as acquire:
+                reference = deepcopy(self.reference)
+                target = {
+                    'sha256': reference['archives'][0],
+                    'sector': reference['companies'][0],
+                    'version': reference['companies'][1]['classification'],
+                }[key]
+                target[key] = value
+                with self.assertRaisesRegex(ValueError, 'diverge da fonte e dos setores publicados'):
+                    refresh.refresh_annual_snapshots(
+                        DIRECTORY, self.previous, self.base, selection_fca=reference,
+                        target_year=2026, offline=False,
+                    )
+                acquire.assert_not_called()
+
     def test_does_not_allow_the_published_window_to_regress(self):
         with self.assertRaisesRegex(ValueError, 'anterior'):
-            refresh.refresh_annual_snapshots(DIRECTORY, PREVIOUS, Path('/sem-zips'), target_year=2024, offline=True)
+            refresh.refresh_annual_snapshots(
+                DIRECTORY, self.previous, self.base, selection_fca=self.reference,
+                target_year=2024, offline=True,
+            )
 
 
 if __name__ == '__main__':

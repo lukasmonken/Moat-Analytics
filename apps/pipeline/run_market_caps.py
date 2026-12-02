@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from src.moat_cvm.archives import write_snapshot
@@ -24,10 +24,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--universe", type=Path, help="Mapa privado da seleção anual.")
     parser.add_argument("--output", type=Path, default=PROCESSED / "latest.json")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--print-trade-date", action="store_true", help="Exibe o pregão previsto e encerra.")
+    target.add_argument("--expect-trade-date", type=date.fromisoformat, help="Confere o pregão antes de consultar a brapi.")
     args = parser.parse_args()
 
     try:
         trade_date = completed_b3_trade_date(datetime.now(UTC))
+        if args.print_trade_date:
+            if trade_date is not None:
+                print(trade_date.isoformat())
+            return 0
+        if args.expect_trade_date is not None and args.expect_trade_date != trade_date:
+            raise ValueError("O pregão esperado mudou antes da coleta.")
         if trade_date is None:
             print("Sem pregão da B3 hoje. O último lote continua disponível.")
             return 0

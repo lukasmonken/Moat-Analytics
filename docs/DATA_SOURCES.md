@@ -26,7 +26,7 @@ O [Formulário Cadastral da CVM](https://dados.cvm.gov.br/dataset/cia_aberta-doc
 
 ## Atualização anual da CVM
 
-O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions confere o conjunto toda terça-feira às 7h17 de Brasília na branch principal. A atualização usa a seleção anual publicada e avança quando o novo exercício civil tem ao menos um indicador calculável. O site mostra a data da conferência. Cada observação mantém o documento, a versão e a origem. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
+O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions agenda a conferência para terça-feira às 7h17 de Brasília na branch principal. O cadastro de cada companhia vem do referencial FCA da seleção anual, preservado com a data e o hash do arquivo oficial. A janela avança quando o novo exercício civil tem ao menos um indicador calculável. Uma falha de coleta preserva o último lote publicado e a validação do site continua com os indicadores versionados. O site mostra a data da última conferência publicada. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
 
 ## CDI atual
 

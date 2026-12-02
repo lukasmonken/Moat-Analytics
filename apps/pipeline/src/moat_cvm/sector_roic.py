@@ -242,8 +242,15 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
 def create_sector_roic(
     selection: dict, directory: dict, fca_archives: list[Path], dfp_archives: dict[int, Path],
 ) -> dict:
-    years = comparison_years(dfp_archives)
     identities, archives = comparison_identities(selection, directory, fca_archives)
+    return create_sector_roic_from_catalog(selection["asOf"], identities, archives, dfp_archives)
+
+
+def create_sector_roic_from_catalog(
+    as_of: str, identities: dict[int, dict], fca_archives: list[dict], dfp_archives: dict[int, Path],
+) -> dict:
+    years = comparison_years(dfp_archives)
+    archives = list(fca_archives)
     selected = {
         f"{code:06}": identity for code, identity in identities.items()
         if not uses_roe(code, identity)
@@ -273,7 +280,7 @@ def create_sector_roic(
         "manifest": {
             "schemaVersion": "1.0.0",
             "methodologyVersion": METHODOLOGY,
-            "asOf": selection["asOf"],
+            "asOf": as_of,
             "generatedAt": datetime.now(UTC).isoformat(timespec="seconds"),
             "years": list(years),
             "source": SOURCE,

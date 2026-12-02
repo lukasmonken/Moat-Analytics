@@ -9,6 +9,7 @@ from zipfile import BadZipFile
 
 from src.moat_cvm.archives import write_snapshot
 from src.moat_cvm.fca import SOURCE
+from src.moat_cvm.refresh_selection import freeze_selection_fca
 from src.moat_universe import read_security_catalogue
 
 REPO = Path(__file__).resolve().parents[2]
@@ -46,6 +47,10 @@ def main() -> int:
     )
     parser.add_argument("--fca-archive", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, default=REPO / "data/public/cvm-company-selection.json")
+    parser.add_argument(
+        "--fca-reference-output", type=Path,
+        help="Grava o cadastro congelado usado para atualizar os balanços da seleção.",
+    )
     options = parser.parse_args()
 
     try:
@@ -53,6 +58,11 @@ def main() -> int:
         if not isinstance(selection, dict):
             raise ValueError("Seleção anual inválida.")
         directory = create_directory(selection, options.fca_archive)
+        if options.fca_reference_output:
+            if options.output.resolve() == options.fca_reference_output.resolve():
+                raise ValueError("Use arquivos distintos para o diretório e o cadastro congelado.")
+            reference = freeze_selection_fca(directory, options.fca_archive)
+            write_snapshot(options.fca_reference_output, reference)
         write_snapshot(options.output, directory)
     except (BadZipFile, KeyError, OSError, TypeError, ValueError) as error:
         print(f"Lista rejeitada. A versão anterior foi preservada. {error}", file=sys.stderr)
