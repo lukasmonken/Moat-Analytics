@@ -131,6 +131,8 @@ Se o executável `gh` estiver fora do `PATH`, defina também `MOAT_GH_BIN` no `.
 
 Ao abrir **Empresas** ou **Rankings**, o servidor local procura um artefato recente do workflow privado. Ele limita as consultas a uma tentativa a cada 30 minutos. Enquanto sincroniza ou se o GitHub estiver indisponível, o app usa o último lote local validado e exibe o pregão de referência. O próximo acesso aos indicadores lê o lote sincronizado. O arquivo também pode ser importado manualmente para o caminho acima.
 
+No site publicado, abra **Screener e Rankings → Rankings** e use **Carregar lote de mercado**. Selecione o `latest.json` do app local ou do artefato privado. Os rendimentos do pregão ficam neste navegador e alimentam **Preço** e **Pontuação final**. Para atualizar a pontuação depois de outra coleta, carregue o novo arquivo.
+
 Se uma execução começar antes da pré-abertura às 9h45 de Brasília, os dois coletores procuram o último pregão concluído, incluindo após atrasos do GitHub para a madrugada. Durante a sessão, a coleta do fechamento aguarda 20h20.
 
 ## Atualizar o histórico diário de rentabilidade

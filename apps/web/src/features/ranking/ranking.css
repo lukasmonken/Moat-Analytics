@@ -26,6 +26,13 @@
   gap: 0.8rem;
 }
 
+.ranking-market-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+}
+
 .roic-ranking-results {
   min-width: 0;
   border: 1px solid var(--border);

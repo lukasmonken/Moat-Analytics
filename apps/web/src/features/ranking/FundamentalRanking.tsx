@@ -1,13 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import type {
+  MarketYieldsSnapshot,
+  SectorLeverageSnapshot,
+  SectorReinvestmentSnapshot,
+} from '@moat/data-contracts';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
-import { loadLocalMarketYields } from '../../shared/data-client/marketYields';
+import {
+  loadLocalMarketYields,
+  readMarketYieldsFile,
+  readStoredMarketYields,
+  storeMarketYields,
+} from '../../shared/data-client/marketYields';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
-import { combineSnapshots } from '../company/companyQualityData';
+import { combineSnapshots, type ComparisonData } from '../company/companyQualityData';
 import { formatCurrency } from '../company/financialPresentation';
 import {
   rankingPortfolioLimit,
@@ -43,7 +53,31 @@ const factors = Object.keys(labels) as FundamentalFactor[];
 const growthDetailId = 'ranking-growth-detail';
 
 type RankingData = ReturnType<typeof buildFundamentalRanks>;
-type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; data: RankingData };
+type RankingSource = {
+  comparison: ComparisonData;
+  leverage: SectorLeverageSnapshot | null;
+  reinvestment: SectorReinvestmentSnapshot | null;
+  localMarket: MarketYieldsSnapshot | null;
+};
+type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: RankingSource };
+
+function matchesMarketSelection(snapshot: MarketYieldsSnapshot, comparison: ComparisonData) {
+  if (
+    snapshot.selectionAsOf !== comparison.roic.asOf ||
+    snapshot.companies.length !== comparison.companies.length
+  ) {
+    return false;
+  }
+  const groups = new Map(comparison.companies.map(({ name, metric }) => [name, metric]));
+  return snapshot.companies.every(({ name, valuation }) => {
+    const group = groups.get(name);
+    return (
+      group !== undefined &&
+      (valuation.value === null ||
+        valuation.metric === (group === 'ROIC' ? 'operatingYield' : 'earningsYield'))
+    );
+  });
+}
 
 function RankingShortcuts({
   rows,
@@ -93,11 +127,7 @@ function RankingShortcuts({
 function RankingResults({ data }: { data: RankingData }) {
   const navigate = useNavigate();
   const [group, setGroup] = useState<FundamentalRow['metric']>('ROIC');
-  const [selectedFactor, setSelectedFactor] = useState<FundamentalFactor>(
-    data.rows.some(({ metric, score }) => metric === 'ROIC' && score !== null)
-      ? 'score'
-      : 'accountingScore',
-  );
+  const [selectedFactor, setSelectedFactor] = useState<FundamentalFactor | null>(null);
   const [search, setSearch] = useState('');
   const [sector, setSector] = useState('');
   const [leverageRange, setLeverageRange] = useState<RatioRange>('all');
@@ -109,8 +139,12 @@ function RankingResults({ data }: { data: RankingData }) {
   const growthTrigger = useRef<HTMLButtonElement>(null);
   const isRoic = group === 'ROIC';
   const validFactors = isRoic ? factors : (['profitability', 'growth', 'price', 'score'] as const);
-  const factor = validFactors.some((candidate) => candidate === selectedFactor)
-    ? selectedFactor
+  const defaultFactor = data.rows.some(({ metric, score }) => metric === 'ROIC' && score !== null)
+    ? 'score'
+    : 'accountingScore';
+  const preferredFactor = selectedFactor ?? defaultFactor;
+  const factor = validFactors.some((candidate) => candidate === preferredFactor)
+    ? preferredFactor
     : 'profitability';
   const criterion = labels[factor];
   const { rows, years, marketTradeDate, selectionAsOf } = data;
@@ -462,6 +496,32 @@ function RankingResults({ data }: { data: RankingData }) {
 export function FundamentalRanking() {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const [importedMarket, setImportedMarket] = useState(readStoredMarketYields);
+  const [fileError, setFileError] = useState('');
+  const [fileStatus, setFileStatus] = useState('');
+  const fileRevision = useRef(0);
+
+  const source = state.status === 'ready' ? state.source : null;
+  const matchingImport =
+    source && importedMarket && matchesMarketSelection(importedMarket, source.comparison)
+      ? importedMarket
+      : null;
+  const localMarket =
+    source && source.localMarket?.selectionAsOf === source.comparison.roic.asOf
+      ? source.localMarket
+      : null;
+  const market =
+    matchingImport && (!localMarket || matchingImport.tradeDate >= localMarket.tradeDate)
+      ? matchingImport
+      : localMarket;
+  const data = useMemo(
+    () =>
+      source
+        ? buildFundamentalRanks(source.comparison, source.leverage, source.reinvestment, market)
+        : null,
+    [source, market],
+  );
+
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -474,20 +534,75 @@ export function FundamentalRanking() {
     ])
       .then(([roe, roic, leverage, reinvestment, marketYields]) => {
         if (!signal.aborted) {
-          const data = buildFundamentalRanks(
-            combineSnapshots(roe, roic),
-            leverage,
-            reinvestment,
-            marketYields,
-          );
-          setState({ status: 'ready', data });
+          setState({
+            status: 'ready',
+            source: {
+              comparison: combineSnapshots(roe, roic),
+              leverage,
+              reinvestment,
+              localMarket: marketYields,
+            },
+          });
         }
       })
       .catch(() => {
         if (!signal.aborted) setState({ status: 'error' });
       });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      fileRevision.current += 1;
+    };
   }, [attempt]);
+
+  async function importMarket(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file || !source) return;
+    const revision = ++fileRevision.current;
+    setFileError('');
+    setFileStatus('');
+    try {
+      const snapshot = await readMarketYieldsFile(file);
+      if (revision !== fileRevision.current) return;
+      if (!matchesMarketSelection(snapshot, source.comparison)) {
+        throw new Error('O lote de mercado pertence a outra seleção de empresas.');
+      }
+      if (!snapshot.companies.some(({ valuation }) => valuation.value !== null)) {
+        throw new Error('O lote de mercado não contém rendimentos disponíveis.');
+      }
+      if (market && snapshot.tradeDate < market.tradeDate) {
+        throw new Error('Use um lote do mesmo pregão ou mais recente que o lote em uso.');
+      }
+      try {
+        storeMarketYields(snapshot);
+        setFileStatus('Lote salvo neste navegador.');
+      } catch {
+        setFileStatus('Lote disponível nesta sessão. O navegador não conseguiu salvá-lo.');
+      }
+      setImportedMarket(snapshot);
+    } catch (error) {
+      if (revision !== fileRevision.current) return;
+      setFileError(
+        error instanceof SyntaxError
+          ? 'O arquivo não é um JSON válido.'
+          : error instanceof Error
+            ? error.message
+            : 'Falha ao ler o lote de mercado.',
+      );
+    }
+  }
+
+  function clearMarket() {
+    fileRevision.current += 1;
+    setImportedMarket(null);
+    setFileStatus('');
+    setFileError('');
+    try {
+      storeMarketYields(null);
+    } catch {
+      setFileError('O navegador não conseguiu remover o lote salvo.');
+    }
+  }
 
   return (
     <Panel className="roic-ranking" aria-labelledby="fundamental-ranking-heading">
@@ -509,7 +624,30 @@ export function FundamentalRanking() {
           </Button>
         </EmptyState>
       )}
-      {state.status === 'ready' && <RankingResults data={state.data} />}
+      {data && (
+        <>
+          <div className="ranking-market-file">
+            <Input
+              id="ranking-market-file"
+              label="Carregar lote de mercado"
+              type="file"
+              accept=".json,application/json"
+              onChange={(event) => void importMarket(event)}
+            />
+            {importedMarket && (
+              <Button variant="quiet" onClick={clearMarket}>
+                Remover lote salvo
+              </Button>
+            )}
+          </div>
+          {!market && (
+            <p>Abra o arquivo latest.json da coleta privada para habilitar a pontuação completa.</p>
+          )}
+          {fileError && <p role="alert">{fileError}</p>}
+          {fileStatus && <p role="status">{fileStatus}</p>}
+          <RankingResults data={data} />
+        </>
+      )}
     </Panel>
   );
 }

@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
+import { parseCompanyDirectory } from '../../packages/data-contracts/src/company-directory';
+import { readCvm2025 } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test.beforeEach(async ({ page }) => {
@@ -60,6 +62,91 @@ test('compara crescimento por grupo e permite ligar e desligar os dois filtros d
   await ranking.selectOption('price');
   await expect(region.getByRole('columnheader', { name: 'Earnings yield' })).toBeVisible();
   await expect(region.getByText(/Aguardando valor de mercado/)).toBeVisible();
+});
+
+test('carrega um lote privado e calcula a pontuação final no site', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.clock.setFixedTime(new Date('2026-12-03T14:00:00Z'));
+  await page.goto('./#/screener?ranking=fundamentos');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const ranking = region.getByLabel('Ranking', { exact: true });
+  const group = region.getByLabel('Grupo do indicador');
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  const file = region.getByLabel('Carregar lote de mercado', { exact: true });
+  const directory = parseCompanyDirectory(readCvm2025('cvm-company-selection'));
+  const marketYields = [
+    ['WEG S.A.', 'operatingYield', 0.08],
+    ['VALE S.A.', 'operatingYield', 0.04],
+    ['ITAU UNIBANCO HOLDING S.A.', 'earningsYield', 0.12],
+    ['BB SEGURIDADE PARTICIPAÇÕES S.A.', 'earningsYield', 0.06],
+  ] as const;
+
+  await ranking.selectOption('price');
+  await expect(region.getByText(/Aguardando valor de mercado/)).toBeVisible();
+  await file.setInputFiles({
+    name: 'latest.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        manifest: {
+          schemaVersion: '1.0.0',
+          valuationMethodologyVersion: 'market-yields-dfp.v1',
+          selectionAsOf: directory.asOf,
+          tradeDate: '2026-12-02',
+          generatedAt: '2026-12-03T00:00:00Z',
+        },
+        companies: directory.companies.map((name) => {
+          const sample = marketYields.find(([companyName]) => name === companyName);
+          return {
+            name,
+            valuation: {
+              metric: sample?.[1] ?? null,
+              value: sample?.[2] ?? null,
+              accounting: sample ? { referenceDate: '2025-12-31' } : null,
+              reason: sample ? null : 'Sem preço na amostra de teste.',
+            },
+          };
+        }),
+      }),
+    ),
+  });
+
+  for (const example of [
+    { group: 'ROIC', name: 'WEG S.A.', header: 'NOPAT/EV', price: '8,00%', count: '6/6' },
+    {
+      group: 'ROE',
+      name: 'ITAU UNIBANCO HOLDING S.A.',
+      header: 'Earnings yield',
+      price: '12,00%',
+      count: '3/3',
+    },
+  ]) {
+    await group.selectOption(example.group);
+    await company.fill(example.name);
+    await ranking.selectOption('price');
+    await expect(region.getByRole('columnheader', { name: example.header })).toBeVisible();
+    await expect(region.locator('time[datetime="2026-12-02"]').first()).toHaveText('02/12/2026');
+    const companyRow = region.getByRole('row', { name: example.name });
+    await expect(companyRow.getByRole('cell').nth(1)).toHaveText(example.price);
+    await expect(companyRow.getByRole('cell').nth(2)).toHaveText('1,00');
+    await ranking.selectOption('score');
+    await expect(region.getByRole('columnheader', { name: 'Pontuação final' })).toBeVisible();
+    await expect(companyRow.getByRole('cell').nth(1)).toHaveText(/^-?\d+,\d{2}$/);
+    await expect(companyRow.getByRole('cell').nth(2)).toHaveText(example.count);
+  }
+
+  await file.setInputFiles({
+    name: 'invalido.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{'),
+  });
+  await expect(region.getByRole('alert')).toBeVisible();
+  await expect(region.getByRole('row', { name: /ITAU UNIBANCO/ })).toContainText('3/3');
+  await page.reload();
+  await ranking.selectOption('score');
+  await company.fill('WEG S.A.');
+  await expect(region.getByRole('row', { name: /WEG S\.A\./ })).toContainText('6/6');
+  await expect(region.locator('time[datetime="2026-12-02"]').first()).toHaveText('02/12/2026');
 });
 
 test('abre pelos atalhos, combina faixas e inspeciona a evolução anual', async ({ page }) => {
