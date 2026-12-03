@@ -97,13 +97,16 @@ export default defineConfig(async ({ command, mode }) => {
       );
     }
   }
+  const localEnv =
+    command === 'serve'
+      ? loadEnv(mode, fileURLToPath(new URL('./', import.meta.url)), 'MOAT_')
+      : {};
   const syncPrivateCaps =
-    command === 'serve' &&
-    loadEnv(mode, fileURLToPath(new URL('./', import.meta.url)), 'MOAT_').MOAT_SYNC_PRIVATE_CAPS ===
-      '1'
+    localEnv.MOAT_SYNC_PRIVATE_CAPS === '1'
       ? createMarketCapsSync({
           file: fileURLToPath(privateYields),
           directoryFile: fileURLToPath(publicCompanyDirectory),
+          binary: localEnv.MOAT_GH_BIN || 'gh',
           log: (message) => console.info(`[Moat] ${message}`),
         })
       : undefined;

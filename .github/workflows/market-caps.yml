@@ -2,9 +2,9 @@ name: Capitalização de mercado privada
 
 on:
   schedule:
-    - cron: '23 20 * * 1-5'
+    - cron: '23 20 * * 5'
       timezone: America/Sao_Paulo
-    - cron: '37 6 * * 2-6'
+    - cron: '37 6 * * 6'
       timezone: America/Sao_Paulo
   workflow_dispatch:
 
@@ -38,6 +38,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(TZ=America/Sao_Paulo date +%u)" -lt 5 ]]; then
+            echo "A execução semanal chegou depois do fim de semana. O último lote continua disponível."
+            exit 0
+          fi
           trade_date=$(python3 apps/pipeline/run_market_caps.py --print-trade-date)
           if [[ -z "$trade_date" ]]; then
             echo "Sem pregão esperado. O último lote continua disponível."
@@ -55,15 +59,19 @@ jobs:
                 | [$key.run, $key.attempt] | @tsv'); then
               while IFS=$'\t' read -r run attempt; do
                 [[ -n "$run" ]] || continue
-                if completed=$(gh api "$actions/runs/$run/attempts/$attempt" --jq '
-                  (.path | split("@")[0]) == ".github/workflows/market-caps.yml" and .conclusion == "success"') \
-                    && [[ "$completed" == true ]]; then
+                if ! completed=$(gh api "$actions/runs/$run/attempts/$attempt" --jq '
+                  (.path | split("@")[0]) == ".github/workflows/market-caps.yml" and .conclusion == "success"'); then
+                  echo "::error::Não foi possível confirmar a execução anterior. O último lote continua disponível."
+                  exit 1
+                fi
+                if [[ "$completed" == true ]]; then
                   echo "Pregão $trade_date já coletado em uma execução concluída."
                   exit 0
                 fi
               done <<< "$candidates"
             else
-              echo "::warning::Não foi possível conferir os artefatos anteriores. A coleta pode prosseguir."
+              echo "::error::Não foi possível conferir se o pregão já foi coletado. O último lote continua disponível."
+              exit 1
             fi
           fi
           echo "trade_date=$trade_date" >> "$GITHUB_OUTPUT"

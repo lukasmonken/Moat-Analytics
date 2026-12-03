@@ -18,8 +18,8 @@ const refreshInterval = 30 * 60 * 1000;
 const brazilDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' });
 const exec = promisify(execFile);
 
-async function runGh(args: string[], signal: AbortSignal) {
-  const { stdout } = await exec('gh', args, {
+async function runGh(binary: string, args: string[], signal: AbortSignal) {
+  const { stdout } = await exec(binary, args, {
     signal,
     maxBuffer: maxBytes,
     env: { ...process.env, GH_PROMPT_DISABLED: '1' },
@@ -56,12 +56,14 @@ export function createMarketCapsSync({
   file,
   directoryFile,
   log,
-  run = runGh,
+  binary = 'gh',
+  run = (args, signal) => runGh(binary, args, signal),
 }: {
   file: string;
   directoryFile: string;
   log: (message: string) => void;
-  run?: typeof runGh;
+  binary?: string;
+  run?: (args: string[], signal: AbortSignal) => Promise<string>;
 }) {
   let nextCheck = 0;
   let pending: Promise<void> | undefined;
