@@ -28,15 +28,15 @@ def _is_trade_date(day: date) -> bool:
     return day.weekday() < 5 and (day.month, day.day) not in holidays
 
 
-def completed_b3_trade_date(now: datetime) -> date | None:
-    """Seleciona o fechamento de hoje ou, antes da pré-abertura, o último concluído."""
+def completed_b3_trade_date(now: datetime, *, reuse_on_closed_day: bool = False) -> date | None:
+    """Seleciona o fechamento de hoje ou o último concluído na janela permitida."""
     if now.utcoffset() is None:
         raise ValueError("Informe a hora da coleta com fuso horário.")
 
     local = now.astimezone(SAO_PAULO)
     today = local.date()
     today_is_trade_date = _is_trade_date(today)
-    if local.time() < PRE_OPEN:
+    if local.time() < PRE_OPEN or (reuse_on_closed_day and not today_is_trade_date):
         previous = today - timedelta(days=1)
         while not _is_trade_date(previous):
             previous -= timedelta(days=1)

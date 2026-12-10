@@ -51,6 +51,26 @@ class MarketCalendarTests(unittest.TestCase):
             with self.subTest(day=day):
                 self.assertIsNone(completed_b3_trade_date(datetime.fromisoformat(f"{day}T12:00:00-03:00")))
 
+    def test_recovers_last_close_on_closed_days_after_pre_open_when_requested(self):
+        for now, expected in (
+            ("2026-12-05T15:23:00-03:00", date(2026, 12, 4)),
+            ("2026-12-25T20:23:00-03:00", date(2026, 12, 23)),
+        ):
+            with self.subTest(now=now):
+                timestamp = datetime.fromisoformat(now)
+                self.assertIsNone(completed_b3_trade_date(timestamp))
+                self.assertEqual(
+                    completed_b3_trade_date(timestamp, reuse_on_closed_day=True),
+                    expected,
+                )
+
+    def test_closed_day_recovery_preserves_the_window_on_a_trading_day(self):
+        with self.assertRaisesRegex(ValueError, "20h20"):
+            completed_b3_trade_date(
+                datetime.fromisoformat("2026-12-04T15:23:00-03:00"),
+                reuse_on_closed_day=True,
+            )
+
     def test_keeps_ash_wednesday_and_local_holidays_as_sessions(self):
         for day in (date(2026, 2, 18), date(2026, 7, 9), date(2027, 1, 25), date(2027, 2, 10)):
             with self.subTest(day=day):
