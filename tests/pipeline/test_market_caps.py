@@ -129,15 +129,20 @@ class MarketCapTests(unittest.TestCase):
             self.assertNotIn("EMPRESA A", stderr.getvalue())
 
     def test_prints_target_before_reading_provider_credentials(self):
-        for trade_date, expected in ((TRADE_DATE, "2026-11-25\n"), (None, "")):
+        for now, expected in (
+            ("2026-11-25T20:23:00-03:00", "2026-11-25\n"),
+            ("2026-12-05T15:23:00-03:00", "2026-12-04\n"),
+            ("2026-12-25T20:23:00-03:00", "2026-12-23\n"),
+        ):
             with (
-                self.subTest(trade_date=trade_date),
+                self.subTest(now=now),
                 patch.object(sys, "argv", ["run_market_caps.py", "--print-trade-date"]),
-                patch.object(run_market_caps, "completed_b3_trade_date", return_value=trade_date),
+                patch.object(run_market_caps, "datetime", wraps=datetime) as clock,
                 patch.object(run_market_caps, "brapi_quote_reader") as provider,
                 patch.dict(os.environ, {}, clear=True),
                 contextlib.redirect_stdout(io.StringIO()) as stdout,
             ):
+                clock.now.return_value = datetime.fromisoformat(now)
                 self.assertEqual(run_market_caps.main(), 0)
                 self.assertEqual(stdout.getvalue(), expected)
                 provider.assert_not_called()

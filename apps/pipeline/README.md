@@ -133,7 +133,7 @@ Ao abrir **Empresas** ou **Rankings**, o servidor local procura um artefato rece
 
 No site publicado, abra **Screener e Rankings → Rankings** e use **Carregar lote de mercado**. Selecione o `latest.json` do app local ou do artefato privado. Os rendimentos do pregão ficam neste navegador e alimentam **Preço** e **Pontuação final**. Para atualizar a pontuação depois de outra coleta, carregue o novo arquivo.
 
-Se uma execução começar antes da pré-abertura às 9h45 de Brasília, os dois coletores procuram o último pregão concluído, incluindo após atrasos do GitHub para a madrugada. Durante a sessão, a coleta do fechamento aguarda 20h20.
+Antes da pré-abertura às 9h45 de Brasília, os dois coletores procuram o último pregão concluído. A coleta de valor de mercado também usa esse pregão durante todo o fim de semana e em feriados da B3. Em dias de negociação, a janela de coleta do fechamento começa às 20h20.
 
 ## Atualizar o histórico diário de rentabilidade
 

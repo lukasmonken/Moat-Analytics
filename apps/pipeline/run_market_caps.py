@@ -30,7 +30,7 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        trade_date = completed_b3_trade_date(datetime.now(UTC))
+        trade_date = completed_b3_trade_date(datetime.now(UTC), reuse_on_closed_day=True)
         if args.print_trade_date:
             if trade_date is not None:
                 print(trade_date.isoformat())
