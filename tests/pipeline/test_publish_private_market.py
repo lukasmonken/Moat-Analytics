@@ -1,0 +1,97 @@
+import json
+import sys
+import unittest
+from copy import deepcopy
+from datetime import UTC, datetime
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+PIPELINE = Path(__file__).resolve().parents[2] / "apps/pipeline"
+sys.path.insert(0, str(PIPELINE))
+
+import publish_private_market as publisher
+
+NOW = datetime(2026, 12, 5, 5, tzinfo=UTC)
+DIRECTORY = {"asOf": "2026-11-18", "companies": ["EMPRESA A"]}
+SOURCE = {
+    "manifest": {
+        "schemaVersion": "1.0.0",
+        "valuationMethodologyVersion": "market-yields-dfp.v1",
+        "tradeDate": "2026-12-04",
+        "selectionAsOf": "2026-11-18",
+        "generatedAt": "2026-12-05T04:32:19+00:00",
+        "source": {"name": "brapi"},
+    },
+    "companies": [{
+        "name": "EMPRESA A",
+        "ticker": "TEST3",
+        "marketCapBrl": 2_000_000,
+        "valuation": {
+            "metric": "operatingYield",
+            "value": 0.02,
+            "reason": None,
+            "accounting": {"referenceDate": "2025-12-31", "sourceUrl": "https://example.com"},
+            "enterpriseValueBrl": 2_500_000,
+        },
+    }],
+}
+
+
+class PrivateMarketPublisherTests(unittest.TestCase):
+    def test_sends_only_derived_values_for_the_current_selection(self):
+        payload = publisher.projected_snapshot(SOURCE, DIRECTORY, NOW)
+        self.assertNotIn("source", payload["manifest"])
+        self.assertEqual(payload["companies"], [{
+            "name": "EMPRESA A",
+            "valuation": {
+                "metric": "operatingYield", "value": 0.02, "reason": None,
+                "accounting": {"referenceDate": "2025-12-31"},
+            },
+        }])
+        with self.assertRaises(ValueError):
+            publisher.projected_snapshot(SOURCE, {**DIRECTORY, "companies": ["OUTRA COMPANHIA"]}, NOW)
+
+    def test_skips_collection_retry_without_artifact_and_rejects_wrong_date(self):
+        attempted = []
+
+        def gh(*args):
+            if args[0] == "run":
+                name = args[args.index("--name") + 1]
+                attempted.append(name)
+                source = deepcopy(SOURCE)
+                if name == "market-caps-10-1":
+                    source["manifest"]["tradeDate"] = "2026-12-03"
+                destination = Path(args[args.index("--dir") + 1]) / "latest.json"
+                destination.write_text(json.dumps(source), encoding="utf-8")
+                return ""
+            endpoint = next(arg for arg in args if arg.startswith(publisher.ACTIONS))
+            if endpoint.endswith("market-caps.yml/runs"):
+                return json.dumps([{"id": run, "run_attempt": 1} for run in (30, 20, 10)])
+            if endpoint.endswith("/30/artifacts"):
+                return "[]"
+            name = "market-caps-20-1-2026-12-03" if "/20/" in endpoint else "market-caps-10-1"
+            return json.dumps([{"name": name, "size_in_bytes": 100}])
+
+        with patch.object(publisher, "github_cli", side_effect=gh):
+            result = publisher.latest_snapshot(DIRECTORY, NOW)
+        self.assertEqual(attempted, ["market-caps-20-1-2026-12-03", "market-caps-10-1"])
+        self.assertEqual(result["manifest"]["tradeDate"], "2026-12-03")
+
+    def test_retries_transient_failure_and_never_follows_a_redirect(self):
+        with (
+            patch.object(publisher, "HTTPSConnection") as connect,
+            patch.object(publisher.time, "sleep"),
+        ):
+            response = connect.return_value.getresponse
+            response.side_effect = [Mock(status=503), Mock(status=204)]
+            publisher.deliver_market("https://moat.example.com", "secret-for-fixture", {})
+            self.assertEqual(connect.call_count, 2)
+            call = connect.return_value.request.call_args
+            self.assertEqual(call.args, ("PUT", "/internal/market-yields"))
+            self.assertEqual(json.loads(call.kwargs["body"]), {})
+
+            connect.reset_mock()
+            response.side_effect = [Mock(status=307)]
+            with self.assertRaisesRegex(RuntimeError, "HTTP 307"):
+                publisher.deliver_market("https://moat.example.com", "secret-for-fixture", {})
+            self.assertEqual(connect.call_count, 1)

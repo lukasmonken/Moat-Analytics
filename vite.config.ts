@@ -32,11 +32,7 @@ async function readOptionalFile(url: URL) {
 
 function serveLocalSnapshot(name: string, file: URL, synchronize?: () => Promise<void>): Plugin {
   async function localPayload() {
-    const current = await readOptionalFile(file);
-    if (!synchronize) return current;
-    const refresh = synchronize();
-    if (current !== null) return current;
-    await refresh;
+    await synchronize?.();
     return readOptionalFile(file);
   }
 
@@ -75,6 +71,7 @@ function serveLocalSnapshot(name: string, file: URL, synchronize?: () => Promise
 }
 
 export default defineConfig(async ({ command, mode }) => {
+  const privateHost = mode === 'private';
   if (command === 'build') {
     const [payload, closes] = await Promise.all([
       readOptionalFile(publicUniverse),
@@ -114,6 +111,8 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     root: fileURLToPath(new URL('./apps/web', import.meta.url)),
     base: './',
+    build: { outDir: privateHost ? 'dist-private' : 'dist' },
+    define: { 'import.meta.env.VITE_MOAT_PRIVATE_HOST': JSON.stringify(privateHost ? '1' : '0') },
     plugins: [
       react(),
       tailwindcss(),

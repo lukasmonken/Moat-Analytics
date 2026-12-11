@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:private": "vite build --mode private",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",

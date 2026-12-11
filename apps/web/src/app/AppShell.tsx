@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Icon } from '../shared/ui';
+import { privateHostEnabled } from '../shared/privateHost';
+import { Button, Icon } from '../shared/ui';
 import { appRoutes } from './routes';
 import { useTheme } from './useTheme';
 
@@ -96,6 +97,13 @@ export function AppShell() {
         >
           <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
         </button>
+        {privateHostEnabled && (
+          <form method="post" action="/auth/logout">
+            <Button type="submit" variant="quiet">
+              Sair
+            </Button>
+          </form>
+        )}
       </header>
 
       <aside className="app-sidebar" data-open={menuOpen}>

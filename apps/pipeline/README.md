@@ -129,7 +129,7 @@ Com o GitHub CLI instalado, autentique-se uma vez com `gh auth login` em github.
 
 Se o executável `gh` estiver fora do `PATH`, defina também `MOAT_GH_BIN` no `.env.local` com o caminho absoluto do executável.
 
-Ao abrir **Empresas** ou **Rankings**, o servidor local procura um artefato recente do workflow privado. Ele limita as consultas a uma tentativa a cada 30 minutos. Enquanto sincroniza ou se o GitHub estiver indisponível, o app usa o último lote local validado e exibe o pregão de referência. O próximo acesso aos indicadores lê o lote sincronizado. O arquivo também pode ser importado manualmente para o caminho acima.
+Ao abrir **Empresas** ou **Rankings**, o servidor local procura um artefato recente do workflow privado. Ele limita as consultas a uma tentativa a cada 30 minutos. O ranking mostra os fundamentos contábeis enquanto consulta o lote e atualiza o fator **Preço** assim que o arquivo fica disponível. Ao voltar à aba, o ranking consulta o lote novamente. Se o GitHub estiver indisponível, o app usa o último lote local validado e exibe o pregão de referência.
 
 No site publicado, abra **Screener e Rankings → Rankings** e use **Carregar lote de mercado**. Selecione o `latest.json` do app local ou do artefato privado. Os rendimentos do pregão ficam neste navegador e alimentam **Preço** e **Pontuação final**. Para atualizar a pontuação depois de outra coleta, carregue o novo arquivo.
 

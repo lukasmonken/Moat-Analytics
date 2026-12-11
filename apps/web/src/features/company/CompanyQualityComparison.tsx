@@ -7,13 +7,13 @@ import type {
 import { useEffect, useMemo, useState } from 'react';
 import { formatRatio, matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
 import { spreadToRiskFreeRate } from '../../shared/analytics/riskFreeRate';
-import { loadLocalMarketYields } from '../../shared/data-client/marketYields';
 import { cdiRateUrl } from '../../shared/data-client/riskFreeRate';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorMargins } from '../../shared/data-client/sectorMargins';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
+import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
 import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
 import { ScreenerExport } from '../screener/ScreenerExport';
@@ -565,7 +565,7 @@ export function CompanyQualityComparison({
 }) {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [marketYields, setMarketYields] = useState<MarketYieldsSnapshot | null>(null);
+  const { batch: marketYields, status: marketStatus } = useMarketYields();
   const [leverage, setLeverage] = useState<SectorLeverageSnapshot | null>(null);
   const [reinvestment, setReinvestment] = useState<SectorReinvestmentSnapshot | null>(null);
   const [margins, setMargins] = useState<SectorMarginsSnapshot | null>(null);
@@ -601,15 +601,6 @@ export function CompanyQualityComparison({
         if (!signal.aborted) setMargins(null);
       },
     );
-    if (import.meta.env.DEV) {
-      void loadLocalMarketYields(signal)
-        .then((snapshot) => {
-          if (!signal.aborted) setMarketYields(snapshot);
-        })
-        .catch(() => {
-          if (!signal.aborted) setMarketYields(null);
-        });
-    }
     return () => controller.abort();
   }, [attempt]);
 
@@ -623,6 +614,11 @@ export function CompanyQualityComparison({
         <p>ROE para bancos e seguradoras. ROIC estimado para as demais empresas.</p>
       </div>
       {state.status === 'loading' && <p role="status">Carregando indicadores da CVM…</p>}
+      {marketStatus === 'expired' && (
+        <p role="alert">
+          Sessão expirada. <a href="/auth/login">Entrar novamente</a> para atualizar os preços.
+        </p>
+      )}
       {state.status === 'error' && (
         <EmptyState
           icon="company"

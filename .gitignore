@@ -1,6 +1,10 @@
 .DS_Store
 node_modules/
 dist/
+dist-private/
+.wrangler/
+.dev.vars*
+/hosting/private/wrangler.local.jsonc
 coverage/
 playwright-report/
 test-results/

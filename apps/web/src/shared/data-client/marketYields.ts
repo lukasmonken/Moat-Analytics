@@ -4,10 +4,13 @@ const storageKey = 'moat-market-yields-v1';
 const maxFileBytes = 2 * 1024 * 1024;
 const brazilDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' });
 
-export async function loadLocalMarketYields(signal: AbortSignal) {
-  const response = await fetch('/__moat/market-yields.json', { signal });
+export class MarketSessionExpiredError extends Error {}
+
+export async function loadMarketYields(signal: AbortSignal) {
+  const response = await fetch('/__moat/market-yields.json', { signal, cache: 'no-store' });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Falha ao carregar o rendimento implícito local.');
+  if (response.status === 401) throw new MarketSessionExpiredError('Sessão expirada.');
+  if (!response.ok) throw new Error('Falha ao carregar o rendimento implícito.');
   return parseMarketYieldsSnapshot(await response.json());
 }
 

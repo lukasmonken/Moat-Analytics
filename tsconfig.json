@@ -18,5 +18,11 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["apps/web/src", "packages/data-contracts/src", "tests", "*.config.ts"]
+  "include": [
+    "apps/web/src",
+    "hosting/private",
+    "packages/data-contracts/src",
+    "tests",
+    "*.config.ts"
+  ]
 }

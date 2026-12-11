@@ -59,6 +59,10 @@ O repositório no GitHub precisa de permissão de escrita e suporte a Pages. Use
 
 O Vite usa caminhos relativos para os assets. As rotas ficam no fragmento da URL, como `#/screener`, e funcionam sob o prefixo do repositório. O workflow publica apenas `apps/web/dist`.
 
+## Versão hospedada privada
+
+A versão com login no GitHub recebe o lote de mercado diretamente da coleta semanal privada. O build e a implantação usam configuração própria. [Configuração da versão privada](hosting/private/README.md)
+
 ## Estrutura
 
 | Caminho                          | Responsabilidade                                 |
