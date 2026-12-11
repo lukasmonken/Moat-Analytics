@@ -1,0 +1,46 @@
+name: Publicar preço no Moat privado
+
+on:
+  workflow_run:
+    workflows: ['Capitalização de mercado privada']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-private-market
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Entregar o último lote válido ao site privado
+    if: >-
+      github.repository == 'lukasmonken/Moat-Analytics-Dados' &&
+      github.event.repository.private == true &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_repository.full_name == github.repository)) &&
+      vars.MOAT_PRIVATE_HOST_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Obter pipeline publicado do Moat
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: lukasmonken/Moat-Analytics
+          ref: main
+          persist-credentials: false
+      - name: Validar e entregar o lote privado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          MOAT_PRIVATE_HOST_URL: ${{ vars.MOAT_PRIVATE_HOST_URL }}
+          MOAT_PRIVATE_INGEST_TOKEN: ${{ secrets.MOAT_PRIVATE_INGEST_TOKEN }}
+        run: python3 apps/pipeline/publish_private_market.py

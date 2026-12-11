@@ -128,6 +128,8 @@ jobs:
         run: npm test
       - name: Gerar build de produção
         run: npm run build
+      - name: Verificar o build privado
+        run: npm run build:private
       - name: Instalar Chromium para Playwright
         run: npm exec -- playwright install --with-deps chromium
       - name: Testar no navegador
