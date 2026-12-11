@@ -7,7 +7,6 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
 import {
-  loadLocalMarketYields,
   readMarketYieldsFile,
   readStoredMarketYields,
   storeMarketYields,
@@ -16,6 +15,8 @@ import { loadSectorComparison } from '../../shared/data-client/sectorComparison'
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
+import { useMarketYields } from '../../shared/data-client/useMarketYields';
+import { privateHostEnabled } from '../../shared/privateHost';
 import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
 import { combineSnapshots, type ComparisonData } from '../company/companyQualityData';
 import { formatCurrency } from '../company/financialPresentation';
@@ -57,7 +58,6 @@ type RankingSource = {
   comparison: ComparisonData;
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
-  localMarket: MarketYieldsSnapshot | null;
 };
 type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: RankingSource };
 
@@ -496,7 +496,10 @@ function RankingResults({ data }: { data: RankingData }) {
 export function FundamentalRanking() {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [importedMarket, setImportedMarket] = useState(readStoredMarketYields);
+  const { batch: automaticBatch, status: marketStatus } = useMarketYields();
+  const [importedMarket, setImportedMarket] = useState(() =>
+    privateHostEnabled ? null : readStoredMarketYields(),
+  );
   const [fileError, setFileError] = useState('');
   const [fileStatus, setFileStatus] = useState('');
   const fileRevision = useRef(0);
@@ -506,14 +509,12 @@ export function FundamentalRanking() {
     source && importedMarket && matchesMarketSelection(importedMarket, source.comparison)
       ? importedMarket
       : null;
-  const localMarket =
-    source && source.localMarket?.selectionAsOf === source.comparison.roic.asOf
-      ? source.localMarket
-      : null;
+  const automaticMarket =
+    source && automaticBatch?.selectionAsOf === source.comparison.roic.asOf ? automaticBatch : null;
   const market =
-    matchingImport && (!localMarket || matchingImport.tradeDate >= localMarket.tradeDate)
+    matchingImport && (!automaticMarket || matchingImport.tradeDate > automaticMarket.tradeDate)
       ? matchingImport
-      : localMarket;
+      : automaticMarket;
   const data = useMemo(
     () =>
       source
@@ -530,9 +531,8 @@ export function FundamentalRanking() {
       loadSectorRoicComparison(signal),
       loadSectorLeverage(signal).catch(() => null),
       loadSectorReinvestment(signal).catch(() => null),
-      import.meta.env.DEV ? loadLocalMarketYields(signal).catch(() => null) : null,
     ])
-      .then(([roe, roic, leverage, reinvestment, marketYields]) => {
+      .then(([roe, roic, leverage, reinvestment]) => {
         if (!signal.aborted) {
           setState({
             status: 'ready',
@@ -540,7 +540,6 @@ export function FundamentalRanking() {
               comparison: combineSnapshots(roe, roic),
               leverage,
               reinvestment,
-              localMarket: marketYields,
             },
           });
         }
@@ -626,21 +625,36 @@ export function FundamentalRanking() {
       )}
       {data && (
         <>
-          <div className="ranking-market-file">
-            <Input
-              id="ranking-market-file"
-              label="Carregar lote de mercado"
-              type="file"
-              accept=".json,application/json"
-              onChange={(event) => void importMarket(event)}
-            />
-            {importedMarket && (
-              <Button variant="quiet" onClick={clearMarket}>
-                Remover lote salvo
-              </Button>
+          {marketStatus === 'loading' && (
+            <p role="status">Atualizando o lote privado de mercado…</p>
+          )}
+          {marketStatus === 'expired' && (
+            <p role="alert">
+              Sessão expirada. <a href="/auth/login">Entrar novamente</a> para atualizar os preços.
+            </p>
+          )}
+          {privateHostEnabled && (marketStatus === 'empty' || marketStatus === 'error') && (
+            <p role="status">Lote de mercado indisponível. Tente novamente em instantes.</p>
+          )}
+          {!privateHostEnabled &&
+            marketStatus !== 'loading' &&
+            (!automaticMarket || importedMarket) && (
+              <div className="ranking-market-file">
+                <Input
+                  id="ranking-market-file"
+                  label="Carregar lote de mercado"
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(event) => void importMarket(event)}
+                />
+                {importedMarket && (
+                  <Button variant="quiet" onClick={clearMarket}>
+                    Remover lote salvo
+                  </Button>
+                )}
+              </div>
             )}
-          </div>
-          {!market && (
+          {!privateHostEnabled && marketStatus !== 'loading' && !market && (
             <p>Abra o arquivo latest.json da coleta privada para habilitar a pontuação completa.</p>
           )}
           {fileError && <p role="alert">{fileError}</p>}
