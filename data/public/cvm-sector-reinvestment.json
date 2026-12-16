@@ -4,7 +4,7 @@
     "methodologyVersion": "nopat-reinvestment-dfp.v1",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-08T21:58:09+00:00",
+    "generatedAt": "2026-12-16T04:46:31+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -15,8 +15,8 @@
       "kind": "dfp",
       "year": 2025,
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-      "sha256": "d8624b54b2ab2f4963b3b3f3ddc8b159b4e5c9216d9788f711148c8570da31f8",
-      "retrievedAt": "2026-12-08T21:57:52+00:00"
+      "sha256": "703b4677eef09a6d8c75733d4552cbfc4ad2ed88c8d0c2324174be16255db735",
+      "retrievedAt": "2026-12-16T04:46:16+00:00"
     }
   },
   "companies": [
