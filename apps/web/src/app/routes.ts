@@ -9,16 +9,15 @@ import {
 } from '../features';
 
 export const appRoutes = [
-  { path: '/', title: 'Visão geral', icon: 'overview', Component: OverviewPage },
-  { path: '/screener', title: 'Screener e Rankings', icon: 'screener', Component: ScreenerPage },
-  { path: '/empresas', title: 'Empresas', icon: 'company', Component: CompaniesPage },
+  { path: '/', title: 'Visão geral', Component: OverviewPage },
+  { path: '/screener', title: 'Screener e Rankings', Component: ScreenerPage },
+  { path: '/empresas', title: 'Empresas', Component: CompaniesPage },
   {
     path: '/valuation',
     title: 'Valuation e Premissas',
-    icon: 'valuation',
     Component: ValuationPage,
   },
-  { path: '/carteiras', title: 'Carteiras', icon: 'portfolio', Component: PortfoliosPage },
-  { path: '/simulador', title: 'Simulador e Backtest', icon: 'backtest', Component: BacktestPage },
-  { path: '/metodologia', title: 'Metodologia', icon: 'methodology', Component: MethodologyPage },
+  { path: '/carteiras', title: 'Carteiras', Component: PortfoliosPage },
+  { path: '/simulador', title: 'Simulador e Backtest', Component: BacktestPage },
+  { path: '/metodologia', title: 'Metodologia', Component: MethodologyPage },
 ] as const;
