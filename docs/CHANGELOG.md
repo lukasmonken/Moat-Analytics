@@ -14,6 +14,7 @@
 ## Detalhes, avisos e Excel
 
 - Cada linha do ranking abre valores, Z-scores e motivos das lacunas. O ranking e Empresas separam o que não se aplica do que está indisponível.
+- Uma série de ROIC incompleta continua como "Empresa muito nova" e agora mostra a contagem de exercícios e o motivo. Dado em revisão aparece como "Indisponível".
 - Os rankings avisam sobre CAPEX baixo, balanço da Odontoprev no lugar da Bradsaúde, exercício do preço e lote de outra seleção.
 - A busca encontra "Banco do Brasil" e "Smart Fit" e aponta resultados no outro grupo.
 - Rankings de fundamentos, drawdown e a estimativa automática do Valuation podem ser exportados para Excel.

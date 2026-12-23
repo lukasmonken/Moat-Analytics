@@ -54,7 +54,7 @@ Na Allos, as contas `2.01.04` e `2.02.01` vêm zeradas de 2021 a 2025. A dívida
 
 ### Risco histórico e endividamento
 
-O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que faltam exercícios na base. **Indisponível** indica que uma conta da DFP está ausente, diverge ou está em revisão. Os dois casos mostram a contagem de exercícios e o motivo.
+O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que a base tem menos de cinco valores na janela. Um dado em revisão aparece como **Indisponível**. Os dois casos mostram a contagem de exercícios e o motivo.
 
 Dívida líquida/EBITDA estimado usa os empréstimos e financiamentos de fechamento menos caixa e equivalentes. O EBITDA soma o EBIT à depreciação e amortização identificadas na DFC do mesmo exercício. A DFC pode informar o total em uma conta ou apresentar depreciação e amortização em contas separadas do mesmo grupo. Os códigos usados acompanham o cálculo. O múltiplo pode ser negativo em empresas com caixa líquido. Um EBITDA ausente ou não positivo deixa o múltiplo indisponível.
 

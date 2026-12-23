@@ -378,7 +378,7 @@ test('abre os fatores de uma empresa pelo teclado e mostra os motivos', async ({
   await ranking.selectOption('risk');
   await company.fill('VALE S.A.');
   await expect(region.getByRole('row', { name: /^\S+ Ver fatores de VALE S\.A\./ })).toContainText(
-    /Indisponível\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge/,
+    /Empresa muito nova\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge/,
   );
   await region.getByLabel('Grupo do indicador').selectOption('ROE');
   await company.fill('Itaú Unibanco');

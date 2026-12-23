@@ -143,7 +143,7 @@ describe('Rankings de fundamentos', () => {
     expect(formatRankingValue(bank, 'moat')).toBe('Não se aplica');
     expect(rankingGapReason(bank, 'score')).toBe('Falta: Preço.');
     const vale = company('VALE S.A.');
-    expect(formatRankingValue(vale, 'risk')).toBe('Indisponível');
+    expect(formatRankingValue(vale, 'risk')).toBe('Empresa muito nova');
     expect(rankingGapReason(vale, 'risk')).toBe(
       '4 de 5 exercícios. 2021: A conta BPA 1 diverge de seus subtotais.',
     );

@@ -2,8 +2,8 @@ import type { SectorRoicCompany, SectorRoicSnapshot } from '@moat/data-contracts
 import { compareNames } from '../screener/presentation';
 
 const windowSize = 5;
-// Falta o exercício inteiro. Os demais motivos do lote tratam de contas da DFP existente.
-const missingYearReason = /^(DFP |Encerramento fiscal |Exercício anual )/;
+// Um dado em revisão não diz nada sobre a idade da empresa na base.
+const underReview = 'Dado em revisão';
 
 export interface HistoryGap {
   tooNew: boolean;
@@ -40,7 +40,7 @@ export function describeHistoryGap(
   if (yearsByReason.size === 0) return null;
   const entries = [...yearsByReason];
   return {
-    tooNew: entries.every(([reason]) => reason === null || missingYearReason.test(reason)),
+    tooNew: entries.every(([reason]) => !reason?.includes(underReview)),
     reason: entries
       .map(([reason, years]) => `${formatYears(years)}: ${reason ?? 'Exercício ausente na base.'}`)
       .join(' '),

@@ -105,17 +105,16 @@ describe('Drawdown do ROIC', () => {
     expect(rows.at(-1)?.drawdownPp).toBeNull();
   });
 
-  it('usa "Empresa muito nova" só quando faltam exercícios inteiros', () => {
+  it('usa "Empresa muito nova" na série incompleta e separa o dado em revisão', () => {
     const { rows } = rankRoicDrawdown(snapshot);
     const gap = (name: string) => rows.find((row) => row.name === name)?.gap ?? null;
     expect(gap('WEG S.A.')).toBeNull();
     expect(historyGapLabel(gap('CAMIL ALIMENTOS S.A.'))).toBe('Empresa muito nova');
     expect(gap('CAMIL ALIMENTOS S.A.')?.reason).toMatch(/^2021 a 2025: Encerramento fiscal/);
     expect(historyGapLabel(gap('SENDAS DISTRIBUIDORA S.A.'))).toBe('Empresa muito nova');
-    expect(historyGapLabel(gap('VALE S.A.'))).toBe('Indisponível');
+    expect(historyGapLabel(gap('VALE S.A.'))).toBe('Empresa muito nova');
     expect(gap('VALE S.A.')?.reason).toBe('2021: A conta BPA 1 diverge de seus subtotais.');
-    // Um exercício ausente e outros com conta incompatível: a empresa não é nova.
-    expect(historyGapLabel(gap('TIM S.A.'))).toBe('Indisponível');
+    expect(historyGapLabel(gap('TIM S.A.'))).toBe('Empresa muito nova');
     expect(gap('TIM S.A.')?.reason).toContain('2022, 2024: Capital investido incompatível');
 
     const review = describeHistoryGap(
