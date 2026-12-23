@@ -15,7 +15,16 @@ import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestm
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
-import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
+import {
+  Button,
+  EmptyState,
+  Icon,
+  Input,
+  Panel,
+  RatioRangeSelect,
+  Select,
+  Table,
+} from '../../shared/ui';
 import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerToolbar } from '../screener/ScreenerToolbar';
 import {
@@ -25,8 +34,14 @@ import {
   normalizeSearch,
   pageSizes,
 } from '../screener/presentation';
-import { CompanyCalculation, calculationId } from './CompanyQualityCalculation';
+import { AnnualReturns, ComparisonNote } from './AnnualReturns';
 import {
+  CompanyCalculation,
+  calculationId,
+  type CompanyIndicator,
+} from './CompanyQualityCalculation';
+import {
+  annualComparisonContext,
   annualObservation,
   annualRate,
   combineSnapshots,
@@ -79,6 +94,7 @@ function CompareHistory({ companies, years }: { companies: Company[]; years: num
     ? companies.filter(({ name, metric }) => name !== first.name && metric === first.metric)
     : [];
   const second = peers.find(({ name }) => name === secondName);
+  const context = first && annualComparisonContext(first, years.at(-1) ?? 0);
 
   return (
     <details className="company-observation">
@@ -109,7 +125,7 @@ function CompareHistory({ companies, years }: { companies: Company[]; years: num
           </Select>
           <Select
             id="company-quality-second"
-            label="Segunda empresa"
+            label="Segunda empresa (opcional)"
             value={secondName}
             disabled={!first}
             onChange={(event) => setSecondName(event.currentTarget.value)}
@@ -122,33 +138,14 @@ function CompareHistory({ companies, years }: { companies: Company[]; years: num
             ))}
           </Select>
         </div>
-        {first && second && (
-          <div
-            className="company-table-scroll"
-            role="region"
-            aria-label="Comparação dos históricos"
-            tabIndex={0}
-          >
-            <Table className="company-history-table" aria-label={`Histórico de ${first.metric}`}>
-              <thead>
-                <tr>
-                  <th scope="col">Exercício</th>
-                  <th scope="col">{first.name}</th>
-                  <th scope="col">{second.name}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {years.map((year) => (
-                  <tr key={year}>
-                    <th scope="row">{year}</th>
-                    <td>{formatRate(annualRate(annualObservation(first, year)))}</td>
-                    <td>{formatRate(annualRate(annualObservation(second, year)))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </div>
+        {first && (
+          <AnnualReturns
+            companies={second ? [first, second] : [first]}
+            years={years}
+            label={`Histórico de ${first.metric}`}
+          />
         )}
+        {context && first && <ComparisonNote context={context} company={first.name} />}
       </div>
     </details>
   );
@@ -189,6 +186,10 @@ function ComparisonResults({
   );
   const rate = rateState.status === 'ready' ? rateState.rate : null;
   const showCdi = year === latestYear;
+  const outdatedSelection =
+    showCdi && marketYields !== null && marketYields.selectionAsOf !== roe.asOf
+      ? marketYields.selectionAsOf
+      : null;
   const yieldSnapshot = showCdi && marketYields?.selectionAsOf === roe.asOf ? marketYields : null;
   const yieldsByName = useMemo(
     () => new Map(yieldSnapshot?.companies.map(({ name, valuation }) => [name, valuation])),
@@ -252,6 +253,36 @@ function ComparisonResults({
     margins.manifest.asOf === roe.asOf
       ? margins.companies.find(({ name }) => name === audited.name)
       : undefined;
+  const indicators = audited ? companyIndicators(audited) : [];
+
+  function companyIndicators({ name, metric: companyMetric }: Company): CompanyIndicator[] {
+    const rows: CompanyIndicator[] = [];
+    const leverageRow = leverageByName.get(name);
+    const reinvestmentRow = reinvestmentByName.get(name);
+    const marketYield = yieldsByName.get(name);
+    if (companyMetric === 'ROIC' && leverageRow) {
+      rows.push({
+        label: 'Dívida líquida/EBITDA',
+        value: formatRatio(leverageRow.value),
+        reason: leverageRow.reason,
+      });
+    }
+    if (companyMetric === 'ROIC' && reinvestmentRow) {
+      rows.push({
+        label: 'NOPAT/reinvestimento',
+        value: formatRatio(reinvestmentRow.value),
+        reason: reinvestmentRow.reason,
+      });
+    }
+    if (marketYield) {
+      rows.push({
+        label: 'Rendimento implícito',
+        value: formatRate(marketYield.value),
+        reason: marketYield.reason,
+      });
+    }
+    return rows;
+  }
 
   function showPage(nextPage: number) {
     setPage(nextPage);
@@ -267,6 +298,14 @@ function ComparisonResults({
             Valor de mercado no pregão de{' '}
             <time dateTime={yieldSnapshot.tradeDate}>{formatDate(yieldSnapshot.tradeDate)}</time>
           </span>
+        </p>
+      )}
+      {outdatedSelection && (
+        <p role="alert">
+          O lote de valores de mercado usa a seleção de{' '}
+          <time dateTime={outdatedSelection}>{formatDate(outdatedSelection)}</time> e esta página
+          usa a de <time dateTime={roe.asOf}>{formatDate(roe.asOf)}</time>. O rendimento implícito
+          fica indisponível até as datas coincidirem.
         </p>
       )}
       <div className="sector-comparison-filters">
@@ -412,6 +451,7 @@ function ComparisonResults({
             onPageChange={showPage}
             paginationLabel="Paginação das empresas"
           />
+          <p>Selecione o nome da empresa para ver o cálculo e os cinco exercícios.</p>
           <div
             className="company-table-scroll"
             role="region"
@@ -435,12 +475,12 @@ function ComparisonResults({
                   {showLeverage && <th scope="col">Dívida líquida/EBITDA</th>}
                   {showReinvestment && <th scope="col">NOPAT/reinvestimento</th>}
                   {yieldSnapshot && <th scope="col">Rendimento implícito</th>}
-                  <th scope="col">Cálculo</th>
                 </tr>
               </thead>
               <tbody>
                 {visible.map((company) => {
-                  const value = annualRate(annualObservation(company, year));
+                  const observation = annualObservation(company, year);
+                  const value = annualRate(observation);
                   const expanded = selectedName === company.name;
                   const marketYield = yieldsByName.get(company.name);
                   const leverageRow =
@@ -449,22 +489,40 @@ function ComparisonResults({
                     company.metric === 'ROIC' ? reinvestmentByName.get(company.name) : undefined;
                   return (
                     <tr key={company.name}>
-                      <th scope="row">
-                        {company.name}
+                      <th scope="row" aria-label={`${company.name} · ${comparisonSector(company)}`}>
+                        <button
+                          type="button"
+                          className="company-name-button"
+                          aria-label={`Ver cálculo de ${company.name}`}
+                          aria-expanded={expanded}
+                          aria-controls={expanded ? calculationId : undefined}
+                          onClick={() => setSelectedName(expanded ? '' : company.name)}
+                        >
+                          <span>{company.name}</span>
+                          <Icon name="chevron-down" size={14} />
+                        </button>
                         <small>{comparisonSector(company)}</small>
                       </th>
                       <td>{company.metric}</td>
-                      <td>{formatRate(value)}</td>
+                      <td>
+                        {formatRate(value)}
+                        {value === null && (
+                          <small className="company-reason">
+                            {observation?.reason ??
+                              'Demonstrativo indisponível para este exercício.'}
+                          </small>
+                        )}
+                      </td>
                       {showCdi && <td>{formatPoints(spreadToRiskFreeRate(value, rate), true)}</td>}
                       {showLeverage && (
-                        <td title={leverageRow?.reason ?? undefined}>
+                        <td>
                           {company.metric === 'ROIC'
                             ? formatRatio(leverageRow?.value ?? null)
                             : '—'}
                         </td>
                       )}
                       {showReinvestment && (
-                        <td title={reinvestmentRow?.reason ?? undefined}>
+                        <td>
                           {company.metric === 'ROIC'
                             ? formatRatio(reinvestmentRow?.value ?? null)
                             : '—'}
@@ -475,14 +533,14 @@ function ComparisonResults({
                                 {formatCurrency(reinvestmentRow.inputs.reinvestmentBrl)}
                               </small>
                               {reinvestmentRow.value === null && (
-                                <small>{reinvestmentRow.reason}</small>
+                                <small className="company-reason">{reinvestmentRow.reason}</small>
                               )}
                             </>
                           )}
                         </td>
                       )}
                       {yieldSnapshot && (
-                        <td title={marketYield?.reason ?? undefined}>
+                        <td>
                           {marketYield?.value != null && marketYield.accounting ? (
                             <>
                               {formatRate(marketYield.value)}
@@ -499,17 +557,6 @@ function ComparisonResults({
                           )}
                         </td>
                       )}
-                      <td>
-                        <Button
-                          variant="quiet"
-                          aria-label={`Ver cálculo de ${company.name}`}
-                          aria-expanded={expanded}
-                          aria-controls={expanded ? calculationId : undefined}
-                          onClick={() => setSelectedName(expanded ? '' : company.name)}
-                        >
-                          {expanded ? 'Ocultar' : 'Ver cálculo'}
-                        </Button>
-                      </td>
                     </tr>
                   );
                 })}
@@ -522,6 +569,8 @@ function ComparisonResults({
         <CompanyCalculation
           company={audited}
           year={year}
+          years={roe.years}
+          indicators={indicators}
           taxRate={roic.taxRate}
           margins={companyMargins}
         />
@@ -617,6 +666,12 @@ export function CompanyQualityComparison({
       {marketStatus === 'expired' && (
         <p role="alert">
           Sessão expirada. <a href="/auth/login">Entrar novamente</a> para atualizar os preços.
+        </p>
+      )}
+      {marketStatus === 'error' && (
+        <p role="alert">
+          Falha ao carregar os valores de mercado. O rendimento implícito fica indisponível nesta
+          consulta.
         </p>
       )}
       {state.status === 'error' && (

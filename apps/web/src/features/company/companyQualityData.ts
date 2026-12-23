@@ -10,6 +10,8 @@ type RoeCompany = { metric: 'ROE' } & SectorComparisonSnapshot['companies'][numb
 type RoicCompany = { metric: 'ROIC' } & SectorRoicSnapshot['companies'][number];
 export type Company = RoeCompany | RoicCompany;
 
+export type AnnualComparisonContext = NonNullable<RoeCompany['comparisonContext']>;
+
 export interface ComparisonData {
   roe: SectorComparisonSnapshot['manifest'];
   roic: SectorRoicSnapshot['manifest'];

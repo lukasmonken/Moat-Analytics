@@ -13,6 +13,7 @@ import {
   type Company,
 } from './companyQualityData';
 import { formatCurrency, formatDate } from './financialPresentation';
+import { AnnualReturns, ComparisonNote } from './AnnualReturns';
 import { formatRate } from './QualityHistory';
 
 function RoeCalculation({
@@ -57,6 +58,30 @@ function RoeCalculation({
   );
 }
 
+const balancePeriods = [
+  ['opening', 'na abertura'],
+  ['closing', 'no fechamento'],
+] as const;
+
+function ZeroDebtNote({
+  accounts,
+}: Pick<NonNullable<SectorRoicObservation['inputs']>, 'accounts'>) {
+  const zeroed = balancePeriods.filter(
+    ([period]) =>
+      accounts
+        .filter(({ key }) => key.startsWith(period) && key.endsWith('Borrowings'))
+        .reduce((sum, { amountBrl }) => sum + amountBrl, 0) === 0,
+  );
+  if (zeroed.length === 0) return null;
+  const scope = zeroed.length === balancePeriods.length ? '' : ` ${zeroed[0]?.[1]}`;
+  return (
+    <p>
+      <strong>Dívida zero nas contas de empréstimos da DFP{scope}.</strong> A companhia pode ter
+      dívida registrada em outras contas.
+    </p>
+  );
+}
+
 const balanceLabels = [
   ['Patrimônio líquido', /Equity$/],
   ['Empréstimos e financiamentos', /Borrowings$/],
@@ -82,6 +107,7 @@ function RoicCalculation({
         Capital investido = patrimônio líquido + empréstimos e financiamentos − caixa e
         equivalentes.
       </p>
+      <ZeroDebtNote accounts={inputs.accounts} />
       <dl className="company-metadata">
         <div>
           <dt>EBIT</dt>
@@ -129,16 +155,26 @@ function RoicCalculation({
   );
 }
 
+export interface CompanyIndicator {
+  label: string;
+  value: string;
+  reason: string | null;
+}
+
 export const calculationId = 'company-quality-calculation';
 const calculationHeadingId = 'company-quality-calculation-heading';
 
 export function CompanyCalculation({
   company,
   year,
+  years,
   taxRate,
   margins,
+  indicators,
 }: {
   company: Company;
+  years: number[];
+  indicators: CompanyIndicator[];
   margins?: SectorMarginCompany | undefined;
   year: number;
   taxRate: number;
@@ -170,14 +206,7 @@ export function CompanyCalculation({
       {comparisonSector(company) !== company.sector && (
         <p>Setor cadastral na CVM · {company.sector}</p>
       )}
-      {context && (
-        <p className="company-source-links">
-          <span>{context.note}</span>
-          <a href={context.sourceUrl} target="_blank" rel="noreferrer">
-            Fato relevante na CVM
-          </a>
-        </p>
-      )}
+      {context && <ComparisonNote context={context} />}
       {observation?.reason && <p>{observation.reason}</p>}
       {!observation && <p>Demonstrativo indisponível para este exercício.</p>}
       {observation?.inputs &&
@@ -186,6 +215,34 @@ export function CompanyCalculation({
         ) : (
           <RoicCalculation inputs={observation.inputs} taxRate={taxRate} />
         ))}
+      <section aria-label="Histórico anual">
+        <h4>
+          {company.metric} nos últimos {years.length} exercícios
+        </h4>
+        <AnnualReturns
+          companies={[company]}
+          years={years}
+          label={`${company.metric} anual de ${company.name}`}
+        />
+      </section>
+      {indicators.length > 0 && (
+        <section aria-label={`Outros indicadores de ${year}`}>
+          <h4>Outros indicadores de {year}</h4>
+          <dl className="company-metadata">
+            {indicators.map(({ label, value, reason }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {value}
+                  {reason && reason !== observation?.reason && (
+                    <small className="company-reason">{reason}</small>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       {margins && (
         <section aria-label={`Margens de ${year}`}>
           <h4>Margens de {year}</h4>

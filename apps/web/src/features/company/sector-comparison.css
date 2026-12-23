@@ -36,6 +36,7 @@
 
 .sector-comparison-audit {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   padding: 0.9rem;
   border: 1px solid var(--border);
@@ -58,4 +59,67 @@
     width: 27%;
     max-width: 12rem;
   }
+}
+
+.company-name-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+}
+
+.company-name-button span {
+  min-width: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.company-name-button:hover span {
+  text-decoration-color: currentcolor;
+}
+
+.company-name-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.company-name-button svg {
+  flex: none;
+}
+
+.company-name-button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.company-reason {
+  display: block;
+  min-width: 11rem;
+  max-width: 24rem;
+  margin-inline-start: auto;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.company-metadata .company-reason {
+  min-width: 0;
+  margin-inline-start: 0;
+}
+
+.sector-comparison-audit h4 {
+  margin: 0 0 0.5rem;
+}
+
+.company-history-table.annual-returns-table tbody th,
+.company-history-table.annual-returns-table thead th:first-child {
+  min-width: 5rem;
 }

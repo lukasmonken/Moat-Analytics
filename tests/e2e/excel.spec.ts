@@ -176,7 +176,10 @@ test('mantém empresas sem ROIC na lista e pagina o setor inteiro', async ({ pag
   const camil = region.getByRole('row', { name: /^CAMIL ALIMENTOS S\.A\./ });
   await expect(camil).toContainText('Indisponível');
   await camil.getByRole('button', { name: 'Ver cálculo de CAMIL ALIMENTOS S.A.' }).click();
-  await expect(region.getByText(/Encerramento fiscal diferente de 31\/12/)).toBeVisible();
+  const reason = /Encerramento fiscal diferente de 31\/12/;
+  await expect(camil.getByText(reason)).toBeVisible();
+  const details = region.getByRole('region', { name: 'CAMIL ALIMENTOS S.A. · 2024' });
+  await expect(details.getByRole('paragraph').filter({ hasText: reason })).toBeVisible();
 });
 
 test('ordena os retornos de um indicador e exporta todo o recorte em ordem', async ({ page }) => {

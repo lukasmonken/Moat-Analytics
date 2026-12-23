@@ -52,3 +52,94 @@ test('filtra endividamento e reinvestimento e exibe margens só para empresas de
   await region.getByRole('button', { name: /Ver cálculo de ITAU UNIBANCO/ }).click();
   await expect(margins).toHaveCount(0);
 });
+
+for (const width of [1440, 390]) {
+  test(`abre o detalhe pelo nome da empresa sem rolar a tabela em ${width}px`, async ({ page }) => {
+    await serveCvm2025(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./#/empresas');
+    const region = page.getByRole('region', { name: 'Comparar empresas' });
+    await region.getByLabel('Buscar empresa', { exact: true }).fill('WEG');
+    const control = region.getByRole('button', { name: 'Ver cálculo de WEG S.A.', exact: true });
+    const area = await region
+      .getByRole('region', { name: 'Resultados das empresas' })
+      .boundingBox();
+    const box = await control.boundingBox();
+    if (!area || !box) throw new Error('Controle fora da página.');
+    expect(box.x).toBeGreaterThanOrEqual(area.x);
+    expect(box.x + box.width).toBeLessThanOrEqual(area.x + area.width);
+
+    await control.focus();
+    await page.keyboard.press('Enter');
+    await expect(control).toHaveAttribute('aria-expanded', 'true');
+    await expect(region.getByRole('region', { name: 'WEG S.A. · 2025' })).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
+}
+
+test('mostra os cinco exercícios de uma empresa sozinha com as lacunas explicadas', async ({
+  page,
+}) => {
+  await serveCvm2025(page);
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  await region.getByLabel('Buscar empresa', { exact: true }).fill('WEG');
+  await region.getByRole('button', { name: 'Ver cálculo de WEG S.A.' }).click();
+  const annual = region.getByRole('table', { name: 'ROIC anual de WEG S.A.' });
+  await expect(annual.locator('tbody').getByRole('row')).toHaveCount(5);
+  await expect(annual.getByRole('row', { name: /^2025/ })).toContainText(/29,15\s*%/);
+  await expect(annual).not.toContainText('CDI');
+
+  await region.getByText('Comparar histórico', { exact: true }).click();
+  await region.getByLabel('Primeira empresa').selectOption('VALE S.A.');
+  const history = region.getByRole('table', { name: 'Histórico de ROIC' });
+  await expect(history.locator('tbody').getByRole('row')).toHaveCount(5);
+  await expect(history.getByRole('row', { name: /^2025/ })).toContainText(/7,95\s*%/);
+  await expect(history.getByRole('row', { name: /^2021/ })).toContainText(/Indisponível.+/s);
+});
+
+test('mostra o motivo da Allos sem dívida nas contas da DFP', async ({ page }) => {
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  await region.getByLabel('Buscar empresa', { exact: true }).fill('Allos');
+  const allos = region.getByRole('row', { name: /ALLOS S\.A\./ });
+  await expect(allos).toContainText('Indisponível');
+  await expect(allos.getByText(/Dado em revisão/).first()).toBeVisible();
+  await region.getByRole('button', { name: 'Ver cálculo de ALLOS S.A.' }).click();
+  const annual = region.getByRole('table', { name: 'ROIC anual de ALLOS S.A.' });
+  await expect(annual.getByText(/Dado em revisão/)).toHaveCount(5);
+  await expect(region.getByRole('region', { name: /Outros indicadores/ })).toContainText(
+    /Dívida líquida\/EBITDA\s*Indisponível/,
+  );
+  const details = region.getByRole('region', { name: 'ALLOS S.A. · 2025' });
+  await expect(details.getByRole('paragraph').filter({ hasText: 'Dado em revisão' })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+
+test('informa dívida zero nas contas de empréstimos da DFP', async ({ page }) => {
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  const search = region.getByLabel('Buscar empresa', { exact: true });
+  const note = region.getByText(/Dívida zero nas contas de empréstimos da DFP/);
+  for (const [term, name, text] of [
+    ['Méliuz', 'MÉLIUZ S.A.', 'Dívida zero nas contas de empréstimos da DFP.'],
+    [
+      'Bemobi',
+      'BEMOBI MOBILE TECH S.A.',
+      'Dívida zero nas contas de empréstimos da DFP na abertura.',
+    ],
+  ] as const) {
+    await search.fill(term);
+    await region.getByRole('button', { name: `Ver cálculo de ${name}` }).click();
+    await expect(note).toHaveText(text);
+  }
+  await search.fill('WEG');
+  await region.getByRole('button', { name: 'Ver cálculo de WEG S.A.' }).click();
+  await expect(region.getByText('Capital investido médio')).toBeVisible();
+  await expect(note).toHaveCount(0);
+});
