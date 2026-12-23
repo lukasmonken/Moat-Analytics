@@ -1,6 +1,7 @@
 import type { DailyBacktestHistory } from '@moat/data-contracts';
 import { useMemo, useState } from 'react';
 import { Input, Panel, Select, Table } from '../../shared/ui';
+import { unsignedZero } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
 import { totalWeightUnits, type SavedPortfolio } from '../portfolio/portfolio';
 import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';
@@ -84,7 +85,11 @@ export function DailyReturns({
           <dl className="backtest-measures">
             <div>
               <dt>Carteira salva · pesos iniciais</dt>
-              <dd>{portfolioReturn === null ? 'Indisponível' : formatRate(portfolioReturn)}</dd>
+              <dd>
+                {portfolioReturn === null
+                  ? 'Indisponível'
+                  : formatRate(unsignedZero(portfolioReturn, 0.0001))}
+              </dd>
             </div>
           </dl>
           <p>
@@ -116,7 +121,7 @@ export function DailyReturns({
                 <tr key={company}>
                   <th scope="row">{company}</th>
                   <td>{instrument}</td>
-                  <td>{rate === null ? 'Indisponível' : formatRate(rate)}</td>
+                  <td>{rate === null ? 'Indisponível' : formatRate(unsignedZero(rate, 0.0001))}</td>
                 </tr>
               ))}
             </tbody>

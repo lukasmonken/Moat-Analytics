@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { Panel, Table } from '../../shared/ui';
+import { formatCurrency, unsignedZero } from '../company/financialPresentation';
 import { backtestMeasures } from './backtestReport';
 import type { prepareBacktest } from './history';
 import './backtest.css';
 
 type Evaluation = ReturnType<typeof prepareBacktest>;
 
-const cash = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const percentage = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
   minimumFractionDigits: 2,
@@ -19,7 +19,7 @@ const correlationFormat = new Intl.NumberFormat('pt-BR', {
 });
 
 function formatRate(value: number | null) {
-  return value === null ? 'Indisponível' : percentage.format(value === 0 ? 0 : value);
+  return value === null ? 'Indisponível' : percentage.format(unsignedZero(value, 0.0001));
 }
 
 function DateStamp({ date }: { date: string }) {
@@ -51,8 +51,8 @@ function MonthlyResults({ points }: { points: Evaluation['result']['points'] }) 
               <th scope="row">
                 <DateStamp date={point.date} />
               </th>
-              <td>{cash.format(point.value)}</td>
-              <td>{cash.format(point.contributions)}</td>
+              <td>{formatCurrency(point.value)}</td>
+              <td>{formatCurrency(point.contributions)}</td>
               <td>
                 {point.periodReturn === null ? 'Data inicial' : formatRate(point.periodReturn)}
               </td>
@@ -134,9 +134,9 @@ function PositionResults({
                 <td>{position.instrument}</td>
                 <td>{formatRate(position.targetWeight)}</td>
                 <td>{formatRate(position.finalWeight)}</td>
-                <td>{cash.format(position.marketGain)}</td>
-                <td>{cash.format(position.costs)}</td>
-                <td>{cash.format(position.contribution)}</td>
+                <td>{formatCurrency(position.marketGain)}</td>
+                <td>{formatCurrency(position.costs)}</td>
+                <td>{formatCurrency(position.contribution)}</td>
               </tr>
             ))}
           </tbody>
@@ -175,7 +175,9 @@ function PositionResults({
                         const value = correlations[index]?.[columnIndex] ?? null;
                         return (
                           <td key={column}>
-                            {value === null ? 'Indisponível' : correlationFormat.format(value)}
+                            {value === null
+                              ? 'Indisponível'
+                              : correlationFormat.format(unsignedZero(value))}
                           </td>
                         );
                       })}
@@ -204,7 +206,7 @@ export function BacktestResults({
   const last = result.points.at(-1);
   const stats = backtestMeasures(result);
   const measures = [
-    ...stats.currency.map(([label, value]) => [label, cash.format(value)]),
+    ...stats.currency.map(([label, value]) => [label, formatCurrency(value)]),
     ...stats.rates.map(([label, value]) => [label, formatRate(value)]),
   ] as const;
 

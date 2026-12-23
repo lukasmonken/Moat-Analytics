@@ -2,13 +2,9 @@ import type { PriceFundamentalsSnapshot } from '@moat/data-contracts';
 import { useEffect, useId, useState } from 'react';
 import { loadPriceFundamentals } from '../../shared/data-client/priceSnapshot';
 import { Button, Panel, Select } from '../../shared/ui';
+import { formatCurrency } from '../company/financialPresentation';
 import type { ValuationDraft, ValuationModel, ValuationSources } from './scenario';
 
-const currency = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-  maximumFractionDigits: 0,
-});
 const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
 
 function millions(value: number) {
@@ -118,17 +114,17 @@ export function ValuationReferences({
                   ? 'NOPAT histórico estimado (12 meses)'
                   : 'Lucro histórico da controladora (12 meses)'}
               </dt>
-              <dd>{currency.format(company.amountBrl)}</dd>
+              <dd>{formatCurrency(company.amountBrl)}</dd>
             </div>
             {balance && (
               <>
                 <div>
                   <dt>Dívida líquida simplificada</dt>
-                  <dd>{currency.format(balance.netDebtBrl)}</dd>
+                  <dd>{formatCurrency(balance.netDebtBrl)}</dd>
                 </div>
                 <div>
                   <dt>Ajuste contábil de não controladores</dt>
-                  <dd>{currency.format(-balance.nonControllingInterestsBrl || 0)}</dd>
+                  <dd>{formatCurrency(-balance.nonControllingInterestsBrl)}</dd>
                 </div>
               </>
             )}

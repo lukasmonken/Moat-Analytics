@@ -12,7 +12,7 @@ const instantFormatter = new Intl.DateTimeFormat('pt-BR', {
 const currencyFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
-  minimumFractionDigits: 0,
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 const amountFormatter = new Intl.NumberFormat('pt-BR', {
@@ -46,10 +46,15 @@ export function formatInstant(value: string) {
   return instantFormatter.format(new Date(value));
 }
 
+/** Evita "-0,00" quando o valor arredonda para zero na precisão exibida. */
+export function unsignedZero(value: number, precision = 0.01) {
+  return Math.abs(value) < precision / 2 ? 0 : value;
+}
+
 export function formatCurrency(value: number) {
-  return currencyFormatter.format(value);
+  return currencyFormatter.format(unsignedZero(value));
 }
 
 export function formatAmount(value: number) {
-  return amountFormatter.format(value);
+  return amountFormatter.format(unsignedZero(value));
 }

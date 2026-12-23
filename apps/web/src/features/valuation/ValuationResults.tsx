@@ -1,19 +1,19 @@
 import { useId } from 'react';
 import { valueScenario, type ValuationInput } from '../../shared/analytics/valuation';
 import { Panel, Table } from '../../shared/ui';
+import { formatCurrency, unsignedZero } from '../company/financialPresentation';
 import { valuationPriceMetrics, valuationSensitivity } from './scenario';
 
-const cash = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
 const percentage = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+
+function formatRate(value: number) {
+  return percentage.format(unsignedZero(value, 0.0001));
+}
+
 type Result = NonNullable<ReturnType<typeof valueScenario>>;
 
 function Sensitivity({ input }: { input: ValuationInput }) {
@@ -31,7 +31,7 @@ function Sensitivity({ input }: { input: ValuationInput }) {
             <th scope="col">Desconto / crescimento</th>
             {growths.map((growth) => (
               <th key={growth} scope="col">
-                {percentage.format(growth)}
+                {formatRate(growth)}
               </th>
             ))}
           </tr>
@@ -39,11 +39,13 @@ function Sensitivity({ input }: { input: ValuationInput }) {
         <tbody>
           {rows.map(({ discount, results }) => (
             <tr key={discount}>
-              <th scope="row">{percentage.format(discount)}</th>
+              <th scope="row">{formatRate(discount)}</th>
               {growths.map((growth, index) => {
                 const perShare = results[index] ?? null;
                 return (
-                  <td key={growth}>{perShare === null ? 'Indisponível' : cash.format(perShare)}</td>
+                  <td key={growth}>
+                    {perShare === null ? 'Indisponível' : formatCurrency(perShare)}
+                  </td>
                 );
               })}
             </tr>
@@ -72,44 +74,44 @@ export function ValuationResults({
         <div>
           <dt>Valor intrínseco estimado por ação</dt>
           <dd>
-            <strong>{cash.format(result.perShare)}</strong>
+            <strong>{formatCurrency(result.perShare)}</strong>
           </dd>
         </div>
         {referencePrice !== null && (
           <div>
             <dt>Preço informado</dt>
-            <dd>{cash.format(referencePrice)}</dd>
+            <dd>{formatCurrency(referencePrice)}</dd>
           </div>
         )}
         {potential !== null && (
           <div>
             <dt>Potencial sobre o preço</dt>
-            <dd>{percentage.format(potential)}</dd>
+            <dd>{formatRate(potential)}</dd>
           </div>
         )}
         {referencePrice !== null && (
           <div>
             <dt>Margem de segurança</dt>
-            <dd>{safety === null ? 'Indisponível' : percentage.format(safety)}</dd>
+            <dd>{safety === null ? 'Indisponível' : formatRate(safety)}</dd>
           </div>
         )}
         {result.enterpriseValue !== null && (
           <div>
             <dt>Valor da firma (R$ mi)</dt>
-            <dd>{cash.format(result.enterpriseValue)}</dd>
+            <dd>{formatCurrency(result.enterpriseValue)}</dd>
           </div>
         )}
         <div>
           <dt>Valor do patrimônio (R$ mi)</dt>
-          <dd>{cash.format(result.equityValue)}</dd>
+          <dd>{formatCurrency(result.equityValue)}</dd>
         </div>
         <div>
           <dt>Valor presente dos fluxos (R$ mi)</dt>
-          <dd>{cash.format(result.presentYears)}</dd>
+          <dd>{formatCurrency(result.presentYears)}</dd>
         </div>
         <div>
           <dt>Valor presente da perpetuidade (R$ mi)</dt>
-          <dd>{cash.format(result.presentTerminal)}</dd>
+          <dd>{formatCurrency(result.presentTerminal)}</dd>
         </div>
       </dl>
       <h3>Sensibilidade do valor por ação</h3>
@@ -130,8 +132,8 @@ export function ValuationResults({
               {result.years.map(({ flow, presentValue }, index) => (
                 <tr key={index}>
                   <th scope="row">{index + 1}</th>
-                  <td>{cash.format(flow)}</td>
-                  <td>{cash.format(presentValue)}</td>
+                  <td>{formatCurrency(flow)}</td>
+                  <td>{formatCurrency(presentValue)}</td>
                 </tr>
               ))}
             </tbody>
