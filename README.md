@@ -29,7 +29,7 @@ npm run test:e2e
 
 O build fica em `apps/web/dist`. O Playwright serve esse build em `/moat-analytics/` para verificar navegação e recarga sob um prefixo de repositório. Para usar o Chrome já instalado, execute `PLAYWRIGHT_BROWSER_CHANNEL=chrome npm run test:e2e` após o build. Use `npm run format` para formatar os arquivos editáveis e `npm run preview` para conferir o build manualmente.
 
-As versões estão fixadas no [manifesto raiz](package.json), no [manifesto web](apps/web/package.json) e no [lockfile](package-lock.json). A fonte Inter é distribuída com a [licença OFL 1.1](apps/web/public/licenses/inter.txt).
+As versões estão fixadas no [manifesto raiz](package.json), no [manifesto web](apps/web/package.json) e no [lockfile](package-lock.json). A fonte Libre Franklin é distribuída com a [licença OFL 1.1](apps/web/public/licenses/libre-franklin.txt).
 
 ## Atualizar a amostra CVM
 
