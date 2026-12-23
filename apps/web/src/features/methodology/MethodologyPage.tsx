@@ -1,11 +1,57 @@
 import { Badge, ButtonLink, PageHeader, Panel, Table } from '../../shared/ui';
+import './methodology.css';
+
+const factors = [
+  {
+    name: 'Rentabilidade',
+    scope: 'ROIC e ROE',
+    text: 'ROIC estimado ou ROE do último exercício. Maior é melhor.',
+  },
+  {
+    name: (
+      <>
+        NOPAT/
+        <wbr />
+        reinvestimento
+      </>
+    ),
+    scope: 'Só ROIC',
+    text: 'NOPAT dividido pelo reinvestimento, que soma o CAPEX de imobilizado e intangível à variação do capital de giro (contas a receber mais estoques, menos fornecedores). Exige reinvestimento positivo. Maior é melhor.',
+  },
+  {
+    name: (
+      <>
+        Dívida líquida/
+        <wbr />
+        EBITDA
+      </>
+    ),
+    scope: 'Só ROIC',
+    text: 'Empréstimos e financiamentos menos caixa e equivalentes, divididos pelo EBITDA estimado. O EBITDA soma o EBIT à depreciação e amortização. Exige EBITDA positivo. Menor é melhor.',
+  },
+  {
+    name: 'Drawdown do ROIC',
+    scope: 'Só ROIC',
+    text: 'Maior queda do ROIC, em pontos percentuais, entre um pico e um ano posterior nos últimos cinco exercícios. Exige os cinco valores. Menor é melhor.',
+  },
+  {
+    name: 'Crescimento',
+    scope: 'ROIC e ROE',
+    text: 'Crescimento anualizado do NOPAT, ou do lucro da controladora no grupo de ROE, em cinco exercícios. O primeiro e o último valor precisam ser positivos. Maior é melhor.',
+  },
+  {
+    name: 'Preço',
+    scope: 'ROIC e ROE',
+    text: 'NOPAT dividido pelo valor da firma (valor de mercado mais dívida líquida). No grupo de ROE, lucro da controladora dividido pelo valor de mercado. Maior é melhor.',
+  },
+] as const;
 
 export function MethodologyPage() {
   return (
     <div className="feature-page module-page">
       <PageHeader
         title="Metodologia"
-        description="Consulte o universo elegível, os cálculos e a referência de juros."
+        description="Veja de onde vêm os dados, como o ranking pontua as empresas e quais são os limites das estimativas."
       />
       <div className="methodology-sections">
         <Panel className="methodology-panel" aria-labelledby="methodology-cvm">
@@ -40,7 +86,7 @@ export function MethodologyPage() {
         </Panel>
 
         <Panel className="methodology-panel" aria-labelledby="methodology-returns">
-          <h2 id="methodology-returns">Rentabilidade e preço</h2>
+          <h2 id="methodology-returns">Rentabilidade</h2>
           <Table aria-labelledby="methodology-returns">
             <thead>
               <tr>
@@ -75,13 +121,141 @@ export function MethodologyPage() {
             </tbody>
           </Table>
           <p>
-            O CDI atual é a taxa livre de risco provisória. A página Empresas informa o exercício
-            contábil e a data da taxa. O ranking composto requer uma série histórica alinhada aos
-            exercícios.
+            O CDI atual é a taxa livre de risco provisória. A comparação aparece só no último
+            exercício, com a data da taxa. Anos anteriores ficam sem essa diferença, pois ainda não
+            há uma série histórica de juros compatível.
           </p>
           <p>
-            Em Empresas, <strong>Comparar histórico</strong> reúne duas companhias com o mesmo
-            indicador.
+            Em Empresas, <strong>Comparar histórico</strong> mostra os cinco exercícios de uma
+            companhia ou coloca duas lado a lado quando usam o mesmo indicador. As lacunas informam
+            o motivo.
+          </p>
+        </Panel>
+
+        <Panel className="methodology-panel" aria-labelledby="methodology-ranking">
+          <h2 id="methodology-ranking">Fatores e pontuação do ranking</h2>
+          <p>
+            O ranking separa as empresas em dois grupos. Bancos e seguradoras usam ROE. As demais
+            usam ROIC. Cada empresa é comparada só com o próprio grupo.
+          </p>
+          <Table aria-label="Fatores do ranking">
+            <thead>
+              <tr>
+                <th scope="col">Fator</th>
+                <th scope="col">Como é calculado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {factors.map(({ name, scope, text }) => (
+                <tr key={text}>
+                  <th scope="row">{name}</th>
+                  <td>
+                    <strong>{scope}.</strong> {text}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+          <p>
+            Cada fator vira um Z-score, que mede a distância até a média do grupo em desvios-padrão.
+            Acima de zero é melhor que a média. Em dívida e drawdown o sinal é invertido, porque
+            menos é melhor. Um fator com o mesmo valor em todas as empresas vale zero.
+          </p>
+          <ul className="methodology-list">
+            <li>
+              <strong>Pontuação final com ROIC.</strong> Média dos seis Z-scores, com pesos iguais.
+            </li>
+            <li>
+              <strong>Pontuação final com ROE.</strong> Média de três Z-scores, com pesos iguais:
+              rentabilidade, crescimento e preço.
+            </li>
+            <li>
+              <strong>Pontuação contábil.</strong> Média dos cinco fatores de ROIC que vêm da CVM,
+              sem preço.
+            </li>
+          </ul>
+          <p>
+            Se faltar um dos fatores exigidos, a empresa fica sem aquela pontuação. Os filtros mudam
+            a lista e a posição exibida. O Z-score continua calculado com o grupo inteiro.
+          </p>
+          <ButtonLink to="/screener" className="methodology-link">
+            Abrir rankings
+          </ButtonLink>
+        </Panel>
+
+        <Panel className="methodology-panel" aria-labelledby="methodology-price">
+          <h2 id="methodology-price">Preço e rendimento implícito</h2>
+          <p>
+            O fator Preço depende de um lote com o valor de mercado de cada companhia, mantido fora
+            da versão pública. Sem esse lote, o fator e as pontuações finais ficam indisponíveis.
+          </p>
+          <p>
+            O cálculo usa a DFP anual mais recente com dados disponíveis até o pregão. Por isso, o
+            exercício pode variar entre as empresas. O valor da firma precisa ser positivo.
+          </p>
+        </Panel>
+
+        <Panel className="methodology-panel" aria-labelledby="methodology-valuation">
+          <h2 id="methodology-valuation">Estimativa automática por DCF e DDM</h2>
+          <ul className="methodology-list">
+            <li>
+              <strong>DCF, para empresas com ROIC.</strong> O fluxo de caixa é o NOPAT mais
+              depreciação e amortização, menos CAPEX e menos a variação do capital de giro. O valor
+              do patrimônio desconta a dívida líquida.
+            </li>
+            <li>
+              <strong>DDM, para empresas com ROE.</strong> O fluxo são os dividendos e JCP pagos no
+              exercício.
+            </li>
+          </ul>
+          <p>
+            O fluxo do último exercício cresce pelo IPCA de 12 meses durante dez anos e é trazido a
+            valor presente pelo CDI. A perpetuidade começa depois do ano 10 e mantém o mesmo
+            crescimento. Ela só é calculada quando o fluxo é positivo e o CDI supera o IPCA. Nos
+            demais casos, a tela mostra apenas o valor presente dos dez anos.
+          </p>
+          <p>
+            Nas premissas manuais, você informa as projeções, a taxa de desconto e o crescimento.
+          </p>
+          <ButtonLink to="/valuation" className="methodology-link">
+            Abrir Valuation
+          </ButtonLink>
+        </Panel>
+
+        <Panel className="methodology-panel" aria-labelledby="methodology-limits">
+          <h2 id="methodology-limits">Limites das estimativas</h2>
+          <ul className="methodology-list">
+            <li>
+              <strong>Investimento.</strong> O CAPEX cobre só imobilizado e intangível. Compras de
+              frota, ativos de contrato e imóveis podem ficar de fora. Nesses casos, o
+              NOPAT/reinvestimento e o DCF podem parecer melhores do que são.
+            </li>
+            <li>
+              <strong>Capital de giro.</strong> O DCF repete a variação de um único exercício em
+              todos os anos. Um ano atípico distorce o resultado.
+            </li>
+            <li>
+              <strong>Taxa de desconto.</strong> O CDI não inclui prêmio de risco. O valor pode
+              ficar acima de uma estimativa com esse prêmio.
+            </li>
+            <li>
+              <strong>Dívida.</strong> A conta usa os empréstimos e financiamentos da DFP e desconta
+              só caixa e equivalentes. Dívida registrada em outra conta e aplicações financeiras
+              ficam de fora. Quando a dívida zero contradiz o que a companhia divulga, o dado fica
+              indisponível, em revisão.
+            </li>
+            <li>
+              <strong>Data do balanço.</strong> O valor estimado parte do último balanço anual. Ele
+              é o total da companhia, sem descontar minoritários e sem divisão por ação.
+            </li>
+            <li>
+              <strong>Imposto.</strong> O NOPAT aplica 34% a todas as empresas. A alíquota efetiva
+              pode ser outra.
+            </li>
+          </ul>
+          <p>
+            As contas usam dados públicos e premissas simples. Elas ajudam a comparar empresas e não
+            são recomendação de investimento.
           </p>
         </Panel>
 
@@ -89,17 +263,22 @@ export function MethodologyPage() {
           <h2 id="methodology-sources">Fontes e disponibilidade</h2>
           <p>
             Os demonstrativos vêm dos dados abertos da CVM. O Banco Central publica o CDI anualizado
-            na série SGS 4389. As cotações previstas usarão o fechamento do último pregão disponível
-            e informarão a data e o provedor.
+            na série SGS 4389 e o IPCA de 12 meses na série SGS 13522. Um dado ausente fica
+            indisponível, com o motivo.
           </p>
         </Panel>
         <Panel className="methodology-panel" aria-labelledby="methodology-backtest">
-          <h2 id="methodology-backtest">Retrospectiva mensal</h2>
+          <h2 id="methodology-backtest">Carteiras e retrospectiva mensal</h2>
+          <p>
+            Em Carteiras, o peso por setor usa o setor informado por cada companhia no cadastro da
+            CVM. Atividades parecidas podem aparecer em setores diferentes.
+          </p>
           <p>
             O simulador aplica a composição escolhida hoje a séries mensais de retorno total em
             reais. As posições precisam ter observações no mesmo pregão de cada mês da janela.
             Aportes entram ao fim do mês. Custos entram nas métricas de retorno e risco, e o tributo
-            informado é aplicado ao ganho positivo no fim da simulação.
+            informado é aplicado ao ganho positivo no fim da simulação. O arquivo com as séries é
+            fornecido por você.
           </p>
           <ButtonLink to="/simulador" className="methodology-link">
             Abrir simulador

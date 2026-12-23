@@ -446,6 +446,31 @@ test('exporta e restaura uma carteira em JSON sem substituir a carteira salva at
   await expect(page.getByText('2 companhias na carteira salva')).toBeVisible();
 });
 
+test('explica fatores, pontuação, preço, DCF, DDM e limites na Metodologia', async ({ page }) => {
+  await page.goto('./#/metodologia');
+  const factors = page.getByRole('table', { name: 'Fatores do ranking' });
+  await expect(factors.locator('tbody').getByRole('rowheader')).toHaveText([
+    'Rentabilidade',
+    'NOPAT/reinvestimento',
+    'Dívida líquida/EBITDA',
+    'Drawdown do ROIC',
+    'Crescimento',
+    'Preço',
+  ]);
+  const ranking = page.getByRole('region', { name: 'Fatores e pontuação do ranking' });
+  await expect(ranking).toContainText('Média dos seis Z-scores, com pesos iguais');
+  await expect(ranking).toContainText('Média de três Z-scores, com pesos iguais');
+  await expect(page.getByRole('region', { name: 'Preço e rendimento implícito' })).toContainText(
+    'valor de mercado',
+  );
+  const valuation = page.getByRole('region', { name: 'Estimativa automática por DCF e DDM' });
+  await expect(valuation).toContainText('IPCA');
+  await expect(valuation).toContainText('perpetuidade');
+  await expect(page.getByRole('region', { name: 'Limites das estimativas' })).toContainText(
+    'O CAPEX cobre só imobilizado e intangível',
+  );
+});
+
 test.describe('janela móvel', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
