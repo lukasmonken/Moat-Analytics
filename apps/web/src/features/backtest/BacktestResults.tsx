@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { Panel, Table } from '../../shared/ui';
 import { formatCurrency } from '../company/financialPresentation';
+import { CurrencyValue } from '../company/CurrencyValue';
 import { backtestMeasures } from './backtestReport';
 import type { prepareBacktest } from './history';
 import './backtest.css';
@@ -206,10 +207,6 @@ export function BacktestResults({
   const first = result.points[0];
   const last = result.points.at(-1);
   const stats = backtestMeasures(result);
-  const measures = [
-    ...stats.currency.map(([label, value]) => [label, formatCurrency(value)]),
-    ...stats.rates.map(([label, value]) => [label, formatRate(value)]),
-  ] as const;
 
   return (
     <>
@@ -223,11 +220,19 @@ export function BacktestResults({
           )}
         </div>
         {actions && <div className="backtest-actions">{actions}</div>}
-        <dl className="backtest-measures">
-          {measures.map(([label, value]) => (
+        <dl className="ui-measures">
+          {stats.currency.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dd>
+                <CurrencyValue value={value} />
+              </dd>
+            </div>
+          ))}
+          {stats.rates.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{formatRate(value)}</dd>
             </div>
           ))}
         </dl>

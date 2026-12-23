@@ -359,11 +359,7 @@ test('exporta o valuation automático com os números da tela, as taxas e os avi
   await page.goto('./#/valuation?empresa=DIAGNOSTICOS+DA+AMERICA+S.A.');
   const panel = page.getByRole('region', { name: 'Valuation automático' });
   await expect(panel.getByText('Valor estimado do patrimônio')).toBeVisible();
-  const shown = await panel
-    .locator('.valuation-measures')
-    .first()
-    .locator('dt, dd')
-    .allInnerTexts();
+  const shown = await panel.locator('.ui-measures').first().locator('dt, dd').allInnerTexts();
   const dcf = await workbookDownload(
     page,
     'Exportar estimativa em Excel',
@@ -377,7 +373,8 @@ test('exporta o valuation automático com os números da tela, as taxas e os avi
   expect(rows).toBe(7);
   for (let index = 0; index < rows; index++) {
     expect(getCell(result, index + 2, 1)?.value).toBe(shown[index * 2]);
-    const text = shown[index * 2 + 1] ?? '';
+    // O número completo fica na última linha, abaixo do valor resumido.
+    const text = shown[index * 2 + 1]?.split('\n').at(-1) ?? '';
     const percent = text.endsWith('%');
     const value = getCell(result, index + 2, percent ? 3 : 2)?.value;
     expect(typeof value).toBe('number');

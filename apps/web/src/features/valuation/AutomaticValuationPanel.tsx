@@ -19,6 +19,7 @@ import {
   type Company,
   type ComparisonData,
 } from '../company/companyQualityData';
+import { CurrencyValue } from '../company/CurrencyValue';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
 import { normalizeSearch } from '../screener/presentation';
 import {
@@ -110,16 +111,18 @@ function buildBase(company: Company, year: number, data: ValuationData) {
 
 function Measures({ values }: { values: ValuationMeasure[] }) {
   return (
-    <dl className="valuation-measures">
+    <dl className="ui-measures">
       {values.map(({ label, value, format }) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd>
-            {value === null
-              ? 'Indisponível'
-              : format === 'percent'
-                ? percent.format(value)
-                : formatCurrency(value)}
+            {value === null ? (
+              'Indisponível'
+            ) : format === 'percent' ? (
+              percent.format(value)
+            ) : (
+              <CurrencyValue value={value} />
+            )}
           </dd>
         </div>
       ))}
@@ -151,7 +154,7 @@ function AutomaticResults({
         <p role="status">Dívida líquida indisponível para estimar o patrimônio.</p>
       )}
       {alerts.map((text) => (
-        <p key={text} className="valuation-alert">
+        <p key={text} className="ui-notice">
           {text}
         </p>
       ))}

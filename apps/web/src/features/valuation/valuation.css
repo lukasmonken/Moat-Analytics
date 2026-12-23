@@ -17,15 +17,8 @@
 
 .valuation-details {
   min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-.valuation-details > summary {
-  color: var(--text-strong);
-  cursor: pointer;
-  font-weight: 600;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 .valuation-details[open] > summary {
@@ -38,21 +31,11 @@
 
 .valuation-projection-head h3 {
   margin: 0 0 0.25rem;
-  color: var(--text-strong);
-  font-size: 1rem;
-  font-weight: 650;
 }
 
 .valuation-projections-scroll {
   min-width: 0;
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-.valuation-projections-scroll:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
 }
 
 .valuation-projections th,
@@ -69,10 +52,6 @@
   border-inline-end: 1px solid var(--border);
   background: var(--surface);
   white-space: nowrap;
-}
-
-.valuation-projections thead th:first-child {
-  background: var(--surface-subtle);
 }
 
 .valuation-projections td {
@@ -108,7 +87,7 @@
 .valuation-panel {
   display: grid;
   min-width: 0;
-  gap: 0.875rem;
+  gap: 1.25rem;
 }
 
 .valuation-panel h2,
@@ -117,28 +96,8 @@
   margin: 0;
 }
 
-.valuation-panel h2 {
-  color: var(--text-strong);
-  font-size: 1.15rem;
-}
-
-.valuation-panel h3 {
-  color: var(--text-strong);
-  font-size: 1rem;
-}
-
 .valuation-panel p {
   color: var(--muted);
-}
-
-.valuation-panel .valuation-alert {
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--focus);
-  border-radius: 0.5rem;
-  background: var(--surface-subtle);
-  color: var(--text-strong);
-  overflow-wrap: anywhere;
 }
 
 .valuation-actions {
@@ -148,37 +107,11 @@
   gap: 0.75rem;
 }
 
-.valuation-measures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
-  gap: 0.75rem;
-  margin: 0;
-}
-
-.valuation-measures div {
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-.valuation-measures dt {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.valuation-measures dd {
-  margin: 0.25rem 0 0;
-  color: var(--text-strong);
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-
 .valuation-table-scroll {
   min-width: 0;
   overflow: auto;
 }
 
 .valuation-table-scroll :is(th, td) {
-  padding: 0.625rem;
   white-space: nowrap;
 }

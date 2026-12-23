@@ -82,7 +82,7 @@ export function DailyReturns({
       )}
       {portfolio && (
         <div className="daily-portfolio-return">
-          <dl className="backtest-measures">
+          <dl className="ui-measures">
             <div>
               <dt>Carteira salva · pesos iniciais</dt>
               <dd>

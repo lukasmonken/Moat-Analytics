@@ -16,6 +16,12 @@ const currencyFormatter = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const compactCurrencyFormatter = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  notation: 'compact',
+  maximumFractionDigits: 2,
+});
 const amountFormatter = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
@@ -49,6 +55,13 @@ export function formatInstant(value: string) {
 
 export function formatCurrency(value: number) {
   return currencyFormatter.format(unsignedZero(value));
+}
+
+/** Valores a partir de um milhão, com a escala por extenso: R$ 26,65 bi. */
+export function formatCompactCurrency(value: number) {
+  return Math.abs(value) < 1_000_000
+    ? formatCurrency(value)
+    : compactCurrencyFormatter.format(value);
 }
 
 export function formatAmount(value: number) {

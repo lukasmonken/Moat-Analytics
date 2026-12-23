@@ -3,6 +3,7 @@ import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { valueScenario, type ValuationInput } from '../../shared/analytics/valuation';
 import { Panel, Table } from '../../shared/ui';
 import { formatCurrency } from '../company/financialPresentation';
+import { CurrencyValue } from '../company/CurrencyValue';
 import { valuationPriceMetrics, valuationSensitivity } from './scenario';
 
 const percentage = new Intl.NumberFormat('pt-BR', {
@@ -71,7 +72,7 @@ export function ValuationResults({
   return (
     <Panel className="valuation-panel" aria-labelledby={heading}>
       <h2 id={heading}>Resultado do cenário</h2>
-      <dl className="valuation-measures">
+      <dl className="ui-measures">
         <div>
           <dt>Valor intrínseco estimado por ação</dt>
           <dd>
@@ -81,7 +82,9 @@ export function ValuationResults({
         {referencePrice !== null && (
           <div>
             <dt>Preço informado</dt>
-            <dd>{formatCurrency(referencePrice)}</dd>
+            <dd>
+              <CurrencyValue value={referencePrice} />
+            </dd>
           </div>
         )}
         {potential !== null && (
@@ -99,20 +102,28 @@ export function ValuationResults({
         {result.enterpriseValue !== null && (
           <div>
             <dt>Valor da firma (R$ mi)</dt>
-            <dd>{formatCurrency(result.enterpriseValue)}</dd>
+            <dd>
+              <CurrencyValue value={result.enterpriseValue} />
+            </dd>
           </div>
         )}
         <div>
           <dt>Valor do patrimônio (R$ mi)</dt>
-          <dd>{formatCurrency(result.equityValue)}</dd>
+          <dd>
+            <CurrencyValue value={result.equityValue} />
+          </dd>
         </div>
         <div>
           <dt>Valor presente dos fluxos (R$ mi)</dt>
-          <dd>{formatCurrency(result.presentYears)}</dd>
+          <dd>
+            <CurrencyValue value={result.presentYears} />
+          </dd>
         </div>
         <div>
           <dt>Valor presente da perpetuidade (R$ mi)</dt>
-          <dd>{formatCurrency(result.presentTerminal)}</dd>
+          <dd>
+            <CurrencyValue value={result.presentTerminal} />
+          </dd>
         </div>
       </dl>
       <h3>Sensibilidade do valor por ação</h3>
