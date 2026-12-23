@@ -22,8 +22,8 @@
   "companies": [
     {
       "name": "ALLOS S.A.",
-      "value": 8.981811430844715,
-      "reason": null,
+      "value": null,
+      "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-10",
@@ -31,79 +31,7 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155236"
       },
-      "inputs": {
-        "nopatBrl": 1015977600,
-        "openingWorkingCapitalBrl": 402856000,
-        "closingWorkingCapitalBrl": 387834000,
-        "capexBrl": 128137000,
-        "reinvestmentBrl": 113115000,
-        "accounts": [
-          {
-            "key": "openingReceivables",
-            "label": "Contas a Receber",
-            "statement": "BPA",
-            "code": "1.01.03",
-            "referenceDate": "2024-12-31",
-            "amountBrl": 492790000
-          },
-          {
-            "key": "openingInventories",
-            "label": "Estoques",
-            "statement": "BPA",
-            "code": "1.01.04",
-            "referenceDate": "2024-12-31",
-            "amountBrl": 0
-          },
-          {
-            "key": "openingSuppliers",
-            "label": "Fornecedores",
-            "statement": "BPP",
-            "code": "2.01.02",
-            "referenceDate": "2024-12-31",
-            "amountBrl": 89934000
-          },
-          {
-            "key": "closingReceivables",
-            "label": "Contas a Receber",
-            "statement": "BPA",
-            "code": "1.01.03",
-            "referenceDate": "2025-12-31",
-            "amountBrl": 473703000
-          },
-          {
-            "key": "closingInventories",
-            "label": "Estoques",
-            "statement": "BPA",
-            "code": "1.01.04",
-            "referenceDate": "2025-12-31",
-            "amountBrl": 0
-          },
-          {
-            "key": "closingSuppliers",
-            "label": "Fornecedores",
-            "statement": "BPP",
-            "code": "2.01.02",
-            "referenceDate": "2025-12-31",
-            "amountBrl": 85869000
-          },
-          {
-            "key": "capexProperty",
-            "label": "Pagamentos para aquisição de ativo imobilizado",
-            "statement": "DFC_MI",
-            "code": "6.02.01",
-            "referenceDate": "2025-12-31",
-            "amountBrl": -26310000
-          },
-          {
-            "key": "capexIntangible",
-            "label": "Pagamentos para aquisição de ativo intangível",
-            "statement": "DFC_MI",
-            "code": "6.02.07",
-            "referenceDate": "2025-12-31",
-            "amountBrl": -101827000
-          }
-        ]
-      }
+      "inputs": null
     },
     {
       "name": "ALPARGATAS S.A.",

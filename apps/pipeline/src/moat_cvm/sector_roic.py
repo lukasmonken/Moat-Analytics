@@ -31,6 +31,15 @@ INDIVIDUAL_FILINGS = {
         "197553f9-c229-4f09-b201-bcf48f2026d6?origin=2"
     ),
 }
+# Companhias com dívida divulgada cujas contas 2.01.04 e 2.02.01 vêm zeradas na DFP.
+# A revisão vale por companhia e cessa sozinha quando a dívida aparecer nessas contas.
+DEBT_UNDER_REVIEW = {
+    # Allos, antes Aliansce Sonae. Os resultados de 2021 a 2025 informam dívida em aberto.
+    "022357": (
+        "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. "
+        "Dado em revisão."
+    ),
+}
 DEBT_ACCOUNTS = (("ShortBorrowings", "2.01.04"), ("LongBorrowings", "2.02.01"))
 CLOSING_ACCOUNTS = {
     **{f"closing{key}": ("BPP", code) for key, code in DEBT_ACCOUNTS},
@@ -140,6 +149,22 @@ def unavailable(year: int, reason: str, filing: dict | None = None) -> dict:
     return {"year": year, "roic": None, "reason": reason, "filing": filing, "inputs": None}
 
 
+def reported_debt(inputs: dict, stage: str) -> Decimal:
+    keys = {f"{stage}{suffix}" for suffix, _ in DEBT_ACCOUNTS}
+    return sum(
+        (Decimal(str(account["amountBrl"])) for account in inputs["accounts"] if account["key"] in keys),
+        Decimal(0),
+    )
+
+
+def withhold_unreported_debt(issuer: str, observation: dict) -> dict:
+    """Retira o ROIC quando a dívida zerada na DFP diverge da divulgada pela companhia."""
+    reason, inputs = DEBT_UNDER_REVIEW.get(issuer), observation["inputs"]
+    if reason is None or inputs is None or all(reported_debt(inputs, stage) for stage in ("opening", "closing")):
+        return observation
+    return unavailable(observation["year"], reason, observation["filing"])
+
+
 def closing_net_debt(inputs: dict, reference: str) -> Decimal | None:
     """Reutiliza os saldos de empréstimos, financiamentos e caixa do ROIC."""
     accounts = inputs.get("accounts")
@@ -224,7 +249,7 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
     except ValueError as error:
         return unavailable(year, str(error), source)
 
-    return {
+    return withhold_unreported_debt(issuer, {
         "year": year,
         "roic": amount(result.value),
         "reason": None,
@@ -236,7 +261,7 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
             "closingCapitalBrl": amount(closing),
             "accounts": [ebit[0], *opening_accounts, *closing_accounts],
         },
-    }
+    })
 
 
 def create_sector_roic(

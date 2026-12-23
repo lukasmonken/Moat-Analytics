@@ -22,8 +22,8 @@
   "companies": [
     {
       "name": "ALLOS S.A.",
-      "value": -0.027858714874769167,
-      "reason": null,
+      "value": null,
+      "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-10",
@@ -31,18 +31,7 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155236"
       },
-      "inputs": {
-        "ebitBrl": 1539360000,
-        "depreciationBrl": 634825000,
-        "ebitdaBrl": 2174185000,
-        "netDebtBrl": -60570000,
-        "depreciationAccount": {
-          "statement": "DFC_MI",
-          "code": "6.01.01.03",
-          "label": "Depreciação e amortização",
-          "referenceDate": "2025-12-31"
-        }
-      }
+      "inputs": null
     },
     {
       "name": "ALPARGATAS S.A.",

@@ -1,10 +1,22 @@
 """Testa o ROIC anual com demonstrações financeiras sintéticas."""
 
+import json
 import unittest
+from pathlib import Path
 
 from test_sector_comparison import account_rows, filing
 
-from apps.pipeline.src.moat_cvm.sector_roic import balance_capital, observe_roic
+from apps.pipeline.src.moat_cvm.sector_roic import (
+    DEBT_UNDER_REVIEW,
+    balance_capital,
+    observe_roic,
+    withhold_unreported_debt,
+)
+from apps.pipeline.src.moat_cvm.sector_leverage import _leverage
+from apps.pipeline.src.moat_sector_reinvestment import _reinvestment
+
+PUBLIC = Path(__file__).resolve().parents[2] / "data/public"
+ALLOS = "022357"
 
 
 def by_code(document, accounts, *, end="2025-12-31"):
@@ -157,3 +169,44 @@ class SectorRoicTest(unittest.TestCase):
         result = observe_roic("018627", 2025, {**document, "ID_DOC": "0"}, rows)
         self.assertIsNone(result["roic"])
         self.assertNotIn("basis", result["filing"])
+
+    def test_withholds_zero_debt_that_contradicts_the_company_disclosures(self):
+        def observed(issuer, *, version=1, zero=("opening", "closing")):
+            document = filing(issuer, version=version)
+            rows = annual_statements(document)
+            for period in zero:
+                liabilities = rows[period]["BPP"]
+                for parent, equivalent in (("2.01", "2.01.02"), ("2.02", "2.02.03")):
+                    code = "2.01.04" if parent == "2.01" else "2.02.01"
+                    for account, row in liabilities.items():
+                        if account == code or account.startswith(code + "."):
+                            row["VL_CONTA"] = 0
+                    liabilities.update(by_code(document, [
+                        (equivalent, "Outras Obrigações", liabilities[parent]["VL_CONTA"]),
+                    ], end=liabilities[parent]["DT_FIM_EXERC"]))
+            return observe_roic(issuer, 2025, document, rows)
+
+        for version in (1, 2):
+            for zero in (("opening", "closing"), ("opening",), ("closing",)):
+                with self.subTest(version=version, zero=zero):
+                    result = observed(ALLOS, version=version, zero=zero)
+                    self.assertIsNone(result["roic"])
+                    self.assertIsNone(result["inputs"])
+                    self.assertEqual(result["reason"], DEBT_UNDER_REVIEW[ALLOS])
+                    self.assertEqual(result["filing"]["version"], version)
+        self.assertIsNotNone(observed(ALLOS, zero=())["roic"])
+        self.assertIsNotNone(observed("000111")["roic"])
+
+    def test_published_batches_match_the_debt_review(self):
+        def companies(name):
+            batch = json.loads((PUBLIC / f"cvm-sector-{name}.json").read_text(encoding="utf-8"))
+            return {company["name"]: company for company in batch["companies"]}
+
+        allos = companies("roic")["ALLOS S.A."]
+        for observation in allos["observations"]:
+            self.assertEqual(withhold_unreported_debt(ALLOS, observation), observation)
+        latest = allos["observations"][-1]
+        if latest["inputs"] is not None:
+            return
+        self.assertEqual(companies("leverage")["ALLOS S.A."], _leverage("ALLOS S.A.", latest, []))
+        self.assertEqual(companies("reinvestment")["ALLOS S.A."], _reinvestment("ALLOS S.A.", latest, {}, [], False))
