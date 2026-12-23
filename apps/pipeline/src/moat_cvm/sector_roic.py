@@ -165,6 +165,18 @@ def withhold_unreported_debt(issuer: str, observation: dict) -> dict:
     return unavailable(observation["year"], reason, observation["filing"])
 
 
+def zero_debt_companies(snapshot: dict) -> list[str]:
+    """Companhias publicadas com dívida bruta zero no último exercício, para conferência manual."""
+    year = snapshot["manifest"]["years"][-1]
+    return [
+        company["name"]
+        for company in snapshot["companies"]
+        for observation in company["observations"]
+        if observation["year"] == year and observation["inputs"] is not None
+        and not reported_debt(observation["inputs"], "closing")
+    ]
+
+
 def closing_net_debt(inputs: dict, reference: str) -> Decimal | None:
     """Reutiliza os saldos de empréstimos, financiamentos e caixa do ROIC."""
     accounts = inputs.get("accounts")

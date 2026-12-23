@@ -32,7 +32,7 @@ def main() -> int:
 
     sys.path.insert(0, str(REPO / "packages/finance-core/src"))
     from src.moat_cvm.sector_comparison import annual_window
-    from src.moat_cvm.sector_roic import create_sector_roic
+    from src.moat_cvm.sector_roic import create_sector_roic, zero_debt_companies
 
     try:
         selection = json.loads(options.selection.read_text(encoding="utf-8"))
@@ -57,6 +57,9 @@ def main() -> int:
         ]
         if not any(counts):
             raise ValueError("O lote não contém nenhuma observação de ROIC conciliada.")
+        zero_debt = zero_debt_companies(snapshot)
+        if zero_debt:
+            print(f"Confira a dívida zero nas contas da DFP: {', '.join(zero_debt)}.", file=sys.stderr)
         wrote = write_snapshot(options.output, snapshot, ignore_generated_at=True)
     except (BadZipFile, DecimalException, IndexError, KeyError, OSError, TypeError, ValueError) as error:
         print(f"Lote de ROIC rejeitado. Snapshot anterior preservado. {error}", file=sys.stderr)

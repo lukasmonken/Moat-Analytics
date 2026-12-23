@@ -31,6 +31,7 @@ def main() -> int:
 
     sys.path.insert(0, str(REPO / "packages/finance-core/src"))
     from src.moat_cvm.annual_refresh import ROIC, SNAPSHOTS, refresh_annual_snapshots
+    from src.moat_cvm.sector_roic import zero_debt_companies
 
     try:
         def read(name):
@@ -50,6 +51,9 @@ def main() -> int:
             offline=options.offline,
             verified_on=None if options.offline else today.isoformat(),
         )
+        zero_debt = zero_debt_companies(snapshots[ROIC])
+        if zero_debt:
+            print(f"Confira a dívida zero nas contas da DFP: {', '.join(zero_debt)}.", file=sys.stderr)
         for name, snapshot in snapshots.items():
             write_snapshot(options.output_dir / name, snapshot, ignore_generated_at=True)
     except (BadZipFile, DecimalException, KeyError, OSError, TypeError, ValueError) as error:

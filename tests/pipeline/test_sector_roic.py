@@ -11,6 +11,7 @@ from apps.pipeline.src.moat_cvm.sector_roic import (
     balance_capital,
     observe_roic,
     withhold_unreported_debt,
+    zero_debt_companies,
 )
 from apps.pipeline.src.moat_cvm.sector_leverage import _leverage
 from apps.pipeline.src.moat_sector_reinvestment import _reinvestment
@@ -196,6 +197,24 @@ class SectorRoicTest(unittest.TestCase):
                     self.assertEqual(result["filing"]["version"], version)
         self.assertIsNotNone(observed(ALLOS, zero=())["roic"])
         self.assertIsNotNone(observed("000111")["roic"])
+
+    def test_lists_published_zero_debt_for_manual_review(self):
+        def company(name, debt, *, year=2025, inputs=True):
+            accounts = [
+                {"key": "closingShortBorrowings", "amountBrl": debt},
+                {"key": "closingLongBorrowings", "amountBrl": 0},
+            ]
+            return {"name": name, "observations": [
+                {"year": year, "inputs": {"accounts": accounts} if inputs else None},
+            ]}
+
+        self.assertEqual(zero_debt_companies({
+            "manifest": {"years": [2024, 2025]},
+            "companies": [
+                company("SEM DÍVIDA", 0), company("COM DÍVIDA", 5),
+                company("ANO ANTERIOR", 0, year=2024), company("SEM ROIC", 0, inputs=False),
+            ],
+        }), ["SEM DÍVIDA"])
 
     def test_published_batches_match_the_debt_review(self):
         def companies(name):
