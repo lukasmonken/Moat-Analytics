@@ -1,6 +1,13 @@
 import { formatRatio } from '../../shared/analytics/ratios';
 import { formatPoints, formatRate } from '../company/QualityHistory';
-import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
+import { formatDate } from '../screener/presentation';
+import {
+  accountingFactors,
+  type FactorGap,
+  type FundamentalFactor,
+  type FundamentalRow,
+  type ScoreFactor,
+} from './fundamentalRanks';
 
 export const rankingFactorLabels: Record<FundamentalFactor, string> = {
   profitability: 'Rentabilidade',
@@ -13,6 +20,19 @@ export const rankingFactorLabels: Record<FundamentalFactor, string> = {
   score: 'Pontuação final',
 };
 
+export const gapLabels: Record<FactorGap['status'], string> = {
+  'not-applicable': 'Não se aplica',
+  unavailable: 'Indisponível',
+  'too-new': 'Empresa muito nova',
+};
+
+export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';
+
+export const capexCoverageNotes = [
+  'O CAPEX do fator NOPAT/reinvestimento soma só as compras de imobilizado e intangível identificadas na DFC. Frota, ativos de contrato e imóveis podem ficar de fora e deixar o indicador mais alto.',
+  'O destaque aparece quando o CAPEX fica abaixo de 35% da depreciação e amortização. A causa em cada empresa não foi confirmada. Sem o dado de depreciação, não há destaque.',
+] as const;
+
 const scoreFormat = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 2,
   minimumFractionDigits: 2,
@@ -22,12 +42,75 @@ export function formatRankingScore(value: number) {
   return scoreFormat.format(value);
 }
 
+export function isAggregate(factor: FundamentalFactor): factor is 'score' | 'accountingScore' {
+  return factor === 'score' || factor === 'accountingScore';
+}
+
 export function formatRankingValue(row: FundamentalRow, factor: FundamentalFactor) {
   const value = row[factor];
-  if (value === null) return factor === 'risk' ? 'Empresa muito nova' : 'Indisponível';
+  if (value === null) {
+    return gapLabels[(isAggregate(factor) ? undefined : row.gaps[factor]?.status) ?? 'unavailable'];
+  }
   if (factor === 'risk') return formatPoints(value);
-  if (factor === 'score' || factor === 'accountingScore') return formatRankingScore(value);
+  if (isAggregate(factor)) return formatRankingScore(value);
   if (factor === 'profitability' || factor === 'growth' || factor === 'price')
     return formatRate(value);
   return formatRatio(value);
+}
+
+export function rankingGapReason(row: FundamentalRow, factor: FundamentalFactor): string | null {
+  if (row[factor] !== null) return null;
+  if (!isAggregate(factor)) return row.gaps[factor]?.reason ?? null;
+  const required: readonly ScoreFactor[] =
+    row.metric === 'ROE'
+      ? ['profitability', 'growth', 'price']
+      : factor === 'score'
+        ? [...accountingFactors, 'price']
+        : accountingFactors;
+  const missing = required.filter((candidate) => row[candidate] === null);
+  return missing.length > 0
+    ? `Falta: ${missing.map((candidate) => rankingFactorLabels[candidate]).join(', ')}.`
+    : 'O Z-score exige duas empresas com dados.';
+}
+
+export function priceYearNotice(row: FundamentalRow, years: number[]): string | null {
+  const latest = years.at(-1);
+  const year = row.priceReferenceDate?.slice(0, 4);
+  return year && latest && year !== latest.toString()
+    ? `Preço com balanço de ${year}. O ano comum é ${latest}.`
+    : null;
+}
+
+export function rankingFactors(
+  metric: FundamentalRow['metric'],
+  years: number[],
+  marketTradeDate: string | null,
+) {
+  const isRoic = metric === 'ROIC';
+  const latest = years.at(-1)?.toString();
+  const period = years.length > 1 ? `${years[0]} a ${latest}` : latest;
+  const factors: { factor: FundamentalFactor; label: string; period?: string | undefined }[] = [
+    { factor: 'profitability', label: metric, period: latest },
+    {
+      factor: 'growth',
+      label: `Crescimento anualizado ${isRoic ? 'do NOPAT' : 'do lucro atribuível'}`,
+      period,
+    },
+  ];
+  if (isRoic) {
+    factors.push(
+      { factor: 'moat', label: rankingFactorLabels.moat, period: latest },
+      { factor: 'leverage', label: rankingFactorLabels.leverage, period: latest },
+      { factor: 'risk', label: rankingFactorLabels.risk, period },
+    );
+  }
+  factors.push({
+    factor: 'price',
+    label: isRoic ? 'NOPAT/EV' : 'Earnings yield',
+    period: marketTradeDate ? `Pregão de ${formatDate(marketTradeDate)}` : undefined,
+  });
+  if (isRoic)
+    factors.push({ factor: 'accountingScore', label: rankingFactorLabels.accountingScore });
+  factors.push({ factor: 'score', label: rankingFactorLabels.score });
+  return factors;
 }

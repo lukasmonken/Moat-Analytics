@@ -1,4 +1,4 @@
-import type { SectorLeverageSnapshot } from '@moat/data-contracts';
+import type { SectorLeverageSnapshot, SectorRoicSnapshot } from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
 import { formatRatio, matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
@@ -13,7 +13,9 @@ import {
 } from '../screener/presentation';
 import { ScreenerToolbar } from '../screener/ScreenerToolbar';
 import { RankingDataFilters } from './RankingDataFilters';
-import { rankRoicDrawdown } from './roicDrawdown';
+import { ratioGap } from './fundamentalRanks';
+import { gapLabels } from './rankingPresentation';
+import { historyGapLabel, rankRoicDrawdown } from './roicDrawdown';
 import './ranking.css';
 
 type LoadState =
@@ -21,7 +23,7 @@ type LoadState =
   | {
       status: 'ready';
       ranking: ReturnType<typeof rankRoicDrawdown>;
-      sourceUrl: string;
+      source: SectorRoicSnapshot['manifest']['source'];
       asOf: string;
     };
 
@@ -30,7 +32,7 @@ type LeverageState =
 
 function RankingResults({
   ranking: { rows, years },
-  sourceUrl,
+  source,
   asOf,
   leverageState,
 }: Extract<LoadState, { status: 'ready' }> & { leverageState: LeverageState }) {
@@ -48,12 +50,12 @@ function RankingResults({
     leverageState.snapshot.manifest.year === lastYear
       ? leverageState.snapshot
       : null;
-  const leverageByName = new Map(leverage?.companies.map(({ name, value }) => [name, value]));
-  const hasLeverage = rows.some(({ name }) => leverageByName.get(name) != null);
+  const leverageByName = new Map(leverage?.companies.map((company) => [company.name, company]));
+  const hasLeverage = rows.some(({ name }) => leverageByName.get(name)?.value != null);
   const activeLeverageRange = leverage ? leverageRange : 'all';
   const sectors = [...new Set(rows.map((row) => row.sector))].sort(compareNames);
   const matches = rows.filter((row) => {
-    const ratio = leverageByName.get(row.name);
+    const ratio = leverageByName.get(row.name)?.value;
     return (
       (!sector || row.sector === sector) &&
       normalizeSearch(row.name).includes(query) &&
@@ -70,7 +72,7 @@ function RankingResults({
     <>
       <p>
         {formatCompanyCount(complete, rows.length)} com cinco exercícios disponíveis, de {years[0]}{' '}
-        a {lastYear}. <a href={sourceUrl}>Demonstrações da CVM</a>.
+        a {lastYear}. <a href={source.datasetUrl}>Demonstrações da CVM</a>.
       </p>
       <div className="roic-ranking-filters">
         <Input
@@ -165,30 +167,47 @@ function RankingResults({
                 </tr>
               </thead>
               <tbody>
-                {matches.slice(first, first + pageSize).map((row) => (
-                  <tr key={row.name}>
-                    <th scope="row">
-                      {row.name}
-                      <small>{row.sector}</small>
-                    </th>
-                    <td>
-                      {row.drawdownPp === null
-                        ? 'Empresa muito nova'
-                        : formatPoints(row.drawdownPp)}
-                    </td>
-                    <td>{row.peakYear === null ? '—' : `${row.peakYear} → ${row.troughYear}`}</td>
-                    <td>{formatRatio(leverageByName.get(row.name) ?? null)}</td>
-                    <td>
-                      {row.validYears}/{years.length}
-                    </td>
-                  </tr>
-                ))}
+                {matches.slice(first, first + pageSize).map((row) => {
+                  const leverageRow = leverageByName.get(row.name);
+                  const leverageGap = leverageRow && ratioGap(leverageRow);
+                  return (
+                    <tr key={row.name}>
+                      <th scope="row">
+                        {row.name}
+                        <small>{row.sector}</small>
+                      </th>
+                      <td>
+                        {row.drawdownPp === null
+                          ? historyGapLabel(row.gap)
+                          : formatPoints(row.drawdownPp)}
+                        {row.gap && (
+                          <small>
+                            {row.validYears} de {years.length} exercícios. {row.gap.reason}
+                          </small>
+                        )}
+                      </td>
+                      <td>{row.peakYear === null ? '—' : `${row.peakYear} → ${row.troughYear}`}</td>
+                      <td>
+                        {leverageGap
+                          ? gapLabels[leverageGap.status]
+                          : formatRatio(leverageRow?.value ?? null)}
+                        {leverageGap && <small>{leverageGap.reason}</small>}
+                      </td>
+                      <td>
+                        {row.validYears}/{years.length}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </Table>
           </div>
         </div>
       )}
-      <p>“Empresa muito nova” indica menos de cinco exercícios com ROIC disponível na base.</p>
+      <p>
+        “Empresa muito nova” indica que faltam exercícios na base. “Indisponível” indica que uma
+        conta da DFP está ausente, diverge ou está em revisão.
+      </p>
     </>
   );
 }
@@ -207,7 +226,7 @@ export function RoicDrawdownRanking() {
         setState({
           status: 'ready',
           ranking: rankRoicDrawdown(snapshot),
-          sourceUrl: snapshot.manifest.source.datasetUrl,
+          source: snapshot.manifest.source,
           asOf: snapshot.manifest.asOf,
         });
       })

@@ -1,6 +1,10 @@
 import { parseSectorRoicComparison, type SectorRoicCompany } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
-import { rankRoicDrawdown } from '../apps/web/src/features/ranking/roicDrawdown';
+import {
+  describeHistoryGap,
+  historyGapLabel,
+  rankRoicDrawdown,
+} from '../apps/web/src/features/ranking/roicDrawdown';
 import { readCvm2025 } from './fixtures/annual-cvm-2025';
 
 const snapshot = parseSectorRoicComparison(readCvm2025('cvm-sector-roic'));
@@ -99,5 +103,31 @@ describe('Drawdown do ROIC', () => {
     });
     expect(rows[0]?.drawdownPp).toBeCloseTo(66.77604, 5);
     expect(rows.at(-1)?.drawdownPp).toBeNull();
+  });
+
+  it('usa "Empresa muito nova" só quando faltam exercícios inteiros', () => {
+    const { rows } = rankRoicDrawdown(snapshot);
+    const gap = (name: string) => rows.find((row) => row.name === name)?.gap ?? null;
+    expect(gap('WEG S.A.')).toBeNull();
+    expect(historyGapLabel(gap('CAMIL ALIMENTOS S.A.'))).toBe('Empresa muito nova');
+    expect(gap('CAMIL ALIMENTOS S.A.')?.reason).toMatch(/^2021 a 2025: Encerramento fiscal/);
+    expect(historyGapLabel(gap('SENDAS DISTRIBUIDORA S.A.'))).toBe('Empresa muito nova');
+    expect(historyGapLabel(gap('VALE S.A.'))).toBe('Indisponível');
+    expect(gap('VALE S.A.')?.reason).toBe('2021: A conta BPA 1 diverge de seus subtotais.');
+    // Um exercício ausente e outros com conta incompatível: a empresa não é nova.
+    expect(historyGapLabel(gap('TIM S.A.'))).toBe('Indisponível');
+    expect(gap('TIM S.A.')?.reason).toContain('2022, 2024: Capital investido incompatível');
+
+    const review = describeHistoryGap(
+      [2021, 2022, 2023, 2024, 2025].map((year) => ({
+        year,
+        value: null,
+        reason: 'As contas de empréstimos divergem. Dado em revisão.',
+      })),
+    );
+    expect(historyGapLabel(review)).toBe('Indisponível');
+    expect(historyGapLabel(describeHistoryGap([{ year: 2021, value: undefined }]))).toBe(
+      'Empresa muito nova',
+    );
   });
 });

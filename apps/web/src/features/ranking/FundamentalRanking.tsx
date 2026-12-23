@@ -29,29 +29,38 @@ import {
   compareNames,
   defaultPageSize,
   formatCompanyCount,
+  formatDate,
   normalizeSearch,
 } from '../screener/presentation';
 import { FundamentalComparison } from './FundamentalComparison';
 import { GrowthDetail } from './GrowthDetail';
 import { RankingDataFilters } from './RankingDataFilters';
+import { RankingDetail } from './RankingDetail';
 import {
   availableFactorCount,
   buildFundamentalRanks,
   orderFundamentalRanks,
+  rankPositions,
   signedDirection,
   type FundamentalFactor,
   type FundamentalRow,
 } from './fundamentalRanks';
 import {
+  capexCoverageNotes,
   formatRankingScore,
   formatRankingValue,
+  isAggregate,
+  lowCapexNotice,
+  priceYearNotice,
   rankingFactorLabels as labels,
+  rankingGapReason,
 } from './rankingPresentation';
 import './ranking.css';
 
 const factors = Object.keys(labels) as FundamentalFactor[];
 
-const growthDetailId = 'ranking-growth-detail';
+const detailId = 'ranking-detail';
+const otherGroupLimit = 3;
 
 type RankingData = ReturnType<typeof buildFundamentalRanks>;
 type RankingSource = {
@@ -136,19 +145,28 @@ function RankingResults({ data }: { data: RankingData }) {
   const [hideUnavailable, setHideUnavailable] = useState(false);
   const [page, setPage] = useState(1);
   const [expandedName, setExpandedName] = useState<string | null>(null);
-  const growthTrigger = useRef<HTMLButtonElement>(null);
+  const detailTrigger = useRef<HTMLButtonElement>(null);
   const isRoic = group === 'ROIC';
   const validFactors = isRoic ? factors : (['profitability', 'growth', 'price', 'score'] as const);
-  const defaultFactor = data.rows.some(({ metric, score }) => metric === 'ROIC' && score !== null)
+  const hasPrice = data.marketTradeDate !== null;
+  const canRank = (candidate: FundamentalFactor) =>
+    validFactors.some((valid) => valid === candidate) &&
+    (hasPrice || (candidate !== 'price' && candidate !== 'score'));
+  const defaultFactor: FundamentalFactor = data.rows.some(
+    ({ metric, score }) => metric === 'ROIC' && score !== null,
+  )
     ? 'score'
     : 'accountingScore';
   const preferredFactor = selectedFactor ?? defaultFactor;
-  const factor = validFactors.some((candidate) => candidate === preferredFactor)
+  const factor = canRank(preferredFactor)
     ? preferredFactor
-    : 'profitability';
+    : isRoic
+      ? 'accountingScore'
+      : 'profitability';
   const criterion = labels[factor];
   const { rows, years, marketTradeDate, selectionAsOf } = data;
-  const aggregate = factor === 'score' || factor === 'accountingScore';
+  const aggregate = isAggregate(factor);
+  const usesCapex = isRoic && (factor === 'moat' || aggregate);
   const includePrice =
     factor === 'score' ||
     factor === 'price' ||
@@ -158,6 +176,10 @@ function RankingResults({ data }: { data: RankingData }) {
   const requiredFactors = (isRoic ? 5 : 2) + (includePrice ? 1 : 0);
   const scoreSampleSize = groupRows.filter((row) => row[factor] !== null).length;
   const query = normalizeSearch(search);
+  const otherGroup = isRoic ? 'ROE' : 'ROIC';
+  const otherMatches = query
+    ? rows.filter((row) => row.metric === otherGroup && normalizeSearch(row.name).includes(query))
+    : [];
   const hasFilters = Boolean(
     query ||
     sector ||
@@ -190,13 +212,9 @@ function RankingResults({ data }: { data: RankingData }) {
     .slice(0, rankingPortfolioLimit)
     .map(({ name }) => name);
   const showGrowth = factor === 'growth';
-  const rankByValue = new Map<number, number>();
-  for (const [index, row] of matches.entries()) {
-    const value = row[factor];
-    if (value !== null && !rankByValue.has(value)) rankByValue.set(value, index + 1);
-  }
+  const rankByValue = rankPositions(matches, factor);
   const visible = matches.slice(offset, offset + pageSize);
-  const expanded = showGrowth ? visible.find(({ name }) => name === expandedName) : undefined;
+  const expanded = visible.find(({ name }) => name === expandedName);
 
   function showPage(pageNumber: number) {
     setPage(pageNumber);
@@ -210,6 +228,10 @@ function RankingResults({ data }: { data: RankingData }) {
 
   function clearFilters() {
     setSearch('');
+    clearSelections();
+  }
+
+  function clearSelections() {
     setSector('');
     setLeverageRange('all');
     setReinvestmentRange('all');
@@ -218,9 +240,14 @@ function RankingResults({ data }: { data: RankingData }) {
     showPage(1);
   }
 
-  function closeGrowth() {
+  function showOtherGroup() {
+    setGroup(otherGroup);
+    clearSelections();
+  }
+
+  function closeDetail() {
     setExpandedName(null);
-    growthTrigger.current?.focus();
+    detailTrigger.current?.focus();
   }
 
   function createPortfolio() {
@@ -241,7 +268,7 @@ function RankingResults({ data }: { data: RankingData }) {
         rows={groupRows}
         current={factor}
         onSelect={selectFactor}
-        hasPrice={marketTradeDate !== null}
+        hasPrice={hasPrice}
       />
       <div className="roic-ranking-filters">
         <Select
@@ -264,8 +291,8 @@ function RankingResults({ data }: { data: RankingData }) {
           onChange={(event) => selectFactor(event.currentTarget.value as FundamentalFactor)}
         >
           {validFactors.map((key) => (
-            <option key={key} value={key}>
-              {labels[key]}
+            <option key={key} value={key} disabled={!canRank(key)}>
+              {canRank(key) ? labels[key] : `${labels[key]} (sem lote de mercado)`}
             </option>
           ))}
         </Select>
@@ -337,6 +364,21 @@ function RankingResults({ data }: { data: RankingData }) {
           </Button>
         )}
       </div>
+      {otherMatches.length > 0 && (
+        <div className="ranking-filter-actions">
+          <p role="status">
+            {otherMatches.length === 1
+              ? `1 resultado no grupo de ${otherGroup}: `
+              : `${otherMatches.length} resultados no grupo de ${otherGroup}: `}
+            {otherMatches
+              .slice(0, otherGroupLimit)
+              .map(({ name }) => name)
+              .join(', ')}
+            {otherMatches.length > otherGroupLimit && ' e outros'}
+          </p>
+          <Button onClick={showOtherGroup}>Ver no grupo de {otherGroup}</Button>
+        </div>
+      )}
       <FundamentalComparison
         key={group}
         rows={groupRows}
@@ -345,24 +387,28 @@ function RankingResults({ data }: { data: RankingData }) {
       />
       {aggregate && (
         <p>
-          Pontuação com pesos iguais em {requiredFactors} fatores, calculada para {scoreSampleSize}{' '}
-          empresas com dados completos.
+          {scoreSampleSize === 0
+            ? 'Nenhuma empresa do grupo tem todos os fatores. Por isso, não há pontuação.'
+            : `Pontuação com pesos iguais em ${requiredFactors} fatores, calculada para ${scoreSampleSize} empresas com dados completos.`}
         </p>
       )}
-      {(factor === 'price' || factor === 'score') && (
+      {!hasPrice && (
         <p>
-          {marketTradeDate ? (
-            <>
-              Preço medido por {priceLabel} no pregão de{' '}
-              <time dateTime={marketTradeDate}>
-                {marketTradeDate.split('-').reverse().join('/')}
-              </time>
-              .
-            </>
-          ) : (
-            'Aguardando valor de mercado no lote privado para o fator preço.'
-          )}
+          Preço e Pontuação final estão desativados. Aguardando valor de mercado no lote privado.
         </p>
+      )}
+      {(factor === 'price' || factor === 'score') && marketTradeDate && (
+        <p>
+          Preço medido por {priceLabel} no pregão de{' '}
+          <time dateTime={marketTradeDate}>{formatDate(marketTradeDate)}</time>.
+        </p>
+      )}
+      {usesCapex && (
+        <div className="ranking-notes">
+          {capexCoverageNotes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
       )}
       {factor === 'growth' && (
         <p>
@@ -370,6 +416,7 @@ function RankingResults({ data }: { data: RankingData }) {
           início e fim positivos. Selecione uma companhia para ver a série anual.
         </p>
       )}
+      {factor !== 'growth' && <p>Selecione uma companhia para ver os fatores e os motivos.</p>}
       <div className="ranking-filter-actions">
         <Button variant="primary" onClick={createPortfolio} disabled={portfolioNames.length === 0}>
           Criar carteira
@@ -434,61 +481,91 @@ function RankingResults({ data }: { data: RankingData }) {
                 </tr>
               </thead>
               <tbody>
-                {visible.map((row) => (
-                  <tr key={row.name}>
-                    <td className="ranking-position">
-                      {row[factor] === null ? '—' : rankByValue.get(row[factor])}
-                    </td>
-                    <th scope="row">
-                      {showGrowth ? (
+                {visible.map((row) => {
+                  const gapReason = rankingGapReason(row, factor);
+                  const priceYear =
+                    factor === 'price' || factor === 'score' ? priceYearNotice(row, years) : null;
+                  return (
+                    <tr key={row.name}>
+                      <td className="ranking-position">
+                        {row[factor] === null ? '—' : rankByValue.get(row[factor])}
+                      </td>
+                      <th scope="row">
                         <button
                           type="button"
                           className="ranking-company-link"
-                          aria-label={`Ver crescimento de ${row.name}`}
+                          aria-label={`Ver ${showGrowth ? 'crescimento' : 'fatores'} de ${row.name}`}
                           aria-expanded={expandedName === row.name}
-                          aria-controls={expandedName === row.name ? growthDetailId : undefined}
+                          aria-controls={expandedName === row.name ? detailId : undefined}
                           onClick={(event) => {
-                            growthTrigger.current = event.currentTarget;
+                            detailTrigger.current = event.currentTarget;
                             setExpandedName(expandedName === row.name ? null : row.name);
                           }}
                         >
                           {row.name}
                         </button>
-                      ) : (
-                        row.name
+                        <small>{row.sector}</small>
+                        {row.context && <small className="ranking-flag">{row.context.note}</small>}
+                        {usesCapex && row.lowCapex && (
+                          <small className="ranking-flag">{lowCapexNotice}</small>
+                        )}
+                      </th>
+                      <td>
+                        {formatRankingValue(row, factor)}
+                        {gapReason && <small>{gapReason}</small>}
+                        {priceYear && <small className="ranking-flag">{priceYear}</small>}
+                      </td>
+                      {factor === 'growth' && (
+                        <>
+                          <td>
+                            {row.growthBaseBrl === null ? '—' : formatCurrency(row.growthBaseBrl)}
+                          </td>
+                          <td>
+                            {row.growthFinalBrl === null ? '—' : formatCurrency(row.growthFinalBrl)}
+                          </td>
+                        </>
                       )}
-                      <small>{row.sector}</small>
-                    </th>
-                    <td>
-                      {formatRankingValue(row, factor)}
-                      {factor === 'growth' && row.growthReason && <small>{row.growthReason}</small>}
-                    </td>
-                    {factor === 'growth' && (
-                      <>
-                        <td>
-                          {row.growthBaseBrl === null ? '—' : formatCurrency(row.growthBaseBrl)}
-                        </td>
-                        <td>
-                          {row.growthFinalBrl === null ? '—' : formatCurrency(row.growthFinalBrl)}
-                        </td>
-                      </>
-                    )}
-                    <td>
-                      {aggregate
-                        ? `${availableFactorCount(row, includePrice)}/${requiredFactors}`
-                        : row.zScores[factor] === undefined
-                          ? '—'
-                          : formatRankingScore(row.zScores[factor])}
-                    </td>
-                    <td>{row.validYears}/5</td>
-                  </tr>
-                ))}
+                      <td>
+                        {aggregate
+                          ? `${availableFactorCount(row, includePrice)}/${requiredFactors}`
+                          : row.zScores[factor] === undefined
+                            ? '—'
+                            : formatRankingScore(row.zScores[factor])}
+                      </td>
+                      <td>
+                        {row.validYears}/5
+                        {factor !== 'risk' && row.historyGap && (
+                          <small>{row.historyGap.reason}</small>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </Table>
           </div>
         </div>
       )}
-      {expanded && <GrowthDetail id={growthDetailId} row={expanded} onClose={closeGrowth} />}
+      {expanded &&
+        (showGrowth ? (
+          <>
+            <GrowthDetail id={detailId} row={expanded} onClose={closeDetail} />
+            <RankingDetail
+              id={`${detailId}-factors`}
+              row={expanded}
+              years={years}
+              marketTradeDate={marketTradeDate}
+            />
+          </>
+        ) : (
+          <RankingDetail
+            id={detailId}
+            row={expanded}
+            years={years}
+            marketTradeDate={marketTradeDate}
+            onClose={closeDetail}
+          />
+        ))}
     </>
   );
 }
@@ -515,6 +592,7 @@ export function FundamentalRanking() {
     matchingImport && (!automaticMarket || matchingImport.tradeDate > automaticMarket.tradeDate)
       ? matchingImport
       : automaticMarket;
+  const otherSelection = source && !market ? (automaticBatch ?? importedMarket) : null;
   const data = useMemo(
     () =>
       source
@@ -635,6 +713,14 @@ export function FundamentalRanking() {
           )}
           {privateHostEnabled && (marketStatus === 'empty' || marketStatus === 'error') && (
             <p role="status">Lote de mercado indisponível. Tente novamente em instantes.</p>
+          )}
+          {otherSelection && source && (
+            <p role="status">
+              O lote de mercado é de outra seleção de empresas, de{' '}
+              {formatDate(otherSelection.selectionAsOf)}. A seleção atual é de{' '}
+              {formatDate(source.comparison.roic.asOf)}. O fator Preço fica indisponível até chegar
+              um lote desta seleção.
+            </p>
           )}
           {!privateHostEnabled &&
             marketStatus !== 'loading' &&

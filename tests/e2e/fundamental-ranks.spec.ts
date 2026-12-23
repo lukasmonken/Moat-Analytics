@@ -59,9 +59,14 @@ test('compara crescimento por grupo e permite ligar e desligar os dois filtros d
   await expect(ranking.locator('option[value="accountingScore"]')).toHaveCount(0);
   await expect(region.getByRole('columnheader', { name: 'Z-score do fator' })).toBeVisible();
   await expect(region.getByRole('row', { name: /ITAU UNIBANCO/ })).toContainText('5/5');
-  await ranking.selectOption('price');
-  await expect(region.getByRole('columnheader', { name: 'Earnings yield' })).toBeVisible();
+  // Sem lote de mercado, Preço e Pontuação final ficam desativados com o motivo na opção.
+  for (const value of ['price', 'score']) {
+    const option = ranking.locator(`option[value="${value}"]`);
+    await expect(option).toBeDisabled();
+    await expect(option).toContainText('sem lote de mercado');
+  }
   await expect(region.getByText(/Aguardando valor de mercado/)).toBeVisible();
+  await expect(region.getByText(/calculada para 0 empresas/)).toHaveCount(0);
 });
 
 test('carrega um lote privado e calcula a pontuação final no site', async ({ page }) => {
@@ -77,11 +82,12 @@ test('carrega um lote privado e calcula a pontuação final no site', async ({ p
   const marketYields = [
     ['WEG S.A.', 'operatingYield', 0.08],
     ['VALE S.A.', 'operatingYield', 0.04],
+    ['BRADESPAR S.A.', 'operatingYield', 0.06],
     ['ITAU UNIBANCO HOLDING S.A.', 'earningsYield', 0.12],
     ['BB SEGURIDADE PARTICIPAÇÕES S.A.', 'earningsYield', 0.06],
   ] as const;
 
-  await ranking.selectOption('price');
+  await expect(ranking.locator('option[value="price"]')).toBeDisabled();
   await expect(region.getByText(/Aguardando valor de mercado/)).toBeVisible();
   await file.setInputFiles({
     name: 'latest.json',
@@ -102,7 +108,9 @@ test('carrega um lote privado e calcula a pontuação final no site', async ({ p
             valuation: {
               metric: sample?.[1] ?? null,
               value: sample?.[2] ?? null,
-              accounting: sample ? { referenceDate: '2025-12-31' } : null,
+              accounting: sample
+                ? { referenceDate: name === 'BRADESPAR S.A.' ? '2023-12-31' : '2025-12-31' }
+                : null,
               reason: sample ? null : 'Sem preço na amostra de teste.',
             },
           };
@@ -112,12 +120,20 @@ test('carrega um lote privado e calcula a pontuação final no site', async ({ p
   });
 
   for (const example of [
-    { group: 'ROIC', name: 'WEG S.A.', header: 'NOPAT/EV', price: '8,00%', count: '6/6' },
+    {
+      group: 'ROIC',
+      name: 'WEG S.A.',
+      header: 'NOPAT/EV',
+      price: '8,00%',
+      zScore: '1,22',
+      count: '6/6',
+    },
     {
       group: 'ROE',
       name: 'ITAU UNIBANCO HOLDING S.A.',
       header: 'Earnings yield',
       price: '12,00%',
+      zScore: '1,00',
       count: '3/3',
     },
   ]) {
@@ -128,12 +144,30 @@ test('carrega um lote privado e calcula a pontuação final no site', async ({ p
     await expect(region.locator('time[datetime="2026-12-02"]').first()).toHaveText('02/12/2026');
     const companyRow = region.getByRole('row', { name: example.name });
     await expect(companyRow.getByRole('cell').nth(1)).toHaveText(example.price);
-    await expect(companyRow.getByRole('cell').nth(2)).toHaveText('1,00');
+    await expect(companyRow.getByRole('cell').nth(2)).toHaveText(example.zScore);
     await ranking.selectOption('score');
     await expect(region.getByRole('columnheader', { name: 'Pontuação final' })).toBeVisible();
     await expect(companyRow.getByRole('cell').nth(1)).toHaveText(/^-?\d+,\d{2}$/);
     await expect(companyRow.getByRole('cell').nth(2)).toHaveText(example.count);
   }
+
+  await group.selectOption('ROIC');
+  await ranking.selectOption('price');
+  await company.fill('Bradespar');
+  await expect(region.getByRole('row', { name: /BRADESPAR/ })).toContainText(
+    'Preço com balanço de 2023. O ano comum é 2025.',
+  );
+  await company.fill('WEG S.A.');
+  await expect(region.getByRole('row', { name: /WEG S\.A\./ })).not.toContainText(
+    'Preço com balanço',
+  );
+  await region.getByRole('button', { name: 'Ver fatores de WEG S.A.' }).click();
+  const factors = region.getByRole('table', { name: 'Fatores de WEG S.A.' });
+  await expect(factors.getByRole('row', { name: /^NOPAT\/EV/ })).toContainText('8,00%');
+  await expect(factors.getByRole('row', { name: /^Pontuação final/ })).toContainText(/\d,\d{2}/);
+  await group.selectOption('ROE');
+  await company.fill('ITAU UNIBANCO HOLDING S.A.');
+  await ranking.selectOption('score');
 
   await file.setInputFiles({
     name: 'invalido.json',
@@ -293,4 +327,141 @@ test('compara companhias do mesmo grupo mesmo quando os filtros do ranking mudam
     page.getByRole('heading', { name: 'ITAU UNIBANCO HOLDING S.A. · DDM', exact: true }),
   ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('abre os fatores de uma empresa pelo teclado e mostra os motivos', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  const ranking = region.getByLabel('Ranking', { exact: true });
+  await company.fill('C&A');
+  const trigger = region.getByRole('button', { name: 'Ver fatores de C&A MODAS S.A.' });
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const panel = region.getByRole('region', { name: 'Fatores de C&A MODAS S.A.' });
+  await expect(panel).toBeFocused();
+  const factors = panel.getByRole('table');
+  for (const factor of [
+    'ROIC',
+    'Crescimento anualizado do NOPAT',
+    'NOPAT/reinvestimento',
+    'Dívida líquida/EBITDA',
+    'Drawdown do ROIC',
+  ]) {
+    await expect(
+      factors
+        .getByRole('row')
+        .filter({ has: page.getByRole('rowheader', { name: factor }) })
+        .getByRole('cell')
+        .nth(1)
+        .first(),
+    ).toHaveText(/^-?\d+,\d{2}$/);
+  }
+  await panel.getByRole('button', { name: 'Fechar fatores' }).click();
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await company.fill('Unipar');
+  const unipar = region.getByRole('row', { name: /UNIPAR/ });
+  await expect(unipar).toContainText('Falta: Dívida líquida/EBITDA.');
+  await ranking.selectOption('leverage');
+  await expect(unipar).toContainText(/Indisponível.*depreciação e amortização/);
+  await region.getByRole('button', { name: /Ver fatores de UNIPAR/ }).click();
+  await expect(
+    region.getByRole('table', { name: /Fatores de UNIPAR/ }).getByRole('row', { name: /^Dívida/ }),
+  ).toContainText(/Indisponível.*depreciação e amortização/);
+  await company.fill('LWSA');
+  await expect(region.getByRole('row', { name: /LWSA/ })).toContainText(
+    /Não se aplica.*EBITDA estimado não positivo/,
+  );
+  await ranking.selectOption('risk');
+  await company.fill('VALE S.A.');
+  await expect(region.getByRole('row', { name: /^\S+ Ver fatores de VALE S\.A\./ })).toContainText(
+    /Indisponível\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge/,
+  );
+  await region.getByLabel('Grupo do indicador').selectOption('ROE');
+  await company.fill('Itaú Unibanco');
+  await region.getByRole('button', { name: /Ver fatores de ITAU UNIBANCO/ }).click();
+  await expect(
+    region
+      .getByRole('table', { name: /Fatores de ITAU UNIBANCO/ })
+      .getByRole('row', { name: /^NOPAT\/reinvestimento/ }),
+  ).toContainText('Não se aplica');
+});
+
+test('avisa sobre o CAPEX parcial e o balanço da Odontoprev', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  const flag = 'CAPEX abaixo de 35% da depreciação e amortização.';
+  await region.getByLabel('Ranking', { exact: true }).selectOption('moat');
+  await expect(region.getByText(/A causa em cada empresa não foi confirmada/)).toBeVisible();
+  for (const name of ['CPFL ENERGIA S.A.', 'LOCALIZA RENT A CAR S.A.']) {
+    await company.fill(name);
+    await expect(region.getByRole('row', { name })).toContainText(flag);
+  }
+  await company.fill('ISA Energia');
+  await expect(region.getByRole('row', { name: /ISA ENERGIA/ })).toBeVisible();
+  await expect(region.getByRole('row', { name: /ISA ENERGIA/ })).not.toContainText(flag);
+  await expect(region.getByText(/Frota, ativos de contrato e imóveis/)).toBeVisible();
+
+  await region.getByLabel('Grupo do indicador').selectOption('ROE');
+  await expect(region.getByText(/Frota, ativos de contrato e imóveis/)).toHaveCount(0);
+  await company.fill('');
+  await expect(region.getByRole('row', { name: /BRADSAÚDE/ })).toContainText(
+    'reflete a Odontoprev',
+  );
+});
+
+test('aponta o resultado da busca no outro grupo', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  await region.getByLabel('Grupo do indicador').selectOption('ROE');
+  await company.fill('petrobras');
+  await expect(region.getByText('Nenhuma companhia encontrada')).toBeVisible();
+  await expect(region.getByText(/1 resultado no grupo de ROIC: PETROLEO BRASILEIRO/)).toBeVisible();
+  await region.getByRole('checkbox', { name: /5 anos de histórico/ }).check();
+  await region.getByRole('button', { name: 'Ver no grupo de ROIC' }).click();
+  await expect(region.getByLabel('Grupo do indicador')).toHaveValue('ROIC');
+  await expect(company).toHaveValue('petrobras');
+  await expect(region.getByRole('row', { name: /PETROBRAS/ })).toBeVisible();
+  await company.fill('Banco do Brasil');
+  await expect(region.getByText(/1 resultado no grupo de ROE: BCO BRASIL/)).toBeVisible();
+  await company.fill('Smart Fit');
+  await expect(region.getByRole('row', { name: /SMARTFIT/ })).toBeVisible();
+});
+
+test('avisa quando o lote salvo pertence a outra seleção', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      'moat-market-yields-v1',
+      JSON.stringify({
+        manifest: {
+          schemaVersion: '1.0.0',
+          valuationMethodologyVersion: 'market-yields-dfp.v1',
+          tradeDate: '2026-01-16',
+          selectionAsOf: '2026-01-15',
+        },
+        companies: [
+          {
+            name: 'WEG S.A.',
+            valuation: { metric: null, value: null, accounting: null, reason: 'Teste.' },
+          },
+        ],
+      }),
+    );
+  });
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const notice = region.getByText(
+    /lote de mercado é de outra seleção de empresas, de 15\/01\/2026/,
+  );
+  await expect(notice).toBeVisible();
+  await region.getByRole('button', { name: 'Remover lote salvo' }).click();
+  await expect(notice).toHaveCount(0);
 });

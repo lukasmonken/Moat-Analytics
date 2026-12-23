@@ -1,12 +1,18 @@
 import { useId, useState } from 'react';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { ButtonLink, Select, Table } from '../../shared/ui';
-import { compareNames, formatDate } from '../screener/presentation';
-import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
-import { formatRankingScore, formatRankingValue, rankingFactorLabels } from './rankingPresentation';
+import { compareNames } from '../screener/presentation';
+import type { FundamentalRow } from './fundamentalRanks';
+import {
+  formatRankingScore,
+  formatRankingValue,
+  isAggregate,
+  lowCapexNotice,
+  priceYearNotice,
+  rankingFactors,
+  rankingGapReason,
+} from './rankingPresentation';
 import './fundamental-comparison.css';
-
-type ComparisonFactor = { factor: FundamentalFactor; label: string; period?: string | undefined };
 
 export function FundamentalComparison({
   rows,
@@ -25,32 +31,8 @@ export function FundamentalComparison({
   const second = first && rows.find(({ name }) => name === secondName && name !== first.name);
   const selected = first && second ? ([first, second] as const) : null;
   const annualSources = selected?.map((company) => company.growthHistory.points.at(-1)?.filingUrl);
-  const isRoic = first?.metric === 'ROIC';
-  const latest = years.at(-1)?.toString();
-  const period = years.length > 1 ? `${years[0]} a ${latest}` : latest;
-  const factors: ComparisonFactor[] = [
-    { factor: 'profitability', label: isRoic ? 'ROIC' : 'ROE', period: latest },
-    {
-      factor: 'growth',
-      label: `Crescimento anualizado ${isRoic ? 'do NOPAT' : 'do lucro atribuível'}`,
-      period,
-    },
-  ];
-  if (isRoic) {
-    factors.push(
-      { factor: 'moat', label: rankingFactorLabels.moat, period: latest },
-      { factor: 'leverage', label: rankingFactorLabels.leverage, period: latest },
-      { factor: 'risk', label: rankingFactorLabels.risk, period },
-    );
-  }
-  factors.push({
-    factor: 'price',
-    label: isRoic ? 'NOPAT/EV' : 'Earnings yield',
-    period: marketTradeDate ? `Pregão de ${formatDate(marketTradeDate)}` : undefined,
-  });
-  if (isRoic)
-    factors.push({ factor: 'accountingScore', label: rankingFactorLabels.accountingScore });
-  factors.push({ factor: 'score', label: rankingFactorLabels.score });
+  const latest = years.at(-1);
+  const factors = rankingFactors(first?.metric ?? 'ROIC', years, marketTradeDate);
 
   if (names.length < 2) return null;
 
@@ -109,9 +91,10 @@ export function FundamentalComparison({
                 <thead>
                   <tr>
                     <th scope="col">Indicador</th>
-                    {selected.map(({ name }) => (
+                    {selected.map(({ name, context }) => (
                       <th key={name} scope="col">
                         {name}
+                        {context && <small>{context.note}</small>}
                       </th>
                     ))}
                   </tr>
@@ -124,17 +107,16 @@ export function FundamentalComparison({
                         {period && <small>{period}</small>}
                       </th>
                       {selected.map((company) => {
-                        const showScore =
-                          factor !== 'score' &&
-                          factor !== 'accountingScore' &&
-                          company[factor] !== null;
+                        const showScore = !isAggregate(factor) && company[factor] !== null;
+                        const notice =
+                          rankingGapReason(company, factor) ??
+                          (factor === 'price' ? priceYearNotice(company, years) : null) ??
+                          (factor === 'moat' && company.lowCapex ? lowCapexNotice : null);
                         const score = showScore ? company.zScores[factor] : undefined;
                         return (
                           <td key={company.name}>
-                            {formatRankingValue(company, factor)}
-                            {factor === 'growth' && company.growthReason && (
-                              <small>{company.growthReason}</small>
-                            )}
+                            <span>{formatRankingValue(company, factor)}</span>
+                            {notice && <small>{notice}</small>}
                             {showScore && (
                               <small>
                                 {score === undefined

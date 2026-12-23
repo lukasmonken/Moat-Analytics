@@ -4,6 +4,7 @@ import { Button, ButtonLink, Table } from '../../shared/ui';
 import { formatRate } from '../company/QualityHistory';
 import { formatCurrency } from '../company/financialPresentation';
 import type { FundamentalRow } from './fundamentalRanks';
+import { formatRankingValue } from './rankingPresentation';
 import './growth-detail.css';
 
 function formatChange(value: number | null, format: (amount: number) => string) {
@@ -53,7 +54,7 @@ export function GrowthDetail({
       <dl className="growth-detail__summary">
         <div>
           <dt>Crescimento anualizado</dt>
-          <dd>{formatRate(row.growth)}</dd>
+          <dd>{formatRankingValue(row, 'growth')}</dd>
           {row.growthReason && <dd className="growth-detail__note">{row.growthReason}</dd>}
         </div>
         <div>

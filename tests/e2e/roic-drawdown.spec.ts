@@ -57,6 +57,15 @@ test('ordena a maior queda de ROIC, filtra o ranking e identifica cobertura parc
   const camil = table.getByRole('row', { name: /CAMIL ALIMENTOS/ });
   await expect(camil.getByRole('cell', { name: 'Empresa muito nova' })).toBeVisible();
   await expect(camil.getByRole('cell', { name: '0/5' })).toBeVisible();
+  await expect(camil).toContainText(
+    '0 de 5 exercícios. 2021 a 2025: Encerramento fiscal diferente',
+  );
+  await search.fill('vale s.a.');
+  const vale = table.getByRole('row', { name: /^VALE S\.A\./ });
+  await expect(vale.getByRole('cell').first()).toHaveText(
+    /^Indisponível\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge de seus subtotais\.$/,
+  );
+  await search.fill('camil');
   const requireHistory = ranking.getByRole('checkbox', {
     name: 'Somente empresas com 5 anos de histórico',
   });

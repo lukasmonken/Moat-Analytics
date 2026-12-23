@@ -128,3 +128,18 @@
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
 }
+
+.roic-ranking-results td small {
+  min-width: 11rem;
+  max-width: 24rem;
+}
+
+.roic-ranking .ranking-flag {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ranking-notes {
+  display: grid;
+  gap: 0.35rem;
+}

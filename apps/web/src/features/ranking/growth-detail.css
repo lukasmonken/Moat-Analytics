@@ -84,3 +84,22 @@
   border-radius: inherit;
   background: var(--focus);
 }
+
+.growth-detail p {
+  margin: 0;
+}
+
+.growth-detail__scroll .ranking-detail-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.ranking-detail-table th:last-child {
+  width: 22%;
+}
+
+.ranking-detail-table :is(td, th) {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  white-space: normal;
+}

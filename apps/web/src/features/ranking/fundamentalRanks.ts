@@ -3,7 +3,9 @@ import type {
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
 } from '@moat/data-contracts';
+import { isLowCapexCoverage } from '../../shared/analytics/capexCoverage';
 import {
+  annualComparisonContext,
   annualObservation,
   annualRate,
   comparisonSector,
@@ -12,13 +14,18 @@ import {
 } from '../company/companyQualityData';
 import { compareNames } from '../screener/presentation';
 import { buildGrowthHistory, type GrowthHistory } from './growthHistory';
-import { rankRoicDrawdown } from './roicDrawdown';
+import { describeHistoryGap, rankRoicDrawdown, type HistoryGap } from './roicDrawdown';
 
 export const accountingFactors = ['profitability', 'moat', 'leverage', 'risk', 'growth'] as const;
 const corporateFactors = [...accountingFactors, 'price'] as const;
 const financialFactors = ['profitability', 'growth', 'price'] as const;
-type ScoreFactor = (typeof corporateFactors)[number];
+export type ScoreFactor = (typeof corporateFactors)[number];
 export type FundamentalFactor = ScoreFactor | 'accountingScore' | 'score';
+
+export interface FactorGap {
+  status: 'not-applicable' | 'unavailable' | 'too-new';
+  reason: string;
+}
 
 export interface FundamentalRow extends Record<FundamentalFactor, number | null> {
   name: string;
@@ -30,11 +37,18 @@ export interface FundamentalRow extends Record<FundamentalFactor, number | null>
   growthReason: string | null;
   growthHistory: GrowthHistory;
   zScores: Partial<Record<ScoreFactor, number>>;
+  gaps: Partial<Record<ScoreFactor, FactorGap>>;
+  historyGap: HistoryGap | null;
+  priceReferenceDate: string | null;
+  lowCapex: boolean;
+  context: { note: string; sourceUrl: string } | null;
 }
 
 function isNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
 }
+
+const nonPositiveGrowth = 'Base inicial ou final não positiva.';
 
 function growthIn(company: Company, years: number[], sourceYears: number[]) {
   const series = years.map((year) => {
@@ -61,7 +75,7 @@ function growthIn(company: Company, years: number[], sourceYears: number[]) {
     return { ...coverage, growth: null, growthReason: 'Histórico contábil incompleto.' };
   }
   if (base <= 0 || final <= 0) {
-    return { ...coverage, growth: null, growthReason: 'Base inicial ou final não positiva.' };
+    return { ...coverage, growth: null, growthReason: nonPositiveGrowth };
   }
   const growth = (final / base) ** (1 / (years.length - 1)) - 1;
   return isNumber(growth)
@@ -73,16 +87,38 @@ function growthIn(company: Company, years: number[], sourceYears: number[]) {
       };
 }
 
-function matchingValues(
-  snapshot: SectorLeverageSnapshot | SectorReinvestmentSnapshot | null,
+function matchingCompanies<Snapshot extends SectorLeverageSnapshot | SectorReinvestmentSnapshot>(
+  snapshot: Snapshot | null,
   asOf: string,
   year: number | undefined,
 ) {
   if (!snapshot || snapshot.manifest.asOf !== asOf || snapshot.manifest.year !== year) {
-    return new Map<string, number | null>();
+    return new Map<string, Snapshot['companies'][number]>();
   }
-  return new Map(snapshot.companies.map(({ name, value }) => [name, value]));
+  return new Map(
+    snapshot.companies.map((company): [string, Snapshot['companies'][number]] => [
+      company.name,
+      company,
+    ]),
+  );
 }
+
+// Com as contas presentes e sem resultado, a razão não tem sentido econômico.
+export function ratioGap(
+  company: { value: number | null; reason: string | null; inputs: unknown } | undefined,
+): FactorGap | undefined {
+  if (!company) return { status: 'unavailable', reason: 'Dado ausente no lote desta seleção.' };
+  if (company.value !== null) return undefined;
+  return {
+    status: company.inputs ? 'not-applicable' : 'unavailable',
+    reason: company.reason ?? 'Valor indisponível.',
+  };
+}
+
+const roicOnly: FactorGap = {
+  status: 'not-applicable',
+  reason: 'Fator usado só no grupo de ROIC.',
+};
 
 export function signedDirection(factor: FundamentalFactor) {
   return factor === 'leverage' || factor === 'risk' ? -1 : 1;
@@ -135,28 +171,86 @@ export function buildFundamentalRanks(
   const riskByName = new Map(comparison.rows.map(({ name, drawdownPp }) => [name, drawdownPp]));
   const latest = years.at(-1);
   const sourceYears = years.filter((year) => data.roic.years.includes(year));
-  const leverageByName = matchingValues(leverage, data.roic.asOf, latest);
-  const moatByName = matchingValues(reinvestment, data.roic.asOf, latest);
+  const leverageByName = matchingCompanies(leverage, data.roic.asOf, latest);
+  const moatByName = matchingCompanies(reinvestment, data.roic.asOf, latest);
   const market = marketYields?.selectionAsOf === data.roic.asOf ? marketYields : null;
   const yieldByName = new Map(market?.companies.map(({ name, valuation }) => [name, valuation]));
   const rows = data.companies.map((company): FundamentalRow => {
     const { name, metric } = company;
-    const latestRate = latest === undefined ? null : annualRate(annualObservation(company, latest));
+    const isRoic = metric === 'ROIC';
+    const latestObservation = latest === undefined ? undefined : annualObservation(company, latest);
+    const latestRate = annualRate(latestObservation);
+    const leverageRow = isRoic ? leverageByName.get(name) : undefined;
+    const moatRow = isRoic ? moatByName.get(name) : undefined;
+    const risk = isRoic ? (riskByName.get(name) ?? null) : null;
+    const growth = growthIn(company, years, sourceYears);
     const marketYield = yieldByName.get(name);
     const expectedYield = metric === 'ROIC' ? 'operatingYield' : 'earningsYield';
+    const price = marketYield?.metric === expectedYield ? marketYield.value : null;
+    const historyGap = describeHistoryGap(
+      years.map((year) => {
+        const observation = sourceYears.includes(year)
+          ? annualObservation(company, year)
+          : undefined;
+        return { year, value: annualRate(observation), reason: observation?.reason };
+      }),
+    );
+    const validYears = sourceYears.filter((year) =>
+      isNumber(annualRate(annualObservation(company, year))),
+    ).length;
+    const gaps: FundamentalRow['gaps'] = {};
+    if (!isNumber(latestRate)) {
+      gaps.profitability = {
+        status: 'unavailable',
+        reason: latestObservation?.reason ?? 'Exercício ausente na base.',
+      };
+    }
+    const leverageGap = isRoic ? ratioGap(leverageRow) : roicOnly;
+    if (leverageGap) gaps.leverage = leverageGap;
+    const moatGap = isRoic ? ratioGap(moatRow) : roicOnly;
+    if (moatGap) gaps.moat = moatGap;
+    if (!isRoic) {
+      gaps.risk = roicOnly;
+    } else if (risk === null) {
+      gaps.risk = {
+        status: historyGap?.tooNew ? 'too-new' : 'unavailable',
+        reason: `${validYears} de ${years.length} exercícios. ${historyGap?.reason ?? ''}`.trim(),
+      };
+    }
+    if (growth.growthReason) {
+      gaps.growth = {
+        status: growth.growthReason === nonPositiveGrowth ? 'not-applicable' : 'unavailable',
+        reason: growth.growthReason,
+      };
+    }
+    if (price === null) {
+      gaps.price = {
+        status: 'unavailable',
+        reason: market
+          ? (marketYield?.reason ?? 'Rendimento ausente no lote de mercado.')
+          : 'Sem lote de mercado para esta seleção.',
+      };
+    }
+    const context = latest === undefined ? undefined : annualComparisonContext(company, latest);
     return {
       name,
       sector: comparisonSector(company),
       metric,
       profitability: isNumber(latestRate) ? latestRate : null,
-      moat: metric === 'ROIC' ? (moatByName.get(name) ?? null) : null,
-      leverage: metric === 'ROIC' ? (leverageByName.get(name) ?? null) : null,
-      risk: metric === 'ROIC' ? (riskByName.get(name) ?? null) : null,
-      price: marketYield?.metric === expectedYield ? marketYield.value : null,
-      validYears: sourceYears.filter((year) =>
-        isNumber(annualRate(annualObservation(company, year))),
-      ).length,
-      ...growthIn(company, years, sourceYears),
+      moat: moatRow?.value ?? null,
+      leverage: leverageRow?.value ?? null,
+      risk,
+      price,
+      validYears,
+      ...growth,
+      gaps,
+      historyGap,
+      priceReferenceDate: price === null ? null : (marketYield?.accounting?.referenceDate ?? null),
+      lowCapex:
+        moatRow?.inputs && leverageRow?.inputs
+          ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
+          : false,
+      context: context ? { note: context.note, sourceUrl: context.sourceUrl } : null,
       score: null,
       accountingScore: null,
       zScores: {},
@@ -174,7 +268,13 @@ export function buildFundamentalRanks(
     row.score = aggregate(row, row.metric === 'ROIC' ? corporateFactors : financialFactors);
     if (row.metric === 'ROIC') row.accountingScore = aggregate(row, accountingFactors);
   }
-  return { years, rows, selectionAsOf: data.roic.asOf, marketTradeDate: market?.tradeDate ?? null };
+  return {
+    years,
+    rows,
+    selectionAsOf: data.roic.asOf,
+    marketTradeDate: market?.tradeDate ?? null,
+    source: data.roic.source,
+  };
 }
 
 export function orderFundamentalRanks(rows: FundamentalRow[], factor: FundamentalFactor) {
@@ -186,4 +286,13 @@ export function orderFundamentalRanks(rows: FundamentalRow[], factor: Fundamenta
     if (b === null) return -1;
     return (b - a) * signedDirection(factor);
   });
+}
+
+export function rankPositions(rows: FundamentalRow[], factor: FundamentalFactor) {
+  const positions = new Map<number, number>();
+  for (const [index, row] of rows.entries()) {
+    const value = row[factor];
+    if (value !== null && !positions.has(value)) positions.set(value, index + 1);
+  }
+  return positions;
 }
