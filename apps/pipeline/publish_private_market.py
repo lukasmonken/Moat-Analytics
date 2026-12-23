@@ -19,6 +19,9 @@ REPOSITORY = "lukasmonken/Moat-Analytics-Dados"
 ACTIONS = f"repos/{REPOSITORY}/actions"
 DIRECTORY = Path(__file__).resolve().parents[2] / "data/public/cvm-company-selection.json"
 MAX_BYTES = 2 * 1024 * 1024
+# Os dois limites da entrega repetem os de hosting/private/worker.ts.
+MAX_DELIVERY_BYTES = 512 * 1024
+INGEST_TOKEN = re.compile(r"[!-~]{32,512}")
 
 
 def github_cli(*args: str) -> str:
@@ -147,10 +150,10 @@ def latest_snapshot(directory: dict, now: datetime) -> dict:
 
 def deliver_market(origin: str, token: str, payload: dict) -> None:
     match = re.fullmatch(r"https://([A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)+)/?", origin)
-    if match is None or not re.fullmatch(r"[\w.~-]{16,}", token, flags=re.ASCII):
+    if match is None or not INGEST_TOKEN.fullmatch(token):
         raise ValueError("Configure a origem HTTPS e o segredo de entrega no repositório privado.")
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    if len(data) > MAX_BYTES:
+    if len(data) > MAX_DELIVERY_BYTES:
         raise ValueError("O lote para entrega excede o tamanho permitido.")
     for attempt in range(3):
         connection = HTTPSConnection(match[1], timeout=15)

@@ -11,6 +11,7 @@ sys.path.insert(0, str(PIPELINE))
 
 import publish_private_market as publisher
 
+TOKEN = "secret-for-fixture-" + "0" * 32
 NOW = datetime(2026, 12, 5, 5, tzinfo=UTC)
 DIRECTORY = {"asOf": "2026-11-18", "companies": ["EMPRESA A"]}
 SOURCE = {
@@ -77,6 +78,15 @@ class PrivateMarketPublisherTests(unittest.TestCase):
         self.assertEqual(attempted, ["market-caps-20-1-2026-12-03", "market-caps-10-1"])
         self.assertEqual(result["manifest"]["tradeDate"], "2026-12-03")
 
+    def test_refuses_locally_what_the_worker_would_reject(self):
+        with patch.object(publisher, "HTTPSConnection") as connect:
+            for token in ("a" * 20, "a" * 31, "a" * 513, "a" * 31 + "\n", "a" * 40 + " "):
+                with self.subTest(length=len(token)), self.assertRaisesRegex(ValueError, "segredo de entrega"):
+                    publisher.deliver_market("https://moat.example.com", token, {})
+            with self.assertRaisesRegex(ValueError, "tamanho permitido"):
+                publisher.deliver_market("https://moat.example.com", TOKEN, {"lote": "0" * (512 * 1024)})
+            connect.assert_not_called()
+
     def test_retries_transient_failure_and_never_follows_a_redirect(self):
         with (
             patch.object(publisher, "HTTPSConnection") as connect,
@@ -84,7 +94,7 @@ class PrivateMarketPublisherTests(unittest.TestCase):
         ):
             response = connect.return_value.getresponse
             response.side_effect = [Mock(status=503), Mock(status=204)]
-            publisher.deliver_market("https://moat.example.com", "secret-for-fixture", {})
+            publisher.deliver_market("https://moat.example.com", TOKEN, {})
             self.assertEqual(connect.call_count, 2)
             call = connect.return_value.request.call_args
             self.assertEqual(call.args, ("PUT", "/internal/market-yields"))
@@ -93,5 +103,5 @@ class PrivateMarketPublisherTests(unittest.TestCase):
             connect.reset_mock()
             response.side_effect = [Mock(status=307)]
             with self.assertRaisesRegex(RuntimeError, "HTTP 307"):
-                publisher.deliver_market("https://moat.example.com", "secret-for-fixture", {})
+                publisher.deliver_market("https://moat.example.com", TOKEN, {})
             self.assertEqual(connect.call_count, 1)
