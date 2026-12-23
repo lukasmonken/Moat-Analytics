@@ -8,7 +8,16 @@ import {
 } from '../../shared/analytics/ratios';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
-import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
+import {
+  Button,
+  EmptyState,
+  FilterGroup,
+  Input,
+  Panel,
+  RatioRangeSelect,
+  Select,
+  Table,
+} from '../../shared/ui';
 import { formatPoints } from '../company/QualityHistory';
 import {
   compareNames,
@@ -17,7 +26,7 @@ import {
   normalizeSearch,
 } from '../screener/presentation';
 import { ScreenerExport } from '../screener/ScreenerExport';
-import { ScreenerToolbar } from '../screener/ScreenerToolbar';
+import { ScreenerPages } from '../screener/ScreenerPages';
 import { RankingDataFilters } from './RankingDataFilters';
 import { ratioGap } from './fundamentalRanks';
 import { gapLabels } from './rankingPresentation';
@@ -109,32 +118,34 @@ function RankingResults({
             setPage(1);
           }}
         />
-        <Select
-          id="roic-ranking-sector"
-          label="Setor do ranking"
-          value={sector}
-          onChange={(event) => {
-            setSector(event.currentTarget.value);
-            setPage(1);
-          }}
-        >
-          <option value="">Todos os setores</option>
-          {sectors.map((candidate) => (
-            <option key={candidate} value={candidate}>
-              {candidate}
-            </option>
-          ))}
-        </Select>
-        <RatioRangeSelect
-          id="roic-ranking-leverage-range"
-          label="Faixa de dívida líquida/EBITDA"
-          disabled={!leverage}
-          value={leverageRange}
-          onChange={(next) => {
-            setLeverageRange(next);
-            setPage(1);
-          }}
-        />
+        <FilterGroup active={[sector, leverageRange !== 'all'].filter(Boolean).length}>
+          <Select
+            id="roic-ranking-sector"
+            label="Setor do ranking"
+            value={sector}
+            onChange={(event) => {
+              setSector(event.currentTarget.value);
+              setPage(1);
+            }}
+          >
+            <option value="">Todos os setores</option>
+            {sectors.map((candidate) => (
+              <option key={candidate} value={candidate}>
+                {candidate}
+              </option>
+            ))}
+          </Select>
+          <RatioRangeSelect
+            id="roic-ranking-leverage-range"
+            label="Faixa de dívida líquida/EBITDA"
+            disabled={!leverage}
+            value={leverageRange}
+            onChange={(next) => {
+              setLeverageRange(next);
+              setPage(1);
+            }}
+          />
+        </FilterGroup>
       </div>
       <RankingDataFilters
         requireHistory={requireHistory}
@@ -168,69 +179,72 @@ function RankingResults({
         />
       ) : (
         <div className="screener-results roic-ranking-results">
-          <ScreenerToolbar
+          <ScreenerPages
             count={formatCompanyCount(matches.length, rows.length)}
             currentPage={page}
             totalPages={Math.ceil(matches.length / pageSize)}
             onPageChange={setPage}
             paginationLabel="Paginação do ranking de ROIC"
-          />
-          <div
-            className="screener-results__scroll"
-            role="region"
-            aria-label="Resultados do ranking"
-            tabIndex={0}
           >
-            <Table aria-label="Drawdown do ROIC em cinco exercícios">
-              <thead>
-                <tr>
-                  <th scope="col">Companhia</th>
-                  <th scope="col" aria-sort="descending">
-                    Maior queda
-                  </th>
-                  <th scope="col">Pico → vale</th>
-                  <th scope="col">
-                    Dívida líquida/EBITDA{hasLeverage && <small>{lastYear}</small>}
-                  </th>
-                  <th scope="col">Exercícios disponíveis</th>
-                </tr>
-              </thead>
-              <tbody>
-                {matches.slice(first, first + pageSize).map((row) => {
-                  const leverageRow = leverageByName.get(row.name);
-                  const leverageGap = leverageRow && ratioGap(leverageRow);
-                  return (
-                    <tr key={row.name}>
-                      <th scope="row">
-                        {row.name}
-                        <small>{row.sector}</small>
-                      </th>
-                      <td>
-                        {row.drawdownPp === null
-                          ? historyGapLabel(row.gap)
-                          : formatPoints(row.drawdownPp)}
-                        {row.gap && (
-                          <small>
-                            {row.validYears} de {years.length} exercícios. {row.gap.reason}
-                          </small>
-                        )}
-                      </td>
-                      <td>{row.peakYear === null ? '—' : `${row.peakYear} → ${row.troughYear}`}</td>
-                      <td>
-                        {leverageGap
-                          ? gapLabels[leverageGap.status]
-                          : formatRatio(leverageRow?.value ?? null)}
-                        {leverageGap && <small>{leverageGap.reason}</small>}
-                      </td>
-                      <td>
-                        {row.validYears}/{years.length}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </Table>
-          </div>
+            <div
+              className="screener-results__scroll"
+              role="region"
+              aria-label="Resultados do ranking"
+              tabIndex={0}
+            >
+              <Table aria-label="Drawdown do ROIC em cinco exercícios">
+                <thead>
+                  <tr>
+                    <th scope="col">Companhia</th>
+                    <th scope="col" aria-sort="descending">
+                      Maior queda
+                    </th>
+                    <th scope="col">Pico → vale</th>
+                    <th scope="col">
+                      Dívida líquida/EBITDA{hasLeverage && <small>{lastYear}</small>}
+                    </th>
+                    <th scope="col">Exercícios disponíveis</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {matches.slice(first, first + pageSize).map((row) => {
+                    const leverageRow = leverageByName.get(row.name);
+                    const leverageGap = leverageRow && ratioGap(leverageRow);
+                    return (
+                      <tr key={row.name}>
+                        <th scope="row">
+                          {row.name}
+                          <small>{row.sector}</small>
+                        </th>
+                        <td>
+                          {row.drawdownPp === null
+                            ? historyGapLabel(row.gap)
+                            : formatPoints(row.drawdownPp)}
+                          {row.gap && (
+                            <small>
+                              {row.validYears} de {years.length} exercícios. {row.gap.reason}
+                            </small>
+                          )}
+                        </td>
+                        <td>
+                          {row.peakYear === null ? '—' : `${row.peakYear} → ${row.troughYear}`}
+                        </td>
+                        <td>
+                          {leverageGap
+                            ? gapLabels[leverageGap.status]
+                            : formatRatio(leverageRow?.value ?? null)}
+                          {leverageGap && <small>{leverageGap.reason}</small>}
+                        </td>
+                        <td>
+                          {row.validYears}/{years.length}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </Table>
+            </div>
+          </ScreenerPages>
         </div>
       )}
       <p>
@@ -275,7 +289,7 @@ export function RoicDrawdownRanking() {
 
   return (
     <Panel className="roic-ranking" aria-labelledby="roic-ranking-title">
-      <h2 id="roic-ranking-title">Ranking de drawdown do ROIC</h2>
+      <h2 id="roic-ranking-title">Maiores quedas do ROIC</h2>
       <p>Maior queda de um ROIC anual para um exercício posterior, em pontos percentuais.</p>
       {state.status === 'loading' && <p role="status">Carregando ranking de ROIC…</p>}
       {state.status === 'error' && (

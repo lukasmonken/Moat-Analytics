@@ -1,4 +1,5 @@
 import { Table } from '../../shared/ui';
+import { AnnualChart } from './AnnualChart';
 import {
   annualObservation,
   annualRate,
@@ -32,30 +33,33 @@ export function AnnualReturns({
   label: string;
 }) {
   return (
-    <div className="company-table-scroll" role="region" aria-label={label} tabIndex={0}>
-      <Table className="company-history-table annual-returns-table" aria-label={label}>
-        <thead>
-          <tr>
-            <th scope="col">Exercício</th>
-            {companies.map(({ name }) => (
-              <th key={name} scope="col">
-                {name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {years.map((year) => (
-            <tr key={year}>
-              <th scope="row">{year}</th>
-              {companies.map((company) => (
-                <AnnualReturn key={company.name} company={company} year={year} />
+    <>
+      <AnnualChart companies={companies} years={years} />
+      <div className="company-table-scroll" role="region" aria-label={label} tabIndex={0}>
+        <Table className="company-history-table annual-returns-table" aria-label={label}>
+          <thead>
+            <tr>
+              <th scope="col">Exercício</th>
+              {companies.map(({ name }) => (
+                <th key={name} scope="col">
+                  {name}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </Table>
-    </div>
+          </thead>
+          <tbody>
+            {years.map((year) => (
+              <tr key={year}>
+                <th scope="row">{year}</th>
+                {companies.map((company) => (
+                  <AnnualReturn key={company.name} company={company} year={year} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </div>
+    </>
   );
 }
 

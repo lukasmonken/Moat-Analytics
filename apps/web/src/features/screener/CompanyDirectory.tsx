@@ -15,7 +15,7 @@ import {
 } from './presentation';
 import { ScreenerExport } from './ScreenerExport';
 import { directoryReport } from './screenerReport';
-import { ScreenerToolbar } from './ScreenerToolbar';
+import { ScreenerPages } from './ScreenerPages';
 
 type DirectoryState =
   { status: 'loading' | 'error' } | { status: 'ready'; snapshot: CompanyDirectorySnapshot };
@@ -134,27 +134,28 @@ function DirectoryTable({ snapshot }: { snapshot: CompanyDirectorySnapshot }) {
         />
       ) : (
         <Panel className="screener-results">
-          <ScreenerToolbar
+          <ScreenerPages
             count={count}
             currentPage={page}
             totalPages={totalPages}
             onPageChange={setPage}
             paginationLabel="Paginação do diretório"
-          />
-          <Table aria-label="Companhias selecionadas" className="screener-directory-table">
-            <thead>
-              <tr>
-                <th scope="col">Companhia</th>
-              </tr>
-            </thead>
-            <tbody>
-              {matches.slice(first, first + rowsPerPage).map((name) => (
-                <tr key={name}>
-                  <th scope="row">{name}</th>
+          >
+            <Table aria-label="Companhias selecionadas" className="screener-directory-table">
+              <thead>
+                <tr>
+                  <th scope="col">Companhia</th>
                 </tr>
-              ))}
-            </tbody>
-          </Table>
+              </thead>
+              <tbody>
+                {matches.slice(first, first + rowsPerPage).map((name) => (
+                  <tr key={name}>
+                    <th scope="row">{name}</th>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </ScreenerPages>
         </Panel>
       )}
     </>

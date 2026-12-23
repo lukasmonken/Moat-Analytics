@@ -1,11 +1,5 @@
 .screener-source,
-.screener-loading {
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-}
-
-.screener-source,
 .screener-source dl,
-.screener-results__toolbar,
 .screener-pagination {
   display: flex;
   flex-wrap: wrap;
@@ -13,15 +7,12 @@
   gap: 0.75rem 1.25rem;
 }
 
-.screener-source,
-.screener-results__toolbar {
+.screener-source {
   justify-content: space-between;
 }
 
 .screener-source h2 {
   margin: 0;
-  font-size: 1.125rem;
-  letter-spacing: -0.025em;
 }
 
 .screener-source .ui-badge {
@@ -32,14 +23,16 @@
 .screener-source dl,
 .screener-source dd,
 .screener-loading p,
-.screener-results__toolbar p {
+.screener-count,
+.screener-pagination p {
   margin: 0;
 }
 
 .screener-source p,
 .screener-source dt,
 .screener-loading p,
-.screener-results__toolbar p {
+.screener-count,
+.screener-pagination p {
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -58,18 +51,43 @@
   text-underline-offset: 0.15em;
 }
 
-.screener-results__toolbar {
-  padding: 0.75rem 1rem;
-}
-
 .screener-pagination {
+  justify-content: flex-end;
   gap: 0.5rem 0.75rem;
+  padding-top: 1rem;
 }
 
 .screener-views {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.screener-views + .ui-panel {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.screener-views a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.screener-views a:hover {
+  color: var(--accent);
+}
+
+.screener-views a[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  color: var(--text-strong);
 }
 
 .screener-export {
@@ -81,12 +99,12 @@
 }
 
 .screener-export .ui-field {
+  width: min(100%, 15rem);
   min-width: min(12rem, 100%);
 }
 
 .screener-results__scroll {
   overflow-x: auto;
-  border-radius: 0 0 0.875rem 0.875rem;
 }
 
 .screener-results__scroll:focus-visible {
@@ -115,7 +133,7 @@
   width: auto;
 }
 
-.screener-results .ui-table tr:last-child > :is(th, td) {
+.screener-results .ui-table tbody tr:last-child > :is(th, td) {
   border-bottom: 0;
 }
 
@@ -164,11 +182,19 @@
   }
 
   .screener-pagination {
-    width: 100%;
     justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .screener-views {
+    gap: 0 1rem;
+  }
+
+  .screener-views a {
+    font-size: 0.8125rem;
   }
 
   .screener-pagination .ui-button {
-    padding-inline: 0.55rem;
+    padding-inline: 0.5rem;
   }
 }

@@ -8,7 +8,7 @@ test('ordena a maior queda de ROIC, filtra o ranking e identifica cobertura parc
   await page.goto('./#/screener');
   await page.getByRole('link', { name: 'Drawdown do ROIC', exact: true }).click();
   await expect(page).toHaveURL(/ranking=drawdown-roic/);
-  const ranking = page.getByRole('region', { name: 'Ranking de drawdown do ROIC' });
+  const ranking = page.getByRole('region', { name: 'Maiores quedas do ROIC' });
   const table = ranking.getByRole('table', { name: 'Drawdown do ROIC em cinco exercícios' });
   const search = ranking.getByRole('searchbox', { name: 'Buscar companhia no ranking' });
   const sector = ranking.getByRole('combobox', { name: 'Setor do ranking' });

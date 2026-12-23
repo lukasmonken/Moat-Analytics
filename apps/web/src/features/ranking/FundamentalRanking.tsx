@@ -21,7 +21,16 @@ import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestm
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { privateHostEnabled } from '../../shared/privateHost';
-import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
+import {
+  Button,
+  EmptyState,
+  FilterGroup,
+  Input,
+  Panel,
+  RatioRangeSelect,
+  Select,
+  Table,
+} from '../../shared/ui';
 import { combineSnapshots, type ComparisonData } from '../company/companyQualityData';
 import { formatCurrency } from '../company/financialPresentation';
 import {
@@ -29,7 +38,7 @@ import {
   type RankingPortfolioTransfer,
 } from '../portfolio/portfolioRankingDraft';
 import { ScreenerExport } from '../screener/ScreenerExport';
-import { ScreenerToolbar } from '../screener/ScreenerToolbar';
+import { ScreenerPages } from '../screener/ScreenerPages';
 import {
   compareNames,
   defaultPageSize,
@@ -334,44 +343,50 @@ function RankingResults({ data }: { data: RankingData }) {
             showPage(1);
           }}
         />
-        <Select
-          id="fundamental-ranking-sector"
-          label="Setor"
-          value={sector}
-          onChange={(event) => {
-            setSector(event.currentTarget.value);
-            showPage(1);
-          }}
+        <FilterGroup
+          active={
+            [sector, leverageRange !== 'all', reinvestmentRange !== 'all'].filter(Boolean).length
+          }
         >
-          <option value="">Todos os setores</option>
-          {sectorOptions.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </Select>
-        {isRoic && (
-          <>
-            <RatioRangeSelect
-              id="fundamental-ranking-leverage"
-              label="Faixa de dívida líquida/EBITDA"
-              value={leverageRange}
-              onChange={(value) => {
-                setLeverageRange(value);
-                showPage(1);
-              }}
-            />
-            <RatioRangeSelect
-              id="fundamental-ranking-reinvestment"
-              label="Faixa de NOPAT/reinvestimento"
-              value={reinvestmentRange}
-              onChange={(value) => {
-                setReinvestmentRange(value);
-                showPage(1);
-              }}
-            />
-          </>
-        )}
+          <Select
+            id="fundamental-ranking-sector"
+            label="Setor"
+            value={sector}
+            onChange={(event) => {
+              setSector(event.currentTarget.value);
+              showPage(1);
+            }}
+          >
+            <option value="">Todos os setores</option>
+            {sectorOptions.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </Select>
+          {isRoic && (
+            <>
+              <RatioRangeSelect
+                id="fundamental-ranking-leverage"
+                label="Faixa de dívida líquida/EBITDA"
+                value={leverageRange}
+                onChange={(value) => {
+                  setLeverageRange(value);
+                  showPage(1);
+                }}
+              />
+              <RatioRangeSelect
+                id="fundamental-ranking-reinvestment"
+                label="Faixa de NOPAT/reinvestimento"
+                value={reinvestmentRange}
+                onChange={(value) => {
+                  setReinvestmentRange(value);
+                  showPage(1);
+                }}
+              />
+            </>
+          )}
+        </FilterGroup>
       </div>
       <div className="ranking-filter-actions">
         <RankingDataFilters
@@ -469,114 +484,119 @@ function RankingResults({ data }: { data: RankingData }) {
         />
       ) : (
         <div className="screener-results roic-ranking-results">
-          <ScreenerToolbar
+          <ScreenerPages
             count={formatCompanyCount(matches.length, groupRows.length)}
             currentPage={page}
             totalPages={Math.ceil(matches.length / pageSize)}
             onPageChange={showPage}
             paginationLabel="Paginação do ranking de fundamentos"
-          />
-          <div
-            className="screener-results__scroll"
-            role="region"
-            aria-label="Resultados de fundamentos"
-            tabIndex={0}
           >
-            <Table aria-label={tableLabel}>
-              <thead>
-                <tr>
-                  <th scope="col" className="ranking-position">
-                    Posição
-                  </th>
-                  <th scope="col">Companhia</th>
-                  <th
-                    scope="col"
-                    aria-sort={signedDirection(factor) === 1 ? 'descending' : 'ascending'}
-                  >
-                    {factor === 'profitability'
-                      ? `${group} em ${years.at(-1)}`
-                      : factor === 'price'
-                        ? priceLabel
-                        : criterion}
-                  </th>
-                  {factor === 'growth' && (
-                    <>
-                      <th scope="col">
-                        {numeratorLabel} em {years[0]}
-                      </th>
-                      <th scope="col">
-                        {numeratorLabel} em {years.at(-1)}
-                      </th>
-                    </>
-                  )}
-                  <th scope="col">{aggregate ? 'Fatores disponíveis' : 'Z-score do fator'}</th>
-                  <th scope="col">Histórico</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((row) => {
-                  const gapReason = rankingGapReason(row, factor);
-                  const priceYear =
-                    factor === 'price' || factor === 'score' ? priceYearNotice(row, years) : null;
-                  return (
-                    <tr key={row.name}>
-                      <td className="ranking-position">
-                        {row[factor] === null ? '—' : rankByValue.get(row[factor])}
-                      </td>
-                      <th scope="row">
-                        <button
-                          type="button"
-                          className="ranking-company-link"
-                          aria-label={`Ver ${showGrowth ? 'crescimento' : 'fatores'} de ${row.name}`}
-                          aria-expanded={expandedName === row.name}
-                          aria-controls={expandedName === row.name ? detailId : undefined}
-                          onClick={(event) => {
-                            detailTrigger.current = event.currentTarget;
-                            setExpandedName(expandedName === row.name ? null : row.name);
-                          }}
-                        >
-                          {row.name}
-                        </button>
-                        <small>{row.sector}</small>
-                        {row.context && <small className="ranking-flag">{row.context.note}</small>}
-                        {usesCapex && row.lowCapex && (
-                          <small className="ranking-flag">{lowCapexNotice}</small>
+            <div
+              className="screener-results__scroll"
+              role="region"
+              aria-label="Resultados de fundamentos"
+              tabIndex={0}
+            >
+              <Table aria-label={tableLabel}>
+                <thead>
+                  <tr>
+                    <th scope="col" className="ranking-position">
+                      Posição
+                    </th>
+                    <th scope="col">Companhia</th>
+                    <th
+                      scope="col"
+                      aria-sort={signedDirection(factor) === 1 ? 'descending' : 'ascending'}
+                    >
+                      {factor === 'profitability'
+                        ? `${group} em ${years.at(-1)}`
+                        : factor === 'price'
+                          ? priceLabel
+                          : criterion}
+                    </th>
+                    {factor === 'growth' && (
+                      <>
+                        <th scope="col">
+                          {numeratorLabel} em {years[0]}
+                        </th>
+                        <th scope="col">
+                          {numeratorLabel} em {years.at(-1)}
+                        </th>
+                      </>
+                    )}
+                    <th scope="col">{aggregate ? 'Fatores disponíveis' : 'Z-score do fator'}</th>
+                    <th scope="col">Histórico</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((row) => {
+                    const gapReason = rankingGapReason(row, factor);
+                    const priceYear =
+                      factor === 'price' || factor === 'score' ? priceYearNotice(row, years) : null;
+                    return (
+                      <tr key={row.name}>
+                        <td className="ranking-position">
+                          {row[factor] === null ? '—' : rankByValue.get(row[factor])}
+                        </td>
+                        <th scope="row">
+                          <button
+                            type="button"
+                            className="ranking-company-link"
+                            aria-label={`Ver ${showGrowth ? 'crescimento' : 'fatores'} de ${row.name}`}
+                            aria-expanded={expandedName === row.name}
+                            aria-controls={expandedName === row.name ? detailId : undefined}
+                            onClick={(event) => {
+                              detailTrigger.current = event.currentTarget;
+                              setExpandedName(expandedName === row.name ? null : row.name);
+                            }}
+                          >
+                            {row.name}
+                          </button>
+                          <small>{row.sector}</small>
+                          {row.context && (
+                            <small className="ranking-flag">{row.context.note}</small>
+                          )}
+                          {usesCapex && row.lowCapex && (
+                            <small className="ranking-flag">{lowCapexNotice}</small>
+                          )}
+                        </th>
+                        <td>
+                          {formatRankingValue(row, factor)}
+                          {gapReason && <small>{gapReason}</small>}
+                          {priceYear && <small className="ranking-flag">{priceYear}</small>}
+                        </td>
+                        {factor === 'growth' && (
+                          <>
+                            <td>
+                              {row.growthBaseBrl === null ? '—' : formatCurrency(row.growthBaseBrl)}
+                            </td>
+                            <td>
+                              {row.growthFinalBrl === null
+                                ? '—'
+                                : formatCurrency(row.growthFinalBrl)}
+                            </td>
+                          </>
                         )}
-                      </th>
-                      <td>
-                        {formatRankingValue(row, factor)}
-                        {gapReason && <small>{gapReason}</small>}
-                        {priceYear && <small className="ranking-flag">{priceYear}</small>}
-                      </td>
-                      {factor === 'growth' && (
-                        <>
-                          <td>
-                            {row.growthBaseBrl === null ? '—' : formatCurrency(row.growthBaseBrl)}
-                          </td>
-                          <td>
-                            {row.growthFinalBrl === null ? '—' : formatCurrency(row.growthFinalBrl)}
-                          </td>
-                        </>
-                      )}
-                      <td>
-                        {aggregate
-                          ? `${availableFactorCount(row, includePrice)}/${requiredFactors}`
-                          : row.zScores[factor] === undefined
-                            ? '—'
-                            : formatRankingScore(row.zScores[factor])}
-                      </td>
-                      <td>
-                        {row.validYears}/5
-                        {factor !== 'risk' && row.historyGap && (
-                          <small>{row.historyGap.reason}</small>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </Table>
-          </div>
+                        <td>
+                          {aggregate
+                            ? `${availableFactorCount(row, includePrice)}/${requiredFactors}`
+                            : row.zScores[factor] === undefined
+                              ? '—'
+                              : formatRankingScore(row.zScores[factor])}
+                        </td>
+                        <td>
+                          {row.validYears}/5
+                          {factor !== 'risk' && row.historyGap && (
+                            <small>{row.historyGap.reason}</small>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </Table>
+            </div>
+          </ScreenerPages>
         </div>
       )}
       {expanded &&

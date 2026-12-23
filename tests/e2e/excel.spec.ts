@@ -552,7 +552,7 @@ test('exporta os rankings com os números da tela, motivos e avisos', async ({ p
   expect(getAutoFilter(banks)?.ref).toMatch(/^A1:[A-Z]+16$/);
 
   await page.goto('./#/screener?ranking=drawdown-roic');
-  const drawdown = page.getByRole('region', { name: 'Ranking de drawdown do ROIC' });
+  const drawdown = page.getByRole('region', { name: 'Maiores quedas do ROIC' });
   await drawdown.getByLabel('Buscar companhia no ranking').fill('Unipar');
   const falls = getSheet(
     await workbookDownload(page, 'Exportar Excel', 'moat-ranking-drawdown-roic.xlsx', drawdown),

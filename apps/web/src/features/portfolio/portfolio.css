@@ -2,7 +2,6 @@
   display: grid;
   min-width: 0;
   gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 .portfolio-panel h2,
@@ -10,15 +9,10 @@
   margin: 0;
 }
 
-.portfolio-panel h2 {
-  color: var(--text-strong);
-  font-size: 1.125rem;
-}
-
 .portfolio-panel p,
 .portfolio-errors {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .portfolio-source {
@@ -60,8 +54,6 @@
 .portfolio-table {
   min-width: 0;
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
 }
 
 .portfolio-table:focus-visible {
@@ -132,6 +124,4 @@
 
 .portfolio-sectors h3 {
   margin: 0;
-  color: var(--text-strong);
-  font-size: 1rem;
 }

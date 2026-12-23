@@ -1,24 +1,31 @@
+import type { ReactNode } from 'react';
 import { Button } from '../../shared/ui';
 import { formatNumber } from './presentation';
 
-interface ScreenerToolbarProps {
+interface ScreenerPagesProps {
   count: string;
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
   paginationLabel: string;
+  children: ReactNode;
 }
 
-export function ScreenerToolbar({
+/** Contagem antes da tabela e paginação depois dela. */
+export function ScreenerPages({
   count,
   currentPage,
   totalPages,
   onPageChange,
   paginationLabel,
-}: ScreenerToolbarProps) {
+  children,
+}: ScreenerPagesProps) {
   return (
-    <div className="screener-results__toolbar">
-      <p role="status">{count}</p>
+    <>
+      <p className="screener-count" role="status">
+        {count}
+      </p>
+      {children}
       <nav className="screener-pagination" aria-label={paginationLabel}>
         <Button disabled={currentPage === 1} onClick={() => onPageChange(currentPage - 1)}>
           Página anterior
@@ -30,6 +37,6 @@ export function ScreenerToolbar({
           Próxima página
         </Button>
       </nav>
-    </div>
+    </>
   );
 }

@@ -85,10 +85,12 @@ body {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--accent);
+  opacity: 0;
   transform: translateY(calc(-100% - 1rem - var(--safe-top)));
 }
 
 .app-skip:focus {
+  opacity: 1;
   transform: translateY(0);
 }
 

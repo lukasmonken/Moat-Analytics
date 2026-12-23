@@ -2,9 +2,8 @@
   display: grid;
   min-width: 0;
   gap: 0.8rem;
-  padding: clamp(0.75rem, 2vw, 1rem);
-  border: 1px solid var(--border);
-  border-radius: 0.65rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--rule);
   scroll-margin: 1rem;
 }
 
@@ -29,14 +28,13 @@
 }
 
 .growth-detail__header h3 {
-  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 
 .growth-detail__summary dt,
 .growth-detail__note {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
 .growth-detail__summary dd {
@@ -44,9 +42,9 @@
 }
 
 .growth-detail__flag {
-  padding: 0.55rem 0.65rem;
-  border-inline-start: 2px solid var(--focus);
-  background: var(--surface-subtle);
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--notice-rule);
+  background: var(--notice);
 }
 
 .growth-detail__scroll {
@@ -74,15 +72,13 @@
   max-width: 12rem;
   height: 0.24rem;
   margin-top: 0.2rem;
-  border-radius: 0.125rem;
   background: var(--surface-subtle);
 }
 
 .growth-detail__bar {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--focus);
+  background: var(--accent);
 }
 
 .growth-detail p {

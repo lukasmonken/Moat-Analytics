@@ -1,0 +1,76 @@
+.annual-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.annual-chart {
+  min-width: 0;
+  max-width: 32rem;
+  margin: 0;
+}
+
+.annual-chart figcaption {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.annual-chart__plot,
+.annual-chart__years {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.annual-chart__plot {
+  height: 7rem;
+  margin-block: 1.5rem;
+}
+
+.annual-chart__column {
+  position: relative;
+}
+
+.annual-chart__baseline {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--control);
+}
+
+.annual-chart__bar {
+  position: absolute;
+  left: calc(50% - 0.75rem);
+  width: 1.5rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--accent);
+}
+
+.annual-chart__bar[data-negative='true'] {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.annual-chart__value {
+  position: absolute;
+  inset-inline: 0;
+  padding-bottom: 0.15rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.annual-chart__value[data-negative='true'] {
+  padding: 0.15rem 0 0;
+  transform: translateY(100%);
+}
+
+.annual-chart__years {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}

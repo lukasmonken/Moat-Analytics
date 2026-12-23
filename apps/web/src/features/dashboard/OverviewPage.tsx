@@ -1,56 +1,80 @@
+import type { SectorComparisonSnapshot } from '@moat/data-contracts';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ButtonLink, Icon, type IconName } from '../../shared/ui';
+import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
+import { ButtonLink, Icon } from '../../shared/ui';
+import { formatDate } from '../company/financialPresentation';
+
+const readings = [
+  { label: 'Rentabilidade', value: 'ROIC e ROE', note: 'Contas anuais da CVM' },
+  { label: 'Custo de oportunidade', value: 'CDI atual', note: 'Banco Central' },
+  { label: 'Valor intrínseco', value: 'DCF e DDM', note: 'Premissas que você pode revisar' },
+] as const;
 
 const modules = [
   {
     title: 'Empresas',
     description: 'Consulte contas consolidadas e o histórico dos envios à CVM.',
     to: '/empresas',
-    icon: 'company',
   },
   {
     title: 'Screener e Rankings',
     description:
       'Compare as companhias da B3 por rentabilidade, dívida, crescimento e outros fatores.',
     to: '/screener',
-    icon: 'screener',
   },
   {
     title: 'Valuation e Premissas',
     description: 'Estime o valor intrínseco com premissas que você pode revisar.',
     to: '/valuation',
-    icon: 'valuation',
   },
-] as const satisfies readonly {
-  title: string;
-  description: string;
-  to: string;
-  icon: IconName;
-}[];
+  {
+    title: 'Carteiras',
+    description: 'Monte uma carteira, defina os pesos e veja a divisão por setor.',
+    to: '/carteiras',
+  },
+  {
+    title: 'Simulador',
+    description: 'Teste a carteira salva em um período passado com o seu arquivo de retornos.',
+    to: '/simulador',
+  },
+  {
+    title: 'Metodologia',
+    description: 'Veja as fontes, os fatores do ranking e os limites das estimativas.',
+    to: '/metodologia',
+  },
+] as const;
 
-function AnalysisDiagram() {
+function DataStatus() {
+  const [data, setData] = useState<SectorComparisonSnapshot | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    void loadSectorComparison(signal).then(
+      (snapshot) => {
+        if (!signal.aborted) setData(snapshot);
+      },
+      () => {
+        if (!signal.aborted) setData(null);
+      },
+    );
+    return () => controller.abort();
+  }, []);
+
+  if (data === undefined) return <p role="status">Consultando a data dos dados…</p>;
+  if (data === null) return <p role="status">Data dos dados indisponível.</p>;
+  const { years, asOf, verifiedOn } = data.manifest;
   return (
-    <div className="analysis-diagram">
-      <div className="analysis-diagram__figure" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <dl className="analysis-diagram__legend">
-        <div>
-          <dt>Rentabilidade</dt>
-          <dd>ROIC / ROE</dd>
-        </div>
-        <div>
-          <dt>Custo de oportunidade</dt>
-          <dd>CDI atual</dd>
-        </div>
-        <div>
-          <dt>Valor intrínseco</dt>
-          <dd>DCF / DDM</dd>
-        </div>
-      </dl>
-    </div>
+    <p>
+      Balanços anuais até {years.at(-1)} · seleção de{' '}
+      <time dateTime={asOf}>{formatDate(asOf)}</time>
+      {verifiedOn && (
+        <>
+          {' '}
+          · CVM conferida em <time dateTime={verifiedOn}>{formatDate(verifiedOn)}</time>
+        </>
+      )}
+    </p>
   );
 }
 
@@ -58,40 +82,47 @@ export function OverviewPage() {
   return (
     <div className="feature-page overview-page">
       <section className="overview-hero" aria-labelledby="overview-title">
-        <div className="overview-hero__content">
-          <p className="overview-hero__subject">Análise fundamentalista da B3</p>
-          <h1 id="overview-title">Qualidade, preço e valor.</h1>
-          <p className="overview-hero__summary">
-            Consulte contas da CVM e conheça a metodologia para analisar a rentabilidade, o preço de
-            mercado e o valor intrínseco das empresas.
-          </p>
-          <div className="overview-hero__actions">
-            <ButtonLink to="/empresas" variant="primary">
-              Consultar contas da CVM <Icon name="arrow-right" size={17} />
-            </ButtonLink>
-            <ButtonLink to="/screener" variant="quiet">
-              Explorar screener
-            </ButtonLink>
-          </div>
+        <p className="overview-hero__subject">Análise fundamentalista da B3</p>
+        <h1 id="overview-title">Qualidade, preço e valor.</h1>
+        <p className="overview-hero__summary">
+          Consulte contas da CVM e conheça a metodologia para analisar a rentabilidade, o preço de
+          mercado e o valor intrínseco das empresas.
+        </p>
+        <div className="overview-hero__actions">
+          <ButtonLink to="/empresas" variant="primary">
+            Consultar contas da CVM <Icon name="arrow-right" size={17} />
+          </ButtonLink>
+          <ButtonLink to="/screener" variant="quiet">
+            Explorar screener
+          </ButtonLink>
         </div>
-        <AnalysisDiagram />
+        <div className="overview-status">
+          <DataStatus />
+        </div>
       </section>
 
-      <section className="overview-modules" aria-labelledby="overview-modules">
-        <div className="overview-modules__heading">
-          <h2 id="overview-modules">Explore os módulos</h2>
-        </div>
+      <dl className="ui-measures overview-reading">
+        {readings.map(({ label, value, note }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              {value}
+              <small>{note}</small>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <section aria-labelledby="overview-modules">
+        <h2 id="overview-modules">Explore os módulos</h2>
         <ul className="module-list" role="list">
-          {modules.map(({ title, description, to, icon }) => (
+          {modules.map(({ title, description, to }) => (
             <li key={to}>
               <Link className="module-link" to={to}>
-                <span className="module-link__icons">
-                  <span className="ui-icon-box">
-                    <Icon name={icon} size={19} />
-                  </span>
-                  <Icon className="module-link__arrow" name="arrow-up-right" size={18} />
+                <span className="module-link__title">
+                  <h3>{title}</h3>
+                  <Icon name="arrow-right" size={17} />
                 </span>
-                <h3>{title}</h3>
                 <p>{description}</p>
               </Link>
             </li>

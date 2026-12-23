@@ -19,6 +19,7 @@ import {
   Button,
   EmptyState,
   Icon,
+  FilterGroup,
   Input,
   Panel,
   RatioRangeSelect,
@@ -26,7 +27,7 @@ import {
   Table,
 } from '../../shared/ui';
 import { ScreenerExport } from '../screener/ScreenerExport';
-import { ScreenerToolbar } from '../screener/ScreenerToolbar';
+import { ScreenerPages } from '../screener/ScreenerPages';
 import {
   compareNames,
   defaultPageSize,
@@ -320,104 +321,116 @@ function ComparisonResults({
             showPage(1);
           }}
         />
-        <Select
-          id="company-quality-sector"
-          label="Setor"
-          value={sector}
-          onChange={(event) => {
-            setSector(event.currentTarget.value);
-            showPage(1);
-          }}
+        <FilterGroup
+          active={
+            [
+              sector,
+              metric,
+              year !== latestYear,
+              leverageRange !== 'all',
+              reinvestmentRange !== 'all',
+            ].filter(Boolean).length
+          }
         >
-          <option value="">Todos os setores</option>
-          {sectors.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </Select>
-        <Select
-          id="company-quality-metric"
-          label="Indicador"
-          value={metric}
-          onChange={(event) => {
-            const value = event.currentTarget.value;
-            const nextMetric = value === 'ROE' || value === 'ROIC' ? value : '';
-            setMetric(nextMetric);
-            if (!nextMetric) setOrder('name');
-            showPage(1);
-          }}
-        >
-          <option value="">ROE e ROIC</option>
-          <option value="ROE">ROE</option>
-          <option value="ROIC">ROIC</option>
-        </Select>
-        <Select
-          id="company-quality-year"
-          label="Exercício"
-          value={year}
-          onChange={(event) => {
-            setYear(Number(event.currentTarget.value));
-            showPage(1);
-          }}
-        >
-          {[...roe.years].reverse().map((entry) => (
-            <option key={entry} value={entry}>
-              {entry}
-            </option>
-          ))}
-        </Select>
-        {showLeverageFilter && (
-          <RatioRangeSelect
-            id="company-quality-leverage-range"
-            label="Faixa de dívida líquida/EBITDA"
-            value={leverageRange}
-            onChange={(next) => {
-              setLeverageRange(next);
+          <Select
+            id="company-quality-sector"
+            label="Setor"
+            value={sector}
+            onChange={(event) => {
+              setSector(event.currentTarget.value);
               showPage(1);
             }}
-          />
-        )}
-        {showReinvestmentFilter && (
-          <RatioRangeSelect
-            id="company-quality-reinvestment-range"
-            label="Faixa de NOPAT/reinvestimento"
-            value={reinvestmentRange}
-            onChange={(next) => {
-              setReinvestmentRange(next);
+          >
+            <option value="">Todos os setores</option>
+            {sectors.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </Select>
+          <Select
+            id="company-quality-metric"
+            label="Indicador"
+            value={metric}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              const nextMetric = value === 'ROE' || value === 'ROIC' ? value : '';
+              setMetric(nextMetric);
+              if (!nextMetric) setOrder('name');
               showPage(1);
             }}
-          />
-        )}
-        <Select
-          id="company-quality-order"
-          label="Ordenação"
-          value={order}
-          onChange={(event) => {
-            setOrder(event.currentTarget.value === 'return' ? 'return' : 'name');
-            showPage(1);
-          }}
-        >
-          <option value="name">Nome (A–Z)</option>
-          <option value="return" disabled={!metric}>
-            {metric ? 'Maior retorno' : 'Maior retorno (selecione ROE ou ROIC)'}
-          </option>
-        </Select>
-        <Select
-          id="company-quality-page-size"
-          label="Linhas por página"
-          value={pageSize}
-          onChange={(event) => {
-            setPageSize(event.currentTarget.value);
-            showPage(1);
-          }}
-        >
-          {pageSizes.map((size) => (
-            <option key={size} value={size}>
-              {size}
+          >
+            <option value="">ROE e ROIC</option>
+            <option value="ROE">ROE</option>
+            <option value="ROIC">ROIC</option>
+          </Select>
+          <Select
+            id="company-quality-year"
+            label="Exercício"
+            value={year}
+            onChange={(event) => {
+              setYear(Number(event.currentTarget.value));
+              showPage(1);
+            }}
+          >
+            {[...roe.years].reverse().map((entry) => (
+              <option key={entry} value={entry}>
+                {entry}
+              </option>
+            ))}
+          </Select>
+          {showLeverageFilter && (
+            <RatioRangeSelect
+              id="company-quality-leverage-range"
+              label="Faixa de dívida líquida/EBITDA"
+              value={leverageRange}
+              onChange={(next) => {
+                setLeverageRange(next);
+                showPage(1);
+              }}
+            />
+          )}
+          {showReinvestmentFilter && (
+            <RatioRangeSelect
+              id="company-quality-reinvestment-range"
+              label="Faixa de NOPAT/reinvestimento"
+              value={reinvestmentRange}
+              onChange={(next) => {
+                setReinvestmentRange(next);
+                showPage(1);
+              }}
+            />
+          )}
+          <Select
+            id="company-quality-order"
+            label="Ordenação"
+            value={order}
+            onChange={(event) => {
+              setOrder(event.currentTarget.value === 'return' ? 'return' : 'name');
+              showPage(1);
+            }}
+          >
+            <option value="name">Nome (A–Z)</option>
+            <option value="return" disabled={!metric}>
+              {metric ? 'Maior retorno' : 'Maior retorno (selecione ROE ou ROIC)'}
             </option>
-          ))}
-        </Select>
+          </Select>
+          <Select
+            id="company-quality-page-size"
+            label="Linhas por página"
+            value={pageSize}
+            onChange={(event) => {
+              setPageSize(event.currentTarget.value);
+              showPage(1);
+            }}
+          >
+            {pageSizes.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </Select>
+        </FilterGroup>
         <ScreenerExport
           filename="moat-comparativo-empresas.xlsx"
           filteredCount={matches.length}
@@ -444,125 +457,131 @@ function ComparisonResults({
         />
       ) : (
         <>
-          <ScreenerToolbar
+          <ScreenerPages
             count={formatCompanyCount(matches.length, companies.length)}
             currentPage={page}
             totalPages={Math.ceil(matches.length / rowsPerPage)}
             onPageChange={showPage}
             paginationLabel="Paginação das empresas"
-          />
-          <p>Selecione o nome da empresa para ver o cálculo e os cinco exercícios.</p>
-          <div
-            className="company-table-scroll"
-            role="region"
-            aria-label="Resultados das empresas"
-            tabIndex={0}
           >
-            <Table
-              className="sector-comparison-table company-history-table"
-              aria-label="Indicadores das empresas"
+            <p>Selecione o nome da empresa para ver o cálculo e os cinco exercícios.</p>
+            <div
+              className="company-table-scroll"
+              role="region"
+              aria-label="Resultados das empresas"
+              tabIndex={0}
             >
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort={orderByReturn ? undefined : 'ascending'}>
-                    Empresa
-                  </th>
-                  <th scope="col">Indicador</th>
-                  <th scope="col" aria-sort={orderByReturn ? 'descending' : undefined}>
-                    {metricLabel} em {year}
-                  </th>
-                  {showCdi && <th scope="col">Diferença para o CDI atual</th>}
-                  {showLeverage && <th scope="col">Dívida líquida/EBITDA</th>}
-                  {showReinvestment && <th scope="col">NOPAT/reinvestimento</th>}
-                  {yieldSnapshot && <th scope="col">Rendimento implícito</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((company) => {
-                  const observation = annualObservation(company, year);
-                  const value = annualRate(observation);
-                  const expanded = selectedName === company.name;
-                  const marketYield = yieldsByName.get(company.name);
-                  const leverageRow =
-                    company.metric === 'ROIC' ? leverageByName.get(company.name) : undefined;
-                  const reinvestmentRow =
-                    company.metric === 'ROIC' ? reinvestmentByName.get(company.name) : undefined;
-                  return (
-                    <tr key={company.name}>
-                      <th scope="row" aria-label={`${company.name} · ${comparisonSector(company)}`}>
-                        <button
-                          type="button"
-                          className="company-name-button"
-                          aria-label={`Ver cálculo de ${company.name}`}
-                          aria-expanded={expanded}
-                          aria-controls={expanded ? calculationId : undefined}
-                          onClick={() => setSelectedName(expanded ? '' : company.name)}
+              <Table
+                className="sector-comparison-table company-history-table"
+                aria-label="Indicadores das empresas"
+              >
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort={orderByReturn ? undefined : 'ascending'}>
+                      Empresa
+                    </th>
+                    <th scope="col">Indicador</th>
+                    <th scope="col" aria-sort={orderByReturn ? 'descending' : undefined}>
+                      {metricLabel} em {year}
+                    </th>
+                    {showCdi && <th scope="col">Diferença para o CDI atual</th>}
+                    {showLeverage && <th scope="col">Dívida líquida/EBITDA</th>}
+                    {showReinvestment && <th scope="col">NOPAT/reinvestimento</th>}
+                    {yieldSnapshot && <th scope="col">Rendimento implícito</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((company) => {
+                    const observation = annualObservation(company, year);
+                    const value = annualRate(observation);
+                    const expanded = selectedName === company.name;
+                    const marketYield = yieldsByName.get(company.name);
+                    const leverageRow =
+                      company.metric === 'ROIC' ? leverageByName.get(company.name) : undefined;
+                    const reinvestmentRow =
+                      company.metric === 'ROIC' ? reinvestmentByName.get(company.name) : undefined;
+                    return (
+                      <tr key={company.name}>
+                        <th
+                          scope="row"
+                          aria-label={`${company.name} · ${comparisonSector(company)}`}
                         >
-                          <span>{company.name}</span>
-                          <Icon name="chevron-down" size={14} />
-                        </button>
-                        <small>{comparisonSector(company)}</small>
-                      </th>
-                      <td>{company.metric}</td>
-                      <td>
-                        {formatRate(value)}
-                        {value === null && (
-                          <small className="company-reason">
-                            {observation?.reason ??
-                              'Demonstrativo indisponível para este exercício.'}
-                          </small>
+                          <button
+                            type="button"
+                            className="company-name-button"
+                            aria-label={`Ver cálculo de ${company.name}`}
+                            aria-expanded={expanded}
+                            aria-controls={expanded ? calculationId : undefined}
+                            onClick={() => setSelectedName(expanded ? '' : company.name)}
+                          >
+                            <span>{company.name}</span>
+                            <Icon name="chevron-down" size={14} />
+                          </button>
+                          <small>{comparisonSector(company)}</small>
+                        </th>
+                        <td>{company.metric}</td>
+                        <td>
+                          {formatRate(value)}
+                          {value === null && (
+                            <small className="company-reason">
+                              {observation?.reason ??
+                                'Demonstrativo indisponível para este exercício.'}
+                            </small>
+                          )}
+                        </td>
+                        {showCdi && (
+                          <td>{formatPoints(spreadToRiskFreeRate(value, rate), true)}</td>
                         )}
-                      </td>
-                      {showCdi && <td>{formatPoints(spreadToRiskFreeRate(value, rate), true)}</td>}
-                      {showLeverage && (
-                        <td>
-                          {company.metric === 'ROIC'
-                            ? formatRatio(leverageRow?.value ?? null)
-                            : '—'}
-                        </td>
-                      )}
-                      {showReinvestment && (
-                        <td>
-                          {company.metric === 'ROIC'
-                            ? formatRatio(reinvestmentRow?.value ?? null)
-                            : '—'}
-                          {reinvestmentRow?.inputs && (
-                            <>
-                              <small>
-                                Reinvestimento{' '}
-                                {formatCurrency(reinvestmentRow.inputs.reinvestmentBrl)}
-                              </small>
-                              {reinvestmentRow.value === null && (
-                                <small className="company-reason">{reinvestmentRow.reason}</small>
-                              )}
-                            </>
-                          )}
-                        </td>
-                      )}
-                      {yieldSnapshot && (
-                        <td>
-                          {marketYield?.value != null && marketYield.accounting ? (
-                            <>
-                              {formatRate(marketYield.value)}
-                              <small>
-                                {marketYield.metric === 'operatingYield'
-                                  ? 'NOPAT/EV'
-                                  : 'Earnings yield'}
-                                {' · '}
-                                {marketYield.accounting.referenceDate.slice(0, 4)}
-                              </small>
-                            </>
-                          ) : (
-                            'Indisponível'
-                          )}
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </Table>
-          </div>
+                        {showLeverage && (
+                          <td>
+                            {company.metric === 'ROIC'
+                              ? formatRatio(leverageRow?.value ?? null)
+                              : '—'}
+                          </td>
+                        )}
+                        {showReinvestment && (
+                          <td>
+                            {company.metric === 'ROIC'
+                              ? formatRatio(reinvestmentRow?.value ?? null)
+                              : '—'}
+                            {reinvestmentRow?.inputs && (
+                              <>
+                                <small>
+                                  Reinvestimento{' '}
+                                  {formatCurrency(reinvestmentRow.inputs.reinvestmentBrl)}
+                                </small>
+                                {reinvestmentRow.value === null && (
+                                  <small className="company-reason">{reinvestmentRow.reason}</small>
+                                )}
+                              </>
+                            )}
+                          </td>
+                        )}
+                        {yieldSnapshot && (
+                          <td>
+                            {marketYield?.value != null && marketYield.accounting ? (
+                              <>
+                                {formatRate(marketYield.value)}
+                                <small>
+                                  {marketYield.metric === 'operatingYield'
+                                    ? 'NOPAT/EV'
+                                    : 'Earnings yield'}
+                                  {' · '}
+                                  {marketYield.accounting.referenceDate.slice(0, 4)}
+                                </small>
+                              </>
+                            ) : (
+                              'Indisponível'
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </Table>
+            </div>
+          </ScreenerPages>
         </>
       )}
       {audited && (

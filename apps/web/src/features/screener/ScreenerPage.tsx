@@ -1,7 +1,7 @@
 import { INDEX_CODES, type IndexCode } from '@moat/data-contracts';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Button, ButtonLink, EmptyState, Input, PageHeader, Panel, Select } from '../../shared/ui';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Button, EmptyState, Input, PageHeader, Panel, Select } from '../../shared/ui';
 import { FundamentalRanking } from '../ranking/FundamentalRanking';
 import { RoicDrawdownRanking } from '../ranking/RoicDrawdownRanking';
 import { CompanyDirectory } from './CompanyDirectory';
@@ -171,27 +171,15 @@ export function ScreenerPage() {
         description="Filtre por fundamentos, compare os resultados e abra o histórico de cada empresa."
       />
       <nav className="screener-views" aria-label="Consultas do screener">
-        <ButtonLink
-          to="/screener"
-          variant={showFundamentals ? 'primary' : 'secondary'}
-          aria-current={showFundamentals ? 'page' : undefined}
-        >
+        <Link to="/screener" aria-current={showFundamentals ? 'page' : undefined}>
           Rankings
-        </ButtonLink>
-        <ButtonLink
-          to="/screener?ranking=drawdown-roic"
-          variant={showDrawdown ? 'primary' : 'secondary'}
-          aria-current={showDrawdown ? 'page' : undefined}
-        >
+        </Link>
+        <Link to="/screener?ranking=drawdown-roic" aria-current={showDrawdown ? 'page' : undefined}>
           Drawdown do ROIC
-        </ButtonLink>
-        <ButtonLink
-          to="/screener?visao=companhias"
-          variant={showCompanies ? 'primary' : 'secondary'}
-          aria-current={showCompanies ? 'page' : undefined}
-        >
+        </Link>
+        <Link to="/screener?visao=companhias" aria-current={showCompanies ? 'page' : undefined}>
           Diretório de empresas
-        </ButtonLink>
+        </Link>
       </nav>
       {showFundamentals && <FundamentalRanking />}
       {showDrawdown && <RoicDrawdownRanking />}

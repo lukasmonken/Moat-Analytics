@@ -1,7 +1,7 @@
 import type { IndexUniverseCompany, IndexUniverseSnapshot } from '@moat/data-contracts';
 import { Badge, EmptyState, Panel, Table } from '../../shared/ui';
 import { compareNames, formatCompanyCount, formatDate } from './presentation';
-import { ScreenerToolbar } from './ScreenerToolbar';
+import { ScreenerPages } from './ScreenerPages';
 
 const columns = [
   { key: 'name', label: 'Companhia' },
@@ -110,69 +110,69 @@ export function IndexUniverseResults({
 
   return (
     <Panel className="screener-results">
-      <ScreenerToolbar
+      <ScreenerPages
         count={count}
         currentPage={currentPage}
         totalPages={totalPages}
         onPageChange={onPageChange}
         paginationLabel="Paginação da composição"
-      />
-
-      <div
-        className="screener-results__scroll"
-        role="region"
-        aria-label="Tabela da composição anual"
-        tabIndex={0}
       >
-        <Table aria-label="Companhias da composição anual">
-          <thead>
-            <tr>
-              {columns.map(({ key, label }) => (
-                <th
-                  key={key}
-                  scope="col"
-                  aria-sort={sort.column === key ? sort.direction : undefined}
-                >
-                  <button type="button" className="screener-sort" onClick={() => onSort(key)}>
-                    {label}
-                    {sort.column === key && (
-                      <span aria-hidden="true">{sort.direction === 'ascending' ? '↑' : '↓'}</span>
-                    )}
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {companies.slice(first, first + pageSize).map((company) => (
-              <tr key={company.companyId}>
-                <th scope="row">{company.name}</th>
-                <td>
-                  <ul className="screener-tickers" aria-label="Códigos por classe">
-                    {company.securities.map((security) => (
-                      <li key={security.ticker}>
-                        <strong>{security.ticker}</strong>
-                        <span>
-                          {security.kind} · {security.indexMemberships.join(', ')}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </td>
-                <td>
-                  <ul className="screener-indices">
-                    {company.indexMemberships.map((index) => (
-                      <li key={index}>
-                        <Badge>{index}</Badge>
-                      </li>
-                    ))}
-                  </ul>
-                </td>
+        <div
+          className="screener-results__scroll"
+          role="region"
+          aria-label="Tabela da composição anual"
+          tabIndex={0}
+        >
+          <Table aria-label="Companhias da composição anual">
+            <thead>
+              <tr>
+                {columns.map(({ key, label }) => (
+                  <th
+                    key={key}
+                    scope="col"
+                    aria-sort={sort.column === key ? sort.direction : undefined}
+                  >
+                    <button type="button" className="screener-sort" onClick={() => onSort(key)}>
+                      {label}
+                      {sort.column === key && (
+                        <span aria-hidden="true">{sort.direction === 'ascending' ? '↑' : '↓'}</span>
+                      )}
+                    </button>
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </Table>
-      </div>
+            </thead>
+            <tbody>
+              {companies.slice(first, first + pageSize).map((company) => (
+                <tr key={company.companyId}>
+                  <th scope="row">{company.name}</th>
+                  <td>
+                    <ul className="screener-tickers" aria-label="Códigos por classe">
+                      {company.securities.map((security) => (
+                        <li key={security.ticker}>
+                          <strong>{security.ticker}</strong>
+                          <span>
+                            {security.kind} · {security.indexMemberships.join(', ')}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                  <td>
+                    <ul className="screener-indices">
+                      {company.indexMemberships.map((index) => (
+                        <li key={index}>
+                          <Badge>{index}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      </ScreenerPages>
     </Panel>
   );
 }

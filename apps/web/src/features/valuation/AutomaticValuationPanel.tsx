@@ -260,7 +260,7 @@ export function AutomaticValuation({
   return (
     <>
       <div className="valuation-premises-grid valuation-rates">
-        <Panel className="valuation-panel" aria-labelledby="valuation-ipca">
+        <Panel className="company-panel" aria-labelledby="valuation-ipca">
           <div>
             <h2 id="valuation-ipca">IPCA de 12 meses</h2>
             <p>Correção anual dos fluxos projetados.</p>

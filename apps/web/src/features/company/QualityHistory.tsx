@@ -55,7 +55,7 @@ function QualitySummary({ summary }: { summary: QualityCompany['summary'] }) {
   ] as const;
 
   return (
-    <dl className="quality-summary">
+    <dl className="ui-measures">
       {measures.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
