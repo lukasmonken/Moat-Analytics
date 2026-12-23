@@ -21,10 +21,14 @@ export function formatCompanyCount(matches: number, total: number) {
   return `${formatNumber(matches)} de ${formatNumber(total)} companhias`;
 }
 
+// Nome e busca passam pela mesma regra: "Banco do Brasil" acha BCO BRASIL e "Smart Fit", SMARTFIT.
 export function normalizeSearch(text: string) {
   return text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLocaleLowerCase('pt-BR')
-    .trim();
+    .replace(/(\w\w)\s*&/g, '$1 ')
+    .replace(/\bbco\b/g, 'banco')
+    .replace(/\s+(?:d[aeo]s?|e)\b/g, ' ')
+    .replace(/[^\p{L}\p{N}&]/gu, '');
 }
