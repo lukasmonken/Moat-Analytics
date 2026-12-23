@@ -189,7 +189,7 @@ test('usa somente as companhias com o critério selecionado no resultado dos fil
   await expect(create).toBeDisabled();
 
   await search.fill('BCO');
-  await expect(results.getByRole('rowheader')).toHaveCount(6);
+  await expect(results.getByRole('rowheader')).toHaveCount(9);
   await create.click();
 
   await expect(page).toHaveURL(/#\/carteiras$/);
@@ -198,13 +198,15 @@ test('usa somente as companhias com o critério selecionado no resultado dos fil
   const expected = [
     'BCO PINE S.A',
     'BCO BTG PACTUAL S.A.',
+    'ITAU UNIBANCO HOLDING S.A.',
+    'BANCO DO ESTADO DO RIO GRANDE DO SUL SA',
     'BCO BRADESCO S.A.',
     'BCO SANTANDER (BRASIL) S.A.',
     'BCO BRASIL S.A.',
   ];
   await expect(names).toHaveText(expected);
-  await expect(positions.getByRole('cell', { name: '20%', exact: true })).toHaveCount(5);
-  await expect(page.getByLabel('Quantidade personalizada (1 a 50)')).toHaveValue('5');
+  await expect(positions.getByRole('cell', { name: /^14,2/ })).toHaveCount(7);
+  await expect(page.getByLabel('Quantidade personalizada (1 a 50)')).toHaveValue('7');
   await page.getByLabel('Capital inicial (R$)', { exact: true }).fill('1000');
   await page.getByRole('button', { name: 'Salvar carteira' }).click();
   await expect(page.getByText('Carteira salva neste navegador.')).toBeVisible();
