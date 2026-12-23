@@ -93,7 +93,8 @@
 
 ## Auditoria dos cálculos
 
-- **Dívida zerada na DFP.** O registro `DEBT_UNDER_REVIEW` do pipeline lista companhias cujas contas de empréstimos vêm zeradas e contradizem a dívida divulgada. Com zero na abertura ou no fechamento, o exercício fica sem ROIC e os lotes de dívida e reinvestimento herdam o motivo. A Allos é o único caso. Os lotes publicados foram refeitos com a função do pipeline, sem reler os ZIPs, e mantêm hash e datas de coleta. A referência fixa de 2025 usada nos testes conserva os valores anteriores.
+- **Dívida fora da conta padrão.** O registro `AUDITED_DEBT_REVIEWS` aponta, por emissor, data, documento e versão, o total e a página da nota auditada. Só esses formulários leem a dívida nas contas revisadas. Um formulário da Allos fora do registro segue em `DEBT_UNDER_REVIEW` e fica sem ROIC, dívida e reinvestimento. O contrato do site aceita as contas revisadas só nesses documentos. A referência fixa de 2025 usada nos testes conserva os valores anteriores.
+- **Saída de caixa sem classificação.** O pipeline deixa CAPEX ou proventos indisponíveis quando há outra saída com nome de imobilizado, intangível, dividendo ou JCP fora das contas somadas. Na medição de 2025, a regra não retirou nenhuma empresa.
 - **Hash da DFP na dívida.** O lote de dívida líquida/EBITDA exige o mesmo ZIP usado no ROIC, como já faziam margens e reinvestimento.
 - **Fim de mês em dezembro.** O simulador trata 31/12 e 01/01 como dias sem pregão. O último pregão do ano encerra dezembro.
 - **Alerta de dívida zero.** As rotinas de ROIC listam no log as companhias com dívida bruta zero no último exercício. O alerta não bloqueia o lote.

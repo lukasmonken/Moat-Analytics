@@ -50,7 +50,7 @@ Em cada balanço, o capital investido é `patrimônio líquido + empréstimos e 
 
 Empresas e o Excel mostram as contas e o formulário usados. Se faltar um insumo da DFP ou algum dos dois saldos de capital investido não for positivo, o ROIC do exercício fica indisponível.
 
-Uma conta de dívida zerada na DFP só é aceita quando não contradiz a dívida divulgada pela companhia. Na Allos, as contas `2.01.04` e `2.02.01` somam zero de 2021 a 2025, embora a companhia divulgue dívida em aberto. O ROIC, a dívida líquida/EBITDA, o NOPAT/reinvestimento e o DCF dela ficam indisponíveis com o motivo **Dado em revisão**. As margens usam só a DRE e continuam publicadas. A revisão termina sozinha quando a DFP trouxer a dívida nessas contas. Nas demais companhias, quando as duas contas somam zero na abertura ou no fechamento, o detalhe informa a dívida zero e lembra que pode haver dívida em outras contas. O cálculo não muda.
+Na Allos, as contas `2.01.04` e `2.02.01` vêm zeradas de 2021 a 2025. A dívida aparece em `2.01.05.02.05` e `2.02.02.02.07`, com o nome de empréstimos, financiamentos e debêntures. O cálculo usa essas duas contas quando a soma coincide com o total da nota explicativa auditada, na abertura e no fechamento. Arrendamentos e derivativos ficam fora. Uma DFP nova da companhia fica como **Dado em revisão** até a nota ser conferida. Nas demais companhias, quando as duas contas somam zero na abertura ou no fechamento, o detalhe informa a dívida zero e lembra que pode haver dívida em outras contas. O cálculo não muda.
 
 ### Risco histórico e endividamento
 

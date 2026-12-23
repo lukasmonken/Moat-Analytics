@@ -2,7 +2,8 @@
 
 ## Correções da auditoria de cálculos
 
-- A Allos aparecia com caixa líquido e ROIC de 7,28% porque a DFP dela zera as contas de empréstimos. ROIC, dívida líquida/EBITDA, NOPAT/reinvestimento, pontuação e DCF da companhia agora ficam indisponíveis, com o motivo na tela. As posições abaixo dela nos rankings sobem uma casa.
+- A Allos aparecia com caixa líquido e ROIC de 7,28% porque a DFP dela zera as contas padrão de empréstimos e publica a dívida em "Outras Obrigações". O site agora usa essas contas, conferidas com a nota auditada de cada ano. Em 2025, o ROIC passa a 5,02% e a dívida líquida/EBITDA, de -0,03× para 2,68×. Na pontuação contábil, a companhia vai da 21ª para a 26ª posição, e cinco empresas sobem uma casa.
+- O pipeline recusa o CAPEX ou os proventos quando sobra uma saída de caixa da mesma natureza sem classificação. Nenhum valor publicado mudou.
 - O simulador inclui dezembro quando o arquivo termina no último pregão do ano, 30/12.
 - As premissas do Valuation recusam `8.000` em vez de ler oito. A mensagem mostra como escrever o número.
 - Um fator com o mesmo valor em todas as empresas recebe Z-score zero no ranking.

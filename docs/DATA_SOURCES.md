@@ -20,7 +20,9 @@ No lote original com encerramento em 2025, o último exercício tinha 15 ROEs e 
 
 A DFC do mesmo exercício e da mesma versão do ROIC fornece as contas identificadas de depreciação e amortização e de CAPEX. No lote original de 2025, havia 86 múltiplos de dívida líquida/EBITDA e 89 de NOPAT/reinvestimento na seleção de 129 empresas de ROIC. Os arquivos guardam as contas, os motivos de indisponibilidade e o hash do ZIP oficial. [Dívida líquida/EBITDA](../data/public/cvm-sector-leverage.json) · [NOPAT/reinvestimento](../data/public/cvm-sector-reinvestment.json)
 
-Os três lotes trazem a Allos sem ROIC, dívida nem reinvestimento. As contas de empréstimos da DFP dela somam zero e divergem da dívida que a companhia divulga nos resultados trimestrais. O caso ainda está sem fonte individual conferida: nenhum valor foi preenchido a partir da imprensa. O formulário de origem segue apontado em cada exercício.
+A Allos publica empréstimos, financiamentos e debêntures nas contas `2.01.05.02.05` e `2.02.02.02.07`, com as contas padrão zeradas. Os três lotes usam essas contas nas DFPs de 2021 a 2025. A soma de cada data coincide com o total consolidado da nota de empréstimos auditada no PDF da própria DFP. Em 2025, são R$ 5.879,310 milhões, na página 94. [DFP da Allos na CVM](https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?CodigoTipoInstituicao=1&NumeroSequencialDocumento=155236)
+
+Na conferência de 23/12/2026, os cinco lotes anuais foram refeitos com os ZIPs da CVM e coincidiram com os publicados, exceto pela Allos.
 
 A DRE vinculada ao comparativo fornece receita, resultado bruto, EBIT e lucro líquido para as margens. O lote original de 2025 inclui as três margens para 125 das 129 empresas de ROIC. [Margens](../data/public/cvm-sector-margins.json)
 
