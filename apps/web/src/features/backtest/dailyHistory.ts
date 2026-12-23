@@ -108,16 +108,23 @@ export function dailyAssetReturn(
   return Number.isFinite(value) ? value : null;
 }
 
+/** Fins de semana, 31/12 e 01/01: dias em que a B3 nunca abre o mercado à vista. */
+function isAlwaysClosed(day: Date) {
+  const weekday = day.getUTCDay();
+  const date = dateString(day);
+  return weekday === 0 || weekday === 6 || date.endsWith('-12-31') || date.endsWith('-01-01');
+}
+
 export function monthlyHistoryFromDaily(history: DailyBacktestHistory): BacktestHistory {
   const { schemaVersion, basis, source, asOf, assets, benchmarks } = history;
   const lastSessions = new Map<string, string>();
   for (const date of sessionDates(history)) lastSessions.set(date.slice(0, 7), date);
 
-  const nextWeekday = new Date(asOf);
+  const nextSession = new Date(asOf);
   do {
-    nextWeekday.setUTCDate(nextWeekday.getUTCDate() + 1);
-  } while (nextWeekday.getUTCDay() === 0 || nextWeekday.getUTCDay() === 6);
-  const nextPossibleSession = dateString(nextWeekday);
+    nextSession.setUTCDate(nextSession.getUTCDate() + 1);
+  } while (isAlwaysClosed(nextSession));
+  const nextPossibleSession = dateString(nextSession);
 
   const closingSessions = new Set<string>();
   for (const date of lastSessions.values()) {

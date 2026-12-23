@@ -224,9 +224,17 @@ describe('Retorno por janelas de pregões', () => {
     { date: '2024-06-28', completed: true },
     { date: '2024-08-30', completed: true },
     { date: '2024-08-29', completed: false },
+    { date: '2026-12-30', completed: true },
+    { date: '2026-12-29', completed: false },
+    { date: '2027-12-30', completed: true },
+    { date: '2026-11-27', completed: false },
   ])('verifica se o mês terminou na data-base $date', ({ date, completed }) => {
     const asset = series('A', 'ACAO3', [[date, 120]]);
-    const history = parseDailyBacktestHistory({ ...dailyFile([asset]), asOf: date });
+    const history = parseDailyBacktestHistory({
+      ...dailyFile([asset]),
+      asOf: date,
+      source: { ...source, retrievedAt: `${date}T23:59:00Z` },
+    });
     expect(monthlyHistoryFromDaily(history).assets[0]?.observations).toEqual(
       completed ? asset.observations : [],
     );
