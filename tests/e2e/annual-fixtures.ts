@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { readCvm2025 } from '../fixtures/annual-cvm-2025';
 
@@ -9,6 +10,30 @@ const assets = [
   'cvm-sector-reinvestment',
   'cvm-sector-margins',
 ];
+
+interface CompanyBatch {
+  companies: { name: string }[];
+}
+
+const allosRecords = JSON.parse(readFileSync('tests/fixtures/allos-2025.json', 'utf8')) as Record<
+  string,
+  CompanyBatch['companies'][number]
+>;
+
+/** Referência de 2025 com os registros revisados da Allos, que `change` pode alterar. */
+export async function serveAllos2025(
+  page: Page,
+  change: (company: object, asset: string) => void = () => undefined,
+) {
+  await serveCvm2025(page);
+  for (const [name, record] of Object.entries(allosRecords)) {
+    const allos = structuredClone(record);
+    change(allos, name);
+    const batch = readCvm2025(name) as CompanyBatch;
+    batch.companies = batch.companies.map((entry) => (entry.name === allos.name ? allos : entry));
+    await page.route(`**/${name}-*.json`, (route) => route.fulfill({ json: batch }));
+  }
+}
 
 export async function serveCvm2025(page: Page) {
   for (const name of assets) {

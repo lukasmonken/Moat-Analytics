@@ -5,3 +5,5 @@
 Os testes que conferem valores contábeis de 2025 e a reprodução de telas desse período usam esta referência fixa. Os testes de atualização anual leem os arquivos correntes em `data/public`.
 
 A referência é anterior à revisão de dívida da Allos e ainda traz os valores calculados com dívida zero. Eles servem só para conferir as fórmulas. O site usa os arquivos de `data/public`.
+
+`allos-2025.json` traz os registros da Allos em ROIC, dívida e reinvestimento com a dívida confirmada nas notas auditadas. Os testes de navegador da companhia combinam esses registros com a referência de 2025.
