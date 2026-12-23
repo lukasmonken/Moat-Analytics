@@ -112,3 +112,5 @@
 - **Navegação no topo.** As sete páginas ficam em uma linha no cabeçalho. Abaixo de 76 rem passam para uma segunda linha e abaixo de 58 rem abrem pelo botão de menu, que continua acessível por teclado e fecha com Esc.
 - **Libre Franklin.** A fonte vem do pacote `@fontsource-variable/libre-franklin` 5.3.1 e é servida pelo próprio site, sob licença OFL 1.1. Ela substitui Inter e Georgia.
 - **Cores com significado.** Verde e vermelho indicam só favorável e desfavorável. Avisos usam fundo âmbar claro, um fio lateral e texto.
+- **Gráfico anual.** As colunas usam os mesmos valores da tabela logo abaixo, que traz os motivos das lacunas e atende o leitor de tela. Duas empresas dividem a mesma escala.
+- **Filtros no celular.** Abaixo de 40 rem, busca, grupo e ranking continuam visíveis. Os demais filtros abrem por um botão que informa quantos estão em uso.
