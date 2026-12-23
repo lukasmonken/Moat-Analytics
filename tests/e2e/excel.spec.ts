@@ -502,3 +502,66 @@ test('exporta premissas, carteira válida e retrospectiva calculada no navegador
     '=1+1',
   );
 });
+
+test('exporta os rankings com os números da tela, motivos e avisos', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  await region.getByLabel('Ranking', { exact: true }).selectOption('moat');
+  await company.fill('CPFL');
+  const shown = await region
+    .getByRole('row', { name: /CPFL/ })
+    .getByRole('cell')
+    .nth(1)
+    .innerText();
+  const filtered = await workbookDownload(page, 'Exportar Excel', 'moat-ranking-roic.xlsx', region);
+  const sheet = getSheet(filtered, 'Ranking');
+  const notes = getSheet(filtered, 'Metodologia e fontes');
+  if (!sheet || !notes) throw new Error('Aba ausente.');
+  const labels = Array.from({ length: 24 }, (_, index) => getCell(sheet, 1, index + 1)?.value);
+  const column = (label: string) => {
+    expect(labels).toContain(label);
+    return labels.indexOf(label) + 1;
+  };
+  expect(getCell(sheet, 2, 2)?.value).toBe('CPFL ENERGIA S.A.');
+  const ratio = getCell(sheet, 2, column('NOPAT/reinvestimento'))?.value;
+  if (typeof ratio !== 'number') throw new Error('Valor deveria ser numérico.');
+  expect(`${ratio.toFixed(2).replace('.', ',')}×`).toBe(shown);
+  expect(getCell(sheet, 2, column('Avisos'))?.value).toContain('CAPEX abaixo de 35%');
+  const noteLabels = Array.from({ length: 25 }, (_, index) => getCell(notes, index + 2, 1)?.value);
+  for (const label of ['Fonte', 'Data-base da seleção', 'Busca aplicada', 'Cobertura do CAPEX']) {
+    expect(noteLabels).toContain(label);
+  }
+
+  await company.fill('Unipar');
+  const unipar = getSheet(
+    await workbookDownload(page, 'Exportar Excel', 'moat-ranking-roic.xlsx', region),
+    'Ranking',
+  );
+  if (!unipar) throw new Error('Aba ausente.');
+  expect(getCell(unipar, 2, column('Dívida líquida/EBITDA'))?.value).toBeUndefined();
+  expect(getCell(unipar, 2, column('Motivos das lacunas'))?.value).toContain(
+    'Dívida líquida/EBITDA',
+  );
+
+  await region.getByLabel('Grupo do indicador').selectOption('ROE');
+  await region.getByLabel('Linhas para exportar').selectOption('all');
+  const banks = getSheet(
+    await workbookDownload(page, 'Exportar Excel', 'moat-ranking-roe.xlsx', region),
+    'Ranking',
+  );
+  if (!banks) throw new Error('Aba ausente.');
+  expect(getAutoFilter(banks)?.ref).toMatch(/^A1:[A-Z]+16$/);
+
+  await page.goto('./#/screener?ranking=drawdown-roic');
+  const drawdown = page.getByRole('region', { name: 'Ranking de drawdown do ROIC' });
+  await drawdown.getByLabel('Buscar companhia no ranking').fill('Unipar');
+  const falls = getSheet(
+    await workbookDownload(page, 'Exportar Excel', 'moat-ranking-drawdown-roic.xlsx', drawdown),
+    'Drawdown do ROIC',
+  );
+  if (!falls) throw new Error('Aba ausente.');
+  expect(getCell(falls, 2, 3)?.value).toBeCloseTo(66.77604, 5);
+  expect(getCell(falls, 2, 4)?.value).toBe(2021);
+});

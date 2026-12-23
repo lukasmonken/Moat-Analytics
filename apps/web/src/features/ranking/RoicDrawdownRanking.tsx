@@ -1,6 +1,11 @@
 import type { SectorLeverageSnapshot, SectorRoicSnapshot } from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
-import { formatRatio, matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
+import {
+  formatRatio,
+  matchesRatioRange,
+  ratioRangeOptions,
+  type RatioRange,
+} from '../../shared/analytics/ratios';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { Button, EmptyState, Input, Panel, RatioRangeSelect, Select, Table } from '../../shared/ui';
@@ -11,10 +16,12 @@ import {
   formatCompanyCount,
   normalizeSearch,
 } from '../screener/presentation';
+import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerToolbar } from '../screener/ScreenerToolbar';
 import { RankingDataFilters } from './RankingDataFilters';
 import { ratioGap } from './fundamentalRanks';
 import { gapLabels } from './rankingPresentation';
+import { drawdownReport } from './rankingReport';
 import { historyGapLabel, rankRoicDrawdown } from './roicDrawdown';
 import './ranking.css';
 
@@ -67,6 +74,23 @@ function RankingResults({
   const pageSize = Number(defaultPageSize);
   const first = (page - 1) * pageSize;
   const complete = rows.filter((row) => row.drawdownPp !== null).length;
+
+  function buildReport(scope: 'filtered' | 'all') {
+    const filters: [string, string][] = [];
+    if (search.trim()) filters.push(['Busca aplicada', search.trim()]);
+    if (sector) filters.push(['Setor filtrado', sector]);
+    if (activeLeverageRange !== 'all') {
+      const range = ratioRangeOptions.find(({ value }) => value === activeLeverageRange);
+      filters.push(['Faixa de dívida líquida/EBITDA', range?.label ?? activeLeverageRange]);
+    }
+    if (requireHistory) filters.push(['Filtro de histórico', 'Somente 5 anos de histórico']);
+    if (hideUnavailable) filters.push(['Filtro de dados', 'Sem indicadores indisponíveis']);
+    return drawdownReport(
+      { years, rows: scope === 'filtered' ? matches : rows, source, asOf, leverageByName },
+      scope,
+      filters,
+    );
+  }
 
   return (
     <>
@@ -131,6 +155,11 @@ function RankingResults({
             : 'Alavancagem indisponível para esta seleção.'}
         </p>
       )}
+      <ScreenerExport
+        filename="moat-ranking-drawdown-roic.xlsx"
+        filteredCount={matches.length}
+        build={buildReport}
+      />
       {matches.length === 0 ? (
         <EmptyState
           icon="search"

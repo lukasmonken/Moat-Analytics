@@ -5,7 +5,11 @@ import type {
 } from '@moat/data-contracts';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
+import {
+  matchesRatioRange,
+  ratioRangeOptions,
+  type RatioRange,
+} from '../../shared/analytics/ratios';
 import {
   readMarketYieldsFile,
   readStoredMarketYields,
@@ -24,6 +28,7 @@ import {
   rankingPortfolioLimit,
   type RankingPortfolioTransfer,
 } from '../portfolio/portfolioRankingDraft';
+import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerToolbar } from '../screener/ScreenerToolbar';
 import {
   compareNames,
@@ -55,12 +60,17 @@ import {
   rankingFactorLabels as labels,
   rankingGapReason,
 } from './rankingPresentation';
+import { fundamentalRankingReport } from './rankingReport';
 import './ranking.css';
 
 const factors = Object.keys(labels) as FundamentalFactor[];
 
 const detailId = 'ranking-detail';
 const otherGroupLimit = 3;
+
+function ratioRangeLabel(range: RatioRange) {
+  return ratioRangeOptions.find(({ value }) => value === range)?.label ?? range;
+}
 
 type RankingData = ReturnType<typeof buildFundamentalRanks>;
 type RankingSource = {
@@ -250,6 +260,24 @@ function RankingResults({ data }: { data: RankingData }) {
     detailTrigger.current?.focus();
   }
 
+  function buildReport(scope: 'filtered' | 'all') {
+    const filters: [string, string][] = [];
+    if (search.trim()) filters.push(['Busca aplicada', search.trim()]);
+    if (sector) filters.push(['Setor filtrado', sector]);
+    if (isRoic && leverageRange !== 'all')
+      filters.push(['Faixa de dívida líquida/EBITDA', ratioRangeLabel(leverageRange)]);
+    if (isRoic && reinvestmentRange !== 'all')
+      filters.push(['Faixa de NOPAT/reinvestimento', ratioRangeLabel(reinvestmentRange)]);
+    if (requireHistory) filters.push(['Filtro de histórico', 'Somente 5 anos de histórico']);
+    if (hideUnavailable) filters.push(['Filtro de dados', 'Sem indicadores indisponíveis']);
+    return fundamentalRankingReport(
+      data,
+      scope === 'filtered' ? matches : orderFundamentalRanks(groupRows, factor),
+      factor,
+      { scope, metric: group, criterion: factor === 'price' ? priceLabel : criterion, filters },
+    );
+  }
+
   function createPortfolio() {
     navigate('/carteiras', {
       state: {
@@ -427,6 +455,11 @@ function RankingResults({ data }: { data: RankingData }) {
             {portfolioNames.length === 1 ? 'companhia' : 'companhias'} do ranking, com pesos iguais.
           </p>
         )}
+        <ScreenerExport
+          filename={`moat-ranking-${group.toLowerCase()}.xlsx`}
+          filteredCount={matches.length}
+          build={buildReport}
+        />
       </div>
       {matches.length === 0 ? (
         <EmptyState
