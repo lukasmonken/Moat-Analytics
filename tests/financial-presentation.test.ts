@@ -4,6 +4,8 @@ import {
   formatCurrency,
   unsignedZero,
 } from '../apps/web/src/features/company/financialPresentation';
+import { formatPoints, formatRate } from '../apps/web/src/features/company/QualityHistory';
+import { formatRatio } from '../apps/web/src/shared/analytics/ratios';
 
 describe('Formatação de valores', () => {
   it.each([
@@ -21,5 +23,14 @@ describe('Formatação de valores', () => {
     expect(formatAmount(-1234.5)).toBe('-1.234,5');
     expect(Object.is(unsignedZero(-0.00004, 0.0001), 0)).toBe(true);
     expect(unsignedZero(-0.00005, 0.0001)).toBe(-0.00005);
+  });
+
+  it('não mostra zero negativo em taxas, pontos e múltiplos', () => {
+    expect([formatRate(-0.00004), formatPoints(-0.004), formatRatio(-0.004)]).toEqual([
+      '0,00%',
+      '0,00 p.p.',
+      '0,00×',
+    ]);
+    expect(formatRate(-0.0001)).toBe('-0,01%');
   });
 });

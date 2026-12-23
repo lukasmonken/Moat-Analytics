@@ -14,11 +14,13 @@ const percent = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
+  signDisplay: 'negative',
 });
 const taxPercent = new Intl.NumberFormat('pt-BR', { style: 'percent' });
 const points = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
+  signDisplay: 'negative',
 });
 const signedPoints = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
