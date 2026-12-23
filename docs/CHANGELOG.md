@@ -10,6 +10,19 @@
 - A entrega do lote privado recusa chaves curtas e lotes grandes antes do envio, com os limites do Worker.
 - A documentação informa a coleta semanal do valor de mercado, na sexta-feira, com nova tentativa no sábado.
 
+## Detalhes, avisos e Excel
+
+- Cada linha do ranking abre valores, Z-scores e motivos das lacunas. O ranking separa o que não se aplica do que está indisponível.
+- Os rankings avisam sobre CAPEX baixo, balanço da Odontoprev no lugar da Bradsaúde, exercício do preço e lote de outra seleção.
+- A busca encontra "Banco do Brasil" e "Smart Fit" e aponta resultados no outro grupo.
+- Rankings de fundamentos, drawdown e a estimativa automática do Valuation podem ser exportados para Excel.
+- O Valuation automático avisa sobre CAPEX baixo, capital de giro com peso alto e patrimônio negativo. Também mostra o peso da perpetuidade, a data-base e a falta de desconto dos minoritários.
+- Em Empresas, o nome da companhia abre o cálculo. O detalhe mostra os cinco exercícios e o motivo de cada lacuna. **Comparar histórico** funciona com uma empresa só.
+- Empresas avisa quando os valores de mercado falham ou usam outra seleção, e quando as contas de empréstimos da DFP somam zero.
+- Carteiras mantém o rascunho durante a sessão, avisa sobre alterações não salvas, permite descartá-las e mostra o peso por setor cadastral.
+- Metodologia explica os seis fatores, a pontuação, o preço, o DCF, o DDM e os limites.
+- Valores em reais aparecem com duas casas e sem "-0,00".
+
 ## Recuperação das atualizações automáticas
 
 - A conferência semanal da CVM usa o cadastro congelado na data da seleção. Se a coleta falhar, a validação do site roda com os indicadores publicados e a falha fica registrada no GitHub Actions.

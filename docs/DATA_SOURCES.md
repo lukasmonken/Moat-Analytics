@@ -72,18 +72,18 @@ A composição de 18/11/2026 foi importada dos três CSVs fornecidos pelo usuár
 
 O [diretório público](../data/public/cvm-company-selection.json) lista os nomes oficiais da seleção, obtidos no FCA aberto, sob a mesma licença do cadastro. A relação de cada companhia com os índices pertence ao snapshot local.
 
-| Dados                                            | Fonte ou candidata                                                        | Estado                                                |
-| ------------------------------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------- |
-| DFP anual consolidado                            | Catálogo oficial da CVM                                                   | Amostras contábeis de 2021 a 2025                     |
-| ITR consolidado                                  | Catálogo oficial da CVM                                                   | DRE de três companhias e balanço de WEG e Renner      |
-| DFC e cobertura ampla de demonstrações           | Catálogo oficial da CVM                                                   | Cobertura futura                                      |
-| Carteiras IBOV, SMLL e IDIV                      | CSVs fornecidos pelo usuário em formato B3                                | Recorte anual local. Direitos de publicação pendentes |
-| Classe de maior liquidez                         | Histórico de volume financeiro negociado, por classe, em fonte autorizada | Pendente                                              |
-| Fechamentos diários                              | CSV local e futuro provedor com direitos verificados                      | Importação local. Publicação diária pendente          |
-| Valor de mercado histórico por ação do Itaú      | Nota 19 das demonstrações IFRS arquivadas no EDGAR                        | Ponto retrospectivo em 30/09/2026                     |
-| Proventos e eventos corporativos                 | Provedor após validação de direitos                                       | Pendente                                              |
-| CDI anualizado corrente                          | Banco Central do Brasil, SGS 4389                                         | Referência provisória consultada diretamente          |
-| Referência prefixada de aproximadamente dez anos | ETTJ ANBIMA de 2520 dias úteis                                            | Acesso e direitos de publicação pendentes             |
-| Selic e séries auxiliares                        | Banco Central ou Tesouro, conforme a série                                | Avaliação futura                                      |
+| Dados                                            | Fonte ou candidata                                                        | Estado                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| DFP anual consolidado                            | Catálogo oficial da CVM                                                   | Amostras contábeis de 2021 a 2025                                |
+| ITR consolidado                                  | Catálogo oficial da CVM                                                   | DRE de três companhias e balanço de WEG e Renner                 |
+| DFC e cobertura ampla de demonstrações           | Catálogo oficial da CVM                                                   | DFC em uso para D&A, CAPEX e proventos; cobertura ampla pendente |
+| Carteiras IBOV, SMLL e IDIV                      | CSVs fornecidos pelo usuário em formato B3                                | Recorte anual local. Direitos de publicação pendentes            |
+| Classe de maior liquidez                         | Histórico de volume financeiro negociado, por classe, em fonte autorizada | Pendente                                                         |
+| Fechamentos diários                              | CSV local e futuro provedor com direitos verificados                      | Importação local. Publicação diária pendente                     |
+| Valor de mercado histórico por ação do Itaú      | Nota 19 das demonstrações IFRS arquivadas no EDGAR                        | Ponto retrospectivo em 30/09/2026                                |
+| Proventos e eventos corporativos                 | Provedor após validação de direitos                                       | Pendente                                                         |
+| CDI anualizado corrente                          | Banco Central do Brasil, SGS 4389                                         | Referência provisória consultada diretamente                     |
+| Referência prefixada de aproximadamente dez anos | ETTJ ANBIMA de 2520 dias úteis                                            | Acesso e direitos de publicação pendentes                        |
+| Selic e séries auxiliares                        | Banco Central ou Tesouro, conforme a série                                | Avaliação futura                                                 |
 
 Veja [Referências de mercado no M1](REFERENCE_DATA_M1.md) para os detalhes sobre acesso, licença e comportamento quando a fonte está indisponível. Os requisitos gerais constam nas seções 2, 4, 5 e 12 da [especificação](SPEC.md).

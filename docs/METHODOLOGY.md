@@ -38,7 +38,7 @@ O Banco ABC Brasil usa a DMPL auditada na página 18 para obter lucro e patrimô
 
 Cada lacuna informa o motivo, como período diferente de 31/12, falta de consolidado ou ausência de conciliação. A comparação usa dados contábeis e a seleção anual atual. O ranking composto, preços correntes e spreads históricos dependem das fontes descritas nesta metodologia.
 
-A opção **Comparar histórico** exibe os exercícios de duas companhias que usam o mesmo indicador. Os valores indisponíveis aparecem no exercício correspondente. A exportação em Excel registra o exercício selecionado e as contas usadas para todo o recorte escolhido.
+A opção **Comparar histórico** exibe os cinco exercícios de uma companhia ou de duas que usam o mesmo indicador. Cada valor indisponível traz o motivo. A exportação em Excel registra o exercício selecionado e as contas usadas para todo o recorte escolhido.
 
 ## ROIC estimado da seleção anual
 
@@ -50,11 +50,11 @@ Em cada balanço, o capital investido é `patrimônio líquido + empréstimos e 
 
 Empresas e o Excel mostram as contas e o formulário usados. Se faltar um insumo da DFP ou algum dos dois saldos de capital investido não for positivo, o ROIC do exercício fica indisponível.
 
-Uma conta de dívida zerada na DFP só é aceita quando não contradiz a dívida divulgada pela companhia. Na Allos, as contas `2.01.04` e `2.02.01` somam zero de 2021 a 2025, embora a companhia divulgue dívida em aberto. O ROIC, a dívida líquida/EBITDA, o NOPAT/reinvestimento e o DCF dela ficam indisponíveis com o motivo **Dado em revisão**. As margens usam só a DRE e continuam publicadas. A revisão termina sozinha quando a DFP trouxer a dívida nessas contas.
+Uma conta de dívida zerada na DFP só é aceita quando não contradiz a dívida divulgada pela companhia. Na Allos, as contas `2.01.04` e `2.02.01` somam zero de 2021 a 2025, embora a companhia divulgue dívida em aberto. O ROIC, a dívida líquida/EBITDA, o NOPAT/reinvestimento e o DCF dela ficam indisponíveis com o motivo **Dado em revisão**. As margens usam só a DRE e continuam publicadas. A revisão termina sozinha quando a DFP trouxer a dívida nessas contas. Nas demais companhias, quando as duas contas somam zero na abertura ou no fechamento, o detalhe informa a dívida zero e lembra que pode haver dívida em outras contas. O cálculo não muda.
 
 ### Risco histórico e endividamento
 
-O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que a base tem menos de cinco valores na janela, e a tabela mostra quantos existem.
+O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que faltam exercícios na base. **Indisponível** indica que uma conta da DFP está ausente, diverge ou está em revisão. Os dois casos mostram a contagem de exercícios e o motivo.
 
 Dívida líquida/EBITDA estimado usa os empréstimos e financiamentos de fechamento menos caixa e equivalentes. O EBITDA soma o EBIT à depreciação e amortização identificadas na DFC do mesmo exercício. A DFC pode informar o total em uma conta ou apresentar depreciação e amortização em contas separadas do mesmo grupo. Os códigos usados acompanham o cálculo. O múltiplo pode ser negativo em empresas com caixa líquido. Um EBITDA ausente ou não positivo deixa o múltiplo indisponível.
 
@@ -62,11 +62,15 @@ Dívida líquida/EBITDA estimado usa os empréstimos e financiamentos de fechame
 
 O capital de giro operacional soma o saldo de contas a receber (`1.01.03`) e estoques (`1.01.04`) e deduz fornecedores (`2.01.02`). O reinvestimento soma a variação entre fechamento e abertura ao CAPEX de caixa identificado na DFC. O CAPEX usa os desembolsos de imobilizado e intangível identificados, com fontes do mesmo exercício. Quando a DFC apresenta compras e vendas em contas separadas, entram os desembolsos das compras. O indicador divide o NOPAT já disponível na base de ROIC pelo reinvestimento positivo. O site informa o diagnóstico quando o reinvestimento é zero, negativo ou indisponível.
 
+O ranking destaca empresas com CAPEX abaixo de 35% da depreciação e amortização. O corte só aciona o aviso e não altera o indicador. Frota, ativos de contrato e imóveis podem ficar fora do CAPEX. A causa em cada empresa não foi confirmada.
+
 O crescimento é o CAGR do NOPAT para o grupo de ROIC e do lucro líquido atribuível à controladora para o grupo de ROE. Usa cinco observações anuais consecutivas e quatro intervalos entre as datas. A fórmula é `(valor final / valor inicial)^(1/4) − 1`, com os dois extremos positivos. O ranking mostra os valores inicial e final junto da taxa. Ao selecionar uma companhia, os detalhes mostram os valores de cada exercício, as DFPs de origem e as variações em reais entre anos consecutivos com dados. A variação percentual exige saldo anterior positivo. A contagem de altas usa a variação em reais. O diagnóstico sinaliza base inicial baixa quando o primeiro valor é positivo e menor que metade da mediana dos saldos seguintes da janela, com ao menos três saldos posteriores disponíveis.
 
 Cada indicador recebe um Z-score no grupo de ROIC ou de ROE, calculado com a média e o desvio-padrão populacional dos valores disponíveis para aquele fator. Um fator constante contribui com zero. São necessárias duas empresas com dados para padronizar o fator. Rentabilidade, NOPAT/reinvestimento, crescimento e rendimento implícito favorecem valores maiores. Dívida líquida/EBITDA e drawdown favorecem valores menores. Os filtros alteram o recorte exibido e a padronização usa o grupo inteiro.
 
 A pontuação final é a média com pesos iguais dos seis Z-scores para empresas com ROIC. Para empresas com ROE, a pontuação final usa três Z-scores, ROE, crescimento do lucro e earnings yield. O cálculo exige todos os fatores aplicáveis. A pontuação contábil disponível no site usa os cinco fatores de ROIC que vêm da CVM. O fator preço e as pontuações finais ficam disponíveis na consulta local quando há um lote privado com valores de mercado.
+
+**Não se aplica** indica que as contas existem e o indicador não tem sentido, como dívida sobre EBITDA negativo, ou que o fator não é usado no grupo. **Indisponível** indica dado ausente.
 
 ### Margens do último exercício
 
@@ -84,7 +88,7 @@ Os spreads históricos e o ranking composto dependem de uma série nominal de pr
 
 O lote privado associa um valor de mercado em reais a cada companhia da seleção. Para as empresas de ROIC, usa `NOPAT / (valor de mercado + dívida líquida)`. O NOPAT já vem calculado da série de ROIC. A dívida líquida usa os empréstimos e financiamentos de curto e longo prazo menos caixa e equivalentes no fechamento da mesma DFP. O indicador exige EV positivo.
 
-Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador.
+Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador. O ranking informa o exercício do balanço usado no preço quando ele difere do último ano comum.
 
 ## Resultados dos últimos 12 meses e preço
 
@@ -122,6 +126,8 @@ Para companhias de ROE, o DDM usa dividendos e JCP efetivamente pagos pela compa
 
 O fluxo nominal do ano `n` é o fluxo-base multiplicado por `(1 + IPCA em 12 meses)ⁿ`. O valor presente divide o fluxo por `(1 + CDI anualizado)ⁿ`. As duas taxas são as últimas publicadas pelo Banco Central. Se o fluxo-base for positivo e o CDI maior que o IPCA, a perpetuidade do ano 10 é o fluxo projetado do ano 11 dividido por `CDI − IPCA` e descontado por dez anos. Nos demais casos, a tela mostra o valor presente dos dez anos, com a perpetuidade e o total indisponíveis. O desconto usa apenas o CDI e o resultado pode superar a estimativa que usaria um prêmio de risco. [IPCA em 12 meses, SGS 13522](https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=13522)
 
+O modo automático avisa quando a variação do capital de giro supera o NOPAT em módulo, porque o modelo repete essa variação todos os anos. Também destaca o CAPEX abaixo de 35% da depreciação e amortização. O valor estimado está na data do balanço. No DCF, a dívida líquida é dessa data e o patrimônio não desconta minoritários. Ele fica negativo quando a dívida líquida supera o valor da firma. O peso da perpetuidade é o valor presente dela dividido pelo total e depende só do IPCA e do CDI.
+
 ### Cenários manuais
 
 Os cenários usam valores e taxas nominais. O DCF calcula EBIT como receita vezes margem EBIT, aplica a alíquota informada e soma depreciação e amortização ao NOPAT. O CAPEX e o aumento do capital de giro consomem caixa. No DDM, dividendos projetados são o lucro atribuível aos acionistas vezes o payout de cada ano. Previsões de payout e adequação ao capital regulatório ficam a cargo das premissas do usuário.
@@ -134,7 +140,7 @@ O desconto parte de WACC ou custo de capital próprio informados. O CDI anualiza
 
 ## Carteiras e retrospectiva mensal
 
-A carteira é montada pelos nomes oficiais do diretório da CVM e salva neste navegador. A seleção começa com 10 posições e permite 15, 20 ou um tamanho personalizado de 1 a 50. Os pesos iguais dividem a carteira em unidades de 0,0001 ponto percentual e distribuem o restante entre as primeiras posições. Os pesos personalizados usam a mesma precisão, devem ser positivos e somar exatamente 100%. O limite opcional por companhia se aplica aos pesos-alvo. O ranking filtrado pode preencher até dez posições com pesos iguais.
+A carteira é montada pelos nomes oficiais do diretório da CVM e salva neste navegador. A seleção começa com 10 posições e permite 15, 20 ou um tamanho personalizado de 1 a 50. Os pesos iguais dividem a carteira em unidades de 0,0001 ponto percentual e distribuem o restante entre as primeiras posições. Os pesos personalizados usam a mesma precisão, devem ser positivos e somar exatamente 100%. O limite opcional por companhia se aplica aos pesos-alvo. O ranking filtrado pode preencher até dez posições com pesos iguais. O peso por setor soma os pesos-alvo pelo setor declarado no FCA. Atividades parecidas podem aparecer em setores diferentes. Não há limite por setor.
 
 Em Carteiras, **Exportar carteira em JSON** cria uma cópia editável da composição, dos pesos e dos parâmetros válidos no formulário. **Importar carteira em JSON** lê o arquivo local e exige os nomes exatos da seleção atual da CVM. Revise os campos importados e use **Salvar carteira** para aplicar a composição ao simulador. As séries de retorno total são carregadas em separado no Simulador.
 

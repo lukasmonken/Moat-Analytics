@@ -99,3 +99,9 @@
 - **Alerta de dívida zero.** As rotinas de ROIC listam no log as companhias com dívida bruta zero no último exercício. O alerta não bloqueia o lote.
 - **Paridade entre Python e TypeScript.** Um teste compara a alíquota de 34% e os documentos de revisão gravados nos dois lados. A entrega privada usa os mesmos limites de chave (32 a 512 caracteres) e de tamanho (512 KiB) do Worker.
 - **Separador de milhar.** As premissas do Valuation recusam ponto seguido de três dígitos e pedem o número sem separador. `0.125` continua válido.
+- **Avisos do Valuation automático.** Os avisos de CAPEX, capital de giro e patrimônio negativo não mudam a conta. Tela e Excel usam a mesma lista de valores e textos.
+- **Formato de números.** Valores em reais usam duas casas. O que arredonda para zero aparece sem sinal, também em taxas e múltiplos.
+- **Busca por nome.** Nome e busca passam pela mesma regra, sem acento, espaço, pontuação e ligações como "de" e "do". BCO equivale a Banco. Apelidos e tickers não entram.
+- **Preço sem lote.** Sem lote de mercado, Preço e Pontuação final ficam desativados, com o motivo na opção.
+- **Rascunho da carteira.** O rascunho fica no `sessionStorage`, separado da carteira salva no `localStorage`. O Simulador lê só a carteira salva. Descartar volta à última versão salva.
+- **Setor na carteira.** O peso usa o setor cadastral do FCA, sem os grupos de comparação de ROE.
