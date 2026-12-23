@@ -67,6 +67,23 @@ class SectorReinvestmentTest(unittest.TestCase):
             with self.subTest(label=label, receipt=receipt), self.assertRaisesRegex(ValueError, "outros fluxos"):
                 _capex([("DFC_MI", row) for row in cash_flows(document, [*purchases, ("6.02.02", label, receipt)])])
 
+    def test_refuses_an_outflow_of_fixed_or_intangible_assets_left_out_of_capex(self):
+        document = filing("000111")
+        purchases = [
+            ("6.02.01", "Adições de imobilizado", -8),
+            ("6.02.03", "Adições de outros ativos intangíveis", -2),
+        ]
+        for value, refused in ((-900, True), (0, False)):
+            rows = [("DFC_MI", row) for row in cash_flows(document, [*purchases, ("6.02.05", "Imobilizado em curso", value)])]
+            with self.subTest(value=value):
+                if refused:
+                    with self.assertRaisesRegex(ValueError, "sem classificação"):
+                        _capex(rows)
+                else:
+                    self.assertEqual(_capex(rows)[0], 10_000)
+        detail = cash_flows(document, [*purchases, ("6.02.01.01", "Imobilizado em curso", -3)])
+        self.assertEqual(_capex([("DFC_MI", row) for row in detail])[0], 10_000)
+
     def test_zero_aggregate_does_not_hide_complete_separate_purchases(self):
         document = filing("000111")
         details = [

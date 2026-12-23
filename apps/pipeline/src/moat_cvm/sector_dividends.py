@@ -16,10 +16,15 @@ PAYMENT_SUFFIX = re.compile(r" pag[oa]s?$")
 DIVIDEND = "dividendos"
 JCP = "juros sobre capital proprio"
 COMBINED = "dividendos e juros sobre capital proprio"
+PAYOUT_TERMS = re.compile(r"dividend|\bjuros s|\bjs?cp\b|capital proprio")
+
+
+def _plain(text: str) -> str:
+    return unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
 
 
 def _payment_kind(text: str) -> str | None:
-    ascii_label = unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
+    ascii_label = _plain(text)
     label = " ".join(ascii_label.split()).replace("dividentos", "dividendos")
     label = label.replace("juros s/ ", "juros sobre ").replace("sobre o capital", "sobre capital")
     label = PAYMENT_SUFFIX.sub("", PAYMENT_PREFIX.sub("", label)).replace("jcp", JCP)
@@ -48,6 +53,17 @@ def _paid_accounts(rows_by_code: dict[str, list[CsvRow]]) -> tuple[Decimal, list
             roots[code] = (kind, value)
         elif roots[parent][0] not in (COMBINED, kind) or value < roots[parent][1]:
             raise ValueError("Detalhes incompatíveis com a conta total de dividendos ou JCP.")
+
+    # Uma saída com nome de provento fora das contas somadas deixaria o total menor que o pago.
+    if roots and any(
+        PAYOUT_TERMS.search(_plain(row["DS_CONTA"])) and normalize(row)[0] < 0
+        for code, rows in rows_by_code.items()
+        if not any(
+            code == root or code.startswith(root + ".") or root.startswith(code + ".") for root in roots
+        )
+        for row in rows
+    ):
+        raise ValueError("Há outra saída de dividendos ou JCP sem classificação na DFC individual.")
 
     kinds = {kind for kind, _ in roots.values()}
     if len(kinds) != len(roots) or (COMBINED in kinds and len(roots) > 1):

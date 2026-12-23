@@ -22,6 +22,7 @@ from apps.pipeline.src.moat_cvm.sector_comparison import (
     create_sector_comparison,
     year_comparison,
 )
+from apps.pipeline.src.moat_cvm.sector_dividends import _paid_accounts
 from apps.pipeline.src.moat_cvm.sector_roic import create_sector_roic
 
 
@@ -213,6 +214,20 @@ class SectorComparisonTest(unittest.TestCase):
         self.assertEqual(dividends["000222"]["paidBrl"], 0)
         self.assertIsNone(dividends["000333"]["paidBrl"])
         self.assertIn("indisponível", dividends["000333"]["reason"])
+
+    def test_dividends_refuse_a_payout_left_out_of_the_total(self):
+        document = filing("000111")
+
+        def paid(*accounts):
+            rows = account_rows(document, accounts, start="2025-01-01")
+            return _paid_accounts({row["CD_CONTA"]: [row] for row in rows})
+
+        total = ("6.03.01", "Dividendos pagos", -100)
+        for label in ("Dividendos a acionistas da controladora", "Juros sobre o capital próprio líquidos", "JSCP antecipado"):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "sem classificação"):
+                paid(total, ("6.03.02", label, -900))
+        self.assertEqual(paid(total, ("6.03.02", "Dividendos recebidos de controladas", 50))[0], 100_000)
+        self.assertEqual(paid(total, ("6.03.01.01", "Dividendos a acionistas", -60))[0], 100_000)
 
     def test_dividends_prefer_total_and_reject_incompatible_outflows(self):
         aggregate, positive, conflicting = filing("000111"), filing("000222"), filing("000333")

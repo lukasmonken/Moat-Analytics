@@ -109,6 +109,7 @@ def _reviewed_capex_account(
 
 def _capex(rows: list[EachRow], *, reviewed_account: EachRow | None = None) -> tuple[Decimal, list[dict]]:
     candidates = []
+    unclassified: list[dict] = []
     seen: set[tuple[str, str]] = set()
     for statement, row in rows:
         label = _label(row["DS_CONTA"])
@@ -119,6 +120,10 @@ def _capex(rows: list[EachRow], *, reviewed_account: EachRow | None = None) -> t
                 value, _ = normalize(row)
                 if value != 0 and not (value > 0 and _is_asset_sale(label)):
                     raise ValueError("Aquisições de ativos aparecem agregadas a outros fluxos na DFC.")
+            elif words & CAPEX_ASSETS:
+                detail, value, _ = record("capex", statement, row)
+                if value < 0:
+                    unclassified.append(detail)
             continue
         detail, value, _ = record(key, statement, row)
         account = statement, detail["code"]
@@ -138,6 +143,13 @@ def _capex(rows: list[EachRow], *, reviewed_account: EachRow | None = None) -> t
         for detail, value in candidates
         if not any(_is_descendant(detail, parent) for parent, _ in candidates)
     ]
+    # Uma saída de imobilizado ou intangível fora das contas somadas deixaria o CAPEX menor.
+    if any(
+        not any(_is_descendant(detail, parent) or _is_descendant(parent, detail) for parent, _ in roots)
+        for detail in unclassified
+        if any(detail["statement"] == parent["statement"] for parent, _ in roots)
+    ):
+        raise ValueError("Há outra saída de imobilizado ou intangível sem classificação na DFC.")
     # Uma linha agregada zerada fora da hierarquia pode coexistir com as duas compras em linhas próprias.
     property_statements = {detail["statement"] for detail, _ in roots if detail["key"] == "capexProperty"}
     intangible_statements = {detail["statement"] for detail, _ in roots if detail["key"] == "capexIntangible"}
