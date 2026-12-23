@@ -168,9 +168,15 @@ Exportar `.xlsx` a partir de screener/rankings, empresa e séries de ROIC/ROE/sp
 
 ## 10. Design e navegação
 
-**Direção:** Notion-inspired, limpo, discreto, elegante, premium, tipografia Inter ou equivalente bem mantida, cores neutras (branco/cinza/preto), verde/vermelho apenas para sinais necessários; contraste acessível. Modo claro e modo escuro, preferência persistente, respeitar modo do sistema. **Páginas separadas**: `Visão geral`, `Screener/Rankings`, `Empresa`, `Valuation/Premissas`, `Carteiras`, `Simulador/Backtest`, `Metodologia`. Homepage com resumo e atalhos; **nunca um único dashboard abarrotado**. Menus claros, navegação acessível, estados vazios e dados ausentes honestos.
+**Direção:** mesma família visual do Observatório Econômico do Brasil: sóbria, tipográfica, com muito branco e quase nenhuma caixa. O Moat mantém nome, logo, páginas e funções próprias. **Páginas separadas**: `Visão geral`, `Screener/Rankings`, `Empresa`, `Valuation/Premissas`, `Carteiras`, `Simulador/Backtest`, `Metodologia`. Homepage com resumo e atalhos; **nunca um único dashboard abarrotado**. Menus claros, navegação acessível, estados vazios e dados ausentes honestos.
 
-CSS moderno e Tailwind com tokens de tema, tipografia, espaçamento, borda, raio, sombra e animação. Efeito de **vidro fosco translúcido tipo iPhone** em poucos menus/barras/overlays (`backdrop-filter`, alpha, bordas suaves), com fallback sólido. Conteúdo analítico/tabelas/gráficos com superfícies legíveis e preferencialmente opacas. Transições curtas por `opacity`/`transform`, evitando dependências pesadas, ruído visual, blur excessivo, gradientes chamativos e movimentos constantes. Acessibilidade: `prefers-reduced-motion`, foco visível, contraste, teclado, responsividade e performance no iPhone.
+- **Cabeçalho e rodapé:** azul-marinho `#0b1f3f`, no topo e no fim da página. Navegação horizontal com fio branco sob a página ativa. Em telas médias ela ocupa uma segunda linha e no celular abre por um botão de menu.
+- **Cores:** fundo branco, texto `#10233f`, destaque `#1f4e96` e apoio `#f3f6fa`. O tema escuro tem paleta própria. Verde e vermelho só para favorável e desfavorável, sempre com texto ou sinal junto.
+- **Tipografia:** Libre Franklin, auto-hospedada, com algarismos tabulares nos números.
+- **Formas:** cantos de 2 px, linhas finas e sem sombra em conteúdo. Blocos abrem com um fio no topo. Indicadores ficam em colunas abertas, com o número grande abaixo do rótulo. Abas são sublinhadas e tabelas não têm moldura.
+- **Largura:** até 1200 px de conteúdo. Tabelas largas rolam dentro do próprio bloco, nunca a página.
+
+Tokens de cor, fonte, borda, raio e largura ficam em `apps/web/src/styles/index.css`; componentes compartilhados, em `features.css`. As páginas usam esses tokens, sem cor fixa. Modo claro e modo escuro, com preferência persistente e respeito ao modo do sistema. Acessibilidade: `prefers-reduced-motion`, foco visível, contraste, teclado, responsividade e performance no celular.
 
 ## 11. Arquitetura técnica e limites de domínio
 

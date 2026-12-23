@@ -105,3 +105,10 @@
 - **Preço sem lote.** Sem lote de mercado, Preço e Pontuação final ficam desativados, com o motivo na opção.
 - **Rascunho da carteira.** O rascunho fica no `sessionStorage`, separado da carteira salva no `localStorage`. O Simulador lê só a carteira salva. Descartar volta à última versão salva.
 - **Setor na carteira.** O peso usa o setor cadastral do FCA, sem os grupos de comparação de ROE.
+
+## Identidade visual
+
+- **Família do Observatório.** O Moat adota a linguagem visual do Observatório Econômico do Brasil: cabeçalho e rodapé azul-marinho, fundo branco, fios finos e indicadores sem caixa. A mudança substitui a direção anterior, com tons neutros, barra lateral e vidro fosco. Nome, logo, páginas e funções do Moat não mudam.
+- **Navegação no topo.** As sete páginas ficam em uma linha no cabeçalho. Abaixo de 76 rem passam para uma segunda linha e abaixo de 58 rem abrem pelo botão de menu, que continua acessível por teclado e fecha com Esc.
+- **Libre Franklin.** A fonte vem do pacote `@fontsource-variable/libre-franklin` 5.3.1 e é servida pelo próprio site, sob licença OFL 1.1. Ela substitui Inter e Georgia.
+- **Cores com significado.** Verde e vermelho indicam só favorável e desfavorável. Avisos usam fundo âmbar claro, um fio lateral e texto.
