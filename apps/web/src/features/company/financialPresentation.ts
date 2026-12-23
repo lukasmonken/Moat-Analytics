@@ -20,6 +20,7 @@ const compactCurrencyFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
   notation: 'compact',
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 const amountFormatter = new Intl.NumberFormat('pt-BR', {

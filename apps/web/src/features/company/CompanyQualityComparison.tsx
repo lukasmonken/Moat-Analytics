@@ -264,14 +264,14 @@ function ComparisonResults({
     if (companyMetric === 'ROIC' && leverageRow) {
       rows.push({
         label: 'Dívida líquida/EBITDA',
-        value: formatRatio(leverageRow.value),
+        value: formatRatio(leverageRow.value, leverageRow.inputs),
         reason: leverageRow.reason,
       });
     }
     if (companyMetric === 'ROIC' && reinvestmentRow) {
       rows.push({
         label: 'NOPAT/reinvestimento',
-        value: formatRatio(reinvestmentRow.value),
+        value: formatRatio(reinvestmentRow.value, reinvestmentRow.inputs),
         reason: reinvestmentRow.reason,
       });
     }
@@ -535,14 +535,14 @@ function ComparisonResults({
                         {showLeverage && (
                           <td>
                             {company.metric === 'ROIC'
-                              ? formatRatio(leverageRow?.value ?? null)
+                              ? formatRatio(leverageRow?.value ?? null, leverageRow?.inputs)
                               : '—'}
                           </td>
                         )}
                         {showReinvestment && (
                           <td>
                             {company.metric === 'ROIC'
-                              ? formatRatio(reinvestmentRow?.value ?? null)
+                              ? formatRatio(reinvestmentRow?.value ?? null, reinvestmentRow?.inputs)
                               : '—'}
                             {reinvestmentRow?.inputs && (
                               <>

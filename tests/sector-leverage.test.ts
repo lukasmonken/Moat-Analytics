@@ -87,6 +87,7 @@ describe('Dívida líquida/EBITDA da CVM', () => {
   it('formata o múltiplo em português e mostra dados ausentes', () => {
     expect(formatRatio(-0.3)).toBe('-0,30×');
     expect(formatRatio(null)).toBe('Indisponível');
+    expect(formatRatio(null, { ebitdaBrl: -1 })).toBe('Não se aplica');
   });
 
   it('confere a DVA do exercício quando corrobora a conta de D&A da DFC', () => {

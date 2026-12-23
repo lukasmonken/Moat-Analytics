@@ -13,7 +13,7 @@
 
 ## Detalhes, avisos e Excel
 
-- Cada linha do ranking abre valores, Z-scores e motivos das lacunas. O ranking separa o que não se aplica do que está indisponível.
+- Cada linha do ranking abre valores, Z-scores e motivos das lacunas. O ranking e Empresas separam o que não se aplica do que está indisponível.
 - Os rankings avisam sobre CAPEX baixo, balanço da Odontoprev no lugar da Bradsaúde, exercício do preço e lote de outra seleção.
 - A busca encontra "Banco do Brasil" e "Smart Fit" e aponta resultados no outro grupo.
 - Rankings de fundamentos, drawdown e a estimativa automática do Valuation podem ser exportados para Excel.
@@ -27,7 +27,7 @@
 ## Visual da família do Observatório
 
 - O site ganhou cabeçalho e rodapé azul-marinho, navegação no topo, fonte Libre Franklin, fundo branco e indicadores sem caixa, nos temas claro e escuro. Nome, logo, páginas e funções continuam.
-- Valores grandes aparecem resumidos, com o número completo logo abaixo.
+- Valores grandes aparecem resumidos com duas casas, com o número completo logo abaixo.
 - Em Empresas, um gráfico mostra o ROIC ou ROE dos cinco exercícios acima da tabela.
 - No celular, os filtros secundários ficam recolhidos e o botão informa quantos estão em uso. A paginação fica no fim das tabelas.
 - A Visão geral mostra a data dos dados e traz atalhos para Carteiras, Simulador e Metodologia.

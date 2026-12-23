@@ -26,7 +26,7 @@ export const ratioRangeOptions = [
   { value: '3-4', label: '3 a menos de 4×' },
   { value: '4-5', label: '4 a menos de 5×' },
   { value: '5-plus', label: '5× ou mais' },
-  { value: 'unavailable', label: 'Indisponível' },
+  { value: 'unavailable', label: 'Indisponível ou não se aplica' },
 ] as const satisfies readonly { value: RatioRange; label: string }[];
 
 export function matchesRatioRange(value: number | null | undefined, range: RatioRange): boolean {
@@ -37,6 +37,8 @@ export function matchesRatioRange(value: number | null | undefined, range: Ratio
   return available && value >= lower && value < upper;
 }
 
-export function formatRatio(value: number | null): string {
-  return value === null ? 'Indisponível' : `${multipleFormatter.format(unsignedZero(value))}×`;
+/** Com insumos completos e sem valor, a razão não se aplica; sem insumos, falta dado. */
+export function formatRatio(value: number | null, inputs: unknown = null): string {
+  if (value === null) return inputs ? 'Não se aplica' : 'Indisponível';
+  return `${multipleFormatter.format(unsignedZero(value))}×`;
 }
