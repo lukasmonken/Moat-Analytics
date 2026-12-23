@@ -1,7 +1,7 @@
 import type { DailyBacktestHistory } from '@moat/data-contracts';
 import { useMemo, useState } from 'react';
+import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { Input, Panel, Select, Table } from '../../shared/ui';
-import { unsignedZero } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
 import { totalWeightUnits, type SavedPortfolio } from '../portfolio/portfolio';
 import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';

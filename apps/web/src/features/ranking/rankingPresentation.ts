@@ -1,3 +1,4 @@
+import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { formatRatio } from '../../shared/analytics/ratios';
 import { formatPoints, formatRate } from '../company/QualityHistory';
 import { formatDate } from '../screener/presentation';
@@ -39,7 +40,7 @@ const scoreFormat = new Intl.NumberFormat('pt-BR', {
 });
 
 export function formatRankingScore(value: number) {
-  return scoreFormat.format(value);
+  return scoreFormat.format(unsignedZero(value));
 }
 
 export function isAggregate(factor: FundamentalFactor): factor is 'score' | 'accountingScore' {

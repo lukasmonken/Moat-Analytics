@@ -1,7 +1,8 @@
 import { useId } from 'react';
+import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { valueScenario, type ValuationInput } from '../../shared/analytics/valuation';
 import { Panel, Table } from '../../shared/ui';
-import { formatCurrency, unsignedZero } from '../company/financialPresentation';
+import { formatCurrency } from '../company/financialPresentation';
 import { valuationPriceMetrics, valuationSensitivity } from './scenario';
 
 const percentage = new Intl.NumberFormat('pt-BR', {

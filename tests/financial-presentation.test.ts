@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   formatAmount,
   formatCurrency,
-  unsignedZero,
 } from '../apps/web/src/features/company/financialPresentation';
+import { unsignedZero } from '../apps/web/src/shared/analytics/unsignedZero';
 import { formatPoints, formatRate } from '../apps/web/src/features/company/QualityHistory';
 import { formatRatio } from '../apps/web/src/shared/analytics/ratios';
 

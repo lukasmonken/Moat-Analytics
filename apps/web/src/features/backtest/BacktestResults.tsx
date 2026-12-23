@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { Panel, Table } from '../../shared/ui';
-import { formatCurrency, unsignedZero } from '../company/financialPresentation';
+import { formatCurrency } from '../company/financialPresentation';
 import { backtestMeasures } from './backtestReport';
 import type { prepareBacktest } from './history';
 import './backtest.css';

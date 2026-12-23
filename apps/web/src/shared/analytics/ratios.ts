@@ -1,7 +1,8 @@
+import { unsignedZero } from './unsignedZero';
+
 const multipleFormatter = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
-  signDisplay: 'negative',
 });
 
 const ranges = {
@@ -37,5 +38,5 @@ export function matchesRatioRange(value: number | null | undefined, range: Ratio
 }
 
 export function formatRatio(value: number | null): string {
-  return value === null ? 'Indisponível' : `${multipleFormatter.format(value)}×`;
+  return value === null ? 'Indisponível' : `${multipleFormatter.format(unsignedZero(value))}×`;
 }

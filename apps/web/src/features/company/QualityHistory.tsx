@@ -7,6 +7,7 @@ import type { RiskFreeRate } from '../../shared/data-client/riskFreeRate';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
 import { Button, Icon, Panel, Table } from '../../shared/ui';
 import { companyQualityReport, companyWorkbookFilename } from './companyReports';
+import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { formatCurrency, formatDate, formatInstant } from './financialPresentation';
 import './quality-history.css';
 
@@ -14,13 +15,11 @@ const percent = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
-  signDisplay: 'negative',
 });
 const taxPercent = new Intl.NumberFormat('pt-BR', { style: 'percent' });
 const points = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
-  signDisplay: 'negative',
 });
 const signedPoints = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
@@ -29,12 +28,12 @@ const signedPoints = new Intl.NumberFormat('pt-BR', {
 });
 
 export function formatRate(value: number | null) {
-  return value === null ? 'Indisponível' : percent.format(value);
+  return value === null ? 'Indisponível' : percent.format(unsignedZero(value, 0.0001));
 }
 
 export function formatPoints(value: number | null, signed = false) {
   if (value === null) return 'Indisponível';
-  return (signed ? signedPoints : points).format(value) + ' p.p.';
+  return (signed ? signedPoints : points).format(unsignedZero(value)) + ' p.p.';
 }
 
 function formatRateDistance(value: number | null) {
