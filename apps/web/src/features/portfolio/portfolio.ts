@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Rebalance = 'hold' | 'monthly';
 
@@ -26,6 +26,7 @@ export interface SavedPortfolio {
 
 export const totalWeightUnits = 1_000_000;
 const storageKey = 'moat-portfolio-v1';
+const sessionDraftKey = 'moat-portfolio-draft-v1';
 const schemaVersion = '1.0.0';
 const defaultDraft: PortfolioDraft = {
   target: '10',
@@ -54,6 +55,14 @@ function decimalUnits(raw: string, places: number): number | null {
 export function portfolioTargetSize(draft: PortfolioDraft) {
   const target = decimalUnits(draft.target === 'custom' ? draft.customTarget : draft.target, 0);
   return target !== null && target >= 1 && target <= 50 ? target : null;
+}
+
+export function positionWeightUnits(draft: PortfolioDraft): (number | null)[] {
+  return draft.positions.map(({ weight }, index) =>
+    draft.method === 'equal'
+      ? equalWeightUnits(draft.positions.length, index)
+      : decimalUnits(weight, 4),
+  );
 }
 
 export function validatePortfolio(draft: PortfolioDraft): {
@@ -85,9 +94,7 @@ export function validatePortfolio(draft: PortfolioDraft): {
     errors.push('O limite por companhia deve ser positivo e de até 100%.');
   }
 
-  const weights = draft.positions.map(({ weight }, index) =>
-    draft.method === 'equal' ? equalWeightUnits(count, index) : decimalUnits(weight, 4),
-  );
+  const weights = positionWeightUnits(draft);
   const complete = weights.every(
     (weight) => weight !== null && weight > 0 && weight <= totalWeightUnits,
   );
@@ -197,32 +204,58 @@ export function parsePortfolio(text: string): PortfolioDraft {
 export function serializePortfolio(draft: PortfolioDraft): string {
   if (!isDraft(draft)) throw new Error('A carteira não tem o formato esperado.');
   requireValidPortfolio(draft);
+  return encodeDraft(draft);
+}
+
+function encodeDraft(draft: PortfolioDraft) {
   return JSON.stringify({ schemaVersion, draft: portfolioFields(draft) });
 }
 
-function readDraft(): PortfolioDraft | null {
+function readDraft(readText: () => string | null): PortfolioDraft | null {
   try {
-    const stored = window.localStorage.getItem(storageKey);
+    const stored = readText();
     return stored === null ? null : decodePortfolio(stored);
   } catch {
     return null;
   }
 }
 
+function readSavedDraft() {
+  return readDraft(() => window.localStorage.getItem(storageKey));
+}
+
+function readSessionDraft() {
+  return readDraft(() => window.sessionStorage.getItem(sessionDraftKey));
+}
+
 export function readSavedPortfolio() {
-  const draft = readDraft();
+  const draft = readSavedDraft();
   return draft === null ? null : validatePortfolio(draft).portfolio;
 }
 
 export function useSavedPortfolio() {
-  const [draft, setDraft] = useState(() => readDraft() ?? { ...defaultDraft, positions: [] });
+  const [saved, setSaved] = useState(() => readSavedDraft() ?? defaultDraft);
+  const [draft, setDraft] = useState(() => readSessionDraft() ?? saved);
+  const encoded = encodeDraft(draft);
+  const unsaved = encoded !== encodeDraft(saved);
+
+  useEffect(() => {
+    try {
+      if (unsaved) window.sessionStorage.setItem(sessionDraftKey, encoded);
+      else window.sessionStorage.removeItem(sessionDraftKey);
+    } catch {
+      // Sem armazenamento, o rascunho vale enquanto a página estiver aberta.
+    }
+  }, [encoded, unsaved]);
+
   function save() {
     try {
       window.localStorage.setItem(storageKey, serializePortfolio(draft));
+      setSaved(draft);
       return true;
     } catch {
       return false;
     }
   }
-  return { draft, setDraft, save };
+  return { draft, setDraft, save, saved, unsaved };
 }

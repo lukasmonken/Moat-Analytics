@@ -427,12 +427,17 @@ test('exporta premissas, carteira válida e retrospectiva calculada no navegador
     await page.getByRole('button', { name: 'Adicionar companhia' }).click();
   }
   await page.getByLabel('Capital inicial (R$)').fill('1000');
+  await expect(page.getByRole('table', { name: 'Peso por setor cadastral' })).toBeVisible();
   const portfolio = await workbookDownload(
     page,
     'Exportar carteira em Excel',
     'moat-carteira.xlsx',
   );
   expect(sheetNames(portfolio)).toContain('Composição');
+  const sectors = getSheet(portfolio, 'Setores');
+  if (!sectors) throw new Error('Aba ausente.');
+  expect(getCell(sectors, 2, 2)?.value).toBe(1);
+  expect(getCell(sectors, 2, 3)?.value).toBe(0.5);
   await page.getByRole('button', { name: 'Salvar carteira' }).click();
   await page.getByRole('link', { name: 'Abrir simulador' }).click();
   await page.getByLabel('Arquivo de séries diárias ou mensais (JSON)').setInputFiles({

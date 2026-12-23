@@ -15,13 +15,16 @@ test('aplica os quatro modelos de carteira sem sobrescrever a carteira salva', a
   const names = selected.getByRole('rowheader');
 
   await expect(apply).toBeDisabled();
+  await expect(page.getByText('Alterações não salvas.')).toHaveCount(0);
   await page.getByLabel('Capital inicial (R$)', { exact: true }).fill('1000');
   await page.getByLabel('Aporte mensal (R$)', { exact: true }).fill('55');
   await page.getByLabel('Distribuição de pesos').selectOption('custom');
   await model.selectOption({ label: 'Maiores ROEs' });
   await expect(page.getByText('Demonstrações da CVM · exercício 2025')).toBeVisible();
   await expect(names).toHaveCount(0);
+  await expect(page.getByText(/reflete a Odontoprev/)).toHaveCount(1);
   await apply.click();
+  await expect(page.getByText(/reflete a Odontoprev/)).toHaveCount(1);
   await expect(names).toHaveCount(10);
   await expect(names.first()).toHaveText(bbSeguridade);
   await expect(selected.getByRole('cell', { name: '10%' })).toHaveCount(10);
@@ -50,7 +53,12 @@ test('aplica os quatro modelos de carteira sem sobrescrever a carteira salva', a
   await expect(selected.getByRole('rowheader', { name: plano, exact: true })).toHaveCount(0);
 
   await page.reload();
+  await expect(names.first()).toHaveText(csnMineracao);
+  await expect(page.getByText('Alterações não salvas.')).toBeVisible();
+  await page.getByRole('button', { name: 'Descartar alterações' }).click();
   await expect(names).toHaveCount(10);
+  await expect(names.first()).toHaveText(bbSeguridade);
+  await page.reload();
   await expect(names.first()).toHaveText(bbSeguridade);
 });
 
@@ -149,6 +157,9 @@ test('leva as dez primeiras companhias do ranking filtrado para a carteira tempo
   await expect(rebalance).toHaveValue('monthly');
 
   await page.reload();
+  await expect(names).toHaveCount(10);
+  await expect(page.getByText('Alterações não salvas.')).toBeVisible();
+  await page.getByRole('button', { name: 'Descartar alterações' }).click();
   await expect(names).toHaveText(['WEG S.A.']);
   await expect(target).toHaveValue('custom');
   await expect(customTarget).toHaveValue('1');
@@ -223,4 +234,50 @@ test('preserva a seleção do ranking enquanto o diretório da CVM é reconsulta
   await page.getByRole('button', { name: 'Recarregar diretório' }).click();
   await expect(positions.locator('tbody').getByRole('rowheader')).toHaveText([bbSeguridade]);
   await expect(positions.locator('tbody').getByRole('cell', { name: '100%' })).toBeVisible();
+});
+
+test('mantém o rascunho ao ir ao Simulador e só grava ao salvar', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/carteiras');
+  const names = page
+    .getByRole('table', { name: 'Composição e pesos' })
+    .locator('tbody')
+    .getByRole('rowheader');
+  await page.getByLabel('Modelo de carteira').selectOption({ label: 'Maiores ROICs' });
+  await page.getByRole('button', { name: 'Aplicar ao rascunho' }).click();
+  await page.getByLabel('Capital inicial (R$)', { exact: true }).fill('1000');
+  await expect(names).toHaveCount(10);
+  await expect(page.getByText(/O Simulador usa a carteira salva e exige um arquivo/)).toBeVisible();
+
+  await page.getByRole('link', { name: 'Abrir simulador' }).click();
+  await expect(page.getByRole('heading', { name: 'Carteira salva indisponível' })).toBeVisible();
+  await page.getByRole('link', { name: 'Carteiras', exact: true }).click();
+  await expect(names).toHaveCount(10);
+  await expect(page.getByLabel('Capital inicial (R$)', { exact: true })).toHaveValue('1000');
+  await expect(page.getByText('Alterações não salvas.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Salvar carteira' }).click();
+  await expect(page.getByText('Alterações não salvas.')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Abrir simulador' }).click();
+  await expect(page.getByText('10 companhias na carteira salva')).toBeVisible();
+});
+
+test('soma o peso por setor cadastral e acompanha a mudança dos pesos', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/carteiras');
+  await page.getByLabel('Quantidade de companhias', { exact: true }).selectOption('custom');
+  await page.getByLabel('Quantidade personalizada (1 a 50)').fill('3');
+  for (const company of ['CURY CONSTRUTORA E INCORPORADORA S.A.', plano, 'BRADSAÚDE S.A.']) {
+    await page.getByLabel('Companhia para adicionar').selectOption(company);
+    await page.getByRole('button', { name: 'Adicionar companhia' }).click();
+  }
+  const sectors = page.getByRole('table', { name: 'Peso por setor cadastral' });
+  await expect(sectors.locator('tbody').getByRole('row')).toHaveCount(2);
+  await expect(sectors.locator('tbody').getByRole('row').first()).toContainText(/2\s*66,66/);
+  await expect(sectors.getByRole('row', { name: /Serviços médicos/ })).toContainText('33,3333%');
+  await expect(sectors.getByRole('row', { name: /^Total/ })).toContainText('100%');
+  await expect(page.getByRole('columnheader', { name: 'Setor (cadastro da CVM)' })).toBeVisible();
+
+  await page.getByLabel('Distribuição de pesos').selectOption('custom');
+  await expect(page.getByText('Preencha todos os pesos para ver a soma por setor.')).toBeVisible();
 });

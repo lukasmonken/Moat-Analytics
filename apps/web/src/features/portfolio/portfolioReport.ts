@@ -1,6 +1,7 @@
-import type { CompanyDirectorySnapshot } from '@moat/data-contracts';
+import type { CompanyDirectorySnapshot, CvmSource } from '@moat/data-contracts';
 import type { ReportSheet, WorkbookReport } from '../../shared/export/report';
 import { totalWeightUnits, type PortfolioDraft, type SavedPortfolio } from './portfolio';
+import type { SectorWeight } from './portfolioSectors';
 
 export function portfolioParameterSheet(portfolio: SavedPortfolio): ReportSheet {
   return {
@@ -28,6 +29,7 @@ export function buildPortfolioReport(
   portfolio: SavedPortfolio,
   draft: PortfolioDraft,
   directory: CompanyDirectorySnapshot | null,
+  sectors: { rows: SectorWeight[]; source: CvmSource } | null,
 ): WorkbookReport {
   return {
     sheets: [
@@ -42,6 +44,23 @@ export function buildPortfolioReport(
           weightUnits / totalWeightUnits,
         ]),
       },
+      ...(sectors
+        ? [
+            {
+              name: 'Setores',
+              columns: [
+                { label: 'Setor cadastral na CVM', width: 52 },
+                { label: 'Companhias', width: 14 },
+                { label: 'Peso-alvo', format: 'percent', width: 16 },
+              ],
+              rows: sectors.rows.map(({ sector, count, weightUnits }) => [
+                sector ?? 'Setor indisponível',
+                count,
+                weightUnits / totalWeightUnits,
+              ]),
+            } satisfies ReportSheet,
+          ]
+        : []),
       portfolioParameterSheet(portfolio),
       {
         name: 'Limites',
@@ -70,7 +89,13 @@ export function buildPortfolioReport(
         'Taxas',
         'Custo sobre compra e rebalanceamento. O tributo é uma hipótese sobre ganho positivo ao final da simulação.',
       ],
-      ['Cobertura', 'A exposição por setor está indisponível no diretório atual.'],
+      [
+        'Setores',
+        sectors
+          ? 'Soma dos pesos-alvo pelo setor informado por cada companhia no cadastro da CVM.'
+          : 'Peso por setor indisponível. Os setores da CVM não foram carregados.',
+      ],
+      ['Fonte dos setores', sectors?.source.datasetUrl ?? null],
     ],
   };
 }

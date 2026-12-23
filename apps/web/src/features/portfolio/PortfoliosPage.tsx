@@ -1,12 +1,11 @@
 import type { CompanyDirectorySnapshot } from '@moat/data-contracts';
-import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loadCompanyDirectory } from '../../shared/data-client/companyDirectory';
-import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
-import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
 import { Button, ButtonLink, Input, PageHeader, Panel, Select, Table } from '../../shared/ui';
-import { combineSnapshots } from '../company/companyQualityData';
+import { ComparisonNote } from '../company/AnnualReturns';
+import { annualComparisonContext, type ComparisonData } from '../company/companyQualityData';
 import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';
 import {
   equalWeightUnits,
@@ -25,6 +24,8 @@ import {
 } from './portfolioPresets';
 import { resolveRankingPortfolioTransfer } from './portfolioRankingDraft';
 import { buildPortfolioReport } from './portfolioReport';
+import { buildSectorWeights, type SectorWeight } from './portfolioSectors';
+import { usePortfolioComparison, type ComparisonState } from './usePortfolioComparison';
 import './portfolio.css';
 
 type DirectoryState =
@@ -45,42 +46,35 @@ const presetLabels: Record<PortfolioPresetId, string> = {
   'sector-roic': 'Melhor ROIC por setor',
 };
 
-type PresetState =
-  | { status: 'loading' | 'error' }
-  | { status: 'ready'; data: ReturnType<typeof buildPortfolioPresets> };
+function ComparisonNotes({ data, names }: { data: ComparisonData; names: string[] }) {
+  const selected = new Set(names);
+  const year = Math.max(...data.roe.years);
+  return data.companies.map((company) => {
+    const context = selected.has(company.name) ? annualComparisonContext(company, year) : undefined;
+    return (
+      context && <ComparisonNote key={company.name} context={context} company={company.name} />
+    );
+  });
+}
 
 function PortfolioPresetSelection({
-  directory,
+  draft,
+  state,
+  onRequest,
+  onReload,
   onApply,
 }: {
-  directory: CompanyDirectorySnapshot;
+  draft: PortfolioDraft;
+  state: ComparisonState;
+  onRequest: () => void;
+  onReload: () => void;
   onApply: (names: string[]) => void;
 }) {
   const [preset, setPreset] = useState<PortfolioPresetId | ''>('');
-  const [requested, setRequested] = useState(false);
-  const [state, setState] = useState<PresetState>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    if (!requested) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-    void Promise.all([loadSectorComparison(signal), loadSectorRoicComparison(signal)])
-      .then(([roe, roic]) => {
-        if (signal.aborted) return;
-        const comparison = combineSnapshots(roe, roic);
-        if (comparison.roe.asOf !== directory.asOf) throw new Error('Seleções incompatíveis.');
-        const names = new Set(directory.companies);
-        const companies = comparison.companies.filter(({ name }) => names.has(name));
-        setState({ status: 'ready', data: buildPortfolioPresets({ ...comparison, companies }) });
-      })
-      .catch(() => {
-        if (!signal.aborted) setState({ status: 'error' });
-      });
-    return () => controller.abort();
-  }, [attempt, directory, requested]);
-
-  const names = preset && state.status === 'ready' ? state.data.presets[preset] : [];
+  const comparison = state.status === 'ready' ? state.data : null;
+  const models = useMemo(() => comparison && buildPortfolioPresets(comparison), [comparison]);
+  const names = preset && models ? models.presets[preset] : [];
+  const drafted = new Set(draft.positions.map(({ name }) => name));
 
   return (
     <div className="portfolio-presets">
@@ -92,7 +86,7 @@ function PortfolioPresetSelection({
           onChange={(event) => {
             const next = event.currentTarget.value as PortfolioPresetId | '';
             setPreset(next);
-            if (next) setRequested(true);
+            if (next) onRequest();
           }}
         >
           <option value="">Seleção manual</option>
@@ -110,22 +104,18 @@ function PortfolioPresetSelection({
       {preset && state.status === 'error' && (
         <div className="portfolio-actions">
           <p role="status">Falha ao carregar os indicadores da CVM.</p>
-          <Button
-            onClick={() => {
-              setState({ status: 'loading' });
-              setAttempt((current) => current + 1);
-            }}
-          >
-            Recarregar modelos
-          </Button>
+          <Button onClick={onReload}>Recarregar modelos</Button>
         </div>
       )}
-      {preset && state.status === 'ready' && (
+      {preset && models && (
         <p role="status">
           {names.length === 0
             ? 'Nenhuma companhia com dados para esse modelo.'
-            : `Demonstrações da CVM · exercício ${state.data.year} · ${names.length} ${names.length === 1 ? 'companhia' : 'companhias'} com pesos iguais.`}
+            : `Demonstrações da CVM · exercício ${models.year} · ${names.length} ${names.length === 1 ? 'companhia' : 'companhias'} com pesos iguais.`}
         </p>
+      )}
+      {comparison && (
+        <ComparisonNotes data={comparison} names={names.filter((name) => !drafted.has(name))} />
       )}
     </div>
   );
@@ -292,6 +282,78 @@ function PositionsTable({
   );
 }
 
+function SectorExposure({
+  state,
+  sectors,
+  onReload,
+}: {
+  state: ComparisonState;
+  sectors: SectorWeight[] | null;
+  onReload: () => void;
+}) {
+  return (
+    <section className="portfolio-sectors" aria-labelledby="portfolio-sectors">
+      <h3 id="portfolio-sectors">Peso por setor</h3>
+      {state.status === 'loading' && <p role="status">Carregando setores da CVM…</p>}
+      {state.status === 'error' && (
+        <div className="portfolio-actions">
+          <p role="status">Falha ao carregar os setores da CVM.</p>
+          <Button onClick={onReload}>Recarregar setores</Button>
+        </div>
+      )}
+      {state.status === 'ready' && !sectors && (
+        <p>Preencha todos os pesos para ver a soma por setor.</p>
+      )}
+      {state.status === 'ready' && sectors && (
+        <>
+          <p>
+            Setor informado por cada companhia no cadastro da CVM. Atividades parecidas podem
+            aparecer em setores diferentes.
+          </p>
+          <div
+            className="portfolio-table"
+            role="region"
+            aria-label="Exposição por setor"
+            tabIndex={0}
+          >
+            <Table aria-label="Peso por setor cadastral">
+              <thead>
+                <tr>
+                  <th scope="col">Setor (cadastro da CVM)</th>
+                  <th scope="col">Companhias</th>
+                  <th scope="col">Peso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sectors.map(({ sector, count, weightUnits }) => (
+                  <tr key={sector ?? ''}>
+                    <th scope="row">{sector ?? 'Setor indisponível'}</th>
+                    <td>{count}</td>
+                    <td>{formatWeight(weightUnits)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td>{sectors.reduce((sum, { count }) => sum + count, 0)}</td>
+                  <td>
+                    {formatWeight(sectors.reduce((sum, { weightUnits }) => sum + weightUnits, 0))}
+                  </td>
+                </tr>
+              </tfoot>
+            </Table>
+          </div>
+          <p className="portfolio-source">
+            <a href={state.data.roe.sectorSource.datasetUrl}>Formulário Cadastral (FCA) da CVM</a> ·
+            seleção de <time dateTime={state.data.roe.asOf}>{formatDate(state.data.roe.asOf)}</time>
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
 const settingFields = [
   ['capital', 'Capital inicial (R$)'],
   ['contribution', 'Aporte mensal (R$)'],
@@ -302,7 +364,7 @@ const settingFields = [
 const maxBackupSize = 128 * 1024;
 
 export function PortfoliosPage() {
-  const { draft, setDraft, save } = useSavedPortfolio();
+  const { draft, setDraft, save, saved, unsaved } = useSavedPortfolio();
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
   const [rankingTransfer, setRankingTransfer] =
@@ -317,6 +379,13 @@ export function PortfoliosPage() {
   const [directoryAttempt, setDirectoryAttempt] = useState(0);
   const { portfolio, errors, weightUnits } = validatePortfolio(draft);
   const target = portfolioTargetSize(draft);
+  const [modelRequested, setModelRequested] = useState(false);
+  const { state: comparison, reload: reloadComparison } = usePortfolioComparison(
+    directory.status === 'ready' ? directory.snapshot : null,
+    modelRequested || draft.positions.length > 0,
+  );
+  const sectors =
+    comparison.status === 'ready' ? buildSectorWeights(draft, comparison.data.companies) : null;
 
   const applyRanking = useEffectEvent((snapshot: CompanyDirectorySnapshot) => {
     const transfer = resolveRankingPortfolioTransfer(state, snapshot);
@@ -353,6 +422,13 @@ export function PortfoliosPage() {
     setFileError('');
     setDraft(next);
     setStatus('');
+  }
+
+  function discardDraft() {
+    changeDraft(saved);
+    setRankingTransfer(null);
+    setAttemptedSave(false);
+    setStatus('Alterações descartadas.');
   }
 
   async function importFile(event: ChangeEvent<HTMLInputElement>) {
@@ -439,7 +515,10 @@ export function PortfoliosPage() {
         )}
         {directory.status === 'ready' && (
           <PortfolioPresetSelection
-            directory={directory.snapshot}
+            draft={draft}
+            state={comparison}
+            onRequest={() => setModelRequested(true)}
+            onReload={reloadComparison}
             onApply={(names) => {
               changeDraft(applyPortfolioPreset(draft, names));
               setRankingTransfer(null);
@@ -520,7 +599,12 @@ export function PortfoliosPage() {
                 : `Os pesos precisam somar 100%. Total de ${formatWeight(weightUnits)}.`}
           </p>
         )}
-        <p>Exposição por setor indisponível no diretório atual.</p>
+        {draft.positions.length > 0 && comparison.status === 'ready' && (
+          <ComparisonNotes data={comparison.data} names={draft.positions.map(({ name }) => name)} />
+        )}
+        {draft.positions.length > 0 && directory.status === 'ready' && (
+          <SectorExposure state={comparison} sectors={sectors} onReload={reloadComparison} />
+        )}
       </Panel>
       <Panel className="portfolio-panel" aria-labelledby="portfolio-conditions">
         <h2 id="portfolio-conditions">Parâmetros da carteira</h2>
@@ -563,6 +647,17 @@ export function PortfoliosPage() {
             ))}
           </ul>
         )}
+        {unsaved && (
+          <div className="portfolio-actions">
+            <p role="status">
+              <strong>Alterações não salvas.</strong> O rascunho fica nesta aba do navegador até
+              você salvar ou descartar.
+            </p>
+            <Button variant="quiet" onClick={discardDraft}>
+              Descartar alterações
+            </Button>
+          </div>
+        )}
         <div className="portfolio-actions">
           <Button variant="primary" disabled={reading} onClick={savePortfolio}>
             Salvar carteira
@@ -576,6 +671,9 @@ export function PortfoliosPage() {
                   portfolio,
                   draft,
                   directory.status === 'ready' ? directory.snapshot : null,
+                  comparison.status === 'ready' && sectors
+                    ? { rows: sectors, source: comparison.data.roe.sectorSource }
+                    : null,
                 )
               }
             />
@@ -600,6 +698,10 @@ export function PortfoliosPage() {
           />
           <ButtonLink to="/simulador">Abrir simulador</ButtonLink>
         </div>
+        <p>
+          O Simulador usa a carteira salva e exige um arquivo JSON com o retorno total de cada
+          companhia. Este site não fornece esse arquivo.
+        </p>
         {reading && <p role="status">Lendo arquivo de carteira…</p>}
         {fileError && (
           <p className="portfolio-file-error" role="alert">

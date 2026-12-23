@@ -413,7 +413,12 @@ test('exporta e restaura uma carteira em JSON sem substituir a carteira salva at
   await page.getByRole('link', { name: 'Abrir simulador' }).click();
   await expect(page.getByText('1 companhia na carteira salva')).toBeVisible();
   await page.getByRole('link', { name: 'Editar carteira' }).click();
+  await expect(capital).toHaveValue('3333');
+  await expect(page.getByText('Alterações não salvas.')).toBeVisible();
+  await page.getByRole('button', { name: 'Descartar alterações' }).click();
   await expect(capital).toHaveValue('1000');
+  await expect(quantity).toHaveValue('1');
+  await expect(page.getByText('Alterações não salvas.')).toHaveCount(0);
 
   const pendingFile = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Importar carteira em JSON' }).click();
