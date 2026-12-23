@@ -1,5 +1,6 @@
 import type { QualityCompany, QualityObservation, QualitySnapshot } from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { spreadToRiskFreeRate } from '../../shared/analytics/riskFreeRate';
 import { loadQualitySnapshot, qualitySnapshotUrl } from '../../shared/data-client/qualitySnapshot';
 import type { RiskFreeRate } from '../../shared/data-client/riskFreeRate';
@@ -240,7 +241,10 @@ function QualitySeries({
           </tbody>
         </Table>
       </div>
-      <p>Ranking indisponível. {snapshot.ranking.reason}</p>
+      <p>
+        Esta amostra não classifica as companhias.{' '}
+        <Link to="/screener">Ver os rankings no Screener</Link>
+      </p>
       <div className="quality-audits">
         {observations.map((observation) => (
           <QualityAudit

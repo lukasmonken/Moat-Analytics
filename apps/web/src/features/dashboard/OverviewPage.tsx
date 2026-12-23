@@ -10,7 +10,8 @@ const modules = [
   },
   {
     title: 'Screener e Rankings',
-    description: 'Acompanhe a formação do universo de companhias elegíveis da B3.',
+    description:
+      'Compare as companhias da B3 por rentabilidade, dívida, crescimento e outros fatores.',
     to: '/screener',
     icon: 'screener',
   },

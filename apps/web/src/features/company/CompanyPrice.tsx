@@ -412,8 +412,9 @@ export function CompanyPrice({ companyId }: { companyId: string }) {
         </Button>
       )}
       <p>
-        Rendimento implícito atual indisponível. O cálculo depende de fechamentos e da confirmação
-        das ações em circulação por classe no mesmo pregão.
+        Este painel não calcula o rendimento implícito por classe de ação. Falta confirmar as ações
+        em circulação no pregão do fechamento. Quando há valores de mercado carregados, o rendimento
+        da companhia aparece em <strong>Comparar empresas</strong>.
       </p>
     </Panel>
   );

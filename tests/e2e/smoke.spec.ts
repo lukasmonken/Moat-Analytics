@@ -23,6 +23,8 @@ test('navega, atualiza a rota e mantém o tema sem erros no navegador', async ({
     page.getByRole('heading', { level: 1, name: 'Qualidade, preço e valor.' }),
   ).toBeVisible();
 
+  await expect(page.getByText(/formação do universo/)).toHaveCount(0);
+
   await page.getByRole('link', { name: 'Explorar screener' }).click();
   await expect(page).toHaveURL(/#\/screener$/);
   await expect(page.getByRole('heading', { name: 'Rankings de fundamentos' })).toBeVisible();
@@ -120,7 +122,9 @@ test('consulta ROIC estimado, ROE e as contas de origem', async ({ page }) => {
   await expect(
     page.getByText(/Diferença para o CDI atual.*ROE de 2025.*\+7,94 p.p./),
   ).toBeVisible();
-  await expect(page.getByText(/^Ranking indisponível/)).toBeVisible();
+  await expect(page.getByText(/Ranking indisponível/)).toHaveCount(0);
+  await expect(page.getByText(/Rendimento implícito atual indisponível/)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Ver os rankings no Screener' })).toBeVisible();
 });
 
 test('compara ROE de cinco bancos e consulta a conciliação do Santander', async ({ page }) => {
