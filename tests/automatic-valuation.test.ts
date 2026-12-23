@@ -9,6 +9,10 @@ import {
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from '../apps/web/src/features/valuation/automaticValuation';
+import {
+  valuationMeasures,
+  valuationNotes,
+} from '../apps/web/src/features/valuation/automaticValuationSummary';
 import { readCvm2025 } from './fixtures/annual-cvm-2025';
 
 const reference = { referenceDate: '2025-12-31', filingUrl: 'https://example.test/dfp' };
@@ -184,5 +188,55 @@ describe('Valuation automático', () => {
         { status: 'unavailable' },
       );
     }
+  });
+});
+
+function ready(base: AutomaticValuationBase, ipca = 0.04, cdi = 0.12) {
+  const result = evaluateAutomaticValuation(base, ipca, cdi);
+  if (result.status !== 'ready') throw new Error(result.reason);
+  return result;
+}
+
+describe('Avisos do Valuation automático', () => {
+  const alerts = (base: AutomaticValuationBase) => valuationNotes(base, ready(base)).alerts;
+
+  it('avisa do capital de giro só quando a variação supera o NOPAT em módulo', () => {
+    expect(alerts({ ...dcf, workingCapitalChangeBrl: 120 })).toEqual([]);
+    expect(alerts({ ...dcf, workingCapitalChangeBrl: -121 })).toEqual([
+      expect.stringMatching(/^Capital de giro.*alta demais\.$/),
+    ]);
+    expect(alerts({ ...dcf, workingCapitalChangeBrl: 121 })).toEqual([
+      expect.stringMatching(/^Capital de giro.*baixa demais\.$/),
+    ]);
+    expect(alerts({ ...dcf, nopatBrl: -10, workingCapitalChangeBrl: -9 })).toEqual([]);
+  });
+
+  it('destaca CAPEX abaixo de 35% da D&A e mantém o texto geral nos demais', () => {
+    expect(alerts({ ...dcf, depreciationBrl: 100, capexBrl: 35 })).toEqual([]);
+    expect(alerts({ ...dcf, depreciationBrl: 100, capexBrl: 34 })).toEqual([
+      expect.stringMatching(/^CAPEX baixo: equivale a 34,0%.*não foi confirmada\.$/),
+    ]);
+    expect(alerts({ ...dcf, depreciationBrl: 0, capexBrl: 0 })).toEqual([]);
+    expect(valuationNotes(dcf, ready(dcf)).notes.join(' ')).toContain('Frota, ativos de contrato');
+  });
+
+  it('explica o patrimônio negativo e informa a data-base e os minoritários', () => {
+    expect(alerts({ ...dcf, netDebtBrl: 1301 })).toEqual([
+      expect.stringContaining('a dívida líquida supera o valor estimado da firma'),
+    ]);
+    const { notes } = valuationNotes(dcf, ready(dcf));
+    expect(notes.join(' ')).toMatch(/data do balanço, 31\/12\/2025\..*acionistas minoritários/);
+    const withoutDebt = { ...dcf, netDebtBrl: null };
+    expect(valuationNotes(withoutDebt, ready(withoutDebt)).notes.join(' ')).not.toMatch(
+      /dívida líquida é|minoritários/,
+    );
+    expect(valuationNotes(ddm, ready(ddm)).notes.join(' ')).not.toMatch(/CAPEX|minoritários/);
+  });
+
+  it('mostra o peso da perpetuidade só quando ela existe', () => {
+    const weight = (cdi: number) =>
+      valuationMeasures(dcf, ready(dcf, 0.04, cdi)).find(({ label }) => label.startsWith('Peso'));
+    expect(weight(0.12)?.value).toBeCloseTo(619.5787563680518 / 1300, 12);
+    expect(weight(0.04)).toBeUndefined();
   });
 });

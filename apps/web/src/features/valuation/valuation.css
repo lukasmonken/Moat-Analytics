@@ -131,6 +131,16 @@
   color: var(--muted);
 }
 
+.valuation-panel .valuation-alert {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--focus);
+  border-radius: 0.5rem;
+  background: var(--surface-subtle);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
 .valuation-actions {
   display: flex;
   flex-wrap: wrap;
@@ -140,7 +150,7 @@
 
 .valuation-measures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
   gap: 0.75rem;
   margin: 0;
 }

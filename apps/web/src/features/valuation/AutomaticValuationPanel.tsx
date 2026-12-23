@@ -24,6 +24,14 @@ import {
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from './automaticValuation';
+import {
+  baseFlowLabel,
+  dcfAccounts,
+  valuationMeasures,
+  valuationNotes,
+  type ReadyValuation,
+  type ValuationMeasure,
+} from './automaticValuationSummary';
 
 const month = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 const percent = new Intl.NumberFormat('pt-BR', {
@@ -97,56 +105,50 @@ function buildBase(company: Company, year: number, data: ValuationData) {
   } as const;
 }
 
-function Measures({ values }: { values: [label: string, value: number | null][] }) {
+function Measures({ values }: { values: ValuationMeasure[] }) {
   return (
     <dl className="valuation-measures">
-      {values.map(([label, value]) => (
+      {values.map(({ label, value, format }) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd>{value === null ? 'Indisponível' : formatCurrency(value)}</dd>
+          <dd>
+            {value === null
+              ? 'Indisponível'
+              : format === 'percent'
+                ? percent.format(value)
+                : formatCurrency(value)}
+          </dd>
         </div>
       ))}
     </dl>
   );
 }
 
-type ValuationResult = Extract<ReturnType<typeof evaluateAutomaticValuation>, { status: 'ready' }>;
-
 function AutomaticResults({
   base,
   result,
 }: {
   base: AutomaticValuationBase;
-  result: ValuationResult;
+  result: ReadyValuation;
 }) {
   const isDcf = base.model === 'dcf';
-  const baseLabel = isDcf ? 'Fluxo de caixa livre da firma' : 'Dividendos e JCP pagos';
-  const values: [string, number | null][] = [
-    ['Valor estimado do patrimônio', result.equityValue],
-    ['Valor presente dos dez anos', result.presentYears],
-    ['Valor presente da perpetuidade', result.presentTerminal],
-    [baseLabel + ' na DFP', result.baseFlow],
-  ];
-  if (isDcf) {
-    values.push(
-      ['Valor estimado da firma', result.enterpriseValue],
-      ['Dívida líquida na DFP', base.netDebtBrl],
-    );
-  }
+  const { alerts, notes } = valuationNotes(base, result);
 
   return (
     <>
-      <Measures values={values} />
+      <Measures values={valuationMeasures(base, result)} />
       {result.terminalReason && <p role="status">{result.terminalReason}</p>}
-      {isDcf && base.depreciationAdjustment === 'separate-right-of-use' && (
-        <p>A D&A do fluxo exclui a parcela de direito de uso apresentada em separado na DFC.</p>
-      )}
-      {isDcf && base.depreciationAdjustment === 'impairment' && (
-        <p>A D&A do fluxo separa a perda de valor da rubrica agregada da DFC, conforme a DVA.</p>
-      )}
       {isDcf && base.netDebtBrl === null && (
         <p role="status">Dívida líquida indisponível para estimar o patrimônio.</p>
       )}
+      {alerts.map((text) => (
+        <p key={text} className="valuation-alert">
+          {text}
+        </p>
+      ))}
+      {notes.map((text) => (
+        <p key={text}>{text}</p>
+      ))}
       <p>
         <a href={base.filingUrl} target="_blank" rel="noreferrer">
           DFP na CVM
@@ -171,16 +173,7 @@ function AutomaticResults({
       <details className="valuation-details">
         <summary>Ver projeções anuais</summary>
         <div className="valuation-inputs">
-          {isDcf && (
-            <Measures
-              values={[
-                ['NOPAT', base.nopatBrl],
-                ['Depreciação e amortização', base.depreciationBrl],
-                ['CAPEX de imobilizado e intangível', base.capexBrl],
-                ['Variação do capital de giro', base.workingCapitalChangeBrl],
-              ]}
-            />
-          )}
+          {isDcf && <Measures values={dcfAccounts(base)} />}
           <div
             className="valuation-table-scroll"
             tabIndex={0}
@@ -191,7 +184,7 @@ function AutomaticResults({
               <thead>
                 <tr>
                   <th scope="col">Ano</th>
-                  <th scope="col">{baseLabel}</th>
+                  <th scope="col">{baseFlowLabel(base)}</th>
                   <th scope="col">Valor presente</th>
                 </tr>
               </thead>

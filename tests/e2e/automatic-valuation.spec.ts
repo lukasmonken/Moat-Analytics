@@ -121,3 +121,45 @@ test('recupera o IPCA e mantém a projeção sem perpetuidade quando CDI não su
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('avisa sobre CAPEX, capital de giro e patrimônio negativo sem esconder em painel', async ({
+  page,
+}) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/valuation');
+  const panel = page.getByRole('region', { name: 'Valuation automático' });
+  const select = panel.getByRole('combobox', { name: 'Companhia', exact: true });
+  const open = async (company: string) => {
+    await select.selectOption(company);
+    await expect(panel.getByRole('heading', { name: company })).toBeVisible();
+  };
+  const coverage = panel.getByText(/Frota, ativos de contrato e imóveis podem estar/);
+  const lowCapex = panel.getByText(/^CAPEX baixo: .*A causa nesta empresa não foi confirmada\.$/);
+  const workingCapital = panel.getByText(/^Capital de giro com peso alto/);
+
+  for (const company of ['CPFL ENERGIA S.A.', 'LOCALIZA RENT A CAR S.A.']) {
+    await open(company);
+    await expect(lowCapex).toBeVisible();
+    await expect(coverage).toBeVisible();
+  }
+  await open('ISA ENERGIA BRASIL');
+  await expect(coverage).toBeVisible();
+  await expect(lowCapex).toHaveCount(0);
+
+  await open('DIAGNOSTICOS DA AMERICA S.A.');
+  await expect(workingCapital).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await open('WEG S.A.');
+  await expect(workingCapital).toHaveCount(0);
+  await expect(panel.getByText('Peso da perpetuidade no valor da firma')).toBeVisible();
+  await expect(panel.getByText(/na data do balanço, 31\/12\/2025\..*minoritários/)).toBeVisible();
+
+  await open('PRIO S.A.');
+  await expect(
+    panel.getByText(/^Patrimônio negativo: a dívida líquida supera o valor estimado da firma/),
+  ).toBeVisible();
+  await open('C&A MODAS S.A.');
+  await expect(panel.getByText('Peso da perpetuidade no valor da firma')).toHaveCount(0);
+});
