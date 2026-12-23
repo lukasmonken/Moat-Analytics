@@ -9,6 +9,7 @@ import {
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from '../apps/web/src/features/valuation/automaticValuation';
+import { buildAutomaticValuationReport } from '../apps/web/src/features/valuation/automaticValuationReport';
 import {
   valuationMeasures,
   valuationNotes,
@@ -238,5 +239,64 @@ describe('Avisos do Valuation automático', () => {
       valuationMeasures(dcf, ready(dcf, 0.04, cdi)).find(({ label }) => label.startsWith('Peso'));
     expect(weight(0.12)?.value).toBeCloseTo(619.5787563680518 / 1300, 12);
     expect(weight(0.04)).toBeUndefined();
+  });
+});
+
+describe('Excel do Valuation automático', () => {
+  const provenance = {
+    source: 'Banco Central do Brasil',
+    referenceDate: '2025-11-26',
+    retrievedAt: '2025-11-27T12:00:00.000Z',
+    publishedAt: null,
+    methodologyVersion: 'teste.v1',
+    qualityStatus: 'validated',
+  } as const;
+  const report = (base: AutomaticValuationBase, ipca: number, cdi: number) =>
+    buildAutomaticValuationReport(
+      'Companhia de teste',
+      base,
+      ready(base, ipca, cdi),
+      { value: ipca, provenance },
+      { value: cdi, provenance },
+    );
+
+  it('grava os números sem arredondar, com taxas, fonte, data-base e avisos', () => {
+    const base = { ...dcf, workingCapitalChangeBrl: -121 };
+    const result = ready(base);
+    const { sheets, notes } = report(base, 0.04, 0.12);
+    expect(sheets.map(({ name }) => name)).toEqual([
+      'Resultado',
+      'Contas da DFP',
+      'Projeções anuais',
+      'Taxas',
+    ]);
+    expect(sheets[0]?.rows[0]).toEqual([
+      'Valor estimado do patrimônio',
+      result.equityValue,
+      null,
+      null,
+    ]);
+    expect(sheets[1]?.rows).toContainEqual(['Variação do capital de giro', -121]);
+    expect(sheets[2]?.rows).toEqual(
+      result.years.map(({ year, flow, presentValue }) => [year, flow, presentValue]),
+    );
+    expect(sheets[3]?.rows.map((row) => row[1])).toEqual([0.04, 0.12]);
+    expect(notes).toContainEqual(['Data-base da DFP', new Date('2025-12-31')]);
+    expect(notes).toContainEqual(['DFP na CVM', reference.filingUrl]);
+    expect(notes).toContainEqual(['Atenção', expect.stringContaining('Capital de giro')]);
+  });
+
+  it('deixa vazio o que falta e informa o motivo', () => {
+    const { sheets } = report(ddm, 0.12, 0.12);
+    const reason = 'A perpetuidade exige CDI superior ao IPCA.';
+    expect(sheets.map(({ name }) => name)).not.toContain('Contas da DFP');
+    expect(sheets[0]?.rows).toContainEqual(['Valor estimado do patrimônio', null, null, reason]);
+    expect(sheets[0]?.rows).toContainEqual(['Valor presente da perpetuidade', null, null, reason]);
+    expect(report({ ...dcf, netDebtBrl: null }, 0.04, 0.12).sheets[0]?.rows).toContainEqual([
+      'Dívida líquida na DFP',
+      null,
+      null,
+      'Dívida líquida indisponível na DFP.',
+    ]);
   });
 });

@@ -3,6 +3,7 @@ import { fromArrayBuffer, loadWorkbook } from '@office-kit/xlsx/io';
 import { getSheet, sheetNames } from '@office-kit/xlsx/workbook';
 import { getAutoFilter, getCell } from '@office-kit/xlsx/worksheet';
 import { readFile } from 'node:fs/promises';
+import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
 import { serveCvm2025 } from './annual-fixtures';
 
@@ -340,6 +341,67 @@ test('exporta resultados de valuation e mantém a origem da taxa aplicada enquan
   const manualLabels = sourceLabels(await save());
   expect(manualLabels).not.toContain('Taxa de desconto · data-base');
   expect(manualLabels).toContain('Data-base do CDI');
+});
+
+test('exporta o valuation automático com os números da tela, as taxas e os avisos', async ({
+  page,
+}) => {
+  await serveCvm2025(page);
+  await page.route(ipcaRateUrl, (route) =>
+    route.fulfill({ json: [{ data: '01/10/2025', valor: '4.63' }] }),
+  );
+  await page.route(cdiRateUrl, (route) =>
+    route.fulfill({ json: [{ data: '26/11/2025', valor: '14.15' }] }),
+  );
+  await page.goto('./#/valuation?empresa=DIAGNOSTICOS+DA+AMERICA+S.A.');
+  const panel = page.getByRole('region', { name: 'Valuation automático' });
+  await expect(panel.getByText('Valor estimado do patrimônio')).toBeVisible();
+  const shown = await panel
+    .locator('.valuation-measures')
+    .first()
+    .locator('dt, dd')
+    .allInnerTexts();
+  const dcf = await workbookDownload(
+    page,
+    'Exportar estimativa em Excel',
+    'moat-valuation-automatico-dcf.xlsx',
+  );
+  const result = getSheet(dcf, 'Resultado');
+  const rates = getSheet(dcf, 'Taxas');
+  const notes = getSheet(dcf, 'Metodologia e fontes');
+  if (!result || !rates || !notes) throw new Error('Aba ausente.');
+  const rows = shown.length / 2;
+  expect(rows).toBe(7);
+  for (let index = 0; index < rows; index++) {
+    expect(getCell(result, index + 2, 1)?.value).toBe(shown[index * 2]);
+    const text = shown[index * 2 + 1] ?? '';
+    const percent = text.endsWith('%');
+    const value = getCell(result, index + 2, percent ? 3 : 2)?.value;
+    expect(typeof value).toBe('number');
+    const number = Number(text.replace(/[^\d,-]/g, '').replace(',', '.'));
+    expect(Number(value) * (percent ? 100 : 1)).toBeCloseTo(number, 1);
+  }
+  expect(getCell(rates, 2, 2)?.value).toBeCloseTo(0.0463, 12);
+  expect(getCell(rates, 3, 2)?.value).toBeCloseTo(0.1415, 12);
+  const texts = Array.from({ length: 20 }, (_, index) => getCell(notes, index + 2, 2)?.value);
+  expect(texts).toContainEqual(expect.stringMatching(/^Capital de giro com peso alto/));
+  expect(texts).toContainEqual(expect.stringMatching(/^CAPEX baixo/));
+
+  await panel
+    .getByRole('combobox', { name: 'Companhia', exact: true })
+    .selectOption('ITAU UNIBANCO HOLDING S.A.');
+  await expect(panel.getByRole('heading', { name: /· DDM$/ })).toBeVisible();
+  const ddm = await workbookDownload(
+    page,
+    'Exportar estimativa em Excel',
+    'moat-valuation-automatico-ddm.xlsx',
+  );
+  expect(sheetNames(ddm)).toEqual([
+    'Resultado',
+    'Projeções anuais',
+    'Taxas',
+    'Metodologia e fontes',
+  ]);
 });
 
 test('exporta premissas, carteira válida e retrospectiva calculada no navegador', async ({

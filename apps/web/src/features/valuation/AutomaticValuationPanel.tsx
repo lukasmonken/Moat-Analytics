@@ -1,13 +1,15 @@
 import type { SectorLeverageSnapshot, SectorReinvestmentSnapshot } from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ipcaRateUrl } from '../../shared/data-client/inflationRate';
+import { ipcaRateUrl, type InflationRate } from '../../shared/data-client/inflationRate';
+import type { RiskFreeRate } from '../../shared/data-client/riskFreeRate';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useInflationRate } from '../../shared/data-client/useInflationRate';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
+import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
 import { valuationCompanyParam } from '../../shared/navigation/valuation';
 import { Button, Input, Panel, Select, Table } from '../../shared/ui';
 import { RiskFreeRatePanel } from '../../shared/ui/RiskFreeRatePanel';
@@ -24,6 +26,7 @@ import {
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from './automaticValuation';
+import { buildAutomaticValuationReport } from './automaticValuationReport';
 import {
   baseFlowLabel,
   dcfAccounts,
@@ -125,11 +128,17 @@ function Measures({ values }: { values: ValuationMeasure[] }) {
 }
 
 function AutomaticResults({
+  company,
   base,
   result,
+  ipca,
+  cdi,
 }: {
+  company: string;
   base: AutomaticValuationBase;
   result: ReadyValuation;
+  ipca: InflationRate;
+  cdi: RiskFreeRate;
 }) {
   const isDcf = base.model === 'dcf';
   const { alerts, notes } = valuationNotes(base, result);
@@ -201,6 +210,13 @@ function AutomaticResults({
           </div>
         </div>
       </details>
+      <div className="valuation-actions">
+        <ExportWorkbookButton
+          label="Exportar estimativa em Excel"
+          filename={`moat-valuation-automatico-${base.model}.xlsx`}
+          build={() => buildAutomaticValuationReport(company, base, result, ipca, cdi)}
+        />
+      </div>
     </>
   );
 }
@@ -330,9 +346,19 @@ export function AutomaticValuation({
               <p role="status">O cálculo aguarda o IPCA e o CDI do Banco Central.</p>
             )}
             {result?.status === 'unavailable' && <p role="status">{result.reason}</p>}
-            {source?.status === 'ready' && result?.status === 'ready' && (
-              <AutomaticResults base={source.base} result={result} />
-            )}
+            {company &&
+              source?.status === 'ready' &&
+              result?.status === 'ready' &&
+              ipca.status === 'ready' &&
+              cdi.status === 'ready' && (
+                <AutomaticResults
+                  company={company.name}
+                  base={source.base}
+                  result={result}
+                  ipca={ipca.rate}
+                  cdi={cdi.rate}
+                />
+              )}
           </>
         )}
       </Panel>
