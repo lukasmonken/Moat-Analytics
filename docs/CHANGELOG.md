@@ -6,7 +6,9 @@
 - O simulador inclui dezembro quando o arquivo termina no último pregão do ano, 30/12.
 - As premissas do Valuation recusam `8.000` em vez de ler oito. A mensagem mostra como escrever o número.
 - Um fator com o mesmo valor em todas as empresas recebe Z-score zero no ranking.
-- O pipeline recusa calcular a dívida com uma DFP diferente da usada no ROIC.
+- O pipeline recusa calcular a dívida com uma DFP diferente da usada no ROIC e avisa no log quando uma companhia tem dívida zero.
+- A entrega do lote privado recusa chaves curtas e lotes grandes antes do envio, com os limites do Worker.
+- A documentação informa a coleta semanal do valor de mercado, na sexta-feira, com nova tentativa no sábado.
 
 ## Recuperação das atualizações automáticas
 

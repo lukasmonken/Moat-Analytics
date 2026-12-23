@@ -91,7 +91,7 @@ Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, qu
 |---|---|---|
 | DFP/ITR, DRE, BP, DFC e cadastro | Arquivos públicos oficiais CVM | Conferir novos envios/retificações; anual/trimestral |
 | Composição IBOV/SMLL/IDIV | Carteiras oficiais B3 ou fonte legalmente utilizável | A cada reconstituição/alteração |
-| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance/yfinance apenas candidato experimental sujeito a termos | Diária para fechamento |
+| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance/yfinance apenas candidato experimental sujeito a termos | Semanal para valor de mercado, diária para o histórico |
 | CDI anualizado corrente | Banco Central do Brasil, SGS 4389 | Última observação publicada |
 | Curva de juros prefixada 10 anos | ETTJ ANBIMA, validando permissão e histórico | Conforme disponibilidade da fonte |
 | Selic e outras séries de referência | Banco Central/Tesouro conforme série | Conforme publicação |

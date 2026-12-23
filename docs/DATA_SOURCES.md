@@ -46,11 +46,13 @@ O importador recebe preços de fechamento por ação em um CSV local. A página 
 
 Uma via contratual para a atualização diária é solicitar fechamento D−1 sem ajustes a um distribuidor licenciado, como a Cedro, com autorização para cálculo, exibição e disponibilização do JSON público do Moat. A regra D−1 da B3 vale para distribuidores e redistribuidores que obtêm os dados pelas plataformas Market Data. Para UP2DATA, a versão 2.4.5 da política prevê divulgação em site aberto mediante contrato e Anexo III, com atraso mínimo de um dia e exibição em tela por até seis meses. Essa modalidade veda downloads manipuláveis e o uso em derivados exige autorização específica. A contratação para o Moat segue pendente. [Perguntas frequentes de Market Data B3](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/distribuidores/perguntas-frequentes/) · [Distribuidores licenciados](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/distribuidores/distribuidores-licenciados/) · [Cedro EOD](https://ajuda.cedrotech.com/market-data/quais-sao-as-apis-do-market-data-cedro/) · [Política do UP2DATA](https://www.b3.com.br/data/files/44/20/90/B2/E7D5F910CEC024F9AC094EA8/UP2DATA_Politica_Comercial_2.4.5.pdf)
 
-### Valor de mercado diário
+### Valor de mercado semanal
 
 O coletor usa a API autenticada da brapi para uso interno, dentro da cobertura da chave disponível. Lê um valor de mercado reportado por companhia da seleção, em reais, e confirma o pregão com preço e volume do fechamento diário da mesma resposta. A data de atualização da cotação é guardada separadamente. Os termos do Yahoo exigem autorização prévia para coleta automatizada. Os termos da brapi restringem a redistribuição. [Documentação da brapi](https://brapi.dev/docs/acoes) · [Termos da brapi](https://brapi.dev/legal/terms-of-use) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
 
-O lote diário guarda os dados para uso privado, incluindo as fontes contábeis do NOPAT/EV e do earnings yield. O workflow usa o calendário do mercado à vista da B3. [Calendário de negociação da B3](https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/)
+A coleta agendada roda na sexta-feira às 20h23 de Brasília, com uma segunda tentativa no sábado às 6h37. Cada lote traz o fechamento de um pregão.
+
+O lote guarda os dados para uso privado, incluindo as fontes contábeis do NOPAT/EV e do earnings yield. O workflow usa o calendário do mercado à vista da B3. [Calendário de negociação da B3](https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/)
 
 ## Cobertura e pendências
 
