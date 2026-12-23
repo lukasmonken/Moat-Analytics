@@ -3,6 +3,7 @@ import { projectFcff, valueScenario } from '../apps/web/src/shared/analytics/val
 import {
   createDraft,
   createScenarios,
+  parseDecimal,
   parseScenarios,
   scenarioInput,
   serializeScenarios,
@@ -48,6 +49,19 @@ describe('Valuation no navegador', () => {
     expect(input.discount).toBe(0.1365);
     expect(input.flows).toEqual(Array<number>(10).fill(10.25));
     expect(referencePrice).toBeNull();
+  });
+
+  it('recusa ponto de milhar em vez de ler mil vezes menos', () => {
+    for (const value of ['8.000', '13.650', '-1.000', '1.234.567', '1.234,5']) {
+      expect(parseDecimal(value), value).toBeNull();
+    }
+    expect(
+      ['0.125', '-0.500', '13.65', '8000', '8,000', '1234.567'].map((value) => parseDecimal(value)),
+    ).toEqual([0.125, -0.5, 13.65, 8000, 8, 1234.567]);
+    const draft = { ...createDraft(), discountRate: '10', terminalGrowth: '2', shares: '8.000' };
+    expect(() => scenarioInput('ddm', draft)).toThrow(
+      'Em ações em circulação, escreva 8000 sem ponto de milhar. Use vírgula para decimais.',
+    );
   });
 
   it('preserva os cenários por modelo e rejeita importação incompleta', () => {

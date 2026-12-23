@@ -202,16 +202,27 @@ export function saveScenarios(scenarios: Scenarios) {
   window.localStorage.setItem(storedKey, serializeScenarios(scenarios));
 }
 
+/** "8.000" pode ser oito mil ou oito. O ponto antes de três dígitos fica sem leitura. */
+function hasThousandsSeparator(value: string) {
+  return /^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(value) && !/^[+-]?0+\./.test(value);
+}
+
 export function parseDecimal(input: string): number | null {
   const value = input.trim();
-  if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(value)) return null;
+  if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(value) || hasThousandsSeparator(value)) return null;
   const number = Number(value.replace(',', '.'));
   return Number.isFinite(number) ? number : null;
 }
 
 function required(value: string, label: string): number {
   const parsed = parseDecimal(value);
-  if (parsed === null) throw new Error(`Informe um número em ${label}.`);
+  if (parsed === null) {
+    throw new Error(
+      hasThousandsSeparator(value.trim())
+        ? `Em ${label}, escreva ${value.trim().replaceAll('.', '')} sem ponto de milhar. Use vírgula para decimais.`
+        : `Informe um número em ${label}.`,
+    );
+  }
   return parsed;
 }
 
