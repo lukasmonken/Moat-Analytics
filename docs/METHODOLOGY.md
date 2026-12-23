@@ -50,6 +50,8 @@ Em cada balanço, o capital investido é `patrimônio líquido + empréstimos e 
 
 Empresas e o Excel mostram as contas e o formulário usados. Se faltar um insumo da DFP ou algum dos dois saldos de capital investido não for positivo, o ROIC do exercício fica indisponível.
 
+Uma conta de dívida zerada na DFP só é aceita quando não contradiz a dívida divulgada pela companhia. Na Allos, as contas `2.01.04` e `2.02.01` somam zero de 2021 a 2025, embora a companhia divulgue dívida em aberto. O ROIC, a dívida líquida/EBITDA, o NOPAT/reinvestimento e o DCF dela ficam indisponíveis com o motivo **Dado em revisão**. As margens usam só a DRE e continuam publicadas. A revisão termina sozinha quando a DFP trouxer a dívida nessas contas.
+
 ### Risco histórico e endividamento
 
 O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que a base tem menos de cinco valores na janela, e a tabela mostra quantos existem.

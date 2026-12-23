@@ -1,5 +1,13 @@
 # Changelog
 
+## Correções da auditoria de cálculos
+
+- A Allos aparecia com caixa líquido e ROIC de 7,28% porque a DFP dela zera as contas de empréstimos. ROIC, dívida líquida/EBITDA, NOPAT/reinvestimento, pontuação e DCF da companhia agora ficam indisponíveis, com o motivo na tela. As posições abaixo dela nos rankings sobem uma casa.
+- O simulador inclui dezembro quando o arquivo termina no último pregão do ano, 30/12.
+- As premissas do Valuation recusam `8.000` em vez de ler oito. A mensagem mostra como escrever o número.
+- Um fator com o mesmo valor em todas as empresas recebe Z-score zero no ranking.
+- O pipeline recusa calcular a dívida com uma DFP diferente da usada no ROIC.
+
 ## Recuperação das atualizações automáticas
 
 - A conferência semanal da CVM usa o cadastro congelado na data da seleção. Se a coleta falhar, a validação do site roda com os indicadores publicados e a falha fica registrada no GitHub Actions.

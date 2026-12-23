@@ -90,3 +90,10 @@
 
 - **Exportação XLSX no navegador.** As telas montam os relatórios a partir do estado validado e compartilham um gerador Open XML com `@office-kit/xlsx` 0.28.0 (MIT), carregado sob demanda. Texto de fontes e entradas externas usa o tipo de célula de texto. Datas, valores e taxas permanecem tipados. Os arquivos mostram os valores calculados na consulta ou no cenário. [Biblioteca XLSX](https://github.com/office-kit/xlsx) · [Avisos de licença](../apps/web/public/licenses/xlsx.txt)
 - **Cobertura e dados locais.** O screener exporta o recorte antes da paginação ou toda a seleção. No diretório publicado, o relatório contém os nomes oficiais. O arquivo da composição local e os resultados de históricos carregados são gerados no navegador. Rankings compostos e spreads históricos continuam condicionados aos dados exigidos.
+
+## Auditoria dos cálculos
+
+- **Dívida zerada na DFP.** O registro `DEBT_UNDER_REVIEW` do pipeline lista companhias cujas contas de empréstimos vêm zeradas e contradizem a dívida divulgada. Com zero na abertura ou no fechamento, o exercício fica sem ROIC e os lotes de dívida e reinvestimento herdam o motivo. A Allos é o único caso. Os lotes publicados foram refeitos com a função do pipeline, sem reler os ZIPs, e mantêm hash e datas de coleta. A referência fixa de 2025 usada nos testes conserva os valores anteriores.
+- **Hash da DFP na dívida.** O lote de dívida líquida/EBITDA exige o mesmo ZIP usado no ROIC, como já faziam margens e reinvestimento.
+- **Fim de mês em dezembro.** O simulador trata 31/12 e 01/01 como dias sem pregão. O último pregão do ano encerra dezembro.
+- **Separador de milhar.** As premissas do Valuation recusam ponto seguido de três dígitos e pedem o número sem separador. `0.125` continua válido.

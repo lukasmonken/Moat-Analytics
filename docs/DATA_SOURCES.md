@@ -20,6 +20,8 @@ No lote original com encerramento em 2025, o último exercício tinha 15 ROEs e 
 
 A DFC do mesmo exercício e da mesma versão do ROIC fornece as contas identificadas de depreciação e amortização e de CAPEX. No lote original de 2025, havia 86 múltiplos de dívida líquida/EBITDA e 89 de NOPAT/reinvestimento na seleção de 129 empresas de ROIC. Os arquivos guardam as contas, os motivos de indisponibilidade e o hash do ZIP oficial. [Dívida líquida/EBITDA](../data/public/cvm-sector-leverage.json) · [NOPAT/reinvestimento](../data/public/cvm-sector-reinvestment.json)
 
+Os três lotes trazem a Allos sem ROIC, dívida nem reinvestimento. As contas de empréstimos da DFP dela somam zero e divergem da dívida que a companhia divulga nos resultados trimestrais. O caso ainda está sem fonte individual conferida: nenhum valor foi preenchido a partir da imprensa. O formulário de origem segue apontado em cada exercício.
+
 A DRE vinculada ao comparativo fornece receita, resultado bruto, EBIT e lucro líquido para as margens. O lote original de 2025 inclui as três margens para 125 das 129 empresas de ROIC. [Margens](../data/public/cvm-sector-margins.json)
 
 O [Formulário Cadastral da CVM](https://dados.cvm.gov.br/dataset/cia_aberta-doc-fca) fornece os códigos e as classes declarados pelas três companhias em 2026. A página Empresas mostra essa evidência separadamente, com data de referência, recebimento e versão. O [snapshot cadastral em JSON](../data/public/cvm-identity.json) é disponibilizado sob ODbL 1.0. A qualificação do universo e a escolha do ticker representativo dependem da composição oficial dos índices e do volume por classe.
