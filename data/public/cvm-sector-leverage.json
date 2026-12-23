@@ -4,7 +4,7 @@
     "methodologyVersion": "net-debt-ebitda-dfp.v2",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-22T17:35:45+00:00",
+    "generatedAt": "2026-12-23T22:32:39+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -22,8 +22,8 @@
   "companies": [
     {
       "name": "ALLOS S.A.",
-      "value": null,
-      "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+      "value": 2.6762855966718564,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-10",
@@ -31,7 +31,18 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155236"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 1539360000,
+        "depreciationBrl": 634825000,
+        "ebitdaBrl": 2174185000,
+        "netDebtBrl": 5818740000,
+        "depreciationAccount": {
+          "statement": "DFC_MI",
+          "code": "6.01.01.03",
+          "label": "Depreciação e amortização",
+          "referenceDate": "2025-12-31"
+        }
+      }
     },
     {
       "name": "ALPARGATAS S.A.",

@@ -283,11 +283,23 @@ const individualFilingDocuments = new Map([
   ],
 ]);
 
+/** DFPs da Allos com a dívida em outras contas, conferida na nota auditada. */
+const reviewedDebtDocuments = ['113219', '124844', '134911', '145461', '155236'].map(
+  (document) =>
+    `https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=${document}`,
+);
+const reviewedDebtCodes = new Map([
+  ['2.01.04', '2.01.05.02.05'],
+  ['2.02.01', '2.02.02.02.07'],
+]);
+
 function capitalOn(
   accounts: QualityInput[],
+  filingUrl: string,
   period: 'opening' | 'closing',
   date: string,
 ): number | null {
+  const reviewed = reviewedDebtDocuments.includes(filingUrl);
   const definitions = [
     ['Equity', 'BPP', '2.03'],
     ['ShortBorrowings', 'BPP', '2.01.04'],
@@ -298,7 +310,7 @@ function capitalOn(
     const account = accounts.find(({ key }) => key === `${period}${suffix}`);
     if (
       account?.statement === statement &&
-      account.code === code &&
+      (account.code === code || (reviewed && account.code === reviewedDebtCodes.get(code))) &&
       account.referenceDate === date &&
       isMoney(account.amountBrl)
     ) {
@@ -355,8 +367,13 @@ function isRoicObservation(value: unknown): value is SectorRoicObservation {
 
   const { ebitBrl, nopatBrl, openingCapitalBrl, closingCapitalBrl, accounts } = value.inputs;
   const ebit = accounts.find(({ key }) => key === 'ebit');
-  const opening = capitalOn(accounts, 'opening', `${value.year - 1}-12-31`);
-  const closing = capitalOn(accounts, 'closing', value.filing.referenceDate);
+  const opening = capitalOn(accounts, value.filing.filingUrl, 'opening', `${value.year - 1}-12-31`);
+  const closing = capitalOn(
+    accounts,
+    value.filing.filingUrl,
+    'closing',
+    value.filing.referenceDate,
+  );
   return (
     ebit?.statement === 'DRE' &&
     ebit.code === '3.05' &&

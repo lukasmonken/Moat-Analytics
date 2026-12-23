@@ -32,6 +32,10 @@ describe('Paridade entre o pipeline e o site', () => {
       .filter((url) => !url?.includes('frmDownloadDocumento'));
     expect(urls(individual)).not.toHaveLength(0);
     expect(accepted).toEqual(urls(individual));
+    const debt = [...pipeline('sector_debt_notes').matchAll(/"\d{4}-12-31", "(\d+)"/g)];
+    const debtDocuments = /const reviewedDebtDocuments = \[([^\]]+)\]/.exec(contract)?.[1];
+    expect(debt).not.toHaveLength(0);
+    expect(debtDocuments?.match(/\d+/g)).toEqual(debt.map(([, document]) => document));
     const roe = urls(pipeline('sector_roe_notes'));
     expect(roe).toHaveLength(1);
     expect(/const abcAuditedStatement =\s*'([^']+)'/.exec(contract)?.[1]).toBe(roe[0]);

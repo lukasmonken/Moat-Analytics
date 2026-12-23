@@ -1,3 +1,4 @@
+import type { SectorLeverageSnapshot, SectorRoicSnapshot } from '@moat/data-contracts';
 import { expect, test } from '@playwright/test';
 import { serveCvm2025 } from './annual-fixtures';
 
@@ -100,7 +101,40 @@ test('mostra os cinco exercícios de uma empresa sozinha com as lacunas explicad
   await expect(history.getByRole('row', { name: /^2021/ })).toContainText(/Indisponível.+/s);
 });
 
-test('mostra o motivo da Allos sem dívida nas contas da DFP', async ({ page }) => {
+test('calcula a Allos com a dívida confirmada na nota auditada', async ({ page }) => {
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  await region.getByLabel('Buscar empresa', { exact: true }).fill('Allos');
+  const allos = region.getByRole('row', { name: /ALLOS S\.A\./ });
+  await expect(allos).toContainText('5,02%');
+  await expect(allos).toContainText('2,68×');
+  await region.getByRole('button', { name: 'Ver cálculo de ALLOS S.A.' }).click();
+  const accounts = region.getByRole('table', { name: 'Contas do capital investido' });
+  await expect(accounts.getByRole('row', { name: /^Empréstimos/ })).toContainText(
+    /6\.645\.024\.000,00.*5\.879\.310\.000,00/,
+  );
+  await expect(region.getByText(/Dívida zero nas contas/)).toHaveCount(0);
+});
+
+test('mostra o motivo de um dado em revisão nos cinco exercícios', async ({ page }) => {
+  const reason = 'As contas de empréstimos da DFP somam zero. Dado em revisão.';
+  await page.route('**/cvm-sector-roic-*.json', async (route) => {
+    const response = await route.fetch();
+    const batch = (await response.json()) as SectorRoicSnapshot;
+    const allos = batch.companies.find(({ name }) => name === 'ALLOS S.A.');
+    for (const observation of allos?.observations ?? [])
+      Object.assign(observation, { roic: null, inputs: null, reason });
+    await route.fulfill({ response, json: batch });
+  });
+  for (const file of ['leverage', 'reinvestment']) {
+    await page.route(`**/cvm-sector-${file}-*.json`, async (route) => {
+      const response = await route.fetch();
+      const batch = (await response.json()) as SectorLeverageSnapshot;
+      const allos = batch.companies.find(({ name }) => name === 'ALLOS S.A.');
+      if (allos) Object.assign(allos, { value: null, inputs: null, reason });
+      await route.fulfill({ response, json: batch });
+    });
+  }
   await page.goto('./#/empresas');
   const region = page.getByRole('region', { name: 'Comparar empresas' });
   await region.getByLabel('Buscar empresa', { exact: true }).fill('Allos');

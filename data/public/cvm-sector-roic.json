@@ -3,7 +3,7 @@
     "schemaVersion": "1.0.0",
     "methodologyVersion": "roic-dfp-comparisons.v2",
     "asOf": "2026-11-18",
-    "generatedAt": "2026-12-22T17:35:44+00:00",
+    "generatedAt": "2026-12-23T22:32:38+00:00",
     "years": [
       2021,
       2022,
@@ -77,8 +77,8 @@
       "observations": [
         {
           "year": 2021,
-          "roic": null,
-          "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+          "roic": 0.033293320198748096,
+          "reason": null,
           "filing": {
             "referenceDate": "2021-12-31",
             "receivedAt": "2022-03-29",
@@ -86,12 +86,91 @@
             "version": 1,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=113219"
           },
-          "inputs": null
+          "inputs": {
+            "ebitBrl": 490058000,
+            "nopatBrl": 323438280,
+            "openingCapitalBrl": 9610904000,
+            "closingCapitalBrl": 9818716000,
+            "accounts": [
+              {
+                "key": "ebit",
+                "label": "Resultado Antes do Resultado Financeiro e dos Tributos",
+                "statement": "DRE",
+                "code": "3.05",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 490058000
+              },
+              {
+                "key": "openingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 7617082000
+              },
+              {
+                "key": "openingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 240621000
+              },
+              {
+                "key": "openingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 1766314000
+              },
+              {
+                "key": "openingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 13113000
+              },
+              {
+                "key": "closingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 7809986000
+              },
+              {
+                "key": "closingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 463503000
+              },
+              {
+                "key": "closingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 1560089000
+              },
+              {
+                "key": "closingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 14862000
+              }
+            ]
+          }
         },
         {
           "year": 2022,
-          "roic": null,
-          "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+          "roic": 0.029895052673342512,
+          "reason": null,
           "filing": {
             "referenceDate": "2022-12-31",
             "receivedAt": "2023-03-30",
@@ -99,12 +178,91 @@
             "version": 2,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=124844"
           },
-          "inputs": null
+          "inputs": {
+            "ebitBrl": 469562000,
+            "nopatBrl": 309910920,
+            "openingCapitalBrl": 9818716000,
+            "closingCapitalBrl": 10914542000,
+            "accounts": [
+              {
+                "key": "ebit",
+                "label": "Resultado Antes do Resultado Financeiro e dos Tributos",
+                "statement": "DRE",
+                "code": "3.05",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 469562000
+              },
+              {
+                "key": "openingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 7809986000
+              },
+              {
+                "key": "openingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 463503000
+              },
+              {
+                "key": "openingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 1560089000
+              },
+              {
+                "key": "openingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 14862000
+              },
+              {
+                "key": "closingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 7877031000
+              },
+              {
+                "key": "closingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 666670000
+              },
+              {
+                "key": "closingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 2389097000
+              },
+              {
+                "key": "closingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 18256000
+              }
+            ]
+          }
         },
         {
           "year": 2023,
-          "roic": null,
-          "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+          "roic": 0.22571591963679155,
+          "reason": null,
           "filing": {
             "referenceDate": "2023-12-31",
             "receivedAt": "2024-03-20",
@@ -112,12 +270,91 @@
             "version": 1,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134911"
           },
-          "inputs": null
+          "inputs": {
+            "ebitBrl": 5412717000,
+            "nopatBrl": 3572393220,
+            "openingCapitalBrl": 10914542000,
+            "closingCapitalBrl": 20739346000,
+            "accounts": [
+              {
+                "key": "ebit",
+                "label": "Resultado Antes do Resultado Financeiro e dos Tributos",
+                "statement": "DRE",
+                "code": "3.05",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 5412717000
+              },
+              {
+                "key": "openingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 7877031000
+              },
+              {
+                "key": "openingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 666670000
+              },
+              {
+                "key": "openingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 2389097000
+              },
+              {
+                "key": "openingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 18256000
+              },
+              {
+                "key": "closingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 15104732000
+              },
+              {
+                "key": "closingShortBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 636456000
+              },
+              {
+                "key": "closingLongBorrowings",
+                "label": "Empréstimos e financiamentos, CCI/CRI's e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 5042475000
+              },
+              {
+                "key": "closingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 44317000
+              }
+            ]
+          }
         },
         {
           "year": 2024,
-          "roic": null,
-          "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+          "roic": 0.04625139919663127,
+          "reason": null,
           "filing": {
             "referenceDate": "2024-12-31",
             "receivedAt": "2025-03-17",
@@ -125,12 +362,91 @@
             "version": 1,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145461"
           },
-          "inputs": null
+          "inputs": {
+            "ebitBrl": 1453104000,
+            "nopatBrl": 959048640,
+            "openingCapitalBrl": 20739346000,
+            "closingCapitalBrl": 20731773000,
+            "accounts": [
+              {
+                "key": "ebit",
+                "label": "Resultado Antes do Resultado Financeiro e dos Tributos",
+                "statement": "DRE",
+                "code": "3.05",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1453104000
+              },
+              {
+                "key": "openingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 15104732000
+              },
+              {
+                "key": "openingShortBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 636456000
+              },
+              {
+                "key": "openingLongBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 5042475000
+              },
+              {
+                "key": "openingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 44317000
+              },
+              {
+                "key": "closingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 14134520000
+              },
+              {
+                "key": "closingShortBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1123404000
+              },
+              {
+                "key": "closingLongBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 5521620000
+              },
+              {
+                "key": "closingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 47771000
+              }
+            ]
+          }
         },
         {
           "year": 2025,
-          "roic": null,
-          "reason": "As contas de empréstimos da DFP somam zero e divergem da dívida divulgada pela companhia. Dado em revisão.",
+          "roic": 0.050234347656890554,
+          "reason": null,
           "filing": {
             "referenceDate": "2025-12-31",
             "receivedAt": "2026-03-10",
@@ -138,7 +454,86 @@
             "version": 1,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155236"
           },
-          "inputs": null
+          "inputs": {
+            "ebitBrl": 1539360000,
+            "nopatBrl": 1015977600,
+            "openingCapitalBrl": 20731773000,
+            "closingCapitalBrl": 19717746000,
+            "accounts": [
+              {
+                "key": "ebit",
+                "label": "Resultado Antes do Resultado Financeiro e dos Tributos",
+                "statement": "DRE",
+                "code": "3.05",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 1539360000
+              },
+              {
+                "key": "openingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 14134520000
+              },
+              {
+                "key": "openingShortBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1123404000
+              },
+              {
+                "key": "openingLongBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 5521620000
+              },
+              {
+                "key": "openingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 47771000
+              },
+              {
+                "key": "closingEquity",
+                "label": "Patrimônio Líquido Consolidado",
+                "statement": "BPP",
+                "code": "2.03",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 13899006000
+              },
+              {
+                "key": "closingShortBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 325357000
+              },
+              {
+                "key": "closingLongBorrowings",
+                "label": "Empréstimos, financiamentos e debêntures",
+                "statement": "BPP",
+                "code": "2.02.02.02.07",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 5553953000
+              },
+              {
+                "key": "closingCash",
+                "label": "Caixa e Equivalentes de Caixa",
+                "statement": "BPA",
+                "code": "1.01.01",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 60570000
+              }
+            ]
+          }
         }
       ]
     },

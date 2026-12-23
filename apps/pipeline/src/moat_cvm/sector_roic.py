@@ -14,6 +14,9 @@ from .comparison_identity import classification_url, comparison_identities, uses
 from .dfp import ORIGIN, SOURCE, CsvRow, amount, normalize
 from .fca import SOURCE as SECTOR_SOURCE
 from .quality import ROIC_TAX
+from .sector_debt_notes import (
+    AUDITED_DEBT_REVIEWS, REVIEWED_DEBT_CODES, REVIEWED_DEBT_LABELS, AuditedDebtReview,
+)
 from .sector_comparison import comparison_years, selected_filings
 
 METHODOLOGY = "roic-dfp-comparisons.v2"
@@ -32,7 +35,8 @@ INDIVIDUAL_FILINGS = {
     ),
 }
 # Companhias com dívida divulgada cujas contas 2.01.04 e 2.02.01 vêm zeradas na DFP.
-# A revisão vale por companhia e cessa sozinha quando a dívida aparecer nessas contas.
+# A revisão vale por companhia e cessa quando a dívida aparece nessas contas ou quando a nota
+# auditada do formulário está em AUDITED_DEBT_REVIEWS. Uma DFP nova volta a exigir conferência.
 DEBT_UNDER_REVIEW = {
     # Allos, antes Aliansce Sonae. Os resultados de 2021 a 2025 informam dívida em aberto.
     "022357": (
@@ -112,8 +116,24 @@ def check_rollups(rows: Accounts, statement: str, parents: set[str]) -> None:
             raise ValueError(f"A conta {statement} {code} diverge de seus subtotais.")
 
 
+def reviewed_borrowings(stage: str, liabilities: Accounts, review: AuditedDebtReview) -> list[Record]:
+    """Lê a dívida nas contas revisadas e exige o total da nota explicativa auditada."""
+    borrowings = []
+    for key, code in DEBT_ACCOUNTS:
+        reviewed_code = REVIEWED_DEBT_CODES[code]
+        row = liabilities.get(reviewed_code)
+        if row is None or row["DS_CONTA"].strip() not in REVIEWED_DEBT_LABELS:
+            raise ValueError(f"Conta ausente ou com classificação divergente em BPP {reviewed_code}.")
+        borrowings.append(record(f"{stage}{key}", "BPP", row))
+    audited = review.opening_brl if stage == "opening" else review.closing_brl
+    if sum(item[1] for item in borrowings) != audited:
+        raise ValueError("A dívida da DFP diverge do total da nota explicativa auditada.")
+    return borrowings
+
+
 def balance_capital(
     stage: str, balance: dict[str, Accounts], individual: bool = False,
+    review: AuditedDebtReview | None = None,
 ) -> tuple[Decimal, list[dict]]:
     assets, liabilities = balance["BPA"], balance["BPP"]
     equity = labeled_record(
@@ -134,6 +154,9 @@ def balance_capital(
             if code.startswith(detail["code"] + ".")
         ):
             raise ValueError(f"Saldo zerado em BPP {detail['code']} diverge das contas do grupo.")
+
+    if review is not None and not any(debt for _, debt, _ in borrowings):
+        borrowings = reviewed_borrowings(stage, liabilities, review)
 
     check_rollups(assets, "BPA", {"1", "1.01"})
     check_rollups(liabilities, "BPP", {"2", "2.01", "2.02"})
@@ -190,7 +213,10 @@ def closing_net_debt(inputs: dict, reference: str) -> Decimal | None:
         value = account.get("amountBrl")
         if (
             key in balances or type(value) not in (int, float) or not 0 <= value < 2**53
-            or (account.get("statement"), account.get("code")) != CLOSING_ACCOUNTS[key]
+            or account.get("statement") != CLOSING_ACCOUNTS[key][0]
+            or account.get("code") not in (
+                CLOSING_ACCOUNTS[key][1], REVIEWED_DEBT_CODES.get(CLOSING_ACCOUNTS[key][1]),
+            )
             or account.get("referenceDate") != reference
         ):
             return None
@@ -237,6 +263,7 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
     if individual_source:
         source["basis"] = "individual"
         source["supportingDocumentUrl"] = individual_source
+    review = AUDITED_DEBT_REVIEWS.get(filing_key(issuer, filing))
     if duplicate:
         return unavailable(year, "Conta duplicada na mesma versão da DFP.", source)
     if any(not accounts for statements in rows.values() for accounts in statements.values()):
@@ -249,8 +276,8 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
         )
         if not reconciled(ebit, gross_income, operating):
             raise ValueError("O resultado antes do financeiro e dos tributos diverge dos subtotais da DRE.")
-        opening, opening_accounts = balance_capital("opening", rows["opening"], individual_source is not None)
-        closing, closing_accounts = balance_capital("closing", rows["closing"], individual_source is not None)
+        opening, opening_accounts = balance_capital("opening", rows["opening"], individual_source is not None, review)
+        closing, closing_accounts = balance_capital("closing", rows["closing"], individual_source is not None, review)
         result = calculate_roic(
             ebit=ebit[1], tax_rate=ROIC_TAX, capital_open=opening, capital_close=closing, estimated=True,
         )

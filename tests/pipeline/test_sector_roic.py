@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from test_sector_comparison import account_rows, filing
@@ -10,9 +11,11 @@ from apps.pipeline.src.moat_cvm.sector_roic import (
     DEBT_UNDER_REVIEW,
     balance_capital,
     observe_roic,
+    closing_net_debt,
     withhold_unreported_debt,
     zero_debt_companies,
 )
+from apps.pipeline.src.moat_cvm.sector_debt_notes import AUDITED_DEBT_REVIEWS, AuditedDebtReview
 from apps.pipeline.src.moat_cvm.sector_leverage import _leverage
 from apps.pipeline.src.moat_sector_reinvestment import _reinvestment
 
@@ -197,6 +200,48 @@ class SectorRoicTest(unittest.TestCase):
                     self.assertEqual(result["filing"]["version"], version)
         self.assertIsNotNone(observed(ALLOS, zero=())["roic"])
         self.assertIsNotNone(observed("000111")["roic"])
+
+    def test_reads_debt_from_the_accounts_confirmed_by_the_audited_note(self):
+        def observed(*, document_id="1", note=(80_000, 80_000), label="Empréstimos, financiamentos e debêntures"):
+            document = {**filing(ALLOS, version=1), "ID_DOC": document_id}
+            rows = annual_statements(document)
+            for period in ("opening", "closing"):
+                liabilities = rows[period]["BPP"]
+                end = liabilities["2"]["DT_FIM_EXERC"]
+                for code in ("2.01.04", "2.01.04.01", "2.01.04.03", "2.02.01", "2.02.01.01", "2.02.01.03"):
+                    liabilities[code]["VL_CONTA"] = 0
+                liabilities.update(by_code(document, [
+                    ("2.01.05", "Outras Obrigações", 30),
+                    ("2.01.05.02", "Outros", 30),
+                    ("2.01.05.02.05", label, 30),
+                    ("2.02.02", "Outras Obrigações", 50),
+                    ("2.02.02.02", "Outros", 50),
+                    ("2.02.02.02.07", label, 50),
+                ], end=end))
+            reviews = {(ALLOS, "2025-12-31", "1", "1"): AuditedDebtReview(*note, 94)}
+            with mock.patch.dict(AUDITED_DEBT_REVIEWS, reviews, clear=True):
+                return observe_roic(ALLOS, 2025, document, rows)
+
+        result = observed()
+        # Mesma dívida do balanço de referência: capital de 120 + 80 - 20.
+        self.assertEqual(result["roic"], 0.11)
+        self.assertEqual(closing_net_debt(result["inputs"], "2025-12-31"), 60_000)
+        codes = {item["key"]: item["code"] for item in result["inputs"]["accounts"]}
+        self.assertEqual(codes["closingShortBorrowings"], "2.01.05.02.05")
+        self.assertEqual(codes["openingLongBorrowings"], "2.02.02.02.07")
+
+        self.assertEqual(observed(document_id="2")["reason"], DEBT_UNDER_REVIEW[ALLOS])
+        for note in ((80_000, 79_000), (79_000, 80_000)):
+            result = observed(note=note)
+            self.assertIsNone(result["roic"])
+            self.assertIn("nota explicativa auditada", result["reason"])
+        self.assertIn("BPP 2.01.05.02.05", observed(label="Outras Obrigações")["reason"])
+
+    def test_audited_debt_notes_are_continuous_and_point_to_a_page(self):
+        reviews = sorted(AUDITED_DEBT_REVIEWS.items(), key=lambda item: item[0][1])
+        for (_, previous), (_, current) in zip(reviews, reviews[1:]):
+            self.assertEqual(previous.closing_brl, current.opening_brl)
+        self.assertTrue(all(review.page > 0 for _, review in reviews))
 
     def test_lists_published_zero_debt_for_manual_review(self):
         def company(name, debt, *, year=2025, inputs=True):
