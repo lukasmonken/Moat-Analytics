@@ -302,6 +302,13 @@ def create_sector_leverage(selection: dict, directory: dict, roic: dict, raw_dir
         companies[code] = (name, current[0])
     path = raw_dir / f"dfp_cia_aberta_{year}.zip"
     with read_archive(path) as (archive, checksum, collected):
+        expected = [
+            entry["sha256"]
+            for entry in source["archives"]
+            if (entry["kind"], entry["year"]) == ("dfp", year)
+        ]
+        if expected != [checksum]:
+            raise ValueError("O ZIP de DFP do exercício difere do usado no ROIC.")
         rows, dva_rows = _read_depreciation_rows(
             archive, year, {code: observation for code, (_, observation) in companies.items()},
         )

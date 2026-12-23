@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from test_sector_comparison import account_rows, csv_bytes, filing
 from test_sector_roic import annual_statements
 
+from apps.pipeline.src.moat_cvm.archives import archive_sha256
 from apps.pipeline.src.moat_cvm.comparison_identity import classification_url
 from apps.pipeline.src.moat_cvm.sector_leverage import _depreciation, _leverage, create_sector_leverage
 from apps.pipeline.src.moat_cvm.sector_roic import observe_roic
@@ -205,7 +206,11 @@ class SectorLeverageTest(unittest.TestCase):
                     csv_bytes(supporting + wrong_version + wrong_period, supporting[0]),
                 )
                 archive.writestr("dfp_cia_aberta_DVA_con_2025.csv", csv_bytes(consolidated, consolidated[0]))
+            roic["manifest"]["archives"] = [{"kind": "dfp", "year": 2025, "sha256": archive_sha256(path)}]
             snapshot = create_sector_leverage(selection, directory, roic, Path(tmp))
+            roic["manifest"]["archives"][0]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "difere"):
+                create_sector_leverage(selection, directory, roic, Path(tmp))
         self.assertEqual(snapshot["manifest"]["year"], 2025)
         result = snapshot["companies"][0]
         self.assertEqual(result["filing"], observation["filing"])
