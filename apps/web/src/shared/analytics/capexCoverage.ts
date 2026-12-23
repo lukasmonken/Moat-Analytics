@@ -1,6 +1,6 @@
-/** Fração da D&A abaixo da qual o CAPEX publicado pode estar incompleto. */
 export const lowCapexShare = 0.35;
 
-export function isLowCapexCoverage(capexBrl: number, depreciationBrl: number) {
+// O corte só aciona um aviso na tela. Nenhum cálculo usa este resultado.
+export function isLowCapexCoverage(capexBrl: number, depreciationBrl: number): boolean {
   return depreciationBrl > 0 && capexBrl < lowCapexShare * depreciationBrl;
 }
