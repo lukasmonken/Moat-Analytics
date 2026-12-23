@@ -61,6 +61,19 @@ describe('Rankings de fundamentos', () => {
       true,
     );
   });
+
+  it('zera o Z-score de um fator constante mesmo com arredondamento na média', () => {
+    const { data, leverage, reinvestment } = sources();
+    const constant = {
+      ...leverage,
+      companies: leverage.companies.map((company) => ({ ...company, value: 0.1 })),
+    };
+    const { rows } = buildFundamentalRanks(data, constant, reinvestment);
+    const scores = rows.flatMap(({ zScores }) => zScores.leverage ?? []);
+    expect(scores.length).toBeGreaterThan(100);
+    expect(new Set(scores)).toEqual(new Set([0]));
+  });
+
   it('só calcula a pontuação final com preço, usa métricas distintas e inclui os mesmos Z-scores exibidos', () => {
     const { data, leverage, reinvestment } = sources();
     const base = buildFundamentalRanks(data, leverage, reinvestment).rows;

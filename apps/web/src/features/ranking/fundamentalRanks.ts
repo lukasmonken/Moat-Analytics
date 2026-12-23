@@ -104,7 +104,9 @@ function normalizeGroup(rows: FundamentalRow[], factors: readonly ScoreFactor[])
     const mean = observed.reduce((sum, { value }) => sum + value, 0) / observed.length;
     const variance =
       observed.reduce((sum, { value }) => sum + (value - mean) ** 2, 0) / observed.length;
-    const deviation = Math.sqrt(variance);
+    const first = observed[0]?.value;
+    // A média de valores iguais pode diferir deles no último bit.
+    const deviation = observed.every(({ value }) => value === first) ? 0 : Math.sqrt(variance);
     for (const { row, value } of observed) {
       row.zScores[factor] =
         deviation === 0 ? 0 : signedDirection(factor) * ((value - mean) / deviation);
