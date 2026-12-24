@@ -6,91 +6,60 @@
       "name": "BANCO BMG S/A",
       "cvmCode": 24600,
       "common": [],
-      "preferred": [
-        "BMGB4"
-      ]
+      "preferred": ["BMGB4"]
     },
     {
       "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
       "cvmCode": 1210,
-      "common": [
-        "BRSR3"
-      ],
-      "preferred": [
-        "BRSR5",
-        "BRSR6"
-      ]
+      "common": ["BRSR3"],
+      "preferred": ["BRSR5", "BRSR6"]
     },
     {
       "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
       "cvmCode": 23159,
-      "common": [
-        "BBSE3"
-      ],
+      "common": ["BBSE3"],
       "preferred": []
     },
     {
       "name": "BCO ABC BRASIL S.A.",
       "cvmCode": 20958,
       "common": [],
-      "preferred": [
-        "ABCB4"
-      ]
+      "preferred": ["ABCB4"]
     },
     {
       "name": "BCO BRADESCO S.A.",
       "cvmCode": 906,
-      "common": [
-        "BBDC3"
-      ],
-      "preferred": [
-        "BBDC4"
-      ]
+      "common": ["BBDC3"],
+      "preferred": ["BBDC4"]
     },
     {
       "name": "BCO BRASIL S.A.",
       "cvmCode": 1023,
-      "common": [
-        "BBAS3"
-      ],
+      "common": ["BBAS3"],
       "preferred": []
     },
     {
       "name": "BCO BTG PACTUAL S.A.",
       "cvmCode": 22616,
-      "common": [
-        "BPAC3"
-      ],
-      "preferred": [
-        "BPAC5"
-      ]
+      "common": ["BPAC3"],
+      "preferred": ["BPAC5"]
     },
     {
       "name": "BCO PINE S.A",
       "cvmCode": 20567,
-      "common": [
-        "PINE3"
-      ],
-      "preferred": [
-        "PINE4"
-      ]
+      "common": ["PINE3"],
+      "preferred": ["PINE4"]
     },
     {
       "name": "BCO SANTANDER (BRASIL) S.A.",
       "cvmCode": 20532,
-      "common": [
-        "SANB3"
-      ],
-      "preferred": [
-        "SANB4"
-      ]
+      "common": ["SANB3"],
+      "preferred": ["SANB4"]
     },
     {
       "name": "BRADSAÚDE S.A.",
       "cvmCode": 20125,
-      "common": [
-        "SAUD3"
-      ],
+      "common": ["SAUD3"],
       "preferred": []
     },
     {
@@ -106,1114 +75,800 @@
     {
       "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
       "cvmCode": 23795,
-      "common": [
-        "CXSE3"
-      ],
+      "common": ["CXSE3"],
       "preferred": []
     },
     {
       "name": "IRB - BRASIL RESSEGUROS S.A.",
       "cvmCode": 24180,
-      "common": [
-        "IRBR3"
-      ],
+      "common": ["IRBR3"],
       "preferred": []
     },
     {
       "name": "ITAU UNIBANCO HOLDING S.A.",
       "cvmCode": 19348,
-      "common": [
-        "ITUB3"
-      ],
-      "preferred": [
-        "ITUB4"
-      ]
+      "common": ["ITUB3"],
+      "preferred": ["ITUB4"]
     },
     {
       "name": "PORTO SEGURO S.A.",
       "cvmCode": 16659,
-      "common": [
-        "PSSA3"
-      ],
+      "common": ["PSSA3"],
       "preferred": []
     },
     {
       "name": "ALLOS S.A.",
       "cvmCode": 22357,
-      "common": [
-        "ALOS3"
-      ],
+      "common": ["ALOS3"],
       "preferred": []
     },
     {
       "name": "ALPARGATAS S.A.",
       "cvmCode": 10456,
-      "common": [
-        "ALPA3"
-      ],
-      "preferred": [
-        "ALPA4"
-      ]
+      "common": ["ALPA3"],
+      "preferred": ["ALPA4"]
     },
     {
       "name": "ALUPAR INVESTIMENTO S/A",
       "cvmCode": 21490,
-      "common": [
-        "ALUP3"
-      ],
-      "preferred": [
-        "ALUP4"
-      ]
+      "common": ["ALUP3"],
+      "preferred": ["ALUP4"]
     },
     {
       "name": "AMBEV S.A.",
       "cvmCode": 23264,
-      "common": [
-        "ABEV3"
-      ],
+      "common": ["ABEV3"],
       "preferred": []
     },
     {
       "name": "ANIMA HOLDING S.A.",
       "cvmCode": 23248,
-      "common": [
-        "ANIM3"
-      ],
+      "common": ["ANIM3"],
       "preferred": []
     },
     {
       "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
       "cvmCode": 26069,
-      "common": [
-        "ARML3"
-      ],
+      "common": ["ARML3"],
       "preferred": []
     },
     {
       "name": "AUREN ENERGIA S.A.",
       "cvmCode": 26620,
-      "common": [
-        "AURE3"
-      ],
+      "common": ["AURE3"],
       "preferred": []
     },
     {
       "name": "AXIA ENERGIA S.A.",
       "cvmCode": 2437,
-      "common": [
-        "AXIA3"
-      ],
-      "preferred": [
-        "AXIA7"
-      ]
+      "common": ["AXIA3"],
+      "preferred": ["AXIA7"]
     },
     {
       "name": "AZZAS 2154 S.A.",
       "cvmCode": 22349,
-      "common": [
-        "AZZA3"
-      ],
+      "common": ["AZZA3"],
       "preferred": []
     },
     {
       "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
       "cvmCode": 21610,
-      "common": [
-        "B3SA3"
-      ],
+      "common": ["B3SA3"],
       "preferred": []
     },
     {
       "name": "BEMOBI MOBILE TECH S.A.",
       "cvmCode": 25500,
-      "common": [
-        "BMOB3"
-      ],
+      "common": ["BMOB3"],
       "preferred": []
     },
     {
       "name": "BOA SAFRA SEMENTES S.A.",
       "cvmCode": 25704,
-      "common": [
-        "SOJA3"
-      ],
+      "common": ["SOJA3"],
       "preferred": []
     },
     {
       "name": "BRADESPAR S.A.",
       "cvmCode": 18724,
-      "common": [
-        "BRAP3"
-      ],
-      "preferred": [
-        "BRAP4"
-      ]
+      "common": ["BRAP3"],
+      "preferred": ["BRAP4"]
     },
     {
       "name": "BRAVA ENERGIA S.A.",
       "cvmCode": 25291,
-      "common": [
-        "BRAV3"
-      ],
+      "common": ["BRAV3"],
       "preferred": []
     },
     {
       "name": "C&A MODAS S.A.",
       "cvmCode": 24848,
-      "common": [
-        "CEAB3"
-      ],
+      "common": ["CEAB3"],
       "preferred": []
     },
     {
       "name": "CAMIL ALIMENTOS S.A.",
       "cvmCode": 24228,
-      "common": [
-        "CAML3"
-      ],
+      "common": ["CAML3"],
       "preferred": []
     },
     {
       "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
       "cvmCode": 2453,
-      "common": [
-        "CMIG3"
-      ],
-      "preferred": [
-        "CMIG4"
-      ]
+      "common": ["CMIG3"],
+      "preferred": ["CMIG4"]
     },
     {
       "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
       "cvmCode": 3069,
-      "common": [
-        "FESA3"
-      ],
-      "preferred": [
-        "FESA4"
-      ]
+      "common": ["FESA3"],
+      "preferred": ["FESA4"]
     },
     {
       "name": "CIA PARANAENSE DE ENERGIA - COPEL",
       "cvmCode": 14311,
-      "common": [
-        "CPLE3"
-      ],
+      "common": ["CPLE3"],
       "preferred": []
     },
     {
       "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
       "cvmCode": 14443,
-      "common": [
-        "SBSP3"
-      ],
+      "common": ["SBSP3"],
       "preferred": []
     },
     {
       "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
       "cvmCode": 19445,
-      "common": [
-        "CSMG3"
-      ],
+      "common": ["CSMG3"],
       "preferred": []
     },
     {
       "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
       "cvmCode": 18627,
-      "common": [
-        "SAPR3"
-      ],
-      "preferred": [
-        "SAPR4"
-      ]
+      "common": ["SAPR3"],
+      "preferred": ["SAPR4"]
     },
     {
       "name": "CIA SIDERURGICA NACIONAL",
       "cvmCode": 4030,
-      "common": [
-        "CSNA3"
-      ],
+      "common": ["CSNA3"],
       "preferred": []
     },
     {
       "name": "COGNA EDUCAÇÃO S.A.",
       "cvmCode": 17973,
-      "common": [
-        "COGN3"
-      ],
+      "common": ["COGN3"],
       "preferred": []
     },
     {
       "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
       "cvmCode": 25984,
-      "common": [
-        "CBAV3"
-      ],
+      "common": ["CBAV3"],
       "preferred": []
     },
     {
       "name": "CONSTRUTORA TENDA S.A.",
       "cvmCode": 21148,
-      "common": [
-        "TEND3"
-      ],
+      "common": ["TEND3"],
       "preferred": []
     },
     {
       "name": "COSAN S.A.",
       "cvmCode": 19836,
-      "common": [
-        "CSAN3"
-      ],
+      "common": ["CSAN3"],
       "preferred": []
     },
     {
       "name": "CPFL ENERGIA S.A.",
       "cvmCode": 18660,
-      "common": [
-        "CPFE3"
-      ],
+      "common": ["CPFE3"],
       "preferred": []
     },
     {
       "name": "CSN MINERAÇÃO S.A.",
       "cvmCode": 25585,
-      "common": [
-        "CMIN3"
-      ],
+      "common": ["CMIN3"],
       "preferred": []
     },
     {
       "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
       "cvmCode": 25100,
-      "common": [
-        "CURY3"
-      ],
+      "common": ["CURY3"],
       "preferred": []
     },
     {
       "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
       "cvmCode": 23310,
-      "common": [
-        "CVCB3"
-      ],
+      "common": ["CVCB3"],
       "preferred": []
     },
     {
       "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
       "cvmCode": 14460,
-      "common": [
-        "CYRE3"
-      ],
-      "preferred": [
-        "CYRE4"
-      ]
+      "common": ["CYRE3"],
+      "preferred": ["CYRE4"]
     },
     {
       "name": "DESKTOP S.A.",
       "cvmCode": 26026,
-      "common": [
-        "DESK3"
-      ],
+      "common": ["DESK3"],
       "preferred": []
     },
     {
       "name": "DEXCO S.A.",
       "cvmCode": 21091,
-      "common": [
-        "DXCO3"
-      ],
+      "common": ["DXCO3"],
       "preferred": []
     },
     {
       "name": "DIAGNOSTICOS DA AMERICA S.A.",
       "cvmCode": 19623,
-      "common": [
-        "DASA3"
-      ],
+      "common": ["DASA3"],
       "preferred": []
     },
     {
       "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
       "cvmCode": 9342,
-      "common": [
-        "PNVL3"
-      ],
+      "common": ["PNVL3"],
       "preferred": []
     },
     {
       "name": "DIRECIONAL ENGENHARIA S.A.",
       "cvmCode": 21350,
-      "common": [
-        "DIRR3"
-      ],
+      "common": ["DIRR3"],
       "preferred": []
     },
     {
       "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
       "cvmCode": 19453,
-      "common": [
-        "ECOR3"
-      ],
+      "common": ["ECOR3"],
       "preferred": []
     },
     {
       "name": "EMBRAER S.A.",
       "cvmCode": 20087,
-      "common": [
-        "EMBJ3"
-      ],
+      "common": ["EMBJ3"],
       "preferred": []
     },
     {
       "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
       "cvmCode": 22608,
-      "common": [
-        "PGMN3"
-      ],
+      "common": ["PGMN3"],
       "preferred": []
     },
     {
       "name": "ENERGISA S.A.",
       "cvmCode": 15253,
-      "common": [
-        "ENGI3"
-      ],
-      "preferred": [
-        "ENGI4"
-      ]
+      "common": ["ENGI3"],
+      "preferred": ["ENGI4"]
     },
     {
       "name": "ENEVA S.A",
       "cvmCode": 21237,
-      "common": [
-        "ENEV3"
-      ],
+      "common": ["ENEV3"],
       "preferred": []
     },
     {
       "name": "ENGIE BRASIL ENERGIA S.A.",
       "cvmCode": 17329,
-      "common": [
-        "EGIE3"
-      ],
+      "common": ["EGIE3"],
       "preferred": []
     },
     {
       "name": "EQUATORIAL S.A.",
       "cvmCode": 20010,
-      "common": [
-        "EQTL3"
-      ],
+      "common": ["EQTL3"],
       "preferred": []
     },
     {
       "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
       "cvmCode": 20524,
-      "common": [
-        "EVEN3"
-      ],
+      "common": ["EVEN3"],
       "preferred": []
     },
     {
       "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
       "cvmCode": 20770,
-      "common": [
-        "EZTC3"
-      ],
+      "common": ["EZTC3"],
       "preferred": []
     },
     {
       "name": "FLEURY S.A.",
       "cvmCode": 21881,
-      "common": [
-        "FLRY3"
-      ],
+      "common": ["FLRY3"],
       "preferred": []
     },
     {
       "name": "FRASLE MOBILITY S.A.",
       "cvmCode": 6211,
-      "common": [
-        "FRAS3"
-      ],
+      "common": ["FRAS3"],
       "preferred": []
     },
     {
       "name": "GERDAU S.A.",
       "cvmCode": 3980,
-      "common": [
-        "GGBR3"
-      ],
-      "preferred": [
-        "GGBR4"
-      ]
+      "common": ["GGBR3"],
+      "preferred": ["GGBR4"]
     },
     {
       "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
       "cvmCode": 25712,
-      "common": [
-        "GGPS3"
-      ],
+      "common": ["GGPS3"],
       "preferred": []
     },
     {
       "name": "GRENDENE S.A.",
       "cvmCode": 19615,
-      "common": [
-        "GRND3"
-      ],
+      "common": ["GRND3"],
       "preferred": []
     },
     {
       "name": "GRUPO MATEUS S.A.",
       "cvmCode": 25186,
-      "common": [
-        "GMAT3"
-      ],
+      "common": ["GMAT3"],
       "preferred": []
     },
     {
       "name": "GRUPO SBF S.A.",
       "cvmCode": 24694,
-      "common": [
-        "SBFG3"
-      ],
+      "common": ["SBFG3"],
       "preferred": []
     },
     {
       "name": "GUARARAPES CONFECCOES S.A.",
       "cvmCode": 4669,
-      "common": [
-        "RIAA3"
-      ],
+      "common": ["RIAA3"],
       "preferred": []
     },
     {
       "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
       "cvmCode": 24392,
-      "common": [
-        "HAPV3"
-      ],
+      "common": ["HAPV3"],
       "preferred": []
     },
     {
       "name": "HIDROVIAS DO BRASIL S.A.",
       "cvmCode": 22675,
-      "common": [
-        "HBSA3"
-      ],
+      "common": ["HBSA3"],
       "preferred": []
     },
     {
       "name": "HYPERA S.A.",
       "cvmCode": 21431,
-      "common": [
-        "HYPE3"
-      ],
+      "common": ["HYPE3"],
       "preferred": []
     },
     {
       "name": "IGUATEMI S.A.",
       "cvmCode": 8672,
-      "common": [
-        "IGTI3"
-      ],
-      "preferred": [
-        "IGTI4"
-      ]
+      "common": ["IGTI3"],
+      "preferred": ["IGTI4"]
     },
     {
       "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
       "cvmCode": 25453,
-      "common": [
-        "INTB3"
-      ],
+      "common": ["INTB3"],
       "preferred": []
     },
     {
       "name": "IOCHPE MAXION S.A.",
       "cvmCode": 11932,
-      "common": [
-        "MYPK3"
-      ],
+      "common": ["MYPK3"],
       "preferred": []
     },
     {
       "name": "IRANI PAPEL E EMBALAGEM S.A.",
       "cvmCode": 2429,
-      "common": [
-        "RANI3"
-      ],
+      "common": ["RANI3"],
       "preferred": []
     },
     {
       "name": "ISA ENERGIA BRASIL",
       "cvmCode": 18376,
-      "common": [
-        "ISAE3"
-      ],
-      "preferred": [
-        "ISAE4"
-      ]
+      "common": ["ISAE3"],
+      "preferred": ["ISAE4"]
     },
     {
       "name": "ITAÚSA S.A.",
       "cvmCode": 7617,
-      "common": [
-        "ITSA3"
-      ],
-      "preferred": [
-        "ITSA4"
-      ]
+      "common": ["ITSA3"],
+      "preferred": ["ITSA4"]
     },
     {
       "name": "JHSF PARTICIPACOES S.A.",
       "cvmCode": 20605,
-      "common": [
-        "JHSF3"
-      ],
+      "common": ["JHSF3"],
       "preferred": []
     },
     {
       "name": "JSL S.A.",
       "cvmCode": 22020,
-      "common": [
-        "JSLG3"
-      ],
+      "common": ["JSLG3"],
       "preferred": []
     },
     {
       "name": "KEPLER WEBER S.A.",
       "cvmCode": 7870,
-      "common": [
-        "KEPL3"
-      ],
+      "common": ["KEPL3"],
       "preferred": []
     },
     {
       "name": "KLABIN S.A.",
       "cvmCode": 12653,
-      "common": [
-        "KLBN3"
-      ],
-      "preferred": [
-        "KLBN4"
-      ]
+      "common": ["KLBN3"],
+      "preferred": ["KLBN4"]
     },
     {
       "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
       "cvmCode": 25062,
-      "common": [
-        "LAVV3"
-      ],
+      "common": ["LAVV3"],
       "preferred": []
     },
     {
       "name": "LOCALIZA RENT A CAR S.A.",
       "cvmCode": 19739,
-      "common": [
-        "RENT3"
-      ],
-      "preferred": [
-        "RENT4"
-      ]
+      "common": ["RENT3"],
+      "preferred": ["RENT4"]
     },
     {
       "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
       "cvmCode": 23272,
-      "common": [
-        "LOGG3"
-      ],
+      "common": ["LOGG3"],
       "preferred": []
     },
     {
       "name": "LOJAS QUERO QUERO S.A.",
       "cvmCode": 25038,
-      "common": [
-        "LJQQ3"
-      ],
+      "common": ["LJQQ3"],
       "preferred": []
     },
     {
       "name": "LOJAS RENNER S.A.",
       "cvmCode": 8133,
-      "common": [
-        "LREN3"
-      ],
+      "common": ["LREN3"],
       "preferred": []
     },
     {
       "name": "LWSA S/A",
       "cvmCode": 24910,
-      "common": [
-        "LWSA3"
-      ],
+      "common": ["LWSA3"],
       "preferred": []
     },
     {
       "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
       "cvmCode": 20338,
-      "common": [
-        "MDIA3"
-      ],
+      "common": ["MDIA3"],
       "preferred": []
     },
     {
       "name": "MAGAZINE LUIZA S.A.",
       "cvmCode": 22470,
-      "common": [
-        "MGLU3"
-      ],
+      "common": ["MGLU3"],
       "preferred": []
     },
     {
       "name": "MAHLE METAL LEVE S.A.",
       "cvmCode": 8575,
-      "common": [
-        "LEVE3"
-      ],
+      "common": ["LEVE3"],
       "preferred": []
     },
     {
       "name": "MARCOPOLO S.A.",
       "cvmCode": 8451,
-      "common": [
-        "POMO3"
-      ],
-      "preferred": [
-        "POMO4"
-      ]
+      "common": ["POMO3"],
+      "preferred": ["POMO4"]
     },
     {
       "name": "MARFRIG GLOBAL FOODS S.A.",
       "cvmCode": 20788,
-      "common": [
-        "MBRF3"
-      ],
+      "common": ["MBRF3"],
       "preferred": []
     },
     {
       "name": "METALURGICA GERDAU S.A.",
       "cvmCode": 8656,
-      "common": [
-        "GOAU3"
-      ],
-      "preferred": [
-        "GOAU4"
-      ]
+      "common": ["GOAU3"],
+      "preferred": ["GOAU4"]
     },
     {
       "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
       "cvmCode": 22012,
-      "common": [
-        "MILS3"
-      ],
+      "common": ["MILS3"],
       "preferred": []
     },
     {
       "name": "MINERVA S.A.",
       "cvmCode": 20931,
-      "common": [
-        "BEEF3"
-      ],
+      "common": ["BEEF3"],
       "preferred": []
     },
     {
       "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
       "cvmCode": 18821,
-      "common": [
-        "MOTV3"
-      ],
+      "common": ["MOTV3"],
       "preferred": []
     },
     {
       "name": "MOURA DUBEUX ENGENHARIA S/A",
       "cvmCode": 21067,
-      "common": [
-        "MDNE3"
-      ],
+      "common": ["MDNE3"],
       "preferred": []
     },
     {
       "name": "MOVIDA PARTICIPACOES SA",
       "cvmCode": 23825,
-      "common": [
-        "MOVI3"
-      ],
+      "common": ["MOVI3"],
       "preferred": []
     },
     {
       "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
       "cvmCode": 20915,
-      "common": [
-        "MRVE3"
-      ],
+      "common": ["MRVE3"],
       "preferred": []
     },
     {
       "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
       "cvmCode": 20982,
-      "common": [
-        "MULT3"
-      ],
+      "common": ["MULT3"],
       "preferred": []
     },
     {
       "name": "MÉLIUZ S.A.",
       "cvmCode": 25232,
-      "common": [
-        "CASH3"
-      ],
+      "common": ["CASH3"],
       "preferred": []
     },
     {
       "name": "NATURA COSMÉTICOS S.A.",
       "cvmCode": 19550,
-      "common": [
-        "NATU3"
-      ],
+      "common": ["NATU3"],
       "preferred": []
     },
     {
       "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
       "cvmCode": 25534,
-      "common": [
-        "OPCT3"
-      ],
+      "common": ["OPCT3"],
       "preferred": []
     },
     {
       "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
       "cvmCode": 25550,
-      "common": [
-        "ORVR3"
-      ],
+      "common": ["ORVR3"],
       "preferred": []
     },
     {
       "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
       "cvmCode": 9512,
-      "common": [
-        "PETR3"
-      ],
-      "preferred": [
-        "PETR4"
-      ]
+      "common": ["PETR3"],
+      "preferred": ["PETR4"]
     },
     {
       "name": "PETRORECÔNCAVO S.A.",
       "cvmCode": 25780,
-      "common": [
-        "RECV3"
-      ],
+      "common": ["RECV3"],
       "preferred": []
     },
     {
       "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
       "cvmCode": 25070,
-      "common": [
-        "PLPL3"
-      ],
+      "common": ["PLPL3"],
       "preferred": []
     },
     {
       "name": "POSITIVO TECNOLOGIA S.A.",
       "cvmCode": 20362,
-      "common": [
-        "POSI3"
-      ],
+      "common": ["POSI3"],
       "preferred": []
     },
     {
       "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
       "cvmCode": 24236,
-      "common": [
-        "PRNR3"
-      ],
+      "common": ["PRNR3"],
       "preferred": []
     },
     {
       "name": "PRIO S.A.",
       "cvmCode": 22187,
-      "common": [
-        "PRIO3"
-      ],
+      "common": ["PRIO3"],
       "preferred": []
     },
     {
       "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
       "cvmCode": 22497,
-      "common": [
-        "QUAL3"
-      ],
+      "common": ["QUAL3"],
       "preferred": []
     },
     {
       "name": "RAIA DROGASIL S.A.",
       "cvmCode": 5258,
-      "common": [
-        "RADL3"
-      ],
+      "common": ["RADL3"],
       "preferred": []
     },
     {
       "name": "RANDONCORP S.A.",
       "cvmCode": 14109,
-      "common": [
-        "RAPT3"
-      ],
-      "preferred": [
-        "RAPT4"
-      ]
+      "common": ["RAPT3"],
+      "preferred": ["RAPT4"]
     },
     {
       "name": "REDE D'OR SÃO LUIZ S.A.",
       "cvmCode": 24821,
-      "common": [
-        "RDOR3"
-      ],
+      "common": ["RDOR3"],
       "preferred": []
     },
     {
       "name": "RUMO S.A.",
       "cvmCode": 17450,
-      "common": [
-        "RAIL3"
-      ],
+      "common": ["RAIL3"],
       "preferred": []
     },
     {
       "name": "SAO MARTINHO S.A.",
       "cvmCode": 20516,
-      "common": [
-        "SMTO3"
-      ],
+      "common": ["SMTO3"],
       "preferred": []
     },
     {
       "name": "SENDAS DISTRIBUIDORA S.A.",
       "cvmCode": 25372,
-      "common": [
-        "ASAI3"
-      ],
+      "common": ["ASAI3"],
       "preferred": []
     },
     {
       "name": "SER EDUCACIONAL S.A.",
       "cvmCode": 23221,
-      "common": [
-        "SEER3"
-      ],
+      "common": ["SEER3"],
       "preferred": []
     },
     {
       "name": "SIMPAR S.A.",
       "cvmCode": 25003,
-      "common": [
-        "SIMH3"
-      ],
+      "common": ["SIMH3"],
       "preferred": []
     },
     {
       "name": "SLC AGRICOLA S.A.",
       "cvmCode": 20745,
-      "common": [
-        "SLCE3"
-      ],
+      "common": ["SLCE3"],
       "preferred": []
     },
     {
       "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
       "cvmCode": 24260,
-      "common": [
-        "SMFT3"
-      ],
+      "common": ["SMFT3"],
       "preferred": []
     },
     {
       "name": "SUZANO S.A.",
       "cvmCode": 13986,
-      "common": [
-        "SUZB3"
-      ],
+      "common": ["SUZB3"],
       "preferred": []
     },
     {
       "name": "TEGMA GESTAO LOGISTICA S.A.",
       "cvmCode": 20800,
-      "common": [
-        "TGMA3"
-      ],
+      "common": ["TGMA3"],
       "preferred": []
     },
     {
       "name": "TELEFÔNICA BRASIL S.A",
       "cvmCode": 17671,
-      "common": [
-        "VIVT3"
-      ],
+      "common": ["VIVT3"],
       "preferred": []
     },
     {
       "name": "TIM S.A.",
       "cvmCode": 24929,
-      "common": [
-        "TIMS3"
-      ],
+      "common": ["TIMS3"],
       "preferred": []
     },
     {
       "name": "TOTVS S.A.",
       "cvmCode": 19992,
-      "common": [
-        "TOTS3"
-      ],
+      "common": ["TOTS3"],
       "preferred": []
     },
     {
       "name": "TRACK & FIELD CO S.A.",
       "cvmCode": 25208,
       "common": [],
-      "preferred": [
-        "TFCO4"
-      ],
+      "preferred": ["TFCO4"],
       "review": "Só a ação preferencial é negociada, e a ordinária tem outro direito econômico. Valor de mercado em revisão."
     },
     {
       "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
       "cvmCode": 20257,
-      "common": [
-        "TAEE3"
-      ],
-      "preferred": [
-        "TAEE4"
-      ]
+      "common": ["TAEE3"],
+      "preferred": ["TAEE4"]
     },
     {
       "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
       "cvmCode": 25950,
-      "common": [
-        "TTEN3"
-      ],
+      "common": ["TTEN3"],
       "preferred": []
     },
     {
       "name": "TUPY S.A.",
       "cvmCode": 6343,
-      "common": [
-        "TUPY3"
-      ],
+      "common": ["TUPY3"],
       "preferred": []
     },
     {
       "name": "ULTRAPAR PARTICIPACOES S.A.",
       "cvmCode": 18465,
-      "common": [
-        "UGPA3"
-      ],
+      "common": ["UGPA3"],
       "preferred": []
     },
     {
       "name": "UNIPAR CARBOCLORO S.A.",
       "cvmCode": 11592,
-      "common": [
-        "UNIP3"
-      ],
-      "preferred": [
-        "UNIP5",
-        "UNIP6"
-      ]
+      "common": ["UNIP3"],
+      "preferred": ["UNIP5", "UNIP6"]
     },
     {
       "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
       "cvmCode": 27766,
-      "common": [
-        "AUAU3"
-      ],
+      "common": ["AUAU3"],
       "preferred": []
     },
     {
       "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
       "cvmCode": 14320,
-      "common": [
-        "USIM3"
-      ],
-      "preferred": [
-        "USIM5",
-        "USIM6"
-      ]
+      "common": ["USIM3"],
+      "preferred": ["USIM5", "USIM6"]
     },
     {
       "name": "VALE S.A.",
       "cvmCode": 4170,
-      "common": [
-        "VALE3"
-      ],
+      "common": ["VALE3"],
       "preferred": []
     },
     {
       "name": "VALID SOLUÇÕES S.A.",
       "cvmCode": 20028,
-      "common": [
-        "VLID3"
-      ],
+      "common": ["VLID3"],
       "preferred": []
     },
     {
       "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
       "cvmCode": 24716,
-      "common": [
-        "VAMO3"
-      ],
+      "common": ["VAMO3"],
       "preferred": []
     },
     {
       "name": "VIBRA ENERGIA S/A",
       "cvmCode": 24295,
-      "common": [
-        "VBBR3"
-      ],
+      "common": ["VBBR3"],
       "preferred": []
     },
     {
       "name": "VITRU EDUCAÇÃO S.A.",
       "cvmCode": 27057,
-      "common": [
-        "VTRU3"
-      ],
+      "common": ["VTRU3"],
       "preferred": []
     },
     {
       "name": "VIVARA PARTICIPAÇÕES S.A.",
       "cvmCode": 24805,
-      "common": [
-        "VIVA3"
-      ],
+      "common": ["VIVA3"],
       "preferred": []
     },
     {
       "name": "VULCABRAS S.A.",
       "cvmCode": 11762,
-      "common": [
-        "VULC3"
-      ],
+      "common": ["VULC3"],
       "preferred": []
     },
     {
       "name": "WEG S.A.",
       "cvmCode": 5410,
-      "common": [
-        "WEGE3"
-      ],
+      "common": ["WEGE3"],
       "preferred": []
     },
     {
       "name": "YDUQS PARTICIPACOES S.A.",
       "cvmCode": 21016,
-      "common": [
-        "YDUQ3"
-      ],
+      "common": ["YDUQ3"],
       "preferred": []
     }
   ]
