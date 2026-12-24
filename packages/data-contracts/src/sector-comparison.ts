@@ -332,6 +332,18 @@ function capitalOn(
   return equity + shortDebt + longDebt - cash;
 }
 
+/** DFP de um banco ou seguradora, com o demonstrativo auditado do Banco ABC quando usado. */
+export function isSectorRoeFiling(value: unknown, year: number): value is ComparisonFiling {
+  return (
+    isFiling(value) &&
+    value.publishedAt === null &&
+    value.basis === undefined &&
+    (value.supportingDocumentUrl === undefined ||
+      value.supportingDocumentUrl === abcAuditedStatement) &&
+    value.referenceDate === `${year}-12-31`
+  );
+}
+
 export function isSectorRoicFiling(
   value: unknown,
   year: number,

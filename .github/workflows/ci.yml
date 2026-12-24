@@ -43,7 +43,7 @@ jobs:
         run: |
           candidate="$RUNNER_TEMP/annual-cvm-candidate"
           python3 apps/pipeline/run_annual_refresh.py --output-dir "$candidate"
-          for indicator in comparison roic margins leverage reinvestment; do
+          for indicator in comparison roic margins leverage reinvestment multiples; do
             snapshot="cvm-sector-${indicator}.json"
             if [[ ! -s "$candidate/$snapshot" ]]; then
               echo "::error::A atualização da CVM não gerou $snapshot."
@@ -91,7 +91,7 @@ jobs:
         if: steps.download_annual.outcome == 'success'
         run: |
           candidate="$RUNNER_TEMP/annual-cvm-candidate"
-          snapshots=( "$candidate"/cvm-sector-{comparison,roic,margins,leverage,reinvestment}.json )
+          snapshots=( "$candidate"/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json )
           for snapshot in "${snapshots[@]}"; do
             if [[ ! -s "$snapshot" ]]; then
               echo "::error::O lote candidato está incompleto em ${snapshot##*/}."
@@ -99,7 +99,7 @@ jobs:
             fi
           done
           if ! cp -- "${snapshots[@]}" data/public/; then
-            git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment}.json
+            git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
       - name: Informar o uso dos dados anuais já publicados
@@ -146,6 +146,7 @@ jobs:
             data/public/cvm-sector-margins.json
             data/public/cvm-sector-leverage.json
             data/public/cvm-sector-reinvestment.json
+            data/public/cvm-sector-multiples.json
           if-no-files-found: error
       - name: Enviar artefato do GitHub Pages
         id: artifact
@@ -185,7 +186,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for indicator in comparison roic margins leverage reinvestment; do
+          for indicator in comparison roic margins leverage reinvestment multiples; do
             snapshot="cvm-sector-${indicator}.json"
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"

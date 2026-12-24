@@ -19,12 +19,12 @@ COMBINED = "dividendos e juros sobre capital proprio"
 PAYOUT_TERMS = re.compile(r"dividend|\bjuros s|\bjs?cp\b|capital proprio")
 
 
-def _plain(text: str) -> str:
+def plain_label(text: str) -> str:
     return unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
 
 
 def _payment_kind(text: str) -> str | None:
-    ascii_label = _plain(text)
+    ascii_label = plain_label(text)
     label = " ".join(ascii_label.split()).replace("dividentos", "dividendos")
     label = label.replace("juros s/ ", "juros sobre ").replace("sobre o capital", "sobre capital")
     label = PAYMENT_SUFFIX.sub("", PAYMENT_PREFIX.sub("", label)).replace("jcp", JCP)
@@ -56,7 +56,7 @@ def _paid_accounts(rows_by_code: dict[str, list[CsvRow]]) -> tuple[Decimal, list
 
     # Uma saída com nome de provento fora das contas somadas deixaria o total menor que o pago.
     if roots and any(
-        PAYOUT_TERMS.search(_plain(row["DS_CONTA"])) and normalize(row)[0] < 0
+        PAYOUT_TERMS.search(plain_label(row["DS_CONTA"])) and normalize(row)[0] < 0
         for code, rows in rows_by_code.items()
         if not any(
             code == root or code.startswith(root + ".") or root.startswith(code + ".") for root in roots

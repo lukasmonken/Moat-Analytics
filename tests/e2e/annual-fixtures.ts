@@ -9,6 +9,7 @@ const assets = [
   'cvm-sector-leverage',
   'cvm-sector-reinvestment',
   'cvm-sector-margins',
+  'cvm-sector-multiples',
 ];
 
 interface CompanyBatch {

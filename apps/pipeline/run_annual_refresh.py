@@ -30,7 +30,7 @@ def main() -> int:
     options = parser.parse_args()
 
     sys.path.insert(0, str(REPO / "packages/finance-core/src"))
-    from src.moat_cvm.annual_refresh import ROIC, SNAPSHOTS, refresh_annual_snapshots
+    from src.moat_cvm.annual_refresh import ROE, ROIC, refresh_annual_snapshots
     from src.moat_cvm.sector_roic import zero_debt_companies
 
     try:
@@ -38,7 +38,7 @@ def main() -> int:
             return json.loads((options.public_dir / name).read_text(encoding="utf-8"))
 
         directory = read("cvm-company-selection.json")
-        previous = {name: read(name) for name in SNAPSHOTS}
+        previous = {name: read(name) for name in (ROE, ROIC)}
         selection_fca = json.loads(options.selection_fca.read_text(encoding="utf-8"))
         today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
         latest = previous[ROIC]["manifest"]["years"][-1]

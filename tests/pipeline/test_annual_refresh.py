@@ -66,6 +66,7 @@ class AnnualRefreshTest(unittest.TestCase):
             patch.object(refresh, 'create_sector_roic_from_catalog', side_effect=lambda *_args: snapshot('Companhia de Teste', 'roic', _args[-1], filings['roic'])) as roic,
             patch.object(refresh, 'create_sector_leverage', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
             patch.object(refresh, 'create_sector_margins', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
+            patch.object(refresh, 'create_sector_multiples', side_effect=lambda _sel, _dir, _roe, roic, *_: {'year': roic['manifest']['years'][-1]}),
             patch.object(refresh, 'create_sector_reinvestment', side_effect=lambda _sel, _dir, roic, _raw: {'year': roic['manifest']['years'][-1]}),
         ):
             snapshots = refresh.refresh_annual_snapshots(
@@ -94,14 +95,14 @@ class AnnualRefreshTest(unittest.TestCase):
             'years': [2022, 2023, 2024, 2025, 2026], 'verifiedOn': '2027-03-02',
         })
         self.assertEqual(snapshots[refresh.ROE]['manifest'], snapshots[refresh.ROIC]['manifest'])
-        self.assertTrue(all(snapshots[name]['year'] == 2026 for name in (refresh.LEV, refresh.MARGINS, refresh.REINVESTMENT)))
+        self.assertTrue(all(snapshots[name]['year'] == 2026 for name in (refresh.LEV, refresh.MARGINS, refresh.MULTIPLES, refresh.REINVESTMENT)))
 
     def test_keeps_previous_window_when_new_year_has_no_usable_december_results(self):
         snapshots, calls = self.generate(upcoming=())
         self.assertIn('dfp_cia_aberta_2021.zip', calls)
         self.assertEqual(snapshots[refresh.ROIC]['manifest']['years'], YEARS)
         self.assertEqual(snapshots[refresh.ROE]['manifest']['verifiedOn'], '2027-03-02')
-        self.assertTrue(all(snapshots[name]['year'] == 2025 for name in (refresh.LEV, refresh.MARGINS, refresh.REINVESTMENT)))
+        self.assertTrue(all(snapshots[name]['year'] == 2025 for name in (refresh.LEV, refresh.MARGINS, refresh.MULTIPLES, refresh.REINVESTMENT)))
 
     def test_keeps_previous_window_when_only_one_group_has_the_new_year(self):
         for metric in ('roe', 'roic'):

@@ -5,6 +5,7 @@ import {
   parseSectorComparison,
   parseSectorLeverage,
   parseSectorMargins,
+  parseSectorMultiples,
   parseSectorReinvestment,
   parseSectorRoicComparison,
 } from '@moat/data-contracts';
@@ -25,6 +26,7 @@ it('valida a janela corrente e a origem comum dos comparativos e indicadores anu
     readAsset('cvm-sector-reinvestment', annualDirectory),
   );
   const margins = parseSectorMargins(readAsset('cvm-sector-margins', annualDirectory));
+  const multiples = parseSectorMultiples(readAsset('cvm-sector-multiples', annualDirectory));
 
   const years = roic.manifest.years;
   const year = years.at(-1);
@@ -56,5 +58,26 @@ it('valida a janela corrente e a origem comum dos comparativos e indicadores anu
     expect(manifest.year).toBe(year);
     expect(manifest.archive).toEqual(dfp);
     expect(companies.map(({ name }) => name).sort()).toEqual(roicCompanies);
+  }
+
+  expect(multiples.manifest.asOf).toBe(directory.asOf);
+  expect(multiples.manifest.archive).toEqual(dfp);
+  expect(multiples.companies.map(({ name }) => name).sort()).toEqual(
+    [...directory.companies].sort(),
+  );
+  const byName = new Map(multiples.companies.map((company) => [company.name, company]));
+  for (const { name, inputs } of margins.companies) {
+    const row = byName.get(name);
+    expect(row?.revenueBrl ?? null, name).toBe(inputs?.revenueBrl ?? null);
+  }
+  for (const { name, inputs } of leverage.companies) {
+    const row = byName.get(name);
+    expect(row?.ebitdaBrl ?? null, name).toBe(inputs?.ebitdaBrl ?? null);
+    if (inputs) expect(row?.netDebtBrl, name).toBe(inputs.netDebtBrl);
+  }
+  // Quando a maioria das empresas perde um campo, a DFP mudou de formato.
+  for (const field of ['netIncomeBrl', 'equityBrl', 'shares', 'dividendsJcpBrl'] as const) {
+    const available = multiples.companies.filter((company) => company[field] !== null).length;
+    expect(available / multiples.companies.length, field).toBeGreaterThan(0.5);
   }
 });

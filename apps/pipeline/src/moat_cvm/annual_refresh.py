@@ -12,6 +12,7 @@ from .refresh_selection import read_selection_fca
 from .sector_comparison import annual_window, create_sector_comparison_from_catalog
 from .sector_leverage import create_sector_leverage
 from .sector_margins import create_sector_margins
+from .sector_multiples import create_sector_multiples
 from .sector_roic import create_sector_roic_from_catalog
 
 ROE = "cvm-sector-comparison.json"
@@ -19,7 +20,8 @@ ROIC = "cvm-sector-roic.json"
 LEV = "cvm-sector-leverage.json"
 REINVESTMENT = "cvm-sector-reinvestment.json"
 MARGINS = "cvm-sector-margins.json"
-SNAPSHOTS = (ROE, ROIC, LEV, REINVESTMENT, MARGINS)
+MULTIPLES = "cvm-sector-multiples.json"
+SNAPSHOTS = (ROE, ROIC, LEV, REINVESTMENT, MARGINS, MULTIPLES)
 # Parcela da cobertura publicada que um exercício novo precisa alcançar em ROE e em ROIC.
 MINIMUM_COVERAGE_PERCENT = 80
 
@@ -144,11 +146,14 @@ def refresh_annual_snapshots(
         if verified_on is not None or last_check is not None:
             snapshot["manifest"]["verifiedOn"] = verified_on or last_check
 
+    leverage = create_sector_leverage(selection, directory, roic, raw_dir)
+    margins = create_sector_margins(selection, directory, roic, raw_dir)
     updated = {
         ROE: roe,
         ROIC: roic,
-        LEV: create_sector_leverage(selection, directory, roic, raw_dir),
+        LEV: leverage,
         REINVESTMENT: create_sector_reinvestment(selection, directory, roic, raw_dir),
-        MARGINS: create_sector_margins(selection, directory, roic, raw_dir),
+        MARGINS: margins,
+        MULTIPLES: create_sector_multiples(selection, directory, roe, roic, leverage, margins, raw_dir),
     }
     return updated

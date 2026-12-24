@@ -1,0 +1,3823 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "multiples-base-dfp.v1",
+    "asOf": "2026-11-18",
+    "year": 2025,
+    "generatedAt": "2026-12-24T20:52:04+00:00",
+    "source": {
+      "name": "Comissão de Valores Mobiliários (CVM)",
+      "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "archive": {
+      "kind": "dfp",
+      "year": 2025,
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+      "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
+      "retrievedAt": "2026-12-22T17:35:35+00:00"
+    }
+  },
+  "companies": [
+    {
+      "name": "BANCO BMG S/A",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154932"
+      },
+      "returnRate": 0.12891307222992768,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 579466000,
+      "equityBrl": 4635227000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 236000000,
+      "shares": {
+        "common": 382836779,
+        "preferred": 213650167,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154711"
+      },
+      "returnRate": 0.1566880033109106,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1713913000,
+      "equityBrl": 11461714000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 655978000,
+      "shares": {
+        "common": 205065000,
+        "preferred": 203909000,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "sector": "Emp. Adm. Part. - Seguradoras e Corretoras",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154652"
+      },
+      "returnRate": 0.8981486581499211,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 9017329000,
+      "equityBrl": 10384393000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 8273740000,
+      "shares": {
+        "common": 1941214909,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BCO ABC BRASIL S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-06",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154619",
+        "supportingDocumentUrl": "https://filemanager-cdn.mziq.com/published/6298ef6f-2b75-43f8-b2ab-99e3fe33e809/cf4c1a42-971e-42e9-8d93-507270859bec_df_banco_abc_pt_122025.pdf"
+      },
+      "returnRate": 0.15254733496608713,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1002000000,
+      "equityBrl": 6758948000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 630809000,
+      "shares": null,
+      "gaps": {
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "BCO BRADESCO S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-25",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155703"
+      },
+      "returnRate": 0.13651103145142393,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 23672706000,
+      "equityBrl": 178415153000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 11834032000,
+      "shares": {
+        "common": 5296370781,
+        "preferred": 5280641247,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BCO BRASIL S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154715"
+      },
+      "returnRate": 0.07427865554562185,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 13698124000,
+      "equityBrl": 189207675000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 6680889000,
+      "shares": {
+        "common": 5708463641,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BCO BTG PACTUAL S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-24",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155648"
+      },
+      "returnRate": 0.2406682738169072,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 16005964000,
+      "equityBrl": 73353022000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 4019818000,
+      "shares": {
+        "common": 7271343814,
+        "preferred": 4316310852,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BCO PINE S.A",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-31",
+        "publishedAt": null,
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155965"
+      },
+      "returnRate": 0.34826464278433744,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 430515000,
+      "equityBrl": 1404527000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 123902000,
+      "shares": null,
+      "gaps": {
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "BCO SANTANDER (BRASIL) S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-27",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154968"
+      },
+      "returnRate": 0.10435512870107015,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 12766035000,
+      "equityBrl": 125173530000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 5969969000,
+      "shares": null,
+      "gaps": {
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "sector": "Serviços médicos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-27",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154958"
+      },
+      "returnRate": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": null,
+      "shares": null,
+      "gaps": {
+        "returnRate": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "netIncomeBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "equityBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "dividendsJcpBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "shares": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
+      }
+    },
+    {
+      "name": "BRBI BR PARTNERS S.A",
+      "metric": "ROE",
+      "sector": "Emp. Adm. Part. - Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154607"
+      },
+      "returnRate": 0.22051051459548784,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 175073000,
+      "equityBrl": 783298000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 195293000,
+      "shares": {
+        "common": 200546184,
+        "preferred": 114440928,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "sector": "Emp. Adm. Part. - Seguradoras e Corretoras",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154941"
+      },
+      "returnRate": 0.32462868111598997,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 4291560000,
+      "equityBrl": 13550484000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 3785467000,
+      "shares": {
+        "common": 3000000000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "metric": "ROE",
+      "sector": "Seguradoras e Corretoras",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-31",
+        "publishedAt": null,
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155940"
+      },
+      "returnRate": 0.07659018749505939,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 390945000,
+      "equityBrl": 5282690000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 81622886,
+        "preferred": 1,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "sector": "Bancos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-12",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154741"
+      },
+      "returnRate": 0.2158708922955502,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 44857000000,
+      "equityBrl": 204501000000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 48299000000,
+      "shares": {
+        "common": 5617743000,
+        "preferred": 5408781000,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "PORTO SEGURO S.A.",
+      "metric": "ROE",
+      "sector": "Seguradoras e Corretoras",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154597"
+      },
+      "returnRate": 0.2269657673731859,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 3380884000,
+      "equityBrl": 15741223000,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 1190052000,
+      "shares": {
+        "common": 640360000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ALLOS S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-10",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155236"
+      },
+      "returnRate": 0.050234347656890554,
+      "revenueBrl": 2859106000,
+      "ebitBrl": 1539360000,
+      "ebitdaBrl": 2174185000,
+      "netIncomeBrl": 834166000,
+      "equityBrl": 13146445000,
+      "netDebtBrl": 5818740000,
+      "dividendsJcpBrl": 708000000,
+      "shares": {
+        "common": 499180780,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ALPARGATAS S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155116"
+      },
+      "returnRate": 0.098439949698367,
+      "revenueBrl": 4564874000,
+      "ebitBrl": 594748000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 568809000,
+      "equityBrl": 3323904000,
+      "netDebtBrl": 679938000,
+      "dividendsJcpBrl": 304065000,
+      "shares": {
+        "common": 339510657,
+        "preferred": 338342067,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155099"
+      },
+      "returnRate": 0.08538605575213475,
+      "revenueBrl": 4397883000,
+      "ebitBrl": 3114519000,
+      "ebitdaBrl": 3300311000,
+      "netIncomeBrl": 1215559000,
+      "equityBrl": 9163894000,
+      "netDebtBrl": 11925554000,
+      "dividendsJcpBrl": 290580000,
+      "shares": {
+        "common": 671494278,
+        "preferred": 317386323,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "AMBEV S.A.",
+      "metric": "ROIC",
+      "sector": "Bebidas e Fumo",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154733"
+      },
+      "returnRate": 0.20896627114433958,
+      "revenueBrl": 88242467000,
+      "ebitBrl": 23423386000,
+      "ebitdaBrl": 29820254000,
+      "netIncomeBrl": 15503400000,
+      "equityBrl": 87914039000,
+      "netDebtBrl": -15251304000,
+      "dividendsJcpBrl": 20239792000,
+      "shares": {
+        "common": 15616526000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ANIMA HOLDING S.A.",
+      "metric": "ROIC",
+      "sector": "Educação",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155312"
+      },
+      "returnRate": 0.08114232148964527,
+      "revenueBrl": 4023697000,
+      "ebitBrl": 1002017000,
+      "ebitdaBrl": 1429485000,
+      "netIncomeBrl": 123755000,
+      "equityBrl": 2300465000,
+      "netDebtBrl": 5476444000,
+      "dividendsJcpBrl": 20307000,
+      "shares": {
+        "common": 377859942,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-31",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155869"
+      },
+      "returnRate": 0.07294872202385368,
+      "revenueBrl": 1887757000,
+      "ebitBrl": 422487000,
+      "ebitdaBrl": 662930000,
+      "netIncomeBrl": 67080000,
+      "equityBrl": 1279456000,
+      "netDebtBrl": 2735379000,
+      "dividendsJcpBrl": 26000000,
+      "shares": {
+        "common": 346400199,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "AUREN ENERGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-03",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155028"
+      },
+      "returnRate": 0.044223368882276556,
+      "revenueBrl": 13176952000,
+      "ebitBrl": 2316124000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -664032000,
+      "equityBrl": 12508762000,
+      "netDebtBrl": 20859196000,
+      "dividendsJcpBrl": 59586000,
+      "shares": {
+        "common": 1044528000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "AXIA ENERGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154939"
+      },
+      "returnRate": 0.01499446615305719,
+      "revenueBrl": 41281596000,
+      "ebitBrl": 3946582000,
+      "ebitdaBrl": 8523501000,
+      "netIncomeBrl": 6558475000,
+      "equityBrl": 118430137000,
+      "netDebtBrl": 57877905000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 1975745000,
+        "preferred": 863703000,
+        "reportedScale": 1000
+      },
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "AZZAS 2154 S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155271"
+      },
+      "returnRate": 0.07127767553737806,
+      "revenueBrl": 11819492000,
+      "ebitBrl": 1138192000,
+      "ebitdaBrl": 1835698000,
+      "netIncomeBrl": 911249000,
+      "equityBrl": 7977304000,
+      "netDebtBrl": 2905927000,
+      "dividendsJcpBrl": 500000000,
+      "shares": {
+        "common": 201925422,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "metric": "ROIC",
+      "sector": "Bolsas de Valores/Mercadorias e Futuros",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154935"
+      },
+      "returnRate": 0.14416088682267963,
+      "revenueBrl": 11121545000,
+      "ebitBrl": 6638037000,
+      "ebitdaBrl": 7025060000,
+      "netIncomeBrl": 4585619000,
+      "equityBrl": 17442134000,
+      "netDebtBrl": 13340687000,
+      "dividendsJcpBrl": 1444745000,
+      "shares": {
+        "common": 5034561292,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "BEMOBI MOBILE TECH S.A.",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155508"
+      },
+      "returnRate": 0.12289672282872172,
+      "revenueBrl": 1696407000,
+      "ebitBrl": 143651000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 156660000,
+      "equityBrl": 954572000,
+      "netDebtBrl": -221870000,
+      "dividendsJcpBrl": 265424000,
+      "shares": {
+        "common": 85608392,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "BOA SAFRA SEMENTES S.A.",
+      "metric": "ROIC",
+      "sector": "Alimentos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-25",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155657"
+      },
+      "returnRate": 0.024916272058026392,
+      "revenueBrl": 2622416000,
+      "ebitBrl": 92281000,
+      "ebitdaBrl": 131715000,
+      "netIncomeBrl": 20000000,
+      "equityBrl": 1331144000,
+      "netDebtBrl": 791330000,
+      "dividendsJcpBrl": 57722000,
+      "shares": null,
+      "gaps": {
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "BRADESPAR S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Extração Mineral",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-27",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155757"
+      },
+      "returnRate": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 939563000,
+      "shares": null,
+      "gaps": {
+        "returnRate": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "revenueBrl": "DRE anual indisponível na base da mesma DFP do ROIC.",
+        "ebitBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "ebitdaBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netDebtBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netIncomeBrl": "Lucro do exercício ausente na DRE.",
+        "equityBrl": "Patrimônio dos controladores ausente no balanço.",
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "BRAVA ENERGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155283"
+      },
+      "returnRate": 0.05454850746039051,
+      "revenueBrl": 11622991000,
+      "ebitBrl": 2216183000,
+      "ebitdaBrl": 4651942000,
+      "netIncomeBrl": 1411225000,
+      "equityBrl": 11774188000,
+      "netDebtBrl": 15558666000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 464543102,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "C&A MODAS S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-24",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154859"
+      },
+      "returnRate": 0.188973574626971,
+      "revenueBrl": 7982958000,
+      "ebitBrl": 1044549000,
+      "ebitdaBrl": 1389161000,
+      "netIncomeBrl": 587087000,
+      "equityBrl": 3707054000,
+      "netDebtBrl": 185951000,
+      "dividendsJcpBrl": 101934000,
+      "shares": {
+        "common": 302914334,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CAMIL ALIMENTOS S.A.",
+      "metric": "ROIC",
+      "sector": "Alimentos",
+      "filing": null,
+      "returnRate": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": null,
+      "shares": null,
+      "gaps": {
+        "returnRate": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "revenueBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitdaBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netIncomeBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "shares": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+      }
+    },
+    {
+      "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155515"
+      },
+      "returnRate": 0.10619060931000311,
+      "revenueBrl": 42751283000,
+      "ebitBrl": 6750308000,
+      "ebitdaBrl": 8283724000,
+      "netIncomeBrl": 4897409000,
+      "equityBrl": 28576380000,
+      "netDebtBrl": 17563695000,
+      "dividendsJcpBrl": 3966145000,
+      "shares": {
+        "common": 956602000,
+        "preferred": 1904080000,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+      "metric": "ROIC",
+      "sector": "Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-06",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155153"
+      },
+      "returnRate": 0.009453879441723961,
+      "revenueBrl": 2334454000,
+      "ebitBrl": 47089000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 188378000,
+      "equityBrl": 3284363000,
+      "netDebtBrl": -8471000,
+      "dividendsJcpBrl": 108515000,
+      "shares": {
+        "common": 117600000,
+        "preferred": 221267600,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154946"
+      },
+      "returnRate": 0.08461974837948147,
+      "revenueBrl": 26116856000,
+      "ebitBrl": 5045011000,
+      "ebitdaBrl": 6526897000,
+      "netIncomeBrl": 2688614000,
+      "equityBrl": 23130019000,
+      "netDebtBrl": 16884980000,
+      "dividendsJcpBrl": 1249045000,
+      "shares": {
+        "common": 2970070324,
+        "preferred": 1,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
+      "metric": "ROIC",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-30",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155830"
+      },
+      "returnRate": 0.12018369841771435,
+      "revenueBrl": 38092050000,
+      "ebitBrl": 12599621000,
+      "ebitdaBrl": 14808383000,
+      "netIncomeBrl": 8462059000,
+      "equityBrl": 42401124000,
+      "netDebtBrl": 35479121000,
+      "dividendsJcpBrl": 2363776000,
+      "shares": {
+        "common": 700219437,
+        "preferred": 1,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+      "metric": "ROIC",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154917"
+      },
+      "returnRate": 0.09080469526992407,
+      "revenueBrl": 8330190000,
+      "ebitBrl": 2007059000,
+      "ebitdaBrl": 2953498000,
+      "netIncomeBrl": 1415744000,
+      "equityBrl": 8578303000,
+      "netDebtBrl": 7078382000,
+      "dividendsJcpBrl": 827570000,
+      "shares": {
+        "common": 379181000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+      "metric": "ROIC",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154938",
+        "basis": "individual",
+        "supportingDocumentUrl": "https://ri.sanepar.com.br/docs/DFP-Sanepar-2025-12-31-BjdwmKcn.pdf"
+      },
+      "returnRate": 0.10356973185628607,
+      "revenueBrl": 7205727000,
+      "ebitBrl": 2337506000,
+      "ebitdaBrl": 2963757000,
+      "netIncomeBrl": 2079568000,
+      "equityBrl": 12347781000,
+      "netDebtBrl": 1784533000,
+      "dividendsJcpBrl": 412743000,
+      "shares": {
+        "common": 503735259,
+        "preferred": 1007470260,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CIA SIDERURGICA NACIONAL",
+      "metric": "ROIC",
+      "sector": "Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155288"
+      },
+      "returnRate": 0.06154694576166722,
+      "revenueBrl": 44797946000,
+      "ebitBrl": 4816674000,
+      "ebitdaBrl": 8967149000,
+      "netIncomeBrl": -2002374000,
+      "equityBrl": 12876059000,
+      "netDebtBrl": 38503525000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 1326093947,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Educação",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-27",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155805"
+      },
+      "returnRate": 0.04275802448525761,
+      "revenueBrl": 7016663000,
+      "ebitBrl": 1307019000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 625519000,
+      "equityBrl": 13453669000,
+      "netDebtBrl": 6571372000,
+      "dividendsJcpBrl": 120297000,
+      "shares": null,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "metric": "ROIC",
+      "sector": "Extração Mineral",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155063"
+      },
+      "returnRate": 0.04953516864579278,
+      "revenueBrl": 8788797000,
+      "ebitBrl": 578807000,
+      "ebitdaBrl": 1337042000,
+      "netIncomeBrl": 121040000,
+      "equityBrl": 4291888000,
+      "netDebtBrl": 3226694000,
+      "dividendsJcpBrl": 0,
+      "shares": null,
+      "gaps": {
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "CONSTRUTORA TENDA S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155118"
+      },
+      "returnRate": 0.15586239080328942,
+      "revenueBrl": 4173389000,
+      "ebitBrl": 518700000,
+      "ebitdaBrl": 583173000,
+      "netIncomeBrl": 505670000,
+      "equityBrl": 1199594000,
+      "netDebtBrl": 1282807000,
+      "dividendsJcpBrl": 70854000,
+      "shares": {
+        "common": 121182000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "COSAN S.A.",
+      "metric": "ROIC",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155203"
+      },
+      "returnRate": -0.0015531104984303529,
+      "revenueBrl": 40418596000,
+      "ebitBrl": -199864000,
+      "ebitdaBrl": 3690968000,
+      "netIncomeBrl": -9722125000,
+      "equityBrl": 5304228000,
+      "netDebtBrl": 43396248000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 3959428597,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CPFL ENERGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155108"
+      },
+      "returnRate": 0.1474810151783365,
+      "revenueBrl": 44367780000,
+      "ebitBrl": 11054471000,
+      "ebitdaBrl": 13451688000,
+      "netIncomeBrl": 5484324000,
+      "equityBrl": 22489774000,
+      "netDebtBrl": 26826407000,
+      "dividendsJcpBrl": 3209618000,
+      "shares": {
+        "common": 1152254440,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CSN MINERAÇÃO S.A.",
+      "metric": "ROIC",
+      "sector": "Extração Mineral",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155318"
+      },
+      "returnRate": 0.5418677196375036,
+      "revenueBrl": 18025121000,
+      "ebitBrl": 5011143000,
+      "ebitdaBrl": 6287137000,
+      "netIncomeBrl": 1649647000,
+      "equityBrl": 6680126000,
+      "netDebtBrl": 314525000,
+      "dividendsJcpBrl": 2283627000,
+      "shares": null,
+      "gaps": {
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-10",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155237"
+      },
+      "returnRate": 0.5395575589798868,
+      "revenueBrl": 5399424000,
+      "ebitBrl": 1268060000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 975536000,
+      "equityBrl": 1381706000,
+      "netDebtBrl": 119493000,
+      "dividendsJcpBrl": 1352338000,
+      "shares": {
+        "common": 308047594,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
+      "metric": "ROIC",
+      "sector": "Hospedagem e Turismo",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155466"
+      },
+      "returnRate": 0.28810860830738416,
+      "revenueBrl": 1488493000,
+      "ebitBrl": 275257000,
+      "ebitdaBrl": 504974000,
+      "netIncomeBrl": -40935000,
+      "equityBrl": 478791000,
+      "netDebtBrl": 108608000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 520798588,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155491"
+      },
+      "returnRate": 0.08697249990415966,
+      "revenueBrl": 9423494000,
+      "ebitBrl": 2296181000,
+      "ebitdaBrl": 2375519000,
+      "netIncomeBrl": 2006756000,
+      "equityBrl": 10227310000,
+      "netDebtBrl": 7990715000,
+      "dividendsJcpBrl": 1391637000,
+      "shares": {
+        "common": 366311000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "DESKTOP S.A.",
+      "metric": "ROIC",
+      "sector": "Telecomunicações",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-17",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155444"
+      },
+      "returnRate": 0.10038677216047588,
+      "revenueBrl": 1218547000,
+      "ebitBrl": 382164000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 71484000,
+      "equityBrl": 1407988000,
+      "netDebtBrl": 1161626000,
+      "dividendsJcpBrl": 4266000,
+      "shares": {
+        "common": 115953297,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "DEXCO S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155065"
+      },
+      "returnRate": 0.039002982818291315,
+      "revenueBrl": 8248752000,
+      "ebitBrl": 740303000,
+      "ebitdaBrl": 1993206000,
+      "netIncomeBrl": 1182000,
+      "equityBrl": 6846834000,
+      "netDebtBrl": 5403182000,
+      "dividendsJcpBrl": 43361000,
+      "shares": {
+        "common": 907653000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "DIAGNOSTICOS DA AMERICA S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços médicos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155752"
+      },
+      "returnRate": 0.04188434433942171,
+      "revenueBrl": 11170362000,
+      "ebitBrl": 902806000,
+      "ebitdaBrl": 2026110000,
+      "netIncomeBrl": -1151989000,
+      "equityBrl": 6865116000,
+      "netDebtBrl": 4969352000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 1249774542,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155509"
+      },
+      "returnRate": 0.06547256759875324,
+      "revenueBrl": 5512118000,
+      "ebitBrl": 254693000,
+      "ebitdaBrl": 487233000,
+      "netIncomeBrl": 124605000,
+      "equityBrl": 1281851000,
+      "netDebtBrl": 1462520000,
+      "dividendsJcpBrl": 26455000,
+      "shares": {
+        "common": 148684615,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "DIRECIONAL ENGENHARIA S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155189"
+      },
+      "returnRate": 0.18827038663772383,
+      "revenueBrl": 4343008000,
+      "ebitBrl": 1003135000,
+      "ebitdaBrl": 1083878000,
+      "netIncomeBrl": 789342000,
+      "equityBrl": 1916621000,
+      "netDebtBrl": 1647980000,
+      "dividendsJcpBrl": 1450771000,
+      "shares": {
+        "common": 518961672,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-17",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155429"
+      },
+      "returnRate": 0.11095068951242755,
+      "revenueBrl": 11521073000,
+      "ebitBrl": 4281662000,
+      "ebitdaBrl": 5639929000,
+      "netIncomeBrl": 885851000,
+      "equityBrl": 4102821000,
+      "netDebtBrl": 25177430000,
+      "dividendsJcpBrl": 214720000,
+      "shares": {
+        "common": 695621000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "EMBRAER S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-06",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155126"
+      },
+      "returnRate": 0.08669753388424668,
+      "revenueBrl": 41883234000,
+      "ebitBrl": 3348114000,
+      "ebitdaBrl": 4789271000,
+      "netIncomeBrl": 1952951000,
+      "equityBrl": 18953857000,
+      "netDebtBrl": 3543645000,
+      "dividendsJcpBrl": 130811000,
+      "shares": {
+        "common": 722766000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-27",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154977"
+      },
+      "returnRate": 0.13171433977563282,
+      "revenueBrl": 14906429000,
+      "ebitBrl": 861173000,
+      "ebitdaBrl": 1387521000,
+      "netIncomeBrl": 260282000,
+      "equityBrl": 3085174000,
+      "netDebtBrl": 1547360000,
+      "dividendsJcpBrl": 176414000,
+      "shares": {
+        "common": 659608088,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ENERGISA S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-13",
+        "publishedAt": null,
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155361"
+      },
+      "returnRate": 0.07383760694946857,
+      "revenueBrl": 35441353000,
+      "ebitBrl": 6752947000,
+      "ebitdaBrl": 8874779000,
+      "netIncomeBrl": 2214439000,
+      "equityBrl": 19198419000,
+      "netDebtBrl": 43176712000,
+      "dividendsJcpBrl": 1640940000,
+      "shares": {
+        "common": 975124450,
+        "preferred": 1539093070,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ENEVA S.A",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155111"
+      },
+      "returnRate": 0.06689464221761196,
+      "revenueBrl": 18416056000,
+      "ebitBrl": 3713199000,
+      "ebitdaBrl": 6506801000,
+      "netIncomeBrl": 1157575000,
+      "equityBrl": 19822386000,
+      "netDebtBrl": 17457488000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 1915805000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "ENGIE BRASIL ENERGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-06",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155137"
+      },
+      "returnRate": 0.11623568338235471,
+      "revenueBrl": 12860075000,
+      "ebitBrl": 6268325000,
+      "ebitdaBrl": 7660496000,
+      "netIncomeBrl": 2582841000,
+      "equityBrl": 12757728000,
+      "netDebtBrl": 25300804000,
+      "dividendsJcpBrl": 2601267000,
+      "shares": {
+        "common": 1142298836,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "EQUATORIAL S.A.",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-04-08",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156081"
+      },
+      "returnRate": 0.06607716949995067,
+      "revenueBrl": 52073804000,
+      "ebitBrl": 8136912000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1678352000,
+      "equityBrl": 25751539000,
+      "netDebtBrl": 51811936000,
+      "dividendsJcpBrl": 2645506000,
+      "shares": {
+        "common": 1258124081,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155582"
+      },
+      "returnRate": 0.04817585533041404,
+      "revenueBrl": 1920257000,
+      "ebitBrl": 251906000,
+      "ebitdaBrl": 256033000,
+      "netIncomeBrl": 237691000,
+      "equityBrl": 1880417000,
+      "netDebtBrl": 1479876000,
+      "dividendsJcpBrl": 149988000,
+      "shares": {
+        "common": 196020464,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155329"
+      },
+      "returnRate": 0.045898427644794376,
+      "revenueBrl": 1498822000,
+      "ebitBrl": 441857000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 535012000,
+      "equityBrl": 5030546000,
+      "netDebtBrl": 1639410000,
+      "dividendsJcpBrl": 338883000,
+      "shares": {
+        "common": 277359027,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "FLEURY S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços médicos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155089"
+      },
+      "returnRate": 0.07642834438030617,
+      "revenueBrl": 8291182000,
+      "ebitBrl": 1221148000,
+      "ebitdaBrl": 2121459000,
+      "netIncomeBrl": 612831000,
+      "equityBrl": 5001340000,
+      "netDebtBrl": 5249671000,
+      "dividendsJcpBrl": 513055000,
+      "shares": {
+        "common": 545015471,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "FRASLE MOBILITY S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155265"
+      },
+      "returnRate": 0.1486081176153232,
+      "revenueBrl": 5490878000,
+      "ebitBrl": 724106000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 276895000,
+      "equityBrl": 2459834000,
+      "netDebtBrl": 1432552000,
+      "dividendsJcpBrl": 163658000,
+      "shares": {
+        "common": 274335000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "GERDAU S.A.",
+      "metric": "ROIC",
+      "sector": "Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154830"
+      },
+      "returnRate": 0.03914201006682899,
+      "revenueBrl": 69858532000,
+      "ebitBrl": 3739068000,
+      "ebitdaBrl": 7422653000,
+      "netIncomeBrl": 1387020000,
+      "equityBrl": 53585393000,
+      "netDebtBrl": 8252981000,
+      "dividendsJcpBrl": 1232999000,
+      "shares": {
+        "common": 717363819,
+        "preferred": 1257780072,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155121"
+      },
+      "returnRate": 0.13984222044936293,
+      "revenueBrl": 17283159000,
+      "ebitBrl": 1433774000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 684022000,
+      "equityBrl": 3950638000,
+      "netDebtBrl": 2328375000,
+      "dividendsJcpBrl": 219276000,
+      "shares": {
+        "common": 750009979,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "GRENDENE S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155103"
+      },
+      "returnRate": 0.059497743349498644,
+      "revenueBrl": 2584341000,
+      "ebitBrl": 324895000,
+      "ebitdaBrl": 425165000,
+      "netIncomeBrl": 644808000,
+      "equityBrl": 3153958000,
+      "netDebtBrl": 409000,
+      "dividendsJcpBrl": 556589000,
+      "shares": {
+        "common": 902160000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "GRUPO MATEUS S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155479"
+      },
+      "returnRate": 0.1334203464559495,
+      "revenueBrl": 38424403000,
+      "ebitBrl": 2260989000,
+      "ebitdaBrl": 2800585000,
+      "netIncomeBrl": 1832920000,
+      "equityBrl": 10383957000,
+      "netDebtBrl": 1059393000,
+      "dividendsJcpBrl": 145544000,
+      "shares": {
+        "common": 2244824887,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "GRUPO SBF S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155192"
+      },
+      "returnRate": 0.06806433923935987,
+      "revenueBrl": 7736413000,
+      "ebitBrl": 528561000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 328062000,
+      "equityBrl": 3059794000,
+      "netDebtBrl": 2257868000,
+      "dividendsJcpBrl": 127358000,
+      "shares": {
+        "common": 215976096,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154721"
+      },
+      "returnRate": 0.248551922120485,
+      "revenueBrl": 10497046000,
+      "ebitBrl": 2375728000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1475168000,
+      "equityBrl": 5352712000,
+      "netDebtBrl": 1047803000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 500055678,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+        "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
+      }
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços médicos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155457"
+      },
+      "returnRate": 0.01588024081057166,
+      "revenueBrl": 31577240000,
+      "ebitBrl": 1456626000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -141747000,
+      "equityBrl": 48248551000,
+      "netDebtBrl": 11992776000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 474725857,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-02",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154999"
+      },
+      "returnRate": 0.07536025191462986,
+      "revenueBrl": 2241099000,
+      "ebitBrl": 570343000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -140918000,
+      "equityBrl": 2162052000,
+      "netDebtBrl": 2644890000,
+      "dividendsJcpBrl": null,
+      "shares": null,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual.",
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "HYPERA S.A.",
+      "metric": "ROIC",
+      "sector": "Farmacêutico e Higiene",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155321"
+      },
+      "returnRate": 0.058319041708765486,
+      "revenueBrl": 7699157000,
+      "ebitBrl": 1764276000,
+      "ebitdaBrl": 2081499000,
+      "netIncomeBrl": 1195369000,
+      "equityBrl": 12522029000,
+      "netDebtBrl": 7665922000,
+      "dividendsJcpBrl": 627785000,
+      "shares": {
+        "common": 632953512,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "IGUATEMI S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-24",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154860"
+      },
+      "returnRate": 0.09105652119421911,
+      "revenueBrl": 1486833000,
+      "ebitBrl": 1122829000,
+      "ebitdaBrl": 1250129000,
+      "netIncomeBrl": 582460000,
+      "equityBrl": 4651644000,
+      "netDebtBrl": 3928037000,
+      "dividendsJcpBrl": 199740000,
+      "shares": {
+        "common": 770964376,
+        "preferred": 435312650,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154903"
+      },
+      "returnRate": 0.0958838569664617,
+      "revenueBrl": 4460379000,
+      "ebitBrl": 425152000,
+      "ebitdaBrl": 541777000,
+      "netIncomeBrl": 482772000,
+      "equityBrl": 2991500000,
+      "netDebtBrl": -181547000,
+      "dividendsJcpBrl": 459220000,
+      "shares": {
+        "common": 327281610,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "IOCHPE MAXION S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154907"
+      },
+      "returnRate": 0.06953794410102826,
+      "revenueBrl": 15366537000,
+      "ebitBrl": 941914000,
+      "ebitdaBrl": 1493453000,
+      "netIncomeBrl": 98383000,
+      "equityBrl": 4321723000,
+      "netDebtBrl": 4031813000,
+      "dividendsJcpBrl": 94456000,
+      "shares": {
+        "common": 149770000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "IRANI PAPEL E EMBALAGEM S.A.",
+      "metric": "ROIC",
+      "sector": "Embalagens",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154822"
+      },
+      "returnRate": 0.11892886266252012,
+      "revenueBrl": 1686311000,
+      "ebitBrl": 447806000,
+      "ebitdaBrl": 652559000,
+      "netIncomeBrl": 242050000,
+      "equityBrl": 1451934000,
+      "netDebtBrl": 1069877000,
+      "dividendsJcpBrl": 169796000,
+      "shares": {
+        "common": 230501000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ISA ENERGIA BRASIL",
+      "metric": "ROIC",
+      "sector": "Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-24",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154871"
+      },
+      "returnRate": 0.0819938015266308,
+      "revenueBrl": 9411153000,
+      "ebitBrl": 4131906000,
+      "ebitdaBrl": 4166598000,
+      "netIncomeBrl": 2447899000,
+      "equityBrl": 21151467000,
+      "netDebtBrl": 14651287000,
+      "dividendsJcpBrl": 1701314000,
+      "shares": {
+        "common": 257937732,
+        "preferred": 400945572,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ITAÚSA S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Intermediação Financeira",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-16",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155399"
+      },
+      "returnRate": 0.11876473567647555,
+      "revenueBrl": 8249000000,
+      "ebitBrl": 18119000000,
+      "ebitdaBrl": 19380000000,
+      "netIncomeBrl": 16487000000,
+      "equityBrl": 88755000000,
+      "netDebtBrl": 6746000000,
+      "dividendsJcpBrl": 18874000000,
+      "shares": {
+        "common": 3853634000,
+        "preferred": 7357713000,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "JHSF PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-31",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155875"
+      },
+      "returnRate": 0.17527122322292682,
+      "revenueBrl": 3479142000,
+      "ebitBrl": 2460930000,
+      "ebitdaBrl": 2511928000,
+      "netIncomeBrl": 1893836000,
+      "equityBrl": 6738754000,
+      "netDebtBrl": 2196353000,
+      "dividendsJcpBrl": 250000000,
+      "shares": {
+        "common": 666278804,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "JSL S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-24",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155651"
+      },
+      "returnRate": 0.08162520196170948,
+      "revenueBrl": 9640608000,
+      "ebitBrl": 1141757000,
+      "ebitdaBrl": 1959127000,
+      "netIncomeBrl": 81704000,
+      "equityBrl": 1324556000,
+      "netDebtBrl": 7705200000,
+      "dividendsJcpBrl": 106546000,
+      "shares": {
+        "common": 284444946,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "KEPLER WEBER S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154901"
+      },
+      "returnRate": 0.1739963620247589,
+      "revenueBrl": 1490300000,
+      "ebitBrl": 193920000,
+      "ebitdaBrl": 231920000,
+      "netIncomeBrl": 156270000,
+      "equityBrl": 774231000,
+      "netDebtBrl": 16731000,
+      "dividendsJcpBrl": 145000000,
+      "shares": {
+        "common": 173332000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "KLABIN S.A.",
+      "metric": "ROIC",
+      "sector": "Papel e Celulose",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154693"
+      },
+      "returnRate": 0.0715802586383408,
+      "revenueBrl": 20697507000,
+      "ebitBrl": 4480349000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1403135000,
+      "equityBrl": 7885946000,
+      "netDebtBrl": 26615026000,
+      "dividendsJcpBrl": 957000000,
+      "shares": {
+        "common": 2291592185,
+        "preferred": 3843835480,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155273"
+      },
+      "returnRate": 0.12017608645938323,
+      "revenueBrl": 1761398000,
+      "ebitBrl": 472961000,
+      "ebitdaBrl": 483824000,
+      "netIncomeBrl": 414072000,
+      "equityBrl": 1497305000,
+      "netDebtBrl": 1123727000,
+      "dividendsJcpBrl": 403531000,
+      "shares": {
+        "common": 195434352,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "LOCALIZA RENT A CAR S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154953"
+      },
+      "returnRate": 0.07639788878546307,
+      "revenueBrl": 41781588000,
+      "ebitBrl": 7811656000,
+      "ebitdaBrl": 13753405000,
+      "netIncomeBrl": 1875473000,
+      "equityBrl": 25535399000,
+      "netDebtBrl": 41889887000,
+      "dividendsJcpBrl": 1755556000,
+      "shares": {
+        "common": 1054484395,
+        "preferred": 40556476,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154714"
+      },
+      "returnRate": 0.06949488730335876,
+      "revenueBrl": 248759000,
+      "ebitBrl": 595485000,
+      "ebitdaBrl": 602054000,
+      "netIncomeBrl": 354605000,
+      "equityBrl": 3606441000,
+      "netDebtBrl": 2232707000,
+      "dividendsJcpBrl": 346144000,
+      "shares": {
+        "common": 87425000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "LOJAS QUERO QUERO S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155058"
+      },
+      "returnRate": 0.015257236137684085,
+      "revenueBrl": 2788412000,
+      "ebitBrl": 13170000,
+      "ebitdaBrl": 151473000,
+      "netIncomeBrl": -161941000,
+      "equityBrl": 404936000,
+      "netDebtBrl": 143870000,
+      "dividendsJcpBrl": 21580000,
+      "shares": {
+        "common": 206917000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "LOJAS RENNER S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155117"
+      },
+      "returnRate": 0.12072260399784615,
+      "revenueBrl": 15829460000,
+      "ebitBrl": 1797160000,
+      "ebitdaBrl": 3088118000,
+      "netIncomeBrl": 1457566000,
+      "equityBrl": 10456281000,
+      "netDebtBrl": -598191000,
+      "dividendsJcpBrl": 686478000,
+      "shares": {
+        "common": 982199000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "LWSA S/A",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-03",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155030"
+      },
+      "returnRate": -0.08037633785113331,
+      "revenueBrl": 1488531000,
+      "ebitBrl": -276709000,
+      "ebitdaBrl": -134682000,
+      "netIncomeBrl": -225450000,
+      "equityBrl": 2467887000,
+      "netDebtBrl": -296458000,
+      "dividendsJcpBrl": 28600000,
+      "shares": {
+        "common": 550431817,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+      "metric": "ROIC",
+      "sector": "Alimentos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154936"
+      },
+      "returnRate": 0.05700917381437262,
+      "revenueBrl": 10437548000,
+      "ebitBrl": 691232000,
+      "ebitdaBrl": 1103290000,
+      "netIncomeBrl": 659817000,
+      "equityBrl": 8238162000,
+      "netDebtBrl": -468305000,
+      "dividendsJcpBrl": 439034000,
+      "shares": {
+        "common": 335383253,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MAGAZINE LUIZA S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155314"
+      },
+      "returnRate": 0.08818166555330996,
+      "revenueBrl": 38703387000,
+      "ebitBrl": 1918683000,
+      "ebitdaBrl": 3203470000,
+      "netIncomeBrl": 204603000,
+      "equityBrl": 11278030000,
+      "netDebtBrl": 3368699000,
+      "dividendsJcpBrl": 225000000,
+      "shares": {
+        "common": 774601561,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MAHLE METAL LEVE S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-16",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155377"
+      },
+      "returnRate": 0.35225597310181883,
+      "revenueBrl": 5406682000,
+      "ebitBrl": 916237000,
+      "ebitdaBrl": 1043737000,
+      "netIncomeBrl": 608649000,
+      "equityBrl": 861531000,
+      "netDebtBrl": 1022267000,
+      "dividendsJcpBrl": 366906000,
+      "shares": {
+        "common": 135539000,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MARCOPOLO S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154922"
+      },
+      "returnRate": 0.16788887489944565,
+      "revenueBrl": 9057548000,
+      "ebitBrl": 1349620000,
+      "ebitdaBrl": 1506091000,
+      "netIncomeBrl": 1223349000,
+      "equityBrl": 3832368000,
+      "netDebtBrl": 1470723000,
+      "dividendsJcpBrl": 1408273000,
+      "shares": {
+        "common": 450945982,
+        "preferred": 789645965,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MARFRIG GLOBAL FOODS S.A.",
+      "metric": "ROIC",
+      "sector": "Alimentos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155455"
+      },
+      "returnRate": 0.04445475985049372,
+      "revenueBrl": 163962737000,
+      "ebitBrl": 5577385000,
+      "ebitdaBrl": 12810024000,
+      "netIncomeBrl": 358228000,
+      "equityBrl": 11319023000,
+      "netDebtBrl": 69851556000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 1408793018,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "dividendsJcpBrl": "A DFC individual soma dividendos pagos e recebidos na mesma conta."
+      }
+    },
+    {
+      "name": "METALURGICA GERDAU S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154833"
+      },
+      "returnRate": 0.039019508251642895,
+      "revenueBrl": 69858532000,
+      "ebitBrl": 3727878000,
+      "ebitdaBrl": 7411463000,
+      "netIncomeBrl": 476492000,
+      "equityBrl": 19131267000,
+      "netDebtBrl": 8224123000,
+      "dividendsJcpBrl": 397386000,
+      "shares": {
+        "common": 486801805,
+        "preferred": 838103460,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155467"
+      },
+      "returnRate": 0.13954513053444836,
+      "revenueBrl": 1837835000,
+      "ebitBrl": 622588000,
+      "ebitdaBrl": 898445000,
+      "netIncomeBrl": 300845000,
+      "equityBrl": 1574637000,
+      "netDebtBrl": 1436553000,
+      "dividendsJcpBrl": 157025000,
+      "shares": {
+        "common": 226676000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MINERVA S.A.",
+      "metric": "ROIC",
+      "sector": "Alimentos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155476"
+      },
+      "returnRate": 0.12067136853194112,
+      "revenueBrl": 54830072000,
+      "ebitBrl": 3848351000,
+      "ebitdaBrl": 4822768000,
+      "netIncomeBrl": 810488000,
+      "equityBrl": 1310215000,
+      "netDebtBrl": 17584309000,
+      "dividendsJcpBrl": 162122000,
+      "shares": {
+        "common": 985408823,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154655"
+      },
+      "returnRate": 0.10253912391651758,
+      "revenueBrl": 18850645000,
+      "ebitBrl": 7268199000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 3279585000,
+      "equityBrl": 15791252000,
+      "netDebtBrl": 33589147000,
+      "dividendsJcpBrl": 974747000,
+      "shares": {
+        "common": 2010487665,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "MOURA DUBEUX ENGENHARIA S/A",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155260"
+      },
+      "returnRate": 0.15515410217616543,
+      "revenueBrl": 2356938000,
+      "ebitBrl": 446638000,
+      "ebitdaBrl": 462664000,
+      "netIncomeBrl": 420445000,
+      "equityBrl": 1518151000,
+      "netDebtBrl": 566879000,
+      "dividendsJcpBrl": 100746000,
+      "shares": {
+        "common": 84482993,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MOVIDA PARTICIPACOES SA",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155600"
+      },
+      "returnRate": 0.09371832191558668,
+      "revenueBrl": 14672054000,
+      "ebitBrl": 3256129000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 318364000,
+      "equityBrl": 2967804000,
+      "netDebtBrl": 20587878000,
+      "dividendsJcpBrl": 55050000,
+      "shares": {
+        "common": 339155766,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155167"
+      },
+      "returnRate": 0.008474703631248352,
+      "revenueBrl": 10906236000,
+      "ebitBrl": 201196000,
+      "ebitdaBrl": 452804000,
+      "netIncomeBrl": -1042256000,
+      "equityBrl": 5327812000,
+      "netDebtBrl": 8346143000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 562826000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154609"
+      },
+      "returnRate": 0.10908281740980239,
+      "revenueBrl": 2739082000,
+      "ebitBrl": 1865595000,
+      "ebitdaBrl": 2003352000,
+      "netIncomeBrl": 1141120000,
+      "equityBrl": 6299142000,
+      "netDebtBrl": 5248897000,
+      "dividendsJcpBrl": 492046000,
+      "shares": {
+        "common": 489328667,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "MÉLIUZ S.A.",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155473"
+      },
+      "returnRate": 0.033976784627308895,
+      "revenueBrl": 460204000,
+      "ebitBrl": 19494000,
+      "ebitdaBrl": 37162000,
+      "netIncomeBrl": -621000,
+      "equityBrl": 511484000,
+      "netDebtBrl": -72857000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 113222554,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "NATURA COSMÉTICOS S.A.",
+      "metric": "ROIC",
+      "sector": "Farmacêutico e Higiene",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-16",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155385"
+      },
+      "returnRate": 0.06791824698415012,
+      "revenueBrl": 21823488000,
+      "ebitBrl": 1415968000,
+      "ebitdaBrl": 2229900000,
+      "netIncomeBrl": -1785238000,
+      "equityBrl": 12976710000,
+      "netDebtBrl": 4684686000,
+      "dividendsJcpBrl": 144835000,
+      "shares": {
+        "common": 1772986000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
+      "metric": "ROIC",
+      "sector": "Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155072"
+      },
+      "returnRate": 0.09469125717196375,
+      "revenueBrl": 2133917000,
+      "ebitBrl": 328424000,
+      "ebitdaBrl": 652446000,
+      "netIncomeBrl": 105489000,
+      "equityBrl": 1014124000,
+      "netDebtBrl": 1387108000,
+      "dividendsJcpBrl": 0,
+      "shares": {
+        "common": 199347353,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+      "metric": "ROIC",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155710"
+      },
+      "returnRate": 0.08068799162226843,
+      "revenueBrl": 1050340000,
+      "ebitBrl": 309951000,
+      "ebitdaBrl": 491129000,
+      "netIncomeBrl": 60142000,
+      "equityBrl": 1442102000,
+      "netDebtBrl": 1271078000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 96127000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "metric": "ROIC",
+      "sector": "Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155122"
+      },
+      "returnRate": 0.12929639591829323,
+      "revenueBrl": 497549000000,
+      "ebitBrl": 145628000000,
+      "ebitdaBrl": 230016000000,
+      "netIncomeBrl": 110129000000,
+      "equityBrl": 415786000000,
+      "netDebtBrl": 348417000000,
+      "dividendsJcpBrl": 45205000000,
+      "shares": {
+        "common": 7442231382,
+        "preferred": 5446501379,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "PETRORECÔNCAVO S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155475"
+      },
+      "returnRate": 0.07361756908224389,
+      "revenueBrl": 3157609000,
+      "ebitBrl": 721579000,
+      "ebitdaBrl": 1442656000,
+      "netIncomeBrl": 638352000,
+      "equityBrl": 4330716000,
+      "netDebtBrl": 2875508000,
+      "dividendsJcpBrl": 238158000,
+      "shares": {
+        "common": 292977928,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155293"
+      },
+      "returnRate": 0.3553450227840797,
+      "revenueBrl": 3281707000,
+      "ebitBrl": 515029000,
+      "ebitdaBrl": 537822000,
+      "netIncomeBrl": 362009000,
+      "equityBrl": 1023195000,
+      "netDebtBrl": -36000,
+      "dividendsJcpBrl": 200000000,
+      "shares": {
+        "common": 202909780,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "POSITIVO TECNOLOGIA S.A.",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155484"
+      },
+      "returnRate": 0.06609795344140705,
+      "revenueBrl": 3354898000,
+      "ebitBrl": 230002000,
+      "ebitdaBrl": 312614000,
+      "netIncomeBrl": 8638000,
+      "equityBrl": 1575992000,
+      "netDebtBrl": 655215000,
+      "dividendsJcpBrl": 38174000,
+      "shares": {
+        "common": 139211000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "metric": "ROIC",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155331"
+      },
+      "returnRate": 0.07556262734760923,
+      "revenueBrl": 1563623000,
+      "ebitBrl": 95662000,
+      "ebitdaBrl": 184649000,
+      "netIncomeBrl": -11811000,
+      "equityBrl": 482834000,
+      "netDebtBrl": 498160000,
+      "dividendsJcpBrl": 2410000,
+      "shares": {
+        "common": 56720757,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "PRIO S.A.",
+      "metric": "ROIC",
+      "sector": "Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-10",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155241"
+      },
+      "returnRate": 0.025091353113314195,
+      "revenueBrl": 15583960000,
+      "ebitBrl": 1809322000,
+      "ebitdaBrl": 7665240000,
+      "netIncomeBrl": 2251479000,
+      "equityBrl": 25779881000,
+      "netDebtBrl": 25039995000,
+      "dividendsJcpBrl": null,
+      "shares": {
+        "common": 809922731,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "metric": "ROIC",
+      "sector": "Seguradoras e Corretoras",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154937"
+      },
+      "returnRate": 0.06473232387898949,
+      "revenueBrl": 1426845000,
+      "ebitBrl": 279975000,
+      "ebitdaBrl": 580300000,
+      "netIncomeBrl": 10665000,
+      "equityBrl": 1290436000,
+      "netDebtBrl": 1539654000,
+      "dividendsJcpBrl": 1549000,
+      "shares": null,
+      "gaps": {
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "RAIA DROGASIL S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-03",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155035"
+      },
+      "returnRate": 0.18192209653337113,
+      "revenueBrl": 44250449000,
+      "ebitBrl": 2743567000,
+      "ebitdaBrl": 4818346000,
+      "netIncomeBrl": 1296861000,
+      "equityBrl": 7322129000,
+      "netDebtBrl": 3358136000,
+      "dividendsJcpBrl": 652764000,
+      "shares": {
+        "common": 1747263894,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "RANDONCORP S.A.",
+      "metric": "ROIC",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155317"
+      },
+      "returnRate": 0.05790685033788181,
+      "revenueBrl": 13143266000,
+      "ebitBrl": 856397000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -250743000,
+      "equityBrl": 3232963000,
+      "netDebtBrl": 5785498000,
+      "dividendsJcpBrl": 84066000,
+      "shares": {
+        "common": 223882733,
+        "preferred": 124805038,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "REDE D'OR SÃO LUIZ S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços médicos",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154910"
+      },
+      "returnRate": 0.10596529174763974,
+      "revenueBrl": 55725852000,
+      "ebitBrl": 9886202000,
+      "ebitdaBrl": 11718032000,
+      "netIncomeBrl": 4688418000,
+      "equityBrl": 19351708000,
+      "netDebtBrl": 42528716000,
+      "dividendsJcpBrl": 6337364000,
+      "shares": {
+        "common": 2206410023,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "RUMO S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155068"
+      },
+      "returnRate": 0.10652089558124701,
+      "revenueBrl": 13847776000,
+      "ebitBrl": 4579664000,
+      "ebitdaBrl": 6792995000,
+      "netIncomeBrl": 847057000,
+      "equityBrl": 13842639000,
+      "netDebtBrl": 16105705000,
+      "dividendsJcpBrl": 1499099000,
+      "shares": {
+        "common": 1855786108,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "SAO MARTINHO S.A.",
+      "metric": "ROIC",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "filing": null,
+      "returnRate": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": null,
+      "shares": null,
+      "gaps": {
+        "returnRate": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "revenueBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitdaBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netIncomeBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "shares": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+      }
+    },
+    {
+      "name": "SENDAS DISTRIBUIDORA S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154718"
+      },
+      "returnRate": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 128000000,
+      "shares": null,
+      "gaps": {
+        "returnRate": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "revenueBrl": "DRE anual indisponível na base da mesma DFP do ROIC.",
+        "ebitBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "ebitdaBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netDebtBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netIncomeBrl": "Lucro do exercício ausente na DRE.",
+        "equityBrl": "Patrimônio dos controladores ausente no balanço.",
+        "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
+      }
+    },
+    {
+      "name": "SER EDUCACIONAL S.A.",
+      "metric": "ROIC",
+      "sector": "Educação",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155688"
+      },
+      "returnRate": 0.16306845761988584,
+      "revenueBrl": 2216531000,
+      "ebitBrl": 444661000,
+      "ebitdaBrl": 669301000,
+      "netIncomeBrl": 214436000,
+      "equityBrl": 1342852000,
+      "netDebtBrl": 454503000,
+      "dividendsJcpBrl": 19607000,
+      "shares": {
+        "common": 127614637,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "SIMPAR S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-30",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155854"
+      },
+      "returnRate": 0.08650303375534378,
+      "revenueBrl": 43528375000,
+      "ebitBrl": 8170181000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 39471000,
+      "equityBrl": 4512820000,
+      "netDebtBrl": 56043474000,
+      "dividendsJcpBrl": 60000000,
+      "shares": {
+        "common": 853595516,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "SLC AGRICOLA S.A.",
+      "metric": "ROIC",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155268"
+      },
+      "returnRate": 0.12961103613618222,
+      "revenueBrl": 9759214000,
+      "ebitBrl": 1812542000,
+      "ebitdaBrl": 2193133000,
+      "netIncomeBrl": 555573000,
+      "equityBrl": 5031103000,
+      "netDebtBrl": 5080698000,
+      "dividendsJcpBrl": 638311000,
+      "shares": {
+        "common": 496820758,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "metric": "ROIC",
+      "sector": "Brinquedos e Lazer",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155246"
+      },
+      "returnRate": 0.10325253810404075,
+      "revenueBrl": 7241694000,
+      "ebitBrl": 1697845000,
+      "ebitdaBrl": 3455046000,
+      "netIncomeBrl": 638688000,
+      "equityBrl": 5661543000,
+      "netDebtBrl": 6146398000,
+      "dividendsJcpBrl": 187234000,
+      "shares": {
+        "common": 597247265,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "SUZANO S.A.",
+      "metric": "ROIC",
+      "sector": "Papel e Celulose",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-10",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154674"
+      },
+      "returnRate": 0.056587577838559555,
+      "revenueBrl": 50115679000,
+      "ebitBrl": 10649009000,
+      "ebitdaBrl": 21946267000,
+      "netIncomeBrl": 13408189000,
+      "equityBrl": 43812045000,
+      "netDebtBrl": 79621504000,
+      "dividendsJcpBrl": 2192916000,
+      "shares": {
+        "common": 1235908788,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TEGMA GESTAO LOGISTICA S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155185"
+      },
+      "returnRate": 0.23740197861171464,
+      "revenueBrl": 2225428000,
+      "ebitBrl": 326884000,
+      "ebitdaBrl": 358143000,
+      "netIncomeBrl": 242963000,
+      "equityBrl": 872233000,
+      "netDebtBrl": 88157000,
+      "dividendsJcpBrl": 292104000,
+      "shares": {
+        "common": 66002915,
+        "preferred": 65143,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TELEFÔNICA BRASIL S.A",
+      "metric": "ROIC",
+      "sector": "Telecomunicações",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-23",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154821"
+      },
+      "returnRate": 0.07831793173091531,
+      "revenueBrl": 59595000000,
+      "ebitBrl": 9859278000,
+      "ebitdaBrl": 24803682000,
+      "netIncomeBrl": 6167906000,
+      "equityBrl": 68721743000,
+      "netDebtBrl": 13314342000,
+      "dividendsJcpBrl": 2185427000,
+      "shares": {
+        "common": 3195606352,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TIM S.A.",
+      "metric": "ROIC",
+      "sector": "Telecomunicações",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-10",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154688",
+        "basis": "individual",
+        "supportingDocumentUrl": "https://api.mziq.com/mzfilemanager/v2/d/4c4aa51f-1235-4aa1-8b83-adc92e8dacc3/197553f9-c229-4f09-b201-bcf48f2026d6?origin=2"
+      },
+      "returnRate": 0.16976688229354425,
+      "revenueBrl": 26624721000,
+      "ebitBrl": 6344032000,
+      "ebitdaBrl": 13421719000,
+      "netIncomeBrl": 4311984000,
+      "equityBrl": 23977391000,
+      "netDebtBrl": -831601000,
+      "dividendsJcpBrl": 5360083000,
+      "shares": {
+        "common": 2388668322,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TOTVS S.A.",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154722"
+      },
+      "returnRate": 0.1452864631533377,
+      "revenueBrl": 5771867000,
+      "ebitBrl": 1122728000,
+      "ebitdaBrl": 1463812000,
+      "netIncomeBrl": 891741000,
+      "equityBrl": 5105280000,
+      "netDebtBrl": 50579000,
+      "dividendsJcpBrl": 357783000,
+      "shares": {
+        "common": 587643081,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TRACK & FIELD CO S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-09",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155199"
+      },
+      "returnRate": 0.2154323522701346,
+      "revenueBrl": 1046512000,
+      "ebitBrl": 212454000,
+      "ebitdaBrl": 252061000,
+      "netIncomeBrl": 143927000,
+      "equityBrl": 562494000,
+      "netDebtBrl": 135668000,
+      "dividendsJcpBrl": 32125000,
+      "shares": null,
+      "gaps": {
+        "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
+      }
+    },
+    {
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-17",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155448"
+      },
+      "returnRate": 0.10676529603516335,
+      "revenueBrl": 4624113000,
+      "ebitBrl": 2736283000,
+      "ebitdaBrl": 2799541000,
+      "netIncomeBrl": 1579863000,
+      "equityBrl": 7608982000,
+      "netDebtBrl": 10232846000,
+      "dividendsJcpBrl": 1020493000,
+      "shares": {
+        "common": 590714000,
+        "preferred": 442783000,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
+      "metric": "ROIC",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-05",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155096"
+      },
+      "returnRate": 0.06342985677414179,
+      "revenueBrl": 16423694000,
+      "ebitBrl": 538988000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 815667000,
+      "equityBrl": 4694617000,
+      "netDebtBrl": 2100897000,
+      "dividendsJcpBrl": 95059000,
+      "shares": {
+        "common": 499480447,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "TUPY S.A.",
+      "metric": "ROIC",
+      "sector": "Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155493"
+      },
+      "returnRate": -0.019397756957106764,
+      "revenueBrl": 9692948000,
+      "ebitBrl": -156481000,
+      "ebitdaBrl": 225013000,
+      "netIncomeBrl": -656815000,
+      "equityBrl": 2503342000,
+      "netDebtBrl": 2241560000,
+      "dividendsJcpBrl": 189928000,
+      "shares": {
+        "common": 131077000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "ULTRAPAR PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Petróleo e Gás",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-04",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155064"
+      },
+      "returnRate": 0.10036706009029517,
+      "revenueBrl": 142369540000,
+      "ebitBrl": 4979263000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 2453853000,
+      "equityBrl": 15666272000,
+      "netDebtBrl": 18657769000,
+      "dividendsJcpBrl": 1892861000,
+      "shares": {
+        "common": 1087307868,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "metric": "ROIC",
+      "sector": "Petroquímicos e Borracha",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-19",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155510"
+      },
+      "returnRate": 0.1149842187767576,
+      "revenueBrl": 5142676000,
+      "ebitBrl": 793527000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 488622000,
+      "equityBrl": 1803799000,
+      "netDebtBrl": 3006296000,
+      "dividendsJcpBrl": 1319692000,
+      "shares": {
+        "common": 38985383,
+        "preferred": 72636770,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-26",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155746"
+      },
+      "returnRate": 0.20371603258964255,
+      "revenueBrl": 3013799000,
+      "ebitBrl": 220109000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 109339000,
+      "equityBrl": 1073007000,
+      "netDebtBrl": -451624000,
+      "dividendsJcpBrl": 1110000,
+      "shares": {
+        "common": 405967078,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "metric": "ROIC",
+      "sector": "Metalurgia e Siderurgia",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-13",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154757"
+      },
+      "returnRate": -0.0338397735270396,
+      "revenueBrl": 26263450000,
+      "ebitBrl": -1363886000,
+      "ebitdaBrl": -89095000,
+      "netIncomeBrl": -3078192000,
+      "equityBrl": 20813879000,
+      "netDebtBrl": 1248522000,
+      "dividendsJcpBrl": 20000,
+      "shares": {
+        "common": 702734028,
+        "preferred": 528208632,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VALE S.A.",
+      "metric": "ROIC",
+      "sector": "Extração Mineral",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-12",
+        "publishedAt": null,
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155313"
+      },
+      "returnRate": 0.07948877432042209,
+      "revenueBrl": 213595000000,
+      "ebitBrl": 31969000000,
+      "ebitdaBrl": 49275000000,
+      "netIncomeBrl": 13814000000,
+      "equityBrl": 184299000000,
+      "netDebtBrl": 62894000000,
+      "dividendsJcpBrl": 19971000000,
+      "shares": {
+        "common": 4268779000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VALID SOLUÇÕES S.A.",
+      "metric": "ROIC",
+      "sector": "Comunicação e Informática",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-31",
+        "publishedAt": null,
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155901"
+      },
+      "returnRate": 0.10747721857023788,
+      "revenueBrl": 2062563000,
+      "ebitBrl": 297853000,
+      "ebitdaBrl": 416394000,
+      "netIncomeBrl": 261266000,
+      "equityBrl": 1706866000,
+      "netDebtBrl": 85398000,
+      "dividendsJcpBrl": 136628000,
+      "shares": {
+        "common": 78459945,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "metric": "ROIC",
+      "sector": "Serviços Transporte e Logística",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155702"
+      },
+      "returnRate": 0.09655069900651275,
+      "revenueBrl": 5755712000,
+      "ebitBrl": 2611950000,
+      "ebitdaBrl": 3649781000,
+      "netIncomeBrl": 328702000,
+      "equityBrl": 2562076000,
+      "netDebtBrl": 16364791000,
+      "dividendsJcpBrl": 249104000,
+      "shares": {
+        "common": 1066086197,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VIBRA ENERGIA S/A",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155274"
+      },
+      "returnRate": 0.08969376117595708,
+      "revenueBrl": 189075000000,
+      "ebitBrl": 4826000000,
+      "ebitdaBrl": 5894000000,
+      "netIncomeBrl": 2004000000,
+      "equityBrl": 20607000000,
+      "netDebtBrl": 19569000000,
+      "dividendsJcpBrl": 1545000000,
+      "shares": {
+        "common": 1191974000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VITRU EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "sector": "Educação",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-04-07",
+        "publishedAt": null,
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156065"
+      },
+      "returnRate": 0.07688557235123752,
+      "revenueBrl": 2259078000,
+      "ebitBrl": 587953000,
+      "ebitdaBrl": 812553000,
+      "netIncomeBrl": 369891000,
+      "equityBrl": 2925765000,
+      "netDebtBrl": 2281184000,
+      "dividendsJcpBrl": 2558000,
+      "shares": {
+        "common": 133652528,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VIVARA PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "sector": "Comércio (Atacado e Varejo)",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-18",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155474"
+      },
+      "returnRate": 0.1672395358422244,
+      "revenueBrl": 3026581564,
+      "ebitBrl": 726321236,
+      "ebitdaBrl": 889179247,
+      "netIncomeBrl": 619502299,
+      "equityBrl": 2949566841,
+      "netDebtBrl": 165842361,
+      "dividendsJcpBrl": 319175185,
+      "shares": {
+        "common": 235071814,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "VULCABRAS S.A.",
+      "metric": "ROIC",
+      "sector": "Têxtil e Vestuário",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-03",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155033"
+      },
+      "returnRate": 0.1861774375254604,
+      "revenueBrl": 3560287000,
+      "ebitBrl": 753056000,
+      "ebitdaBrl": 884008000,
+      "netIncomeBrl": 1165321000,
+      "equityBrl": 2427005000,
+      "netDebtBrl": 772299000,
+      "dividendsJcpBrl": 975106000,
+      "shares": {
+        "common": 312633000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-02-25",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154872"
+      },
+      "returnRate": 0.29150137589047187,
+      "revenueBrl": 40804110000,
+      "ebitBrl": 7998741000,
+      "ebitdaBrl": 9000037000,
+      "netIncomeBrl": 6376219000,
+      "equityBrl": 17417185000,
+      "netDebtBrl": -1705676000,
+      "dividendsJcpBrl": 5376507000,
+      "shares": {
+        "common": 4195695973,
+        "preferred": 0,
+        "reportedScale": 1
+      },
+      "gaps": {}
+    },
+    {
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "sector": "Emp. Adm. Part. - Educação",
+      "filing": {
+        "referenceDate": "2025-12-31",
+        "receivedAt": "2026-03-11",
+        "publishedAt": null,
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155266"
+      },
+      "returnRate": 0.07422976053716758,
+      "revenueBrl": 5521740000,
+      "ebitBrl": 887347000,
+      "ebitdaBrl": 1702966000,
+      "netIncomeBrl": 181491000,
+      "equityBrl": 2945027000,
+      "netDebtBrl": 4743857000,
+      "dividendsJcpBrl": 149967000,
+      "shares": {
+        "common": 263554000,
+        "preferred": 0,
+        "reportedScale": 1000
+      },
+      "gaps": {}
+    }
+  ]
+}
