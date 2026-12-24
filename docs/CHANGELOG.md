@@ -1,5 +1,11 @@
 # Changelog
 
+## Preços diários
+
+- O site público mostra o preço de fechamento, o valor de mercado e os múltiplos do último pregão, sem digitação. O fator Preço e a pontuação final do ranking passam a funcionar no site público.
+- `dados/multiplos.json` e `dados/multiplos.csv` publicam preços e múltiplos por empresa.
+- A rotina da CVM passa de semanal para dias úteis, às 20h37 de Brasília, junto com os preços.
+
 ## CAPEX e capital de giro
 
 - O CAPEX passa a somar ativos de contrato, propriedades para investimento, ativos biológicos e a frota das locadoras, esta descontado o valor contábil dos bens vendidos. NOPAT/reinvestimento, pontuação contábil e DCF mudam.

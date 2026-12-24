@@ -120,7 +120,7 @@
 
 ## Múltiplos
 
-- **Preço fora do site público.** Os termos da brapi restringem a redistribuição. O visitante digita o preço, que fica no `localStorage`. A versão privada usa o valor de mercado do lote semanal. Uma fonte licenciada entra na mesma página.
+- **Preço fora do site público.** Substituída em 24/12/2026 por [Preços diários no site público](#preços-diários-no-site-público). Os termos da brapi restringem a redistribuição. O visitante digita o preço, que fica no `localStorage`. A versão privada usa o valor de mercado do lote semanal. Uma fonte licenciada entra na mesma página.
 - **Lote próprio.** `cvm-sector-multiples.json` repete receita, EBIT, EBITDA e dívida líquida dos outros lotes, para que página, arquivo público e pipeline privado leiam um arquivo só. Um teste compara os valores com os lotes de origem.
 - **Escala das ações pelo LPA.** O campo da CVM vem em unidades ou milhares sem aviso. O lucro por ação da mesma DFP confirma a escala. Em 2025, a regra barrou quantidades erradas, como a da CSN Mineração. Não há escala presumida.
 - **Endereço fixo.** `dados/empresas.json` e `.csv` mantêm nome e colunas entre versões. Uma coluna nova entra no fim da lista de indicadores; renomear ou remover exige registro aqui.
@@ -134,3 +134,11 @@
 - **Média de cinco anos no DCF.** Decisão do Lukas na mesma data. A variação de um único exercício superava o NOPAT em 16 de 87 empresas.
 - **Exercício ausente.** A média usa os anos disponíveis com aviso. Exigir os cinco retiraria o DCF de empresas como a TIM, sem balanço consolidado de 2021 no lote.
 - **Dívida sem mudança.** Cotas de FIDC, empréstimo compulsório da Axia, debêntures participativas da Vale e cessão de recebíveis continuam fora da dívida líquida.
+
+## Preços diários no site público
+
+- **Yahoo Finance.** Decisão do Lukas em 24/12/2026, ciente de que os termos do Yahoo restringem coleta automatizada e redistribuição. O site publica só o último fechamento, sem histórico.
+- **Uma coleta por dia útil.** A rotina das 20h37 confere os preços e a CVM no mesmo lote. Se os preços falharem, o site continua com o último pregão e mostra a data.
+- **Ações do último balanço.** A contagem de dezembro errava em empresas que emitiram ações durante o ano. O ITR mais recente e os desdobramentos posteriores a ele corrigem a maior parte. Emissões depois do ITR ficam fora.
+- **Escala pelo patrimônio.** O campo da CVM vem em unidades ou milhares sem aviso. Vale a única escala que deixa o preço sobre o patrimônio entre 1/31,6 e 31,6. Sem patrimônio positivo, o valor fica indisponível.
+- **Cobertura mínima.** Um lote com menos de 80% das empresas é recusado, para uma falha da fonte não apagar os preços publicados.

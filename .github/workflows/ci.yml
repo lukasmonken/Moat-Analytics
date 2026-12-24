@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: '17 7 * * 2'
+    - cron: '37 20 * * 1-5'
       timezone: America/Sao_Paulo
   workflow_dispatch:
     inputs:
@@ -50,6 +50,12 @@ jobs:
               exit 1
             fi
           done
+      - name: Coletar os preços do último pregão
+        continue-on-error: true
+        run: |
+          candidate="$RUNNER_TEMP/annual-cvm-candidate"
+          python3 apps/pipeline/run_market_prices.py --accounts-dir "$candidate" --output "$candidate/market-prices.json" ||
+            { echo '::warning::Os preços não foram atualizados. O site continua com o último pregão coletado.'; exit 1; }
       - name: Guardar os indicadores para validação
         id: candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -102,6 +108,9 @@ jobs:
             git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
+          if [[ -s "$candidate/market-prices.json" ]]; then
+            cp -- "$candidate/market-prices.json" data/public/
+          fi
       - name: Informar o uso dos dados anuais já publicados
         if: github.event_name == 'schedule' && steps.use_annual.outcome != 'success'
         run: |
@@ -147,6 +156,7 @@ jobs:
             data/public/cvm-sector-leverage.json
             data/public/cvm-sector-reinvestment.json
             data/public/cvm-sector-multiples.json
+            data/public/market-prices.json
           if-no-files-found: error
       - name: Enviar artefato do GitHub Pages
         id: artifact
@@ -186,8 +196,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for indicator in comparison roic margins leverage reinvestment multiples; do
-            snapshot="cvm-sector-${indicator}.json"
+          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json market-prices.json; do
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"
           done
@@ -197,7 +206,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'data: atualizar indicadores anuais da CVM'
+          git commit -m 'data: atualizar preços e indicadores da CVM'
           git push origin HEAD:refs/heads/main
 
   deploy:

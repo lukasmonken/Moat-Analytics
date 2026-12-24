@@ -30,13 +30,13 @@ O [Formulário Cadastral da CVM](https://dados.cvm.gov.br/dataset/cia_aberta-doc
 
 ## Atualização anual da CVM
 
-O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions agenda a conferência para terça-feira às 7h17 de Brasília na branch principal. O cadastro de cada companhia vem do referencial FCA da seleção anual, preservado com a data e o hash do arquivo oficial. A janela avança quando o novo exercício civil tem ao menos um indicador calculável. Uma falha de coleta preserva o último lote publicado e a validação do site continua com os indicadores versionados. O site mostra a data da última conferência publicada. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
+O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions agenda a conferência para dias úteis às 20h37 de Brasília na branch principal. O cadastro de cada companhia vem do referencial FCA da seleção anual, preservado com a data e o hash do arquivo oficial. A janela avança quando o novo exercício civil tem ao menos um indicador calculável. Uma falha de coleta preserva o último lote publicado e a validação do site continua com os indicadores versionados. O site mostra a data da última conferência publicada. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
 
 ### Base dos múltiplos e arquivo público
 
 [O lote de múltiplos](../data/public/cvm-sector-multiples.json) reúne, por companhia, as contas da DFP de 2025 e a composição do capital do mesmo arquivo. Das 144 empresas, 139 têm lucro e patrimônio dos controladores, 134 têm dividendos e JCP pagos, 129 têm quantidade de ações confirmada e 101 têm EBITDA. Camil e São Martinho encerram o exercício fora de dezembro. Bradespar e Assaí não têm DFP consolidada nesse lote.
 
-O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição, e deixam preço, valor de mercado e múltiplos de preço de fora enquanto não houver fonte licenciada para redistribuição.
+O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado e múltiplos ficam em `dados/multiplos.json` e `.csv`.
 
 ## CDI atual
 
@@ -53,6 +53,12 @@ A Nota 19 do demonstrativo IFRS anexado ao Formulário 6-K do Itaú é a fonte d
 O importador recebe preços de fechamento por ação em um CSV local. A página de cotações históricas da B3 documenta os fechamentos sem ajustes e restringe o conteúdo à consulta informativa. Os termos da brapi restringem a redistribuição. [Cotações históricas da B3](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/) · [Termos da brapi](https://brapi.dev/legal/terms-of-use)
 
 Uma via contratual para a atualização diária é solicitar fechamento D−1 sem ajustes a um distribuidor licenciado, como a Cedro, com autorização para cálculo, exibição e disponibilização do JSON público do Moat. A regra D−1 da B3 vale para distribuidores e redistribuidores que obtêm os dados pelas plataformas Market Data. Para UP2DATA, a versão 2.4.5 da política prevê divulgação em site aberto mediante contrato e Anexo III, com atraso mínimo de um dia e exibição em tela por até seis meses. Essa modalidade veda downloads manipuláveis e o uso em derivados exige autorização específica. A contratação para o Moat segue pendente. [Perguntas frequentes de Market Data B3](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/distribuidores/perguntas-frequentes/) · [Distribuidores licenciados](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/distribuidores/distribuidores-licenciados/) · [Cedro EOD](https://ajuda.cedrotech.com/market-data/quais-sao-as-apis-do-market-data-cedro/) · [Política do UP2DATA](https://www.b3.com.br/data/files/44/20/90/B2/E7D5F910CEC024F9AC094EA8/UP2DATA_Politica_Comercial_2.4.5.pdf)
+
+### Preço diário do site público
+
+`run_market_prices.py` lê no Yahoo Finance o fechamento e os desdobramentos de cada código e grava [o lote de preços](../data/public/market-prices.json). A quantidade de ações vem da composição do capital no ITR ou DFP mais recente da CVM, sem tesouraria. O valor de mercado soma preço vezes ações por classe. Em 23/12/2026, 138 de 144 empresas têm valor. No pregão de 11/12/2026, 114 de 130 valores comparáveis ficaram a até 5% da brapi.
+
+Os códigos de cada empresa estão em `data/reference/market-tickers.json`, com o FCA da CVM como origem. A Track & Field fica sem valor porque só a preferencial é negociada e a ordinária tem outro direito econômico. Os termos do Yahoo restringem coleta automatizada e redistribuição. [Decisão registrada](DECISIONS.md#preços-diários-no-site-público) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
 
 ### Valor de mercado semanal
 

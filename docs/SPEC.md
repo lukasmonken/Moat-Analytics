@@ -87,7 +87,7 @@ Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, qu
 
 ### Múltiplos
 
-A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público calcula com o preço digitado pelo visitante. A versão privada usa o valor de mercado semanal. Os indicadores contábeis por empresa também saem em JSON e CSV, em endereço fixo e sem preços.
+A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público usa o fechamento do último pregão, coletado uma vez por dia útil. Sem o lote, calcula com o preço digitado pelo visitante. A versão privada usa o valor de mercado semanal. Os indicadores contábeis e os múltiplos por empresa saem em JSON e CSV, em endereço fixo.
 
 ## 5. Dados e automação
 
@@ -95,16 +95,16 @@ A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Rec
 |---|---|---|
 | DFP/ITR, DRE, BP, DFC e cadastro | Arquivos públicos oficiais CVM | Conferir novos envios/retificações; anual/trimestral |
 | Composição IBOV/SMLL/IDIV | Carteiras oficiais B3 ou fonte legalmente utilizável | A cada reconstituição/alteração |
-| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance/yfinance apenas candidato experimental sujeito a termos | Semanal para valor de mercado, diária para o histórico |
+| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance no site público, por decisão registrada em DECISIONS; brapi na versão privada | Diária no site público, semanal na versão privada |
 | CDI anualizado corrente | Banco Central do Brasil, SGS 4389 | Última observação publicada |
 | Curva de juros prefixada 10 anos | ETTJ ANBIMA, validando permissão e histórico | Conforme disponibilidade da fonte |
 | Selic e outras séries de referência | Banco Central/Tesouro conforme série | Conforme publicação |
 
-**Não presumir** que preço do Yahoo Finance possa ser redistribuído publicamente sem licença. Não usar scraping que viole termos ou contorne limitações. Se fonte não estiver autorizada ou apresentar falhas, adotar fonte permitida, carregamento local/manual ou exibir `indisponível` — jamais inventar preços ou preencher com números aleatórios disfarçados de reais.
+Os termos do Yahoo Finance restringem coleta automatizada e redistribuição. O Lukas assumiu esse risco para o fechamento diário do site público. A exceção não vale para outras fontes nem para históricos. Se fonte não estiver autorizada ou apresentar falhas, adotar fonte permitida, carregamento local/manual ou exibir `indisponível` — jamais inventar preços ou preencher com números aleatórios disfarçados de reais.
 
 Pipeline idempotente: capturar originais, versionar com origem e hash, padronizar tipos/unidades, identificar consolidado vs individual, validar mapas contábeis por companhia, conciliar e produzir Parquet interno + JSON para frontend. Separar dados correntes e snapshots point-in-time; cada observação deve ter `referenceDate`, `publishedAt`, `retrievedAt`, `source`, `methodologyVersion`, `qualityStatus`. Incluir `schemaVersion`, `generatedAt`, `asOf`, `coverage` no manifesto público. Retificações devem ser identificáveis.
 
-Rotinas independentes para cotações, demonstrativos e seleção anual. O workflow público confere semanalmente a CVM para a seleção publicada, gera juntos os cinco lotes contábeis e atualiza o GitHub Pages após a validação. A janela de cinco exercícios avança quando o exercício novo alcança 80% da cobertura do último exercício publicado, medida separadamente em ROE e em ROIC. Execuções programadas no GitHub Actions podem atrasar; publicar apenas lote validado. Se atualização falhar, manter o último snapshot bom, registrar erro e sinalizar dado desatualizado no app.
+Rotinas independentes para cotações, demonstrativos e seleção anual. O workflow público confere em dias úteis os preços e a CVM para a seleção publicada, gera juntos os cinco lotes contábeis e atualiza o GitHub Pages após a validação. A janela de cinco exercícios avança quando o exercício novo alcança 80% da cobertura do último exercício publicado, medida separadamente em ROE e em ROIC. Execuções programadas no GitHub Actions podem atrasar; publicar apenas lote validado. Se atualização falhar, manter o último snapshot bom, registrar erro e sinalizar dado desatualizado no app.
 
 ## 6. Rankings e pontuação
 
