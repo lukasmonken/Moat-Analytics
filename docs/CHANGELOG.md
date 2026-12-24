@@ -1,5 +1,9 @@
 # Changelog
 
+## CDI e IPCA
+
+- Quando o Banco Central responde à consulta do último valor sem o dado, o site consulta as cinco últimas observações e usa a mais recente.
+
 ## Preços diários na versão privada
 
 - A coleta privada usa o Yahoo Finance em dias úteis, sem chave. A brapi fica como reserva.

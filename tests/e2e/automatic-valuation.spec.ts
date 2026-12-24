@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
+import { recentRateUrl } from '../../apps/web/src/shared/data-client/sgsRate';
 import { serveCvm2025 } from './annual-fixtures';
 
 const ipca = [{ data: '01/10/2025', valor: '4.63' }];
@@ -104,6 +105,7 @@ test('recupera o IPCA e mantém a projeção sem perpetuidade quando CDI não su
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
   await page.route(ipcaRateUrl, (route) => route.fulfill({ status: 503 }), { times: 1 });
+  await page.route(recentRateUrl(ipcaRateUrl), (route) => route.fulfill({ status: 503 }));
   await page.route(cdiRateUrl, (route) =>
     route.fulfill({ json: [{ data: '26/11/2025', valor: '4.63' }] }),
   );

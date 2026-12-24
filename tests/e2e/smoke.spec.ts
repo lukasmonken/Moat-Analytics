@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
+import { recentRateUrl } from '../../apps/web/src/shared/data-client/sgsRate';
 
 const cdiFixture = [{ data: '15/12/2025', valor: '13.65' }];
 
@@ -152,6 +153,7 @@ test('compara ROE de cinco bancos e consulta a conciliação do Santander', asyn
 
 test('consulta o CDI em Premissas e permite atualizar após falha', async ({ page }) => {
   await page.route(cdiRateUrl, (route) => route.fulfill({ status: 503 }), { times: 1 });
+  await page.route(recentRateUrl(cdiRateUrl), (route) => route.fulfill({ status: 503 }));
   await page.goto('./#/valuation');
   const cdi = page.getByRole('region', { name: 'CDI atual' });
   await expect(cdi.getByText('CDI indisponível no Banco Central.')).toBeVisible();
