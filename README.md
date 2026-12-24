@@ -61,7 +61,7 @@ O Vite usa caminhos relativos para os assets. As rotas ficam no fragmento da URL
 
 ## Versão hospedada privada
 
-A versão com login no GitHub recebe o lote de mercado diretamente da coleta semanal privada. O build e a implantação usam configuração própria. [Configuração da versão privada](hosting/private/README.md)
+A versão com login no GitHub recebe o lote de mercado diretamente da coleta diária privada. O build e a implantação usam configuração própria. [Configuração da versão privada](hosting/private/README.md)
 
 ## Estrutura
 

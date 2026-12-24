@@ -117,7 +117,7 @@ class MarketCapTests(unittest.TestCase):
             output.write_text("lote anterior", encoding="utf-8")
             stderr = io.StringIO()
             with (
-                patch.object(sys, "argv", ["run_market_caps.py", "--output", str(output)]),
+                patch.object(sys, "argv", ["run_market_caps.py", "--source", "brapi", "--output", str(output)]),
                 patch.object(run_market_caps, "completed_b3_trade_date", return_value=TRADE_DATE),
                 patch.object(run_market_caps, "brapi_quote_reader", return_value=lambda _: None),
                 patch.dict(os.environ, {"BRAPI_TOKEN": "segredo", "MOAT_MARKET_CAP_UNIVERSE": json.dumps(UNIVERSE)}),
@@ -127,6 +127,25 @@ class MarketCapTests(unittest.TestCase):
             self.assertEqual(output.read_text(encoding="utf-8"), "lote anterior")
             self.assertNotIn("segredo", stderr.getvalue())
             self.assertNotIn("EMPRESA A", stderr.getvalue())
+
+    def test_default_source_needs_no_key_and_preserves_the_batch_on_failure(self):
+        batch = {"manifest": {"generatedAt": "x", "coverage": {
+            "availableCompanies": 4, "includedCompanies": 5, "availableYields": 3,
+        }}, "companies": []}
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "latest.json"
+            for result, code in ((batch, 0), (ValueError("Só 3 de 5 empresas."), 1)):
+                with (
+                    self.subTest(code=code),
+                    patch.object(sys, "argv", ["run_market_caps.py", "--output", str(output)]),
+                    patch.object(run_market_caps, "completed_b3_trade_date", return_value=TRADE_DATE),
+                    patch.object(run_market_caps, "collect_batch", side_effect=[result]) as collect,
+                    patch.dict(os.environ, {}, clear=True),
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+                ):
+                    self.assertEqual(run_market_caps.main(), code)
+                    self.assertEqual(collect.call_args.args, (TRADE_DATE,))
+                self.assertEqual(json.loads(output.read_text(encoding="utf-8")), batch)
 
     def test_prints_target_before_reading_provider_credentials(self):
         for now, expected in (

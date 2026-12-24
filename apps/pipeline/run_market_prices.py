@@ -14,6 +14,8 @@ from src.moat_yahoo_prices import collect_yahoo_caps, outstanding_shares, yahoo_
 
 REPO = Path(__file__).resolve().parents[2]
 PUBLIC = REPO / "data/public"
+RAW = REPO / "data/raw/cvm"
+TICKERS = REPO / "data/reference/market-tickers.json"
 CVM = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC"
 
 
@@ -33,14 +35,36 @@ def statement_archives(directory: Path, year: int) -> list[Path]:
     return paths
 
 
-def main() -> int:
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def collect_batch(trade_date: date, *, raw_dir: Path, accounts_dir: Path, tickers: Path) -> dict:
+    """Lote com preço, valor de mercado, rendimento e múltiplos do pregão."""
     sys.path.insert(0, str(REPO / "packages/finance-core/src"))
     from src.moat_market_yields import attach_market_yields
 
+    accounts = read_json(accounts_dir / "cvm-sector-multiples.json")
+    reference = read_json(tickers)
+    shares = outstanding_shares(
+        statement_archives(raw_dir, trade_date.year),
+        {company["name"] for company in reference["companies"]}, trade_date,
+    )
+    # Cobre os desdobramentos desde o balanço mais antigo que pode ser usado.
+    start = date(trade_date.year - 1, 9, 1)
+    snapshot = attach_market_yields(
+        collect_yahoo_caps(reference, accounts, shares, trade_date, yahoo_reader(start)),
+        roic=read_json(accounts_dir / "cvm-sector-roic.json"),
+        roe=read_json(accounts_dir / "cvm-sector-comparison.json"),
+    )
+    return attach_multiples(snapshot, accounts)
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, default=REPO / "data/raw/cvm")
+    parser.add_argument("--raw-dir", type=Path, default=RAW)
     parser.add_argument("--accounts-dir", type=Path, default=PUBLIC, help="Pasta com os lotes contábeis.")
-    parser.add_argument("--tickers", type=Path, default=REPO / "data/reference/market-tickers.json")
+    parser.add_argument("--tickers", type=Path, default=TICKERS)
     parser.add_argument("--output", type=Path, default=PUBLIC / "market-prices.json")
     options = parser.parse_args()
 
@@ -48,24 +72,9 @@ def main() -> int:
         trade_date = completed_b3_trade_date(datetime.now(UTC), reuse_on_closed_day=True)
         if trade_date is None:
             raise ValueError("Pregão indisponível no calendário.")
-
-        def read(path: Path) -> dict:
-            return json.loads(path.read_text(encoding="utf-8"))
-
-        accounts = read(options.accounts_dir / "cvm-sector-multiples.json")
-        reference = read(options.tickers)
-        shares = outstanding_shares(
-            statement_archives(options.raw_dir, trade_date.year),
-            {company["name"] for company in reference["companies"]}, trade_date,
+        snapshot = collect_batch(
+            trade_date, raw_dir=options.raw_dir, accounts_dir=options.accounts_dir, tickers=options.tickers,
         )
-        # Cobre os desdobramentos desde o balanço mais antigo que pode ser usado.
-        start = date(trade_date.year - 1, 9, 1)
-        snapshot = attach_market_yields(
-            collect_yahoo_caps(reference, accounts, shares, trade_date, yahoo_reader(start)),
-            roic=read(options.accounts_dir / "cvm-sector-roic.json"),
-            roe=read(options.accounts_dir / "cvm-sector-comparison.json"),
-        )
-        snapshot = attach_multiples(snapshot, accounts)
         write_snapshot(options.output, snapshot, ignore_generated_at=True)
     except (BadZipFile, IndexError, KeyError, OSError, TypeError, ValueError) as error:
         print(f"Coleta de preços interrompida. O último lote continua disponível. {error}", file=sys.stderr)

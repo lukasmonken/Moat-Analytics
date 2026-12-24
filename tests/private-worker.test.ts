@@ -245,6 +245,8 @@ describe('Moat hospedado com acesso privado', () => {
       companies: [
         {
           name: 'Companhia A',
+          ticker: 'TEST3',
+          closePriceBrl: null,
           marketCapBrl: 9_999_999,
           valuation: {
             metric: 'operatingYield',

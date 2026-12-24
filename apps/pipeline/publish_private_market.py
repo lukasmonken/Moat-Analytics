@@ -94,6 +94,8 @@ def projected_snapshot(source: dict, directory: dict, now: datetime) -> dict:
         result.append({
             "name": name,
             "marketCapBrl": market_cap,
+            "ticker": company.get("ticker"),
+            "closePriceBrl": company.get("closePriceBrl"),
             # O Worker descarta a comparação. Só a cópia do repositório privado a guarda.
             **({"capCheck": company["capCheck"]} if "capCheck" in company else {}),
             "valuation": {

@@ -1,5 +1,10 @@
 # Changelog
 
+## Preços diários na versão privada
+
+- A coleta privada usa o Yahoo Finance em dias úteis, sem chave. A brapi fica como reserva.
+- O site privado recebe também o código e o preço de fechamento de cada empresa.
+
 ## Destaque de drawdown
 
 - O destaque “Menor drawdown do ROIC” considera só empresas que tiveram queda no período. A lista e a pontuação não mudam.

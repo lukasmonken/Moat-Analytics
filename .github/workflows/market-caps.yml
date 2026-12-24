@@ -2,9 +2,9 @@ name: Capitalização de mercado privada
 
 on:
   schedule:
-    - cron: '23 20 * * 5'
+    - cron: '23 21 * * 1-5'
       timezone: America/Sao_Paulo
-    - cron: '37 6 * * 6'
+    - cron: '37 6 * * 2-6'
       timezone: America/Sao_Paulo
   workflow_dispatch:
 
@@ -38,10 +38,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(TZ=America/Sao_Paulo date +%u)" -lt 5 ]]; then
-            echo "A execução semanal chegou depois do fim de semana. O último lote continua disponível."
-            exit 0
-          fi
           trade_date=$(python3 apps/pipeline/run_market_caps.py --print-trade-date)
           if [[ -z "$trade_date" ]]; then
             echo "Sem pregão esperado. O último lote continua disponível."
@@ -78,15 +74,8 @@ jobs:
       - name: Atualizar capitalizações de mercado
         if: steps.pending.outputs.trade_date != ''
         env:
-          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
-          MOAT_MARKET_CAP_UNIVERSE: ${{ secrets.MOAT_MARKET_CAP_UNIVERSE }}
           EXPECTED_TRADE_DATE: ${{ steps.pending.outputs.trade_date }}
-        run: |
-          if [[ -z "$BRAPI_TOKEN" || -z "$MOAT_MARKET_CAP_UNIVERSE" ]]; then
-            echo "::error::Configure os secrets BRAPI_TOKEN e MOAT_MARKET_CAP_UNIVERSE no repositório privado."
-            exit 1
-          fi
-          python3 apps/pipeline/run_market_caps.py --expect-trade-date "$EXPECTED_TRADE_DATE"
+        run: python3 apps/pipeline/run_market_caps.py --expect-trade-date "$EXPECTED_TRADE_DATE"
       - name: Guardar lote privado
         if: steps.pending.outputs.trade_date != '' && hashFiles('data/processed/market-caps/latest.json') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -51,7 +51,7 @@ type LoadState =
   { status: 'loading' | 'error' } | { status: 'ready'; snapshot: SectorMultiplesSnapshot };
 
 const marketGaps: Record<string, string> = {
-  empty: 'A coleta semanal ainda não entregou um lote.',
+  empty: 'A coleta diária ainda não entregou um lote.',
   error: 'Os valores de mercado não puderam ser carregados.',
   expired: 'A sessão expirou. Entre de novo para ver os valores de mercado.',
   ready: 'O lote atual não traz valores de mercado para esta seleção.',
@@ -409,7 +409,7 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
             <a href={`${import.meta.env.BASE_URL}dados/empresas.csv`}>CSV</a>, com uma linha por
             empresa e sem preços.
           </li>
-          {!privateHostEnabled && batch && (
+          {batch && (
             <li>
               O valor de mercado soma, por classe, o preço de fechamento vezes as ações do último
               balanço, sem tesouraria. Emissões e recompras depois do balanço ficam fora. A classe

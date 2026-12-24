@@ -87,7 +87,7 @@ Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, qu
 
 ### Múltiplos
 
-A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público usa o fechamento do último pregão, coletado uma vez por dia útil. Sem o lote, calcula com o preço digitado pelo visitante. A versão privada usa o valor de mercado semanal. Os indicadores contábeis e os múltiplos por empresa saem em JSON e CSV, em endereço fixo.
+A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público usa o fechamento do último pregão, coletado uma vez por dia útil. Sem o lote, calcula com o preço digitado pelo visitante. A versão privada usa a mesma fonte, em coleta própria. Os indicadores contábeis e os múltiplos por empresa saem em JSON e CSV, em endereço fixo.
 
 ## 5. Dados e automação
 
@@ -95,7 +95,7 @@ A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Rec
 |---|---|---|
 | DFP/ITR, DRE, BP, DFC e cadastro | Arquivos públicos oficiais CVM | Conferir novos envios/retificações; anual/trimestral |
 | Composição IBOV/SMLL/IDIV | Carteiras oficiais B3 ou fonte legalmente utilizável | A cada reconstituição/alteração |
-| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance no site público, por decisão registrada em DECISIONS; brapi na versão privada | Diária no site público, semanal na versão privada |
+| Fechamento/proventos/ações corporativas | Interface `MarketDataProvider` intercambiável; Yahoo Finance para o fechamento, por decisão registrada em DECISIONS; brapi para o histórico e como reserva | Diária |
 | CDI anualizado corrente | Banco Central do Brasil, SGS 4389 | Última observação publicada |
 | Curva de juros prefixada 10 anos | ETTJ ANBIMA, validando permissão e histórico | Conforme disponibilidade da fonte |
 | Selic e outras séries de referência | Banco Central/Tesouro conforme série | Conforme publicação |

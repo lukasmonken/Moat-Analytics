@@ -44,6 +44,8 @@ class PrivateMarketPublisherTests(unittest.TestCase):
         self.assertNotIn("source", payload["manifest"])
         self.assertEqual(payload["companies"], [{
             "name": "EMPRESA A",
+            "ticker": "TEST3",
+            "closePriceBrl": None,
             "marketCapBrl": 2_000_000,
             "valuation": {
                 "metric": "operatingYield", "value": 0.02, "reason": None,

@@ -51,7 +51,7 @@ p{color:#bdc8cd;margin:.6rem 0 1.4rem}
 a{display:inline-block;background:#a5e4ca;color:#11181d;padding:.65rem 1rem;border-radius:.45rem;font-weight:650;text-decoration:none}
 a:focus-visible{outline:2px solid #f5f7f8;outline-offset:4px}
 </style>
-<main><h1>Moat Analytics</h1><p>Entre para acessar o ranking e a pontuação de preço do último lote semanal.</p><a href="/auth/login">Entrar com GitHub</a></main>
+<main><h1>Moat Analytics</h1><p>Entre para acessar o ranking e a pontuação de preço do último pregão.</p><a href="/auth/login">Entrar com GitHub</a></main>
 </html>`;
 
 function privateResponse(
@@ -342,8 +342,16 @@ function projectMarket(input: unknown) {
         generatedAt,
       },
       companies: snapshot.companies.map(
-        ({ name, marketCapBrl = null, valuation: { metric, value, accounting, reason } }) => ({
+        ({
           name,
+          ticker = null,
+          closePriceBrl = null,
+          marketCapBrl = null,
+          valuation: { metric, value, accounting, reason },
+        }) => ({
+          name,
+          ticker,
+          closePriceBrl,
           marketCapBrl,
           valuation: {
             metric,
@@ -422,7 +430,7 @@ export default {
       if (url.pathname === '/__moat/market-yields.json') {
         if (!authenticated)
           return privateResponse(
-            request.method === 'HEAD' ? null : 'Entre para acessar o lote semanal.',
+            request.method === 'HEAD' ? null : 'Entre para acessar o lote de preços.',
             { status: 401 },
           );
         const record = await env.MARKET_DB.prepare(

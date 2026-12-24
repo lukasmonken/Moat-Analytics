@@ -113,15 +113,17 @@ A saída padrão `data/processed/market-closes/market-closes.json` é ignorada p
 
 ## Atualizar valor de mercado e rendimento implícito
 
-Gere o mapa privado quando a seleção anual mudar. Use o ZIP da FCA do ano da seleção para incluir códigos alternativos de ações e units cadastrados na CVM.
+Execute `python3 apps/pipeline/run_market_caps.py` depois das 20h20, em dia de pregão. O comando usa o Yahoo Finance e as ações do último balanço da CVM, sem chave. A saída é `data/processed/market-caps/latest.json`, ignorada pelo Git. O `npm run dev` lê esse lote no computador local.
+
+Copie `.github/workflows/market-caps.yml` para a branch padrão do repositório privado. O workflow usa o pipeline e os comparativos da `main` de `lukasmonken/Moat-Analytics` e roda em dias úteis, às 21h23 de Brasília. A tentativa de recuperação roda às 6h37 do dia seguinte e só coleta se o último pregão ainda não tiver um lote. Cada lote fica disponível por 90 dias nos artefatos privados.
+
+### Usar a brapi como reserva
+
+`python3 apps/pipeline/run_market_caps.py --source brapi` exige `BRAPI_TOKEN` e o mapa privado de códigos. Gere o mapa quando a seleção anual mudar. O histórico diário do simulador usa a mesma chave e o mesmo mapa.
 
 ```bash
 python3 apps/pipeline/run_market_cap_universe.py --fca data/raw/cvm/fca_cia_aberta_2026.zip
 ```
-
-Use uma chave `BRAPI_TOKEN` no ambiente local para executar `python3 apps/pipeline/run_market_caps.py` depois das 20h20, em dia de pregão. A saída é `data/processed/market-caps/latest.json`. O arquivo guarda a estimativa de capitalização por empresa, a conferência por ticker e o rendimento implícito com as datas de mercado e de balanço. Divergência entre os valores de dois códigos da mesma empresa deixa o preço e o rendimento indisponíveis. A estimativa da brapi pode divergir de uma apuração pelas quantidades de ações por classe. O `npm run dev` lê esse lote no computador local e mostra NOPAT/EV e earnings yield em Empresas. Os valores do provedor ficam em `data/processed`, ignorados pelo Git.
-
-Copie `.github/workflows/market-caps.yml` para a branch padrão do repositório privado. O workflow usa o pipeline e os comparativos atualizados da `main` de `lukasmonken/Moat-Analytics` e roda às sextas-feiras, às 20h23 de Brasília, para gerar um lote por semana. Configure os secrets `BRAPI_TOKEN` e `MOAT_MARKET_CAP_UNIVERSE`, este último com o conteúdo de `data/processed/market-caps/universe.json`. O log da execução informa a cobertura de capitalização e rendimento e quantas empresas tiveram códigos comparados ou valores divergentes. A tentativa de recuperação roda aos sábados, às 6h37 de Brasília, e consulta a brapi se o último pregão da semana ainda não tiver um artefato de execução bem-sucedida. Cada lote fica disponível por 90 dias nos artefatos privados.
 
 ### Sincronizar o lote de mercado no app local
 

@@ -60,11 +60,11 @@ Uma via contratual para a atualização diária é solicitar fechamento D−1 se
 
 Os códigos de cada empresa estão em `data/reference/market-tickers.json`, com o FCA da CVM como origem. A Track & Field fica sem valor porque só a preferencial é negociada e a ordinária tem outro direito econômico. Os termos do Yahoo restringem coleta automatizada e redistribuição. [Decisão registrada](DECISIONS.md#preços-diários-no-site-público) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
 
-### Valor de mercado semanal
+### Valor de mercado na versão privada
 
-O coletor usa a API autenticada da brapi para uso interno, dentro da cobertura da chave disponível. Lê um valor de mercado reportado por companhia da seleção, em reais, e confirma o pregão com preço e volume do fechamento diário da mesma resposta. A data de atualização da cotação é guardada separadamente. Os termos do Yahoo exigem autorização prévia para coleta automatizada. Os termos da brapi restringem a redistribuição. [Documentação da brapi](https://brapi.dev/docs/acoes) · [Termos da brapi](https://brapi.dev/legal/terms-of-use) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+A coleta privada usa a mesma fonte e o mesmo cálculo do site público. A brapi fica como reserva, com `--source brapi`. Nesse modo, o coletor usa a API autenticada da brapi para uso interno, dentro da cobertura da chave disponível. Lê um valor de mercado reportado por companhia da seleção, em reais, e confirma o pregão com preço e volume do fechamento diário da mesma resposta. A data de atualização da cotação é guardada separadamente. Os termos do Yahoo exigem autorização prévia para coleta automatizada. Os termos da brapi restringem a redistribuição. [Documentação da brapi](https://brapi.dev/docs/acoes) · [Termos da brapi](https://brapi.dev/legal/terms-of-use) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
 
-A coleta agendada roda na sexta-feira às 20h23 de Brasília, com uma segunda tentativa no sábado às 6h37. Cada lote traz o fechamento de um pregão.
+A coleta agendada roda em dias úteis às 21h23 de Brasília, com uma segunda tentativa às 6h37 do dia seguinte. Cada lote traz o fechamento de um pregão.
 
 O lote guarda os dados para uso privado, incluindo as fontes contábeis do NOPAT/EV e do earnings yield. O workflow usa o calendário do mercado à vista da B3. [Calendário de negociação da B3](https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/)
 
