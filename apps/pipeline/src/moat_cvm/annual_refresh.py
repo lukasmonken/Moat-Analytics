@@ -1,6 +1,7 @@
 """Atualiza juntos os cinco lotes contábeis da seleção anual publicada."""
 
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -19,6 +20,8 @@ LEV = "cvm-sector-leverage.json"
 REINVESTMENT = "cvm-sector-reinvestment.json"
 MARGINS = "cvm-sector-margins.json"
 SNAPSHOTS = (ROE, ROIC, LEV, REINVESTMENT, MARGINS)
+# Parcela da cobertura publicada que um exercício novo precisa alcançar em ROE e em ROIC.
+MINIMUM_COVERAGE_PERCENT = 80
 
 
 def _has_observation(snapshot: dict, metric: str, year: int | None = None) -> bool:
@@ -26,6 +29,28 @@ def _has_observation(snapshot: dict, metric: str, year: int | None = None) -> bo
         observation[metric] is not None and (year is None or observation["year"] == year)
         for company in snapshot["companies"] for observation in company["observations"]
     )
+
+
+def _coverage(snapshot: dict, metric: str, year: int) -> int:
+    return sum(
+        any(entry["year"] == year and entry[metric] is not None for entry in company["observations"])
+        for company in snapshot["companies"]
+    )
+
+
+def _covers_new_year(previous: dict, roe: dict, roic: dict, floor: int, year: int) -> bool:
+    ready = True
+    for name, metric, snapshot in ((ROE, "roe", roe), (ROIC, "roic", roic)):
+        published = _coverage(previous[name], metric, floor)
+        available = _coverage(snapshot, metric, year)
+        if available == 0 or available * 100 < published * MINIMUM_COVERAGE_PERCENT:
+            ready = False
+            print(
+                f"Exercício de {year} em espera: {metric.upper()} em {available} empresas, "
+                f"ante {published} em {floor}. O mínimo é {MINIMUM_COVERAGE_PERCENT}%.",
+                file=sys.stderr,
+            )
+    return ready
 
 
 def _validate_cohort(directory: dict, roe: dict, roic: dict) -> None:
@@ -106,7 +131,10 @@ def refresh_annual_snapshots(
         roe = create_sector_comparison_from_catalog(as_of, identities, fca_archives, dfp)
         roic = create_sector_roic_from_catalog(as_of, identities, fca_archives, dfp)
         _validate_cohort(directory, roe, roic)
-        if _has_observation(roe, "roe", end_year) or _has_observation(roic, "roic", end_year):
+        if end_year > floor:
+            if _covers_new_year(previous, roe, roic, floor, end_year):
+                break
+        elif _has_observation(roe, "roe", end_year) or _has_observation(roic, "roic", end_year):
             break
     else:
         raise ValueError("A CVM não retornou dados válidos para o exercício publicado.")
