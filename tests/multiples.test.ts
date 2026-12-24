@@ -1,0 +1,227 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import {
+  parseMarketYieldsSnapshot,
+  parseSectorMultiples,
+  type MultiplesAccounts,
+  type SectorMultiplesSnapshot,
+} from '@moat/data-contracts';
+import { describe, expect, it } from 'vitest';
+import {
+  buildMultiplesRows,
+  formatMeasure,
+  hasMarketCaps,
+  sortMultiplesRows,
+} from '../apps/web/src/features/multiples/multiplesRows';
+import { multiplesReport } from '../apps/web/src/features/multiples/multiplesReport';
+import { accountingMeasures, priceMultiples } from '../apps/web/src/shared/analytics/multiples';
+import { companyDataset, datasetCsv } from '../scripts/public-data';
+import { readCvm2025 } from './fixtures/annual-cvm-2025';
+
+interface SharedCase {
+  name: string;
+  marketCapBrl: number | null;
+  base: MultiplesAccounts;
+  expected: Record<string, number | string>;
+}
+
+const cases = JSON.parse(
+  readFileSync('tests/fixtures/multiples-cases.json', 'utf8'),
+) as SharedCase[];
+const readBase = () => readCvm2025('cvm-sector-multiples') as SectorMultiplesSnapshot;
+const base = parseSectorMultiples(readBase());
+
+function company(name: string) {
+  const found = base.companies.find((entry) => entry.name === name);
+  if (!found) throw new Error(`Empresa ausente: ${name}`);
+  return found;
+}
+
+function marketBatch(caps: Record<string, number | null>, tradeDate = '2026-12-11') {
+  return parseMarketYieldsSnapshot({
+    manifest: {
+      schemaVersion: '1.0.0',
+      valuationMethodologyVersion: 'market-yields-dfp.v1',
+      tradeDate,
+      selectionAsOf: base.manifest.asOf,
+    },
+    companies: Object.entries(caps).map(([name, marketCapBrl]) => ({
+      name,
+      marketCapBrl,
+      valuation: { metric: null, value: null, accounting: null, reason: 'Teste.' },
+    })),
+  });
+}
+
+describe('Múltiplos de preço', () => {
+  it.each(cases)('calcula como o pipeline: $name', ({ base: accounts, marketCapBrl, expected }) => {
+    const results = priceMultiples(accounts, marketCapBrl);
+    expect(Object.keys(results).sort()).toEqual(Object.keys(expected).sort());
+    for (const [key, result] of Object.entries(results)) {
+      const wanted = expected[key];
+      if (typeof wanted === 'number') {
+        expect(result.value, key).toBeCloseTo(wanted, 10);
+        expect(result.reason, key).toBeNull();
+      } else {
+        expect(result.status, key).toBe(wanted);
+        expect(result.reason, key).toBeTruthy();
+      }
+    }
+  });
+
+  it('usa as contas da WEG de 2025 conferidas na DFP', () => {
+    const weg = company('WEG S.A.');
+    expect(weg).toMatchObject({
+      netIncomeBrl: 6_376_219_000,
+      equityBrl: 17_417_185_000,
+      netDebtBrl: -1_705_676_000,
+      dividendsJcpBrl: 5_376_507_000,
+      shares: { common: 4_195_695_973, preferred: 0, reportedScale: 1 },
+    });
+    const { earningsPerShare, bookPerShare } = accountingMeasures(weg);
+    expect(earningsPerShare.value).toBeCloseTo(1.5197, 4);
+    expect(bookPerShare.value).toBeCloseTo(4.1512, 4);
+  });
+
+  it('deixa a Bradsaúde sem números e guarda o motivo', () => {
+    const bradsaude = company('BRADSAÚDE S.A.');
+    expect(bradsaude.netIncomeBrl).toBeNull();
+    expect(bradsaude.shares).toBeNull();
+    expect(bradsaude.gaps.netIncomeBrl).toContain('Odontoprev');
+  });
+
+  it('recusa lote com campo ausente sem motivo ou motivo sobrando', () => {
+    for (const change of [
+      (row: Record<string, unknown>) => (row.netIncomeBrl = null),
+      (row: Record<string, unknown>) => (row.gaps = { equityBrl: 'Sobra.' }),
+      (row: Record<string, unknown>) =>
+        (row.shares = { common: 0, preferred: 0, reportedScale: 1 }),
+      (row: Record<string, unknown>) => (row.filing = null),
+    ]) {
+      const input = readBase();
+      const weg = input.companies.find(({ name }) => name === 'WEG S.A.');
+      change(weg as unknown as Record<string, unknown>);
+      expect(() => parseSectorMultiples(input)).toThrow('Lote de múltiplos inválido.');
+    }
+  });
+});
+
+describe('Linhas da página de múltiplos', () => {
+  const row = (rows: ReturnType<typeof buildMultiplesRows>, name: string) => {
+    const found = rows.find((entry) => entry.name === name);
+    if (!found) throw new Error(`Linha ausente: ${name}`);
+    return found;
+  };
+
+  it('multiplica o preço pelas ações e pede o valor de mercado quando faltam ações', () => {
+    const entries = {
+      'WEG S.A.': { price: '40,00' },
+      'COGNA EDUCAÇÃO S.A.': { cap: '5000' },
+      'VALE S.A.': { price: '1.000' },
+    };
+    const rows = buildMultiplesRows(base, { mode: 'manual', unit: 'price' }, entries);
+    const weg = row(rows, 'WEG S.A.');
+    expect(weg.marketCap).toBeCloseTo(40 * 4_195_695_973, 0);
+    expect(weg.measures.priceEarnings.value).toBeCloseTo(26.3207, 3);
+    const cogna = row(rows, 'COGNA EDUCAÇÃO S.A.');
+    expect(cogna.entryUnit).toBe('cap');
+    expect(cogna.marketCap).toBe(5_000_000_000);
+    expect(row(rows, 'VALE S.A.')).toMatchObject({ invalidEntry: true, marketCap: null });
+    expect(row(rows, 'BRADSAÚDE S.A.').entryUnit).toBeNull();
+  });
+
+  it('usa o lote privado e não aplica um balanço entregue depois do pregão', () => {
+    const batch = marketBatch({ 'WEG S.A.': 160_000_000_000, 'VALE S.A.': null });
+    expect(hasMarketCaps(batch, base.manifest.asOf)).toBe(true);
+    expect(hasMarketCaps(batch, '2020-01-01')).toBe(false);
+    expect(hasMarketCaps(marketBatch({ 'WEG S.A.': null }), base.manifest.asOf)).toBe(false);
+    const rows = buildMultiplesRows(base, { mode: 'automatic', batch }, {});
+    expect(row(rows, 'WEG S.A.').measures.priceEarnings.value).toBeCloseTo(25.093, 3);
+    expect(row(rows, 'VALE S.A.').marketCap).toBeNull();
+    const early = { ...batch, tradeDate: '2026-01-05' };
+    expect(
+      row(buildMultiplesRows(base, { mode: 'automatic', batch: early }, {}), 'WEG S.A.').marketCap,
+    ).toBeNull();
+  });
+
+  it('recusa valor de mercado inválido no lote', () => {
+    for (const cap of [0, -1, Infinity])
+      expect(() => marketBatch({ 'WEG S.A.': cap })).toThrow('Lote de rendimento');
+  });
+
+  it('ordena com as lacunas sempre no fim', () => {
+    const batch = marketBatch({
+      'WEG S.A.': 160e9,
+      'VALE S.A.': 250e9,
+      'LOJAS QUERO QUERO S.A.': 1e9,
+    });
+    const rows = buildMultiplesRows(base, { mode: 'automatic', batch }, {});
+    for (const direction of ['ascending', 'descending'] as const) {
+      const sorted = sortMultiplesRows(rows, { column: 'priceEarnings', direction });
+      expect(sorted.slice(0, 2).map(({ name }) => name)).toEqual(
+        direction === 'ascending' ? ['VALE S.A.', 'WEG S.A.'] : ['WEG S.A.', 'VALE S.A.'],
+      );
+      expect(sorted.slice(2).every(({ measures }) => measures.priceEarnings.value === null)).toBe(
+        true,
+      );
+    }
+    const quero = row(rows, 'LOJAS QUERO QUERO S.A.');
+    expect(formatMeasure(quero.measures.priceEarnings, 'ratio')).toBe('Não se aplica');
+    expect(quero.notice).toContain('FIDC');
+  });
+
+  it('exporta valores, lacunas e fonte para o Excel', () => {
+    const rows = buildMultiplesRows(
+      base,
+      { mode: 'manual', unit: 'price' },
+      { 'WEG S.A.': { price: '40' } },
+    ).filter(({ name }) => name === 'WEG S.A.');
+    const report = multiplesReport(rows, base.manifest, 'Informado', []);
+    const [sheet] = report.sheets;
+    expect(sheet?.rows[0]).toHaveLength(sheet?.columns.length ?? 0);
+    const cell = (label: string) =>
+      sheet?.rows[0]?.[sheet.columns.findIndex((column) => column.label === label)];
+    expect(cell('P/L')).toBeCloseTo(26.3207, 3);
+    expect(cell('Receita líquida')).toBe(company('WEG S.A.').revenueBrl);
+    expect(report.notes).toContainEqual(['Licença', 'ODbL-1.0']);
+  });
+});
+
+describe('Arquivo público por empresa', () => {
+  const dataset = companyDataset(readBase(), readCvm2025('cvm-sector-margins'));
+
+  it('traz uma linha por empresa, com fonte, data e motivo de cada lacuna', () => {
+    expect(dataset.empresas).toHaveLength(base.companies.length);
+    expect(dataset.licenca.nome).toBe('ODbL-1.0');
+    const weg = dataset.empresas.find(({ empresa }) => empresa === 'WEG S.A.');
+    expect(weg).toMatchObject({
+      grupo: 'ROIC',
+      data_base: '2025-12-31',
+      lucro_controladores: 6_376_219_000,
+      acoes_em_circulacao: 4_195_695_973,
+      lacunas: {},
+    });
+    expect(weg?.documento_cvm).toMatch(/^https:\/\/www\.rad\.cvm\.gov\.br\//);
+    const bradsaude = dataset.empresas.find(({ empresa }) => empresa === 'BRADSAÚDE S.A.');
+    expect(bradsaude?.lucro_controladores).toBeNull();
+    expect(bradsaude?.lacunas.lucro_controladores).toContain('Odontoprev');
+    for (const row of dataset.empresas) {
+      expect(Object.keys(row)).toEqual(Object.keys(dataset.campos));
+      for (const field of Object.keys(row.lacunas)) expect(row).toHaveProperty(field, null);
+    }
+  });
+
+  it('não publica preço, valor de mercado nem múltiplo de preço', () => {
+    const names = Object.keys(dataset.campos).join(' ');
+    expect(names).not.toMatch(/preco|mercado|p_l|p_vp|ev_|yield|ticker/);
+  });
+
+  it('gera um CSV com o mesmo conteúdo', () => {
+    const lines = datasetCsv(dataset).trimEnd().split('\n');
+    expect(lines).toHaveLength(base.companies.length + 1);
+    expect(lines[0]).toBe(Object.keys(dataset.campos).join(','));
+    const weg = lines.find((line) => line.startsWith('WEG S.A.,ROIC,'));
+    expect(weg).toContain(',6376219000,17417185000,');
+    expect(lines.some((line) => line.startsWith('"B3 S.A. - BRASIL, BOLSA, BALCÃO",'))).toBe(true);
+  });
+});

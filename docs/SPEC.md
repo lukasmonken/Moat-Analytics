@@ -85,6 +85,10 @@ Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, qu
 - Essas métricas não são taxas de retorno total prometido ao acionista e podem ser distorcidas por eventos não recorrentes ou EV inadequado.
 - Fazer tratamento de splits, grupamentos, bonificações, ações em circulação, dividendos e JCP.
 
+### Múltiplos
+
+A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público calcula com o preço digitado pelo visitante. A versão privada usa o valor de mercado semanal. Os indicadores contábeis por empresa também saem em JSON e CSV, em endereço fixo e sem preços.
+
 ## 5. Dados e automação
 
 | Dados | Preferência inicial | Periodicidade |

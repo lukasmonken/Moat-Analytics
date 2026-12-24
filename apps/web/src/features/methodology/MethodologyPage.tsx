@@ -195,6 +195,22 @@ export function MethodologyPage() {
           </p>
         </Panel>
 
+        <Panel className="methodology-panel" aria-labelledby="methodology-multiples">
+          <h2 id="methodology-multiples">Múltiplos</h2>
+          <p>
+            P/L, P/VP e P/Receita dividem o valor de mercado pelo lucro dos controladores, pelo
+            patrimônio dos controladores e pela receita líquida. EV/EBITDA, EV/EBIT e EV/Receita
+            somam a dívida líquida ao valor de mercado. O dividend yield divide os dividendos e JCP
+            pagos no ano pelo valor de mercado. As contas são do último balanço anual.
+          </p>
+          <p>
+            Com denominador negativo ou zero, o múltiplo não se aplica. A quantidade de ações só
+            aparece quando o lucro por ação da mesma DFP confirma o número publicado pela CVM.
+          </p>
+          <ButtonLink to="/multiplos" className="methodology-link">
+            Ver múltiplos
+          </ButtonLink>
+        </Panel>
         <Panel className="methodology-panel" aria-labelledby="methodology-valuation">
           <h2 id="methodology-valuation">Estimativa automática por DCF e DDM</h2>
           <ul className="methodology-list">

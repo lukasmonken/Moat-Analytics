@@ -1,0 +1,183 @@
+import { Button, Panel, Select, Table } from '../../shared/ui';
+import { formatCompactCurrency } from '../company/financialPresentation';
+import { compareNames } from '../screener/presentation';
+import { MarketValue } from './MarketValue';
+import {
+  accountingColumns,
+  awaitsEntry,
+  formatMeasure,
+  multipleColumns,
+  type MeasureColumn,
+  type MultiplesRow,
+} from './multiplesRows';
+
+export const maxCompared = 4;
+
+const accounts = [
+  ['Receita líquida', 'revenueBrl'],
+  ['EBITDA', 'ebitdaBrl'],
+  ['Lucro dos controladores', 'netIncomeBrl'],
+  ['Patrimônio dos controladores', 'equityBrl'],
+  ['Dívida líquida', 'netDebtBrl'],
+  ['Dividendos e JCP pagos', 'dividendsJcpBrl'],
+] as const;
+
+function MeasureCell({ row, column: { key, kind } }: { row: MultiplesRow; column: MeasureColumn }) {
+  const measure = row.measures[key];
+  if (awaitsEntry(row, measure)) return <span title="Aguarda o preço">—</span>;
+  return (
+    <>
+      {formatMeasure(measure, kind)}
+      {measure.reason && <small>{measure.reason}</small>}
+    </>
+  );
+}
+
+export function MultiplesComparison({
+  rows,
+  selected,
+  year,
+  manual,
+  onToggle,
+  onClear,
+  onEntry,
+}: {
+  rows: MultiplesRow[];
+  selected: string[];
+  year: number;
+  manual: boolean;
+  onToggle: (name: string) => void;
+  onClear: () => void;
+  onEntry: (row: MultiplesRow, value: string) => void;
+}) {
+  const byName = new Map(rows.map((row) => [row.name, row]));
+  const compared = selected.flatMap((name) => byName.get(name) ?? []);
+  const full = compared.length === maxCompared;
+  const candidates = rows
+    .map(({ name }) => name)
+    .filter((name) => !selected.includes(name))
+    .sort(compareNames);
+
+  return (
+    <Panel className="multiples-comparison" aria-labelledby="multiples-comparison-title">
+      <h2 id="multiples-comparison-title">Comparativo</h2>
+      <div className="multiples-comparison__add">
+        <Select
+          id="multiples-comparison-add"
+          label={full ? 'Limite de quatro empresas' : 'Adicionar empresa'}
+          value=""
+          disabled={full}
+          onChange={(event) => onToggle(event.currentTarget.value)}
+        >
+          <option value="">
+            {full ? 'Remova uma para trocar' : 'Escolha até quatro empresas'}
+          </option>
+          {candidates.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </Select>
+        {compared.length > 0 && (
+          <Button variant="quiet" onClick={onClear}>
+            Limpar comparativo
+          </Button>
+        )}
+      </div>
+      {compared.length > 0 && (
+        <div
+          className="screener-results__scroll"
+          role="region"
+          aria-label="Comparativo de empresas"
+          tabIndex={0}
+        >
+          <Table aria-label="Múltiplos lado a lado" className="multiples-comparison__table">
+            <thead>
+              <tr>
+                <th scope="col">Indicador</th>
+                {compared.map(({ name, company }) => (
+                  <th scope="col" key={name}>
+                    {name}
+                    <small>{company.sector}</small>
+                    <Button
+                      variant="quiet"
+                      aria-label={`Remover ${name}`}
+                      onClick={() => onToggle(name)}
+                    >
+                      Remover
+                    </Button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{manual ? 'Preço ou valor de mercado' : 'Valor de mercado'}</th>
+                {compared.map((row) => (
+                  <td key={row.name}>
+                    <MarketValue row={row} onEntry={onEntry} />
+                  </td>
+                ))}
+              </tr>
+              {[...multipleColumns, ...accountingColumns].map((column) => (
+                <tr key={column.key}>
+                  <th scope="row">
+                    {column.label}
+                    <small>{column.hint}</small>
+                  </th>
+                  {compared.map((row) => (
+                    <td key={row.name}>
+                      <MeasureCell row={row} column={column} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              {accounts.map(([label, field]) => (
+                <tr key={field}>
+                  <th scope="row">
+                    {label}
+                    <small>{year}</small>
+                  </th>
+                  {compared.map(({ name, company }) => {
+                    const value = company[field];
+                    return (
+                      <td key={name}>
+                        {value !== null
+                          ? formatCompactCurrency(value)
+                          : company.gaps[field]
+                            ? 'Indisponível'
+                            : 'Não se aplica'}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Balanço na CVM</th>
+                {compared.map(({ name, company }) => (
+                  <td key={name}>
+                    {company.filing ? (
+                      <a href={company.filing.filingUrl} aria-label={`DFP de ${year} de ${name}`}>
+                        DFP de {year}
+                      </a>
+                    ) : (
+                      'Indisponível'
+                    )}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </Table>
+        </div>
+      )}
+      {compared.map(
+        ({ name, notice }) =>
+          notice && (
+            <p className="ui-notice" key={name}>
+              <strong>{name}.</strong> {notice}
+            </p>
+          ),
+      )}
+    </Panel>
+  );
+}

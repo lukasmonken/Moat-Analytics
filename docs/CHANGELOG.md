@@ -1,5 +1,14 @@
 # Changelog
 
+## Múltiplos
+
+- A página **Múltiplos** mostra P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield das 144 empresas, com filtros, ordenação, Excel e comparativo de até quatro empresas.
+- No site público, quem visita digita o preço da ação ou o valor de mercado, e os valores ficam só no navegador. Na versão privada, o valor de mercado vem do lote semanal.
+- A aba **Indicadores sem preço** traz ROIC ou ROE, margem EBIT, dívida líquida/EBITDA, lucro e patrimônio por ação.
+- `dados/empresas.json` e `dados/empresas.csv` publicam, em endereço fixo, uma linha por empresa com dados da CVM, fonte, data, documento e motivo de cada lacuna. Preços ficam fora.
+- O pipeline passa a coletar lucro e patrimônio dos controladores, dividendos e JCP pagos e ações em circulação de todas as empresas. A quantidade de ações só entra quando o lucro por ação da DFP confirma a escala.
+- O lote privado guarda os múltiplos prontos, e a entrega ao site hospedado leva também o valor de mercado.
+
 ## Regras de ranking e avisos de dívida
 
 - Um exercício novo só entra no site quando ROE e ROIC alcançam, cada um, 80% da cobertura do último exercício publicado. Antes, uma única empresa bastava.

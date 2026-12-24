@@ -24,6 +24,11 @@ const modules = [
     to: '/screener',
   },
   {
+    title: 'Múltiplos',
+    description: 'Compare até quatro empresas por P/L, P/VP, EV/EBITDA e outros múltiplos.',
+    to: '/multiplos',
+  },
+  {
     title: 'Valuation e Premissas',
     description: 'Estime o valor intrínseco com premissas que você pode revisar.',
     to: '/valuation',

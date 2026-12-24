@@ -80,6 +80,31 @@ A pontuação final é a média com pesos iguais dos seis Z-scores para empresas
 
 Para as empresas com ROIC, a margem bruta divide o resultado bruto (`3.03`) pela receita de venda de bens e serviços (`3.01`). A margem operacional usa o resultado antes do financeiro e dos tributos (`3.05`). A margem líquida usa o lucro ou prejuízo total do período (`3.11`). As três usam a mesma receita positiva da DFP de referência.
 
+### Múltiplos de preço
+
+Os múltiplos usam o último exercício anual comum, `multiples-base-dfp.v1`, e o valor de mercado do lote privado ou o preço informado por quem usa a página.
+
+| Múltiplo       | Conta                                                  |
+| -------------- | ------------------------------------------------------ |
+| P/L            | Valor de mercado ÷ lucro atribuível aos controladores  |
+| P/VP           | Valor de mercado ÷ patrimônio dos controladores        |
+| P/Receita      | Valor de mercado ÷ receita líquida                     |
+| EV/EBITDA      | (Valor de mercado + dívida líquida) ÷ EBITDA           |
+| EV/EBIT        | (Valor de mercado + dívida líquida) ÷ EBIT             |
+| EV/Receita     | (Valor de mercado + dívida líquida) ÷ receita líquida  |
+| Dividend yield | Dividendos e JCP pagos no exercício ÷ valor de mercado |
+
+Denominador ou valor da firma zero ou negativo resulta em "Não se aplica". Bancos e seguradoras têm só P/L, P/VP e dividend yield. O valor da firma não soma a participação dos não controladores.
+
+- **Lucro.** Conta 3.11.01 da DRE consolidada, quando ela e a 3.11.02 somam o lucro consolidado. Se a 3.11.01 vier zerada ou a soma não fechar, vale o lucro da DRE individual da controladora, desde que não contradiga a 3.11.01. No grupo de ROE, vale a conta já conciliada no indicador.
+- **Patrimônio.** Conta 2.03 menos 2.03.09, no fim do exercício.
+- **Dividendos e JCP.** Saídas de financiamento da DFC individual cujo nome cita dividendos, JCP, proventos ou distribuição de lucros, sem as linhas de não controladores. A conta que mistura valores pagos e recebidos fica ausente. O zero só aparece quando a companhia publica a linha com zero.
+- **Ações em circulação.** Capital integralizado menos tesouraria, em 31/12. A CVM não informa se a quantidade está em unidades ou milhares, e há erros de digitação. O lucro dividido pelo lucro básico por ação da mesma DFP precisa ficar a menos de três vezes da quantidade em uma única escala, com pelo menos dez milhões de ações. Sem essa confirmação, a quantidade, o lucro e o patrimônio por ação ficam ausentes.
+- **Preço digitado.** O preço multiplica todas as ações, ordinárias e preferenciais. Units, desdobramentos e emissões posteriores ao balanço exigem o valor de mercado.
+- **Bradsaúde.** Os campos ficam ausentes, porque a DFP de 2025 é a da Odontoprev.
+
+O mesmo conjunto de casos, em `tests/fixtures/multiples-cases.json`, confere a conta do site e a do pipeline privado.
+
 ## CDI atual
 
 O CDI nominal anualizado em base de 252 dias úteis serve como taxa livre de risco provisória. Empresas e Valuation e Premissas exibem a última observação publicada pelo Banco Central (SGS 4389) com sua data-base. A página Empresas mostra a diferença entre o ROIC ou ROE do exercício mais recente e o CDI atual. Em pontos percentuais, a diferença é `(ROIC ou ROE − CDI anualizado) × 100`, com as taxas em fração. O exercício contábil e a data do CDI são identificados separadamente. [Série SGS 4389](https://www3.bcb.gov.br/sgspub/consultarmetadados/consultarMetadadosSeries.do?hdOidSerieSelecionada=4389&method=consultarMetadadosSeriesInternet)

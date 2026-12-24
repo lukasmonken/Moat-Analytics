@@ -32,6 +32,12 @@ O [Formulário Cadastral da CVM](https://dados.cvm.gov.br/dataset/cia_aberta-doc
 
 O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions agenda a conferência para terça-feira às 7h17 de Brasília na branch principal. O cadastro de cada companhia vem do referencial FCA da seleção anual, preservado com a data e o hash do arquivo oficial. A janela avança quando o novo exercício civil tem ao menos um indicador calculável. Uma falha de coleta preserva o último lote publicado e a validação do site continua com os indicadores versionados. O site mostra a data da última conferência publicada. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
 
+### Base dos múltiplos e arquivo público
+
+[O lote de múltiplos](../data/public/cvm-sector-multiples.json) reúne, por companhia, as contas da DFP de 2025 e a composição do capital do mesmo arquivo. Das 144 empresas, 139 têm lucro e patrimônio dos controladores, 134 têm dividendos e JCP pagos, 129 têm quantidade de ações confirmada e 101 têm EBITDA. Camil e São Martinho encerram o exercício fora de dezembro. Bradespar e Assaí não têm DFP consolidada nesse lote.
+
+O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição, e deixam preço, valor de mercado e múltiplos de preço de fora enquanto não houver fonte licenciada para redistribuição.
+
 ## CDI atual
 
 O navegador consulta a última observação do CDI anualizado em base de 252 dias úteis no serviço público do Banco Central do Brasil (SGS 4389). A interface exibe o valor em percentual ao ano, a data-base da observação e a fonte. Os termos dos serviços digitais do Banco Central permitem reproduzir o conteúdo com atribuição e integridade. Em caso de falha ou ausência de observação válida, a taxa fica indisponível e a consulta pode ser refeita. [Última observação](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json) · [Metadados da série](https://www3.bcb.gov.br/sgspub/consultarmetadados/consultarMetadadosSeries.do?hdOidSerieSelecionada=4389&method=consultarMetadadosSeriesInternet) · [Termos do Banco Central](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade)
