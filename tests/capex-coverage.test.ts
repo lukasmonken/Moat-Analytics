@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { isLowCapexCoverage, lowCapexShare } from '../apps/web/src/shared/analytics/capexCoverage';
+import {
+  isHighCapex,
+  isLowCapexCoverage,
+  lowCapexShare,
+  separateCapex,
+} from '../apps/web/src/shared/analytics/capexCoverage';
 
 describe('Cobertura do CAPEX', () => {
+  it('destaca CAPEX acima de 150% da depreciação e soma as compras de cada classe', () => {
+    expect(isHighCapex(150, 100)).toBe(false);
+    expect(isHighCapex(151, 100)).toBe(true);
+    expect(isHighCapex(10, 0)).toBe(false);
+    expect(
+      separateCapex([
+        { key: 'capex', amountBrl: -9 },
+        { key: 'capexBiological', amountBrl: 0 },
+        { key: 'fleetPurchases', amountBrl: -30 },
+        { key: 'fleetDisposals', amountBrl: 21 },
+      ]),
+    ).toEqual([{ label: expect.stringContaining('frota'), amountBrl: 9 }]);
+  });
+
   it('destaca só o CAPEX abaixo de 35% da depreciação e amortização', () => {
     expect(lowCapexShare).toBe(0.35);
     expect(isLowCapexCoverage(34.9, 100)).toBe(true);

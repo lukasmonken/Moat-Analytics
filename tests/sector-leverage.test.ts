@@ -56,6 +56,7 @@ describe('Dívida líquida/EBITDA da CVM', () => {
     const data = snapshot();
     const vale = data.companies.find(({ name }) => name === 'VALE S.A.');
     if (!vale?.inputs) throw new Error('Vale precisa de insumos no lote.');
+    delete vale.inputs.shortTermInvestments;
     expect(investmentsBesideDebt(vale)).toBeNull();
     const account = {
       statement: 'BPA',

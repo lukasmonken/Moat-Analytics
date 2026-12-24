@@ -6,6 +6,7 @@ import type {
   SectorRoicSnapshot,
 } from '@moat/data-contracts';
 import { discountValuationFlows, valuePerpetuity } from '../../shared/analytics/valuation';
+import { separateCapex } from '../../shared/analytics/capexCoverage';
 import type { Company } from '../company/companyQualityData';
 
 interface ValuationReference {
@@ -21,7 +22,12 @@ interface DcfBase extends ValuationReference {
   depreciationReview?: DfpAccountReview;
   capexBrl: number;
   capexReview?: DfpAccountReview;
+  /** Compras fora das contas de imobilizado e intangível, já somadas ao CAPEX. */
+  separateCapex?: { label: string; amountBrl: number }[];
+  worksOutsideCapex?: boolean;
+  /** Média das variações anuais em `workingCapitalYears`. */
   workingCapitalChangeBrl: number;
+  workingCapitalYears?: { year: number; changeBrl: number; filingUrl: string }[];
   netDebtBrl: number | null;
   investmentsBrl?: number;
 }
@@ -110,8 +116,16 @@ export function buildAutomaticDcfBase(
     netDebtBrl,
     shortTermInvestments,
   } = leverageCompany.inputs;
-  const { capexBrl, capexReview, closingWorkingCapitalBrl, openingWorkingCapitalBrl } =
+  const { accounts, capexBrl, capexReview, infrastructureRevenue, workingCapitalHistory } =
     reinvestmentCompany.inputs;
+  const workingCapitalYears = workingCapitalHistory.map(
+    ({ year: exercise, openingBrl, closingBrl, filingUrl }) => ({
+      year: exercise,
+      changeBrl: closingBrl - openingBrl,
+      filingUrl,
+    }),
+  );
+  const separate = separateCapex(accounts);
   const depreciationAdjustment = depreciationImpairmentReconciliation
     ? 'impairment'
     : depreciationDvaAccount
@@ -129,7 +143,12 @@ export function buildAutomaticDcfBase(
       ...(depreciationReview && { depreciationReview }),
       capexBrl,
       ...(capexReview && { capexReview }),
-      workingCapitalChangeBrl: closingWorkingCapitalBrl - openingWorkingCapitalBrl,
+      ...(separate.length > 0 && { separateCapex: separate }),
+      ...(infrastructureRevenue && { worksOutsideCapex: true }),
+      workingCapitalChangeBrl:
+        workingCapitalYears.reduce((sum, { changeBrl }) => sum + changeBrl, 0) /
+        workingCapitalYears.length,
+      workingCapitalYears,
       ...(shortTermInvestments && { investmentsBrl: shortTermInvestments.amountBrl }),
       netDebtBrl,
     },

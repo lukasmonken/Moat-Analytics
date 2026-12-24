@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { ButtonLink, Select, Table } from '../../shared/ui';
 import { compareNames } from '../screener/presentation';
@@ -110,6 +111,9 @@ export function FundamentalComparison({
                         const notice =
                           rankingGapReason(company, factor) ??
                           (factor === 'price' ? priceYearNotice(company, years) : null) ??
+                          (factor === 'moat' && company.worksOutsideCapex
+                            ? worksOutsideCapexNotice
+                            : null) ??
                           (factor === 'moat' && company.lowCapex ? lowCapexNotice : null) ??
                           (factor === 'leverage' ? company.debtNotice : null);
                         const score = showScore ? company.zScores[factor] : undefined;

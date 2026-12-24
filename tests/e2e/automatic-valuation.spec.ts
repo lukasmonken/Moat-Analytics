@@ -60,18 +60,18 @@ test('projeta DCF e DDM da DFP com taxas datadas e sem preencher premissas', asy
   await panel.getByRole('searchbox', { name: 'Buscar companhia' }).fill('petroleo brasileiro');
   await select.selectOption('PETROLEO BRASILEIRO S.A. PETROBRAS');
   await expect(panel.getByRole('heading', { name: /PETROBRAS · DCF/ })).toBeVisible();
-  await expect(panel.getByText(/R\$\s*68\.073\.480\.000/)).toBeVisible();
+  await expect(panel.getByText(/R\$\s*69\.539\.080\.000/)).toBeVisible();
   await expect(panel.getByRole('link', { name: 'DFP na CVM' })).toBeVisible();
   await expect(panel.locator('time')).toHaveAttribute('datetime', '2025-12-31');
   await panel.getByText('Ver projeções anuais').click();
   const flows = panel.getByRole('table', { name: 'Fluxos da projeção automática' });
   await expect(flows.getByRole('row')).toHaveCount(11);
-  await expect(flows.getByRole('row', { name: /^1 / })).toContainText(/71\.225\.282\.124/);
+  await expect(flows.getByRole('row', { name: /^1 / })).toContainText(/72\.758\.739\.404/);
 
   await panel.getByRole('searchbox', { name: 'Buscar companhia' }).clear();
   await select.selectOption('AMBEV S.A.');
   await expect(panel.getByText(/D&A do fluxo separa a perda de valor/)).toBeVisible();
-  await expect(panel.getByText(/R\$\s*16\.906\.925\.760/)).toBeVisible();
+  await expect(panel.getByText(/R\$\s*17\.156\.177\.560/)).toBeVisible();
   await select.selectOption('TUPY S.A.');
   await expect(
     panel.getByRole('link', { name: 'CAPEX nas demonstrações auditadas · p. 23' }),
@@ -82,6 +82,7 @@ test('projeta DCF e DDM da DFP com taxas datadas e sem preencher premissas', asy
   ).toBeVisible();
   await select.selectOption('C&A MODAS S.A.');
   await expect(panel.getByText(/D&A do fluxo exclui a parcela de direito de uso/)).toBeVisible();
+  await select.selectOption('TUPY S.A.');
   await expect(
     panel.getByText('A perpetuidade exige um fluxo do exercício positivo.'),
   ).toBeVisible();
@@ -135,20 +136,26 @@ test('avisa sobre CAPEX, capital de giro e patrimônio negativo sem esconder em 
     await select.selectOption(company);
     await expect(panel.getByRole('heading', { name: company })).toBeVisible();
   };
-  const coverage = panel.getByText(/Frota, ativos de contrato e imóveis podem estar/);
+  const coverage = panel.getByText(
+    /^O CAPEX soma as compras de imobilizado, intangível, ativos de contrato/,
+  );
   const lowCapex = panel.getByText(/^CAPEX baixo: .*A causa nesta empresa não foi confirmada\.$/);
   const workingCapital = panel.getByText(/^Capital de giro com peso alto/);
 
-  for (const company of ['CPFL ENERGIA S.A.', 'LOCALIZA RENT A CAR S.A.']) {
+  for (const company of ['DIAGNOSTICOS DA AMERICA S.A.', 'JSL S.A.']) {
     await open(company);
     await expect(lowCapex).toBeVisible();
     await expect(coverage).toBeVisible();
   }
+  await open('CPFL ENERGIA S.A.');
+  await expect(panel.getByText(/^CAPEX alto: /)).toBeVisible();
+  await expect(lowCapex).toHaveCount(0);
   await open('ISA ENERGIA BRASIL');
+  await expect(panel.getByText(/^Obras de transmissão fora do CAPEX/)).toBeVisible();
   await expect(coverage).toBeVisible();
   await expect(lowCapex).toHaveCount(0);
 
-  await open('DIAGNOSTICOS DA AMERICA S.A.');
+  await open('PRINER SERVIÇOS INDUSTRIAIS S.A.');
   await expect(workingCapital).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await open('WEG S.A.');
@@ -160,6 +167,6 @@ test('avisa sobre CAPEX, capital de giro e patrimônio negativo sem esconder em 
   await expect(
     panel.getByText(/^Patrimônio negativo: a dívida líquida supera o valor estimado da firma/),
   ).toBeVisible();
-  await open('C&A MODAS S.A.');
+  await open('TUPY S.A.');
   await expect(panel.getByText('Peso da perpetuidade no valor da firma')).toHaveCount(0);
 });

@@ -11,7 +11,10 @@ from test_sector_roic import annual_statements
 from apps.pipeline.src.moat_cvm.archives import archive_sha256
 from apps.pipeline.src.moat_cvm.comparison_identity import classification_url
 from apps.pipeline.src.moat_cvm.sector_roic import observe_roic
-from apps.pipeline.src.moat_sector_reinvestment import _capex, _reinvestment, create_sector_reinvestment
+from apps.pipeline.src.moat_cvm.sector_reinvestment_notes import RENTAL_FLEETS
+from apps.pipeline.src.moat_sector_reinvestment import (
+    _capex, _fleet, _infrastructure_revenue, _reinvestment, create_sector_reinvestment,
+)
 
 
 def cash_flows(document, accounts):
@@ -176,6 +179,10 @@ class SectorReinvestmentTest(unittest.TestCase):
         self.assertEqual(result["inputs"]["closingWorkingCapitalBrl"], 16_000)
         self.assertEqual(result["inputs"]["reinvestmentBrl"], 7_000)
         self.assertAlmostEqual(result["value"], 19_800 / 7_000)
+        # O exercício de 2024 não tem arquivo no lote, e a janela fica só com o de 2025.
+        self.assertEqual(result["inputs"]["workingCapitalHistory"], [
+            {"year": 2025, "openingBrl": 13_000, "closingBrl": 16_000, "filingUrl": observation["filing"]["filingUrl"]},
+        ])
 
     def test_retains_negative_reinvestment_amounts_and_requires_all_balance_lines(self):
         document = filing("000111")
@@ -251,3 +258,70 @@ class SectorReinvestmentTest(unittest.TestCase):
         revised = _reinvestment("TUPY S.A.", observation, accounts, [("DFC_MI", replacements[0])], False)
         self.assertEqual(revised["inputs"]["capexBrl"], 447_934_000)
         self.assertNotIn("capexReview", revised["inputs"])
+
+
+class SeparateAssetsTest(unittest.TestCase):
+    document = filing("000111")
+
+    def capex(self, *accounts):
+        value, details = _capex([("DFC_MI", row) for row in cash_flows(self.document, accounts)])
+        return value, [account["key"] for account in details]
+
+    def test_adds_contract_property_and_biological_purchases_reported_separately(self):
+        base = ("6.02.01", "Aquisição de imobilizado e intangível", -10)
+        for label, key in (
+            ("Em ativos de contrato - infraestrutura de distribuição e gás", "capexContract"),
+            ("Infraestrutura da transmissão - ativo contratual", "capexContract"),
+            ("Pagamentos para aquisição de propriedades para  investimentos (shopping centers)", "capexInvestmentProperty"),
+            ("Aplicações em ativo biológico não corrente", "capexBiological"),
+            ("Adição de plantio e compras de madeira em pé", "capexBiological"),
+            ("Formação de ativo biológico", "capexBiological"),
+        ):
+            with self.subTest(label=label):
+                self.assertEqual(self.capex(base, ("6.02.02", label, -4)), (14_000, ["capex", key]))
+        self.assertEqual(self.capex(base, ("6.02.02", "Baixas em Propriedade para investimento", 5))[0], 10_000)
+
+    def test_accepts_single_line_with_fixed_intangible_and_other_assets(self):
+        for label in (
+            "Aplicações no imobilizado, intangível e ativo contratual - Infra-estrutura em construção",
+            "Aquisições no ativo intangível, ativos de contrato, imobilizado e obrigação especiais",
+            "Aquisição de ativos imobilizados, intangível e propriedade para investimento",
+            "Adições ao ativo imobilizado para investimento e intangível",
+        ):
+            with self.subTest(label=label):
+                self.assertEqual(self.capex(("6.02.01", label, -7)), (7_000, ["capex"]))
+        with self.assertRaisesRegex(ValueError, "outros fluxos"):
+            self.capex(("6.02.01", "Adições ao imobilizado, intangível e investimentos", -7))
+
+    def test_property_company_needs_no_fixed_asset_line_and_unknown_outflow_is_refused(self):
+        only = ("6.02.01", "Aquisições de Propriedades Para Investimento", -7)
+        self.assertEqual(self.capex(only), (7_000, ["capexInvestmentProperty"]))
+        with self.assertRaisesRegex(ValueError, "indisponíveis"):
+            self.capex(("6.02.01", "Aquisição de Ativos de Contrato", -7))
+        with self.assertRaisesRegex(ValueError, "sem classificação"):
+            self.capex(
+                ("6.02.02", "Aquisição de imobilizado e intangível", -7),
+                ("6.02.03", "Reclassificação de ativo de contrato", -7),
+            )
+
+    def test_fleet_counts_purchases_above_the_book_value_of_sold_vehicles(self):
+        rows = [("DFC_MI", row) for row in cash_flows(self.document, [
+            ("6.01.01.03", "Custo de venda de ativos desmobilizados (nota 10)", 60),
+            ("6.01.03.02", "Compra de ativo imobilizado operacional para locação", -100),
+        ])]
+        value, accounts = _fleet(rows, RENTAL_FLEETS["024716"])
+        self.assertEqual(value, 40_000)
+        self.assertEqual([account["key"] for account in accounts], ["fleetPurchases", "fleetDisposals"])
+        with self.assertRaisesRegex(ValueError, "conferência"):
+            _fleet(rows[1:], RENTAL_FLEETS["024716"])
+        with self.assertRaisesRegex(ValueError, "sem classificação"):
+            _fleet(rows, None)
+        self.assertEqual(_fleet(rows[:1], None), (0, []))
+
+    def test_marks_concession_works_without_their_own_purchase_line(self):
+        rows = [("DFC_MI", row) for row in cash_flows(self.document, [
+            ("6.01.01.11", "Custo de implementação de infraestrutura", 17),
+            ("6.01.01.14", "Receita de implementação de infraestrutura", -22),
+        ])]
+        self.assertEqual(_infrastructure_revenue(rows)["code"], "6.01.01.14")
+        self.assertIsNone(_infrastructure_revenue(rows[:1]))

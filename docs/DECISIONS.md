@@ -127,3 +127,10 @@
 - **Múltiplos no lote privado.** `latest.json` guarda os sete múltiplos por empresa, com data do balanço, documento e motivo das lacunas. O balanço só vale quando já estava na CVM na data do pregão.
 - **Comparativo.** O limite de quatro empresas mantém as colunas legíveis no computador.
 - **Conferência do valor de mercado.** Cada lote registra, em `capCheck`, a razão entre o valor de mercado da brapi e o preço vezes as ações em circulação da última DFP. A quantidade de ações é de 31/12, então desdobramentos e emissões posteriores também afastam a razão de 1. A margem que coloca o múltiplo em revisão depende da distribuição medida em uma coleta real e da aprovação do Lukas.
+
+## CAPEX e capital de giro
+
+- **CAPEX mais amplo.** Decisão do Lukas em 24/12/2026, com a simulação por empresa. A v1 somava só imobilizado e intangível e favorecia concessionárias, shoppings, empresas de base florestal e locadoras. Com a frota pelo valor líquido, a renovação de veículos não conta como expansão.
+- **Média de cinco anos no DCF.** Decisão do Lukas na mesma data. A variação de um único exercício superava o NOPAT em 16 de 87 empresas.
+- **Exercício ausente.** A média usa os anos disponíveis com aviso. Exigir os cinco retiraria o DCF de empresas como a TIM, sem balanço consolidado de 2021 no lote.
+- **Dívida sem mudança.** Cotas de FIDC, empréstimo compulsório da Axia, debêntures participativas da Vale e cessão de recebíveis continuam fora da dívida líquida.

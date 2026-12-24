@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { Button, ButtonLink, Table } from '../../shared/ui';
 import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
@@ -69,6 +70,11 @@ export function RankingDetail({
         )}
       </div>
       {row.debtNotice && <p className="growth-detail__flag">{row.debtNotice}</p>}
+      {row.worksOutsideCapex && (
+        <p className="growth-detail__flag">
+          <strong>{worksOutsideCapexNotice}</strong> O NOPAT/reinvestimento pode estar alto demais.
+        </p>
+      )}
       {row.lowCapex && (
         <p className="growth-detail__flag">
           <strong>{lowCapexNotice}</strong> O NOPAT/reinvestimento pode estar mais alto porque parte

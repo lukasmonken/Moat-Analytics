@@ -1,4 +1,4 @@
-import { isCvmSource } from './cvm.ts';
+import { isCvmSource, isCvmUrl } from './cvm.ts';
 import { isDfpAccountReview, type DfpAccountReview } from './dfp-review.ts';
 import { isSectorRoicFiling, type SectorRoicObservation } from './sector-comparison.ts';
 import { isSectorDfpArchive, type SectorLeverageSnapshot } from './sector-leverage.ts';
@@ -21,6 +21,13 @@ interface ReinvestmentAccount {
   amountBrl: number;
 }
 
+export interface WorkingCapitalYear {
+  year: number;
+  openingBrl: number;
+  closingBrl: number;
+  filingUrl: string;
+}
+
 interface ReinvestmentInputs {
   nopatBrl: number;
   openingWorkingCapitalBrl: number;
@@ -29,6 +36,10 @@ interface ReinvestmentInputs {
   reinvestmentBrl: number;
   accounts: ReinvestmentAccount[];
   capexReview?: DfpAccountReview;
+  /** Exercícios da janela com saldos na DFP, do mais antigo ao mais recente. */
+  workingCapitalHistory: WorkingCapitalYear[];
+  /** Receita de obras de concessão sem conta própria para a compra na DFC. */
+  infrastructureRevenue?: ReinvestmentAccount;
 }
 
 export interface SectorReinvestmentCompany {
@@ -41,7 +52,7 @@ export interface SectorReinvestmentCompany {
 
 export interface SectorReinvestmentSnapshot {
   manifest: Omit<SectorLeverageSnapshot['manifest'], 'methodologyVersion'> & {
-    methodologyVersion: 'nopat-reinvestment-dfp.v1';
+    methodologyVersion: 'nopat-reinvestment-dfp.v2';
   };
   companies: SectorReinvestmentCompany[];
 }
@@ -63,6 +74,16 @@ function isAccount(value: unknown): value is ReinvestmentAccount {
   );
 }
 
+function isWorkingCapitalYear(value: unknown): value is WorkingCapitalYear {
+  return (
+    isObject(value) &&
+    isPositiveInteger(value.year) &&
+    isMoney(value.openingBrl) &&
+    isMoney(value.closingBrl) &&
+    isCvmUrl(value.filingUrl)
+  );
+}
+
 function isInputs(value: unknown, year: number): value is ReinvestmentInputs {
   if (
     !isObject(value) ||
@@ -73,6 +94,7 @@ function isInputs(value: unknown, year: number): value is ReinvestmentInputs {
     value.capexBrl < 0 ||
     !isMoney(value.reinvestmentBrl) ||
     !isListOf(value.accounts, isAccount) ||
+    !isListOf(value.workingCapitalHistory, isWorkingCapitalYear) ||
     !unique(
       value.accounts,
       ({ statement, code, referenceDate }) => `${statement}/${code}/${referenceDate}`,
@@ -80,7 +102,8 @@ function isInputs(value: unknown, year: number): value is ReinvestmentInputs {
   )
     return false;
 
-  const { accounts } = value;
+  const { accounts, infrastructureRevenue, workingCapitalHistory } = value;
+  const latest = workingCapitalHistory.at(-1);
   const closing = `${year}-12-31`;
   const opening = `${year - 1}-12-31`;
   const capex = accounts.filter(({ statement }) => statement.startsWith('DFC_'));
@@ -115,8 +138,22 @@ function isInputs(value: unknown, year: number): value is ReinvestmentInputs {
         capex[0]?.key === 'capex' &&
         isDfpAccountReview(value.capexReview, capex[0].code))) &&
     capex.every(
-      ({ referenceDate, amountBrl, code }) =>
-        referenceDate === closing && amountBrl <= 0 && code.startsWith('6.02.'),
+      ({ key, referenceDate, amountBrl, code }) =>
+        referenceDate === closing &&
+        (key === 'fleetDisposals' || amountBrl <= 0) &&
+        code.startsWith(key.startsWith('fleet') ? '6.01.' : '6.02.'),
+    ) &&
+    (infrastructureRevenue === undefined ||
+      (isAccount(infrastructureRevenue) &&
+        infrastructureRevenue.code.startsWith('6.01.') &&
+        infrastructureRevenue.referenceDate === closing &&
+        !capex.some(({ key }) => key === 'capexContract'))) &&
+    latest?.year === year &&
+    latest.openingBrl === value.openingWorkingCapitalBrl &&
+    latest.closingBrl === value.closingWorkingCapitalBrl &&
+    workingCapitalHistory.every(
+      (item, index) =>
+        item.year > year - 5 && (index === 0 || item.year > workingCapitalHistory[index - 1]!.year),
     ) &&
     Math.abs(value.capexBrl + capex.reduce((sum, { amountBrl }) => sum + amountBrl, 0)) < 0.005 &&
     Math.abs(value.openingWorkingCapitalBrl - workingCapital(opening)) < 0.005 &&
@@ -157,7 +194,7 @@ export function parseSectorReinvestment(input: unknown): SectorReinvestmentSnaps
   const { year } = manifest;
   if (
     manifest.schemaVersion !== '1.0.0' ||
-    manifest.methodologyVersion !== 'nopat-reinvestment-dfp.v1' ||
+    manifest.methodologyVersion !== 'nopat-reinvestment-dfp.v2' ||
     !isDate(manifest.asOf) ||
     !isPositiveInteger(year) ||
     !isTimestamp(manifest.generatedAt) ||

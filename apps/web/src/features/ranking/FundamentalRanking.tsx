@@ -5,6 +5,7 @@ import type {
 } from '@moat/data-contracts';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
 import {
   matchesRatioRange,
   ratioRangeOptions,
@@ -572,6 +573,9 @@ function RankingResults({ data }: { data: RankingData }) {
                           <small>{row.sector}</small>
                           {usesDebt && row.debtNotice && (
                             <small className="ranking-flag">{outsideDebtNotice}</small>
+                          )}
+                          {usesCapex && row.worksOutsideCapex && (
+                            <small className="ranking-flag">{worksOutsideCapexNotice}</small>
                           )}
                           {usesCapex && row.lowCapex && (
                             <small className="ranking-flag">{lowCapexNotice}</small>

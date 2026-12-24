@@ -21,9 +21,9 @@ const dcf = {
   ...reference,
   model: 'dcf',
   nopatBrl: 120,
-  depreciationBrl: 15,
-  capexBrl: 30,
-  workingCapitalChangeBrl: 5,
+  depreciationBrl: 25,
+  capexBrl: 35,
+  workingCapitalChangeBrl: 10,
   netDebtBrl: 200,
 } satisfies AutomaticValuationBase;
 const ddm = { ...reference, model: 'ddm', dividendsJcpBrl: 100 } satisfies AutomaticValuationBase;
@@ -68,7 +68,7 @@ describe('Valuation automático', () => {
   it.each([
     [dcf, 0.12, 0.12, 1000, 'CDI superior ao IPCA'],
     [dcf, 0.04, 0.03, 1054.983955671297, 'CDI superior ao IPCA'],
-    [{ ...dcf, capexBrl: 200 }, 0.04, 0.12, -476.29487054236, 'fluxo do exercício positivo'],
+    [{ ...dcf, capexBrl: 205 }, 0.04, 0.12, -476.29487054236, 'fluxo do exercício positivo'],
     [{ ...ddm, dividendsJcpBrl: 0 }, 0.04, 0.12, 0, 'fluxo do exercício positivo'],
   ] as const)(
     'separa fluxos explícitos de perpetuidade indisponível',
@@ -102,7 +102,7 @@ describe('Valuation automático', () => {
     });
   });
 
-  it('combina as contas de uma mesma DFP e preserva caixa líquido e liberação de capital de giro', () => {
+  it('combina as contas de uma mesma DFP e usa a média do capital de giro', () => {
     const { company, roic, leverage, reinvestment } = sources();
     const result = buildAutomaticDcfBase(company, 2025, roic.manifest, leverage, reinvestment);
     if (result.status !== 'ready') throw new Error(result.reason);
@@ -111,40 +111,52 @@ describe('Valuation automático', () => {
       filingUrl: expect.stringContaining('NumeroSequencialDocumento=155236'),
       nopatBrl: 1_015_977_600,
       depreciationBrl: 634_825_000,
-      capexBrl: 128_137_000,
-      workingCapitalChangeBrl: -15_022_000,
-      netDebtBrl: -60_570_000,
+      capexBrl: 514_218_000,
+      separateCapex: [{ label: 'propriedades para investimento', amountBrl: 386_081_000 }],
+      workingCapitalChangeBrl: 18_119_000,
+      netDebtBrl: 5_818_740_000,
     });
+    if (result.base.model !== 'dcf') throw new Error('Modelo inesperado.');
+    expect(result.base.worksOutsideCapex).toBeUndefined();
+    expect(
+      result.base.workingCapitalYears?.map(({ year, changeBrl }) => [year, changeBrl]),
+    ).toEqual([
+      [2021, 69_131_000],
+      [2022, -79_677_000],
+      [2023, 268_830_000],
+      [2024, -152_667_000],
+      [2025, -15_022_000],
+    ]);
     const valuation = evaluateAutomaticValuation(result.base, 0.04, 0.12);
-    expect(valuation).toMatchObject({ status: 'ready', baseFlow: 1_537_687_600 });
+    expect(valuation).toMatchObject({ status: 'ready', baseFlow: 1_118_465_600 });
     if (valuation.status !== 'ready' || valuation.enterpriseValue === null)
       throw new Error('EV ausente.');
-    expect(valuation.equityValue).toBe(valuation.enterpriseValue + 60_570_000);
+    expect(valuation.equityValue).toBe(valuation.enterpriseValue - 5_818_740_000);
   });
 
   it('reaproveita CAPEX segregado e D&A documentada, inclusive com EBITDA não positivo', () => {
     const { roic, leverage, reinvestment } = sources();
     const cases = [
-      ['AMBEV S.A.', 16_906_925_760],
-      ['CYRELA BRAZIL REALTY S.A.EMPREEND E PART', -899_457_540],
-      ['TUPY S.A.', 200_511_540],
-      ['VALE S.A.', 7_227_540_000],
-      ['B3 S.A. - BRASIL, BOLSA, BALCÃO', 4_425_259_420],
-      ['C&A MODAS S.A.', -12_236_660],
-      ['LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.', -434_962_740],
-      ['SLC AGRICOLA S.A.', 687_030_720],
-      ['TEGMA GESTAO LOGISTICA S.A.', 143_106_440],
-      ['CONSTRUTORA TENDA S.A.', -225_741_000],
-      ['EMBRAER S.A.', 1_866_098_240],
-      ['JSL S.A.', 1_053_887_620],
-      ['MÉLIUZ S.A.', -371_790_960],
-      ['INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA', 489_279_320],
-      ['VALID SOLUÇÕES S.A.', 251_150_980],
-      ['LWSA S/A', -248_089_940],
-      ['USINAS SID DE MINAS GERAIS S.A.-USIMINAS', 454_023_240],
-      ['CIA SANEAMENTO DE MINAS GERAIS-COPASA MG', 1_369_489_940],
-      ['GERDAU S.A.', 730_243_880],
-      ['METALURGICA GERDAU S.A.', 722_858_480],
+      ['AMBEV S.A.', 17_156_177_560],
+      ['CYRELA BRAZIL REALTY S.A.EMPREEND E PART', -272_288_540],
+      ['TUPY S.A.', -441_836_260],
+      ['VALE S.A.', 8_246_878_600],
+      ['B3 S.A. - BRASIL, BOLSA, BALCÃO', 4_473_666_420],
+      ['C&A MODAS S.A.', 356_526_740],
+      ['LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.', -102_226_540],
+      ['SLC AGRICOLA S.A.', 344_953_720],
+      ['TEGMA GESTAO LOGISTICA S.A.', 118_267_640],
+      ['CONSTRUTORA TENDA S.A.', 76_318_200],
+      ['EMBRAER S.A.', 577_976_440],
+      ['JSL S.A.', 1_256_070_220],
+      ['MÉLIUZ S.A.', -340_528_360],
+      ['INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA', 71_105_320],
+      ['VALID SOLUÇÕES S.A.', 172_517_580],
+      ['LWSA S/A', -246_825_540],
+      ['USINAS SID DE MINAS GERAIS S.A.-USIMINAS', -1_205_360_960],
+      ['CIA SANEAMENTO DE MINAS GERAIS-COPASA MG', -522_338_660],
+      ['GERDAU S.A.', -2_114_134_320],
+      ['METALURGICA GERDAU S.A.', -2_121_527_320],
     ] as const;
 
     for (const [name, expectedFlow] of cases) {
@@ -160,7 +172,7 @@ describe('Valuation automático', () => {
       if (input.status !== 'ready') throw new Error(`${name} — ${input.reason}`);
       const result = evaluateAutomaticValuation(input.base, 0.04, 0.12);
       if (result.status !== 'ready') throw new Error(`${name} — ${result.reason}`);
-      expect(result.baseFlow, name).toBe(expectedFlow);
+      expect(result.baseFlow, name).toBeCloseTo(expectedFlow, 3);
       expect(result.years).toHaveLength(10);
       expect(result.equityValue !== null, name).toBe(expectedFlow > 0);
     }
@@ -218,7 +230,55 @@ describe('Avisos do Valuation automático', () => {
       expect.stringMatching(/^CAPEX baixo: equivale a 34,0%.*não foi confirmada\.$/),
     ]);
     expect(alerts({ ...dcf, depreciationBrl: 0, capexBrl: 0 })).toEqual([]);
-    expect(valuationNotes(dcf, ready(dcf)).notes.join(' ')).toContain('Frota, ativos de contrato');
+    expect(valuationNotes(dcf, ready(dcf)).notes.join(' ')).toContain('ativos de contrato');
+  });
+
+  it('avisa de CAPEX alto, obras fora da conta e histórico de giro incompleto', () => {
+    expect(alerts({ ...dcf, depreciationBrl: 100, capexBrl: 150 })).toEqual([]);
+    expect(alerts({ ...dcf, depreciationBrl: 100, capexBrl: 151 })).toEqual([
+      expect.stringMatching(/^CAPEX alto: equivale a 151,0%.*baixa demais\.$/),
+    ]);
+    expect(alerts({ ...dcf, worksOutsideCapex: true })).toEqual([
+      expect.stringMatching(/^Obras de transmissão fora do CAPEX.*alta demais\.$/),
+    ]);
+    const workingCapitalYears = [2021, 2022, 2023, 2024, 2025].map((year) => ({
+      year,
+      changeBrl: 10,
+      filingUrl: reference.filingUrl,
+    }));
+    expect(alerts({ ...dcf, workingCapitalYears })).toEqual([]);
+    expect(alerts({ ...dcf, workingCapitalYears: workingCapitalYears.slice(3) })).toEqual([
+      expect.stringContaining('2 de 5 exercícios (2024, 2025)'),
+    ]);
+  });
+
+  it('usa os exercícios disponíveis e marca as transmissoras nos dados de 2025', () => {
+    const { roic, leverage, reinvestment } = sources();
+    const base = (name: string) => {
+      const company = roic.companies.find((entry) => entry.name === name);
+      if (!company) throw new Error(`Companhia ausente: ${name}`);
+      const built = buildAutomaticDcfBase(
+        { ...company, metric: 'ROIC' },
+        2025,
+        roic.manifest,
+        leverage,
+        reinvestment,
+      );
+      if (built.status !== 'ready' || built.base.model !== 'dcf') throw new Error(name);
+      return built.base;
+    };
+    expect(base('TIM S.A.').workingCapitalYears?.map(({ year }) => year)).toEqual([
+      2022, 2023, 2024, 2025,
+    ]);
+    expect(base('ISA ENERGIA BRASIL').worksOutsideCapex).toBe(true);
+    expect(base('CPFL ENERGIA S.A.').worksOutsideCapex).toBeUndefined();
+    // Localiza: outros ativos e intangível, mais a frota comprada menos o valor contábil da vendida.
+    const localiza = reinvestment.companies.find(({ name }) => name === 'LOCALIZA RENT A CAR S.A.');
+    const fleet = localiza?.inputs?.accounts.filter(({ key }) => key.startsWith('fleet')) ?? [];
+    expect(fleet).toHaveLength(3);
+    const fleetCapex = -fleet.reduce((sum, { amountBrl }) => sum + amountBrl, 0);
+    expect(base('LOCALIZA RENT A CAR S.A.').separateCapex?.[0]?.amountBrl).toBe(fleetCapex);
+    expect(Math.round(fleetCapex / 1e6)).toBe(6104);
   });
 
   it('explica o patrimônio negativo e informa a data-base e os minoritários', () => {
@@ -276,7 +336,7 @@ describe('Excel do Valuation automático', () => {
       null,
       null,
     ]);
-    expect(sheets[1]?.rows).toContainEqual(['Variação do capital de giro', -121]);
+    expect(sheets[1]?.rows).toContainEqual(['Variação média do capital de giro', -121]);
     expect(sheets[2]?.rows).toEqual(
       result.years.map(({ year, flow, presentValue }) => [year, flow, presentValue]),
     );

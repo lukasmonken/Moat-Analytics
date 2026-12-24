@@ -384,7 +384,7 @@ test('exporta o valuation automático com os números da tela, as taxas e os avi
   expect(getCell(rates, 2, 2)?.value).toBeCloseTo(0.0463, 12);
   expect(getCell(rates, 3, 2)?.value).toBeCloseTo(0.1415, 12);
   const texts = Array.from({ length: 20 }, (_, index) => getCell(notes, index + 2, 2)?.value);
-  expect(texts).toContainEqual(expect.stringMatching(/^Capital de giro com peso alto/));
+  expect(texts).toContainEqual(expect.stringMatching(/^O capital de giro usa a média/));
   expect(texts).toContainEqual(expect.stringMatching(/^CAPEX baixo/));
 
   await panel
@@ -506,12 +506,8 @@ test('exporta os rankings com os números da tela, motivos e avisos', async ({ p
   const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
   const company = region.getByLabel('Buscar companhia', { exact: true });
   await region.getByLabel('Ranking', { exact: true }).selectOption('moat');
-  await company.fill('CPFL');
-  const shown = await region
-    .getByRole('row', { name: /CPFL/ })
-    .getByRole('cell')
-    .nth(1)
-    .innerText();
+  await company.fill('JSL');
+  const shown = await region.getByRole('row', { name: /JSL/ }).getByRole('cell').nth(1).innerText();
   const filtered = await workbookDownload(page, 'Exportar Excel', 'moat-ranking-roic.xlsx', region);
   const sheet = getSheet(filtered, 'Ranking');
   const notes = getSheet(filtered, 'Metodologia e fontes');
@@ -521,7 +517,7 @@ test('exporta os rankings com os números da tela, motivos e avisos', async ({ p
     expect(labels).toContain(label);
     return labels.indexOf(label) + 1;
   };
-  expect(getCell(sheet, 2, 2)?.value).toBe('CPFL ENERGIA S.A.');
+  expect(getCell(sheet, 2, 2)?.value).toBe('JSL S.A.');
   const ratio = getCell(sheet, 2, column('NOPAT/reinvestimento'))?.value;
   if (typeof ratio !== 'number') throw new Error('Valor deveria ser numérico.');
   expect(`${ratio.toFixed(2).replace('.', ',')}×`).toBe(shown);

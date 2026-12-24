@@ -1,4 +1,5 @@
 import type { SectorRoicSnapshot } from '@moat/data-contracts';
+import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
 import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat, ReportValue, WorkbookReport } from '../../shared/export/report';
 import type { ScreenerExportScope } from '../screener/ScreenerExport';
@@ -108,6 +109,7 @@ export function fundamentalRankingReport(
           if (row.historyGap) gaps.push(`Histórico de ${metric}. ${row.historyGap.reason}`);
           const notices = [
             row.debtNotice,
+            row.worksOutsideCapex ? worksOutsideCapexNotice : null,
             row.lowCapex ? lowCapexNotice : null,
             priceYearNotice(row, years),
           ].filter(Boolean);

@@ -398,17 +398,20 @@ test('avisa sobre o CAPEX parcial e deixa a Bradsaúde fora do ranking', async (
   const flag = 'CAPEX abaixo de 35% da depreciação e amortização.';
   await region.getByLabel('Ranking', { exact: true }).selectOption('moat');
   await expect(region.getByText(/A causa em cada empresa não foi confirmada/)).toBeVisible();
-  for (const name of ['CPFL ENERGIA S.A.', 'LOCALIZA RENT A CAR S.A.']) {
+  for (const name of ['DIAGNOSTICOS DA AMERICA S.A.', 'JSL S.A.']) {
     await company.fill(name);
     await expect(region.getByRole('row', { name })).toContainText(flag);
   }
   await company.fill('ISA Energia');
   await expect(region.getByRole('row', { name: /ISA ENERGIA/ })).toBeVisible();
   await expect(region.getByRole('row', { name: /ISA ENERGIA/ })).not.toContainText(flag);
-  await expect(region.getByText(/Frota, ativos de contrato e imóveis/)).toBeVisible();
+  await expect(region.getByRole('row', { name: /ISA ENERGIA/ })).toContainText(
+    'Obras de transmissão fora do CAPEX',
+  );
+  await expect(region.getByText(/^O CAPEX do fator NOPAT/)).toBeVisible();
 
   await region.getByLabel('Grupo do indicador').selectOption('ROE');
-  await expect(region.getByText(/Frota, ativos de contrato e imóveis/)).toHaveCount(0);
+  await expect(region.getByText(/^O CAPEX do fator NOPAT/)).toHaveCount(0);
   await company.fill('');
   await expect(region.getByRole('row', { name: /BRADSAÚDE/ })).toHaveCount(0);
   await expect(region.getByText(/BRADSAÚDE S\.A\. fica fora dos rankings/)).toContainText(

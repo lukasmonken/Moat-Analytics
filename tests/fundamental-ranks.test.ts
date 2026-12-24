@@ -164,8 +164,17 @@ describe('Rankings de fundamentos', () => {
     const { data, leverage, reinvestment } = sources();
     const { rows, excluded } = buildFundamentalRanks(data, leverage, reinvestment);
     const flagged = rows.filter(({ lowCapex }) => lowCapex).map(({ name }) => name);
-    expect(flagged).toContain('CPFL ENERGIA S.A.');
-    expect(flagged).toContain('LOCALIZA RENT A CAR S.A.');
+    expect(flagged).toContain('DIAGNOSTICOS DA AMERICA S.A.');
+    // Com ativos de contrato e frota na conta, as duas saem do aviso.
+    expect(flagged).not.toContain('CPFL ENERGIA S.A.');
+    expect(flagged).not.toContain('LOCALIZA RENT A CAR S.A.');
+    const works = rows.filter(({ worksOutsideCapex }) => worksOutsideCapex);
+    expect(works.map(({ name }) => name)).toEqual([
+      'ALUPAR INVESTIMENTO S/A',
+      'ENGIE BRASIL ENERGIA S.A.',
+      'ISA ENERGIA BRASIL',
+      'TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.',
+    ]);
     expect(flagged).not.toContain('ISA ENERGIA BRASIL');
     expect(flagged).not.toContain('WEG S.A.');
     expect(rows.map(({ name }) => name)).not.toContain('BRADSAÚDE S.A.');
@@ -233,7 +242,7 @@ describe('Rankings de fundamentos', () => {
     expect(cell(1, 'Motivos das lacunas')).toBeNull();
     expect(report.notes).toContainEqual(['Data-base da seleção', new Date(data.roic.asOf)]);
     expect(report.notes).toContainEqual(['Busca aplicada', 'teste']);
-    expect(report.notes.filter(([label]) => label === 'Cobertura do CAPEX')).toHaveLength(2);
+    expect(report.notes.filter(([label]) => label === 'Cobertura do CAPEX')).toHaveLength(3);
 
     const withoutPrice = fundamentalRankingReport(
       buildFundamentalRanks(data, leverage, reinvestment),

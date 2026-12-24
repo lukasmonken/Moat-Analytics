@@ -40,8 +40,9 @@ export const outsideDebtNotice = 'Há dívida com juros fora desta conta. Abra o
 export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';
 
 export const capexCoverageNotes = [
-  'O CAPEX do fator NOPAT/reinvestimento soma só as compras de imobilizado e intangível identificadas na DFC. Frota, ativos de contrato e imóveis podem ficar de fora e deixar o indicador mais alto.',
+  'O CAPEX do fator NOPAT/reinvestimento soma as compras de imobilizado, intangível, ativos de contrato, propriedades para investimento, ativos biológicos e frota identificadas na DFC. A frota entra pelo que supera o valor contábil dos bens vendidos.',
   'O destaque aparece quando o CAPEX fica abaixo de 35% da depreciação e amortização. A causa em cada empresa não foi confirmada. Sem o dado de depreciação, não há destaque.',
+  'Algumas transmissoras lançam as obras no caixa operacional, sem conta própria. Nelas, o investimento aparece menor do que é e a posição no ranking pode estar alta demais.',
 ] as const;
 
 const scoreFormat = new Intl.NumberFormat('pt-BR', {

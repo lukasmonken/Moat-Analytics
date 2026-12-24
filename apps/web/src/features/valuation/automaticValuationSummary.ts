@@ -1,4 +1,8 @@
-import { isLowCapexCoverage } from '../../shared/analytics/capexCoverage';
+import {
+  isHighCapex,
+  isLowCapexCoverage,
+  worksOutsideCapexNotice,
+} from '../../shared/analytics/capexCoverage';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
 import type { AutomaticValuationBase, AutomaticValuationResult } from './automaticValuation';
@@ -66,8 +70,14 @@ export function dcfAccounts(base: AutomaticValuationBase): ValuationMeasure[] {
   return [
     money('NOPAT', base.nopatBrl),
     money('Depreciação e amortização', base.depreciationBrl),
-    money('CAPEX de imobilizado e intangível', base.capexBrl),
-    money('Variação do capital de giro', base.workingCapitalChangeBrl),
+    money('CAPEX', base.capexBrl),
+    ...(base.separateCapex ?? []).map(({ label, amountBrl }) =>
+      money(`Parte do CAPEX em ${label}`, amountBrl),
+    ),
+    money('Variação média do capital de giro', base.workingCapitalChangeBrl),
+    ...(base.workingCapitalYears ?? []).map(({ year, changeBrl }) =>
+      money(`Variação do capital de giro em ${year}`, changeBrl),
+    ),
   ];
 }
 
@@ -100,7 +110,7 @@ export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuat
   }
   if (Math.abs(workingCapitalChangeBrl) > Math.abs(nopatBrl)) {
     alerts.push(
-      `Capital de giro com peso alto: a variação do exercício (${formatCurrency(workingCapitalChangeBrl)}) supera o NOPAT (${formatCurrency(nopatBrl)}) em módulo. O modelo repete essa variação todos os anos, corrigida pelo IPCA. ` +
+      `Capital de giro com peso alto: a variação média (${formatCurrency(workingCapitalChangeBrl)}) supera o NOPAT do exercício (${formatCurrency(nopatBrl)}) em módulo. O modelo repete essa média todos os anos, corrigida pelo IPCA. ` +
         (workingCapitalChangeBrl < 0
           ? 'Como o giro liberou caixa, a estimativa pode estar alta demais.'
           : 'Como o giro consumiu caixa, a estimativa pode estar baixa demais.'),
@@ -112,8 +122,25 @@ export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuat
     );
   }
 
+  if (isHighCapex(capexBrl, depreciationBrl)) {
+    alerts.push(
+      `CAPEX alto: equivale a ${share.format(capexBrl / depreciationBrl)} da depreciação e amortização. O modelo repete esse investimento todos os anos e corrige o fluxo só pelo IPCA. Se parte dele for expansão, a estimativa pode estar baixa demais.`,
+    );
+  }
+  if (base.worksOutsideCapex) {
+    alerts.push(`${worksOutsideCapexNotice} A estimativa pode estar alta demais.`);
+  }
+  const workingCapitalYears = base.workingCapitalYears ?? [];
+  if (workingCapitalYears.length > 0 && workingCapitalYears.length < 5) {
+    const years = workingCapitalYears.map(({ year }) => year).join(', ');
+    alerts.push(
+      `Capital de giro com histórico incompleto: a média usa ${workingCapitalYears.length} de 5 exercícios (${years}).`,
+    );
+  }
+
   notes.push(
-    'O CAPEX soma as compras de imobilizado e intangível identificadas na DFC. Frota, ativos de contrato e imóveis podem estar em outras linhas e ficar fora da conta.',
+    'O CAPEX soma as compras de imobilizado, intangível, ativos de contrato, propriedades para investimento, ativos biológicos e frota identificadas na DFC. A frota entra pelo que supera o valor contábil dos bens vendidos.',
+    'O capital de giro usa a média das variações dos cinco últimos exercícios. Aquisições e fusões desse período também entram na média.',
     `Os valores estão na data do balanço, ${date}.` +
       (netDebtBrl === null ? '' : ' A dívida líquida é dessa data.') +
       (result.equityValue === null

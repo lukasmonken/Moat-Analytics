@@ -1,5 +1,11 @@
 # Changelog
 
+## CAPEX e capital de giro
+
+- O CAPEX passa a somar ativos de contrato, propriedades para investimento, ativos biológicos e a frota das locadoras, esta descontado o valor contábil dos bens vendidos. NOPAT/reinvestimento, pontuação contábil e DCF mudam.
+- O DCF usa a média das variações do capital de giro em cinco exercícios.
+- Novos avisos: CAPEX acima de 150% da depreciação e amortização, obras de transmissão fora do CAPEX e histórico de giro incompleto. O detalhe e o Excel mostram cada parcela do CAPEX e a variação de cada ano.
+
 ## Conferência do valor de mercado
 
 - A coleta privada compara o valor de mercado da brapi com o preço de fechamento vezes as ações da CVM e registra a razão por código. Nenhum valor é retirado do lote.

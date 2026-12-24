@@ -467,7 +467,7 @@ test('explica fatores, pontuação, preço, DCF, DDM e limites na Metodologia', 
   await expect(valuation).toContainText('IPCA');
   await expect(valuation).toContainText('perpetuidade');
   await expect(page.getByRole('region', { name: 'Limites das estimativas' })).toContainText(
-    'O CAPEX cobre só imobilizado e intangível',
+    'Algumas transmissoras não separam o gasto com obras',
   );
 });
 

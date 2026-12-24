@@ -16,7 +16,7 @@ const factors = [
       </>
     ),
     scope: 'Só ROIC',
-    text: 'NOPAT dividido pelo reinvestimento, que soma o CAPEX de imobilizado e intangível à variação do capital de giro (contas a receber mais estoques, menos fornecedores). Exige reinvestimento positivo. Maior é melhor.',
+    text: 'NOPAT dividido pelo reinvestimento, que soma o CAPEX (imobilizado, intangível, ativos de contrato, propriedades para investimento, ativos biológicos e frota) à variação do capital de giro (contas a receber mais estoques, menos fornecedores). Exige reinvestimento positivo. Maior é melhor.',
   },
   {
     name: (
@@ -216,8 +216,8 @@ export function MethodologyPage() {
           <ul className="methodology-list">
             <li>
               <strong>DCF, para empresas com ROIC.</strong> O fluxo de caixa é o NOPAT mais
-              depreciação e amortização, menos CAPEX e menos a variação do capital de giro. O valor
-              do patrimônio desconta a dívida líquida.
+              depreciação e amortização, menos CAPEX e menos a variação média do capital de giro em
+              cinco exercícios. O valor do patrimônio desconta a dívida líquida.
             </li>
             <li>
               <strong>DDM, para empresas com ROE.</strong> O fluxo são os dividendos e JCP pagos no
@@ -242,13 +242,14 @@ export function MethodologyPage() {
           <h2 id="methodology-limits">Limites das estimativas</h2>
           <ul className="methodology-list">
             <li>
-              <strong>Investimento.</strong> O CAPEX cobre só imobilizado e intangível. Compras de
-              frota, ativos de contrato e imóveis podem ficar de fora. Nesses casos, o
-              NOPAT/reinvestimento e o DCF podem parecer melhores do que são.
+              <strong>Investimento.</strong> O CAPEX soma as compras identificadas na DFC. Algumas
+              transmissoras não separam o gasto com obras, e nelas o NOPAT/reinvestimento e o DCF
+              parecem melhores do que são. Em empresas em expansão, o DCF repete o investimento
+              todos os anos e pode ficar baixo demais.
             </li>
             <li>
-              <strong>Capital de giro.</strong> O DCF repete a variação de um único exercício em
-              todos os anos. Um ano atípico distorce o resultado.
+              <strong>Capital de giro.</strong> O DCF usa a média das variações de cinco exercícios.
+              Aquisições e fusões do período também entram na média.
             </li>
             <li>
               <strong>Taxa de desconto.</strong> O CDI não inclui prêmio de risco. O valor pode

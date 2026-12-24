@@ -42,6 +42,7 @@ export interface FundamentalRow extends Record<FundamentalFactor, number | null>
   historyGap: HistoryGap | null;
   priceReferenceDate: string | null;
   lowCapex: boolean;
+  worksOutsideCapex: boolean;
   debtNotice: string | null;
   investments: ReturnType<typeof investmentsBesideDebt>;
 }
@@ -261,6 +262,7 @@ export function buildFundamentalRanks(
         moatRow?.inputs && leverageRow?.inputs
           ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
           : false,
+      worksOutsideCapex: Boolean(moatRow?.inputs?.infrastructureRevenue),
       debtNotice: debtNotice(leverageRow?.filing?.filingUrl),
       investments: investmentsBesideDebt(leverageRow),
       score: null,
