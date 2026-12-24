@@ -37,6 +37,8 @@ export async function serveAllos2025(
 }
 
 export async function serveCvm2025(page: Page) {
+  // Os preços mudam todo dia. Sem o lote, a página pede o preço a quem visita.
+  await page.route('**/market-prices-*.json', (route) => route.fulfill({ status: 404 }));
   for (const name of assets) {
     await page.route(`**/${name}-*.json`, (route) => route.fulfill({ json: readCvm2025(name) }));
   }

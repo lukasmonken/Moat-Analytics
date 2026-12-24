@@ -1,11 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import type { Plugin } from 'vite';
+import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
 import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
 import {
   accountingMeasures,
   outstandingShares,
+  priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
 
 const read = async (name: string): Promise<unknown> =>
@@ -73,7 +75,7 @@ export function companyDataset(multiplesInput: unknown, marginsInput: unknown) {
     atribuicao:
       'Contém dados da Comissão de Valores Mobiliários (CVM), sob a licença ODbL 1.0. Indicadores calculados pelo Moat Analytics.',
     observacao:
-      'Campo vazio é dado ausente, com o motivo em lacunas. Este arquivo não traz preço nem múltiplos de preço.',
+      'Campo vazio é dado ausente, com o motivo em lacunas. Preços e múltiplos ficam em dados/multiplos.json.',
     campos: fields,
     empresas: companies.map((company): Row => {
       const { gaps, shares, metric, returnRate } = company;
@@ -116,11 +118,84 @@ export function companyDataset(multiplesInput: unknown, marginsInput: unknown) {
   };
 }
 
-export function datasetCsv({ empresas }: ReturnType<typeof companyDataset>) {
-  const columns = Object.keys(fields) as (keyof typeof fields)[];
-  const cell = (value: Row[keyof Row]) => {
+const priceFields = {
+  empresa: 'Nome oficial na CVM',
+  codigo: 'Código da classe mais negociada na B3',
+  preco: 'Preço de fechamento do código, em reais',
+  valor_de_mercado: 'Preço vezes ações do último balanço, por classe, em reais',
+  p_l: 'Valor de mercado dividido pelo lucro dos controladores',
+  p_vp: 'Valor de mercado dividido pelo patrimônio dos controladores',
+  p_receita: 'Valor de mercado dividido pela receita líquida',
+  ev_ebitda: 'Valor da firma dividido pelo EBITDA',
+  ev_ebit: 'Valor da firma dividido pelo EBIT',
+  ev_receita: 'Valor da firma dividido pela receita líquida',
+  dividend_yield: 'Dividendos e JCP pagos no ano sobre o valor de mercado, em fração',
+  lacunas: 'Motivo de cada campo ausente',
+} as const;
+
+/** Preço, valor de mercado e múltiplos do último pregão, uma linha por empresa. */
+export function priceDataset(marketInput: unknown, multiplesInput: unknown) {
+  const market = parseMarketYieldsSnapshot(marketInput);
+  const { manifest, companies } = parseSectorMultiples(multiplesInput);
+  if (market.selectionAsOf !== manifest.asOf)
+    throw new Error('Os preços e as contas têm seleções diferentes.');
+  const quotes = new Map(market.companies.map((company) => [company.name, company]));
+  return {
+    titulo: 'Moat Analytics: preços e múltiplos por empresa',
+    pregao: market.tradeDate,
+    exercicio_das_contas: manifest.year,
+    fontes: 'Preços: Yahoo Finance. Contas e quantidade de ações: CVM.',
+    observacao: 'Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas.',
+    campos: priceFields,
+    empresas: companies.map((company) => {
+      const quote = quotes.get(company.name);
+      const known = company.filing !== null && company.filing.receivedAt <= market.tradeDate;
+      const cap = known ? (quote?.marketCapBrl ?? null) : null;
+      const measures = priceMultiples(company, cap);
+      const values = {
+        p_l: measures.priceEarnings,
+        p_vp: measures.priceBook,
+        p_receita: measures.priceSales,
+        ev_ebitda: measures.evEbitda,
+        ev_ebit: measures.evEbit,
+        ev_receita: measures.evSales,
+        dividend_yield: measures.dividendYield,
+      };
+      const lacunas: Record<string, string> = {};
+      if (cap === null)
+        lacunas.valor_de_mercado = quote?.valuation.reason ?? 'Valor de mercado indisponível.';
+      for (const [name, { reason }] of Object.entries(values)) if (reason) lacunas[name] = reason;
+      return {
+        empresa: company.name,
+        codigo: quote?.ticker ?? null,
+        preco: quote?.closePriceBrl ?? null,
+        valor_de_mercado: cap,
+        p_l: values.p_l.value,
+        p_vp: values.p_vp.value,
+        p_receita: values.p_receita.value,
+        ev_ebitda: values.ev_ebitda.value,
+        ev_ebit: values.ev_ebit.value,
+        ev_receita: values.ev_receita.value,
+        dividend_yield: values.dividend_yield.value,
+        lacunas,
+      };
+    }),
+  };
+}
+
+type Cell = string | number | null | Record<string, string>;
+
+export function datasetCsv({
+  campos,
+  empresas,
+}: {
+  campos: Record<string, string>;
+  empresas: readonly Record<string, Cell>[];
+}) {
+  const columns = Object.keys(campos);
+  const cell = (value: Cell | undefined) => {
     const text =
-      value === null
+      value == null
         ? ''
         : typeof value === 'object'
           ? Object.entries(value)
@@ -138,9 +213,14 @@ async function publicFiles() {
   const dataset = companyDataset(
     ...(await Promise.all([read('cvm-sector-multiples'), read('cvm-sector-margins')])),
   );
+  const prices = priceDataset(
+    ...(await Promise.all([read('market-prices'), read('cvm-sector-multiples')])),
+  );
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
     ['dados/empresas.csv', 'text/csv', datasetCsv(dataset)],
+    ['dados/multiplos.json', 'application/json', JSON.stringify(prices, null, 1) + '\n'],
+    ['dados/multiplos.csv', 'text/csv', datasetCsv(prices)],
   ] as const;
 }
 

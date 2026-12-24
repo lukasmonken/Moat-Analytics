@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readCvm2025 } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test.beforeEach(async ({ page }) => {
@@ -74,4 +75,52 @@ test('publica os dados por empresa em endereço fixo, sem preço', async ({ page
   expect(dataset.empresas.length).toBeGreaterThan(100);
   const csv = await page.request.get(href.replace(/json$/, 'csv'));
   expect((await csv.text()).split('\n')[0]).toMatch(/^empresa,grupo,setor,/);
+});
+
+test('mostra o preço do dia sem digitação e usa o fator Preço no ranking', async ({ page }) => {
+  const { manifest, companies } = readCvm2025('cvm-sector-multiples') as {
+    manifest: { asOf: string };
+    companies: { name: string; metric: string }[];
+  };
+  await page.route('**/market-prices-*.json', (route) =>
+    route.fulfill({
+      json: {
+        manifest: {
+          schemaVersion: '1.0.0',
+          valuationMethodologyVersion: 'market-yields-dfp.v1',
+          tradeDate: '2026-12-23',
+          selectionAsOf: manifest.asOf,
+        },
+        companies: companies.map(({ name, metric }) => ({
+          name,
+          ticker: name === 'WEG S.A.' ? 'WEGE3' : null,
+          closePriceBrl: name === 'WEG S.A.' ? 40 : null,
+          marketCapBrl: 63_762_190_000,
+          valuation: {
+            metric: metric === 'ROIC' ? 'operatingYield' : 'earningsYield',
+            value: name === 'WEG S.A.' ? 0.09 : 0.05,
+            accounting: { referenceDate: '2025-12-31' },
+            reason: null,
+          },
+        })),
+      },
+    }),
+  );
+  await page.goto('./#/multiplos');
+  await expect(page.getByText('Valor de mercado do pregão de 23/12/2026')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: /^Preço da ação/ })).toHaveCount(0);
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  const weg = page
+    .getByRole('table', { name: 'Múltiplos por empresa' })
+    .getByRole('row', { name: /WEG S\.A\./ });
+  await expect(weg).toContainText(/WEGE3 a R\$\s*40,00/);
+  await expect(weg).toContainText('10,00×');
+  await expect(page.getByText(/^Preços do Yahoo Finance/)).toBeVisible();
+
+  await page.goto('./#/screener');
+  const ranking = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  await ranking.getByLabel('Ranking', { exact: true }).selectOption('price');
+  await expect(ranking.getByText(/no pregão de/)).toContainText('23/12/2026');
+  await expect(ranking.getByLabel('Carregar lote de mercado')).toHaveCount(0);
+  await expect(ranking.getByRole('row', { name: /WEG S\.A\./ })).toContainText(/9,00\s*%/);
 });

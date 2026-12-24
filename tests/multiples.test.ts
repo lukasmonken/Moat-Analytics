@@ -15,7 +15,7 @@ import {
 } from '../apps/web/src/features/multiples/multiplesRows';
 import { multiplesReport } from '../apps/web/src/features/multiples/multiplesReport';
 import { accountingMeasures, priceMultiples } from '../apps/web/src/shared/analytics/multiples';
-import { companyDataset, datasetCsv } from '../scripts/public-data';
+import { companyDataset, datasetCsv, priceDataset } from '../scripts/public-data';
 import { readCvm2025 } from './fixtures/annual-cvm-2025';
 
 interface SharedCase {
@@ -223,5 +223,47 @@ describe('Arquivo público por empresa', () => {
     const weg = lines.find((line) => line.startsWith('WEG S.A.,ROIC,'));
     expect(weg).toContain(',6376219000,17417185000,');
     expect(lines.some((line) => line.startsWith('"B3 S.A. - BRASIL, BOLSA, BALCÃO",'))).toBe(true);
+  });
+});
+
+describe('Arquivo público de preços', () => {
+  const valuation = { metric: null, value: null, accounting: null, reason: 'Sem preço no teste.' };
+  const market = {
+    manifest: {
+      schemaVersion: '1.0.0',
+      valuationMethodologyVersion: 'market-yields-dfp.v1',
+      tradeDate: '2026-12-23',
+      selectionAsOf: base.manifest.asOf,
+    },
+    companies: [
+      {
+        name: 'WEG S.A.',
+        ticker: 'WEGE3',
+        closePriceBrl: 40,
+        marketCapBrl: 63_762_190_000,
+        valuation,
+      },
+      { name: 'VALE S.A.', marketCapBrl: null, valuation },
+    ],
+  };
+
+  it('traz preço, múltiplos e o motivo de cada lacuna', () => {
+    const dataset = priceDataset(market, readBase());
+    expect(dataset.pregao).toBe('2026-12-23');
+    const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
+    expect(row('WEG S.A.')).toMatchObject({ codigo: 'WEGE3', preco: 40, p_l: 10, lacunas: {} });
+    expect(row('VALE S.A.')).toMatchObject({
+      valor_de_mercado: null,
+      p_l: null,
+      lacunas: { valor_de_mercado: 'Sem preço no teste.' },
+    });
+    for (const entry of dataset.empresas)
+      expect(Object.keys(entry)).toEqual(Object.keys(dataset.campos));
+    expect(datasetCsv(dataset).split('\n')[0]).toBe(Object.keys(dataset.campos).join(','));
+  });
+
+  it('recusa preços de outra seleção', () => {
+    const other = { ...market, manifest: { ...market.manifest, selectionAsOf: '2025-11-18' } };
+    expect(() => priceDataset(other, readBase())).toThrow('seleções diferentes');
   });
 });

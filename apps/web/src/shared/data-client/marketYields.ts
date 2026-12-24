@@ -1,4 +1,6 @@
 import { parseMarketYieldsSnapshot, type MarketYieldsSnapshot } from '@moat/data-contracts';
+import marketPricesUrl from '../../../../../data/public/market-prices.json?url&no-inline';
+import { privateHostEnabled } from '../privateHost';
 
 const storageKey = 'moat-market-yields-v1';
 const maxFileBytes = 2 * 1024 * 1024;
@@ -6,9 +8,16 @@ const brazilDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Pau
 
 export class MarketSessionExpiredError extends Error {}
 
+/** Lote diário publicado com o site. A versão privada recebe o próprio lote pelo servidor. */
+async function loadPublicPrices(signal: AbortSignal) {
+  const response = await fetch(marketPricesUrl, { signal });
+  return response.ok ? parseMarketYieldsSnapshot(await response.json()) : null;
+}
+
 export async function loadMarketYields(signal: AbortSignal) {
+  if (!privateHostEnabled && !import.meta.env.DEV) return loadPublicPrices(signal);
   const response = await fetch('/__moat/market-yields.json', { signal, cache: 'no-store' });
-  if (response.status === 404) return null;
+  if (response.status === 404) return privateHostEnabled ? null : loadPublicPrices(signal);
   if (response.status === 401) throw new MarketSessionExpiredError('Sessão expirada.');
   if (!response.ok) throw new Error('Falha ao carregar o rendimento implícito.');
   return parseMarketYieldsSnapshot(await response.json());

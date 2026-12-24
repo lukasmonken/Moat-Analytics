@@ -3,7 +3,9 @@ import type { MarketYieldsSnapshot } from '@moat/data-contracts';
 import { privateHostEnabled } from '../privateHost';
 import { loadMarketYields, MarketSessionExpiredError } from './marketYields';
 
-const automaticMarket = privateHostEnabled || import.meta.env.DEV;
+// Sem o lote público, o visitante informa o preço.
+const withoutBatch = privateHostEnabled || import.meta.env.DEV ? 'empty' : 'inactive';
+const failedBatch = withoutBatch === 'empty' ? 'error' : 'inactive';
 const refreshIntervalMs = 30 * 60 * 1000;
 
 type MarketState =
@@ -12,12 +14,11 @@ type MarketState =
 
 export function useMarketYields() {
   const [state, setState] = useState<MarketState>({
-    status: automaticMarket ? 'loading' : 'inactive',
+    status: 'loading',
     batch: null,
   });
 
   useEffect(() => {
-    if (!automaticMarket) return;
     const controller = new AbortController();
     const { signal } = controller;
     let currentRequest = 0;
@@ -29,7 +30,9 @@ export function useMarketYields() {
           if (batch) {
             setState({ status: 'ready', batch });
           } else {
-            setState((previous) => (previous.batch ? previous : { status: 'empty', batch: null }));
+            setState((previous) =>
+              previous.batch ? previous : { status: withoutBatch, batch: null },
+            );
           }
         },
         (error: unknown) => {
@@ -40,7 +43,7 @@ export function useMarketYields() {
             setState((previous) =>
               previous.batch || previous.status === 'expired'
                 ? previous
-                : { status: 'error', batch: null },
+                : { status: failedBatch, batch: null },
             );
           }
         },

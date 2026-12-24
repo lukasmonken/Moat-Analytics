@@ -186,8 +186,11 @@ export function MethodologyPage() {
         <Panel className="methodology-panel" aria-labelledby="methodology-price">
           <h2 id="methodology-price">Preço e rendimento implícito</h2>
           <p>
-            O fator Preço depende de um lote com o valor de mercado de cada companhia, mantido fora
-            da versão pública. Sem esse lote, o fator e as pontuações finais ficam indisponíveis.
+            O valor de mercado soma, por classe de ação, o preço de fechamento do Yahoo Finance
+            vezes as ações do último balanço enviado à CVM, sem tesouraria. Desdobramentos
+            posteriores entram na conta. Emissões e recompras posteriores ficam fora. A coleta roda
+            após o fechamento, em dias úteis, e a tela mostra a data do pregão. Sem preço, o fator e
+            as pontuações finais ficam indisponíveis.
           </p>
           <p>
             O cálculo usa a DFP anual mais recente com dados disponíveis até o pregão. Por isso, o
@@ -279,9 +282,9 @@ export function MethodologyPage() {
         <Panel className="methodology-panel" aria-labelledby="methodology-sources">
           <h2 id="methodology-sources">Fontes e disponibilidade</h2>
           <p>
-            Os demonstrativos vêm dos dados abertos da CVM. O Banco Central publica o CDI anualizado
-            na série SGS 4389 e o IPCA de 12 meses na série SGS 13522. Um dado ausente fica
-            indisponível, com o motivo.
+            Os demonstrativos vêm dos dados abertos da CVM e os preços, do Yahoo Finance. O Banco
+            Central publica o CDI anualizado na série SGS 4389 e o IPCA de 12 meses na série SGS
+            13522. Um dado ausente fica indisponível, com o motivo.
           </p>
         </Panel>
         <Panel className="methodology-panel" aria-labelledby="methodology-backtest">

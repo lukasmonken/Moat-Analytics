@@ -777,9 +777,7 @@ export function FundamentalRanking() {
       )}
       {data && (
         <>
-          {marketStatus === 'loading' && (
-            <p role="status">Atualizando o lote privado de mercado…</p>
-          )}
+          {marketStatus === 'loading' && <p role="status">Carregando os preços…</p>}
           {marketStatus === 'expired' && (
             <p role="alert">
               Sessão expirada. <a href="/auth/login">Entrar novamente</a> para atualizar os preços.
@@ -815,7 +813,10 @@ export function FundamentalRanking() {
               </div>
             )}
           {!privateHostEnabled && marketStatus !== 'loading' && !market && (
-            <p>Abra o arquivo latest.json da coleta privada para habilitar a pontuação completa.</p>
+            <p>
+              Os preços do dia estão indisponíveis. Um lote de mercado salvo habilita a pontuação
+              completa.
+            </p>
           )}
           {fileError && <p role="alert">{fileError}</p>}
           {fileStatus && <p role="status">{fileStatus}</p>}

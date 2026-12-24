@@ -32,6 +32,8 @@ export function multiplesReport(
           { label: 'Companhia', width: 52 },
           { label: 'Setor', width: 43 },
           { label: 'Grupo', width: 10 },
+          { label: 'Código', width: 12 },
+          { label: 'Preço de fechamento', format: 'currency', width: 22 },
           { label: 'Valor de mercado', format: 'currency', width: 24 },
           ...measures.map(({ label, kind }) => ({
             label,
@@ -43,21 +45,25 @@ export function multiplesReport(
           { label: 'Avisos', width: 70 },
           { label: 'DFP na CVM', width: 60 },
         ],
-        rows: rows.map(({ company, name, marketCap, measures: values, notice }): ReportValue[] => [
-          name,
-          company.sector,
-          company.metric,
-          marketCap,
-          ...measures.map(({ key }) => values[key].value),
-          ...accounts.map(([, field]) => company[field]),
-          measures
-            .flatMap(({ key, label }) =>
-              values[key].reason === null ? [] : [`${label}: ${values[key].reason}`],
-            )
-            .join(' ') || null,
-          notice,
-          company.filing?.filingUrl ?? null,
-        ]),
+        rows: rows.map(
+          ({ company, name, marketCap, quote, measures: values, notice }): ReportValue[] => [
+            name,
+            company.sector,
+            company.metric,
+            quote?.ticker ?? null,
+            quote?.closePriceBrl ?? null,
+            marketCap,
+            ...measures.map(({ key }) => values[key].value),
+            ...accounts.map(([, field]) => company[field]),
+            measures
+              .flatMap(({ key, label }) =>
+                values[key].reason === null ? [] : [`${label}: ${values[key].reason}`],
+              )
+              .join(' ') || null,
+            notice,
+            company.filing?.filingUrl ?? null,
+          ],
+        ),
       },
     ],
     notes: [

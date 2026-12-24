@@ -91,6 +91,8 @@ export interface MultiplesRow {
   company: SectorMultiplesCompany;
   name: string;
   marketCap: number | null;
+  /** Código e fechamento, quando o lote traz o preço. */
+  quote: { ticker: string; closePriceBrl: number } | null;
   /** Null quando o valor vem do lote ou quando não há conta para dividir. */
   entryUnit: EntryUnit | null;
   entry: string;
@@ -117,19 +119,24 @@ export function buildMultiplesRows(
 ): MultiplesRow[] {
   const caps =
     source.mode === 'automatic'
-      ? new Map(source.batch.companies.map(({ name, marketCapBrl }) => [name, marketCapBrl]))
+      ? new Map(source.batch.companies.map((entry) => [entry.name, entry]))
       : null;
   return companies.map((company) => {
     const { name, filing } = company;
     const shares = outstandingShares(company);
     let marketCap: number | null = null;
+    let quote: MultiplesRow['quote'] = null;
     let entryUnit: EntryUnit | null = null;
     let entry = '';
     let invalidEntry = false;
     if (source.mode === 'automatic') {
       // O balanço só vale depois de chegar à CVM.
-      if (filing && filing.receivedAt <= source.batch.tradeDate)
-        marketCap = caps?.get(name) ?? null;
+      if (filing && filing.receivedAt <= source.batch.tradeDate) {
+        const listed = caps?.get(name);
+        marketCap = listed?.marketCapBrl ?? null;
+        if (listed?.ticker && listed.closePriceBrl)
+          quote = { ticker: listed.ticker, closePriceBrl: listed.closePriceBrl };
+      }
     } else if (company.netIncomeBrl !== null || company.equityBrl !== null) {
       entryUnit = source.unit === 'price' && shares !== null ? 'price' : 'cap';
       entry = entries[name]?.[entryUnit] ?? '';
@@ -142,6 +149,7 @@ export function buildMultiplesRows(
       company,
       name,
       marketCap,
+      quote,
       entryUnit,
       entry,
       invalidEntry,

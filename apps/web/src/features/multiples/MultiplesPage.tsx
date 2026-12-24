@@ -409,6 +409,20 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
             <a href={`${import.meta.env.BASE_URL}dados/empresas.csv`}>CSV</a>, com uma linha por
             empresa e sem preços.
           </li>
+          {!privateHostEnabled && batch && (
+            <li>
+              O valor de mercado soma, por classe, o preço de fechamento vezes as ações do último
+              balanço, sem tesouraria. Emissões e recompras depois do balanço ficam fora. A classe
+              sem negociação usa o preço da outra.
+            </li>
+          )}
+          {!privateHostEnabled && batch && (
+            <li>
+              Preços do Yahoo Finance, atualizados após o fechamento. Preços e múltiplos em arquivo:{' '}
+              <a href={`${import.meta.env.BASE_URL}dados/multiplos.json`}>JSON</a> ou{' '}
+              <a href={`${import.meta.env.BASE_URL}dados/multiplos.csv`}>CSV</a>.
+            </li>
+          )}
         </ul>
       </Panel>
     </>

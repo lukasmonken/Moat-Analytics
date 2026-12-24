@@ -2,8 +2,11 @@ import { isDate, isListOf, isObject, isText, unique } from './validation.ts';
 
 interface CompanyYield {
   name: string;
-  /** Só existe no lote privado. Lotes antigos não trazem o campo. */
+  /** Lotes antigos não trazem o campo. */
   marketCapBrl?: number | null;
+  /** Código e fechamento da classe mais negociada. Só no lote público. */
+  ticker?: string | null;
+  closePriceBrl?: number | null;
   valuation: {
     metric: 'operatingYield' | 'earningsYield' | null;
     value: number | null;
@@ -22,6 +25,10 @@ function isCompanyYield(value: unknown): value is CompanyYield {
   if (!isObject(value) || !isText(value.name) || !isObject(value.valuation)) return false;
   const cap = value.marketCapBrl;
   if (cap != null && !(typeof cap === 'number' && Number.isFinite(cap) && cap > 0)) return false;
+  const { ticker, closePriceBrl: price } = value;
+  if (ticker != null && !isText(ticker)) return false;
+  if (price != null && !(typeof price === 'number' && Number.isFinite(price) && price > 0))
+    return false;
   const { value: yieldValue, accounting, metric, reason } = value.valuation;
   return (
     (metric === 'operatingYield' || metric === 'earningsYield' || metric === null) &&
