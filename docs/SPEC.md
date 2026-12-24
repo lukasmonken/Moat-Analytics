@@ -61,7 +61,7 @@ A página Empresas reúne todas as companhias da seleção anual em uma lista co
 
 ### 3.3 Série e qualidade
 
-O ranking de risco usa o drawdown do ROIC em pontos percentuais, medido pela maior queda de um pico até um exercício posterior nos cinco exercícios consecutivos mais recentes. A lista ordena pela maior queda. Séries incompletas exibem **Empresa muito nova** e a contagem de anos disponíveis, com o motivo de cada lacuna. Um dado em revisão aparece como **Indisponível**.
+O ranking de risco usa o drawdown do ROIC em pontos percentuais, medido pela maior queda de um pico até um exercício posterior nos cinco exercícios consecutivos mais recentes. A lista ordena pela maior queda. Séries com exercícios ausentes exibem **Histórico incompleto**. Uma conta ausente, divergente ou em revisão numa DFP existente aparece como **Indisponível**. Os dois casos trazem a contagem de anos disponíveis e o motivo de cada lacuna.
 
 Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, quando existente. Analisar média, mediana, desvio-padrão, amplitude, variação anual em **pontos percentuais**, estabilidade, tendência, evolução do spread, quantidade de anos positivos e sequência consecutiva. Crescimento percentual do ROIC com valores negativos/próximos de zero pode ser enganoso; usar variação em p.p. como indicador primário. Comparação por pares/segmentos. ROIIC (retorno incremental sobre capital adicional) como métrica complementar, com metodologia própria.
 

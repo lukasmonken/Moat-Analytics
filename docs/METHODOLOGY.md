@@ -26,7 +26,7 @@ A lista de Empresas reúne os nomes oficiais da seleção anual e os setores dec
 
 Na seleção de 18/11/2026, o ROE abrange 15 companhias. O grupo **Bancos** reúne os nove emissores no setor Bancos do FCA e a BR Partners. O grupo **Seguros e Resseguros** inclui BB Seguridade, Bradsaúde, Caixa Seguridade, IRB Brasil Resseguros e Porto Seguro. O grupo aplicado ao filtro e o setor cadastral da CVM são registrados no Excel. [DFs da BR Partners](https://www.sec.gov/Archives/edgar/data/2058601/000121390026012754/ea027565201ex99-1_brbi.htm) · [Estrutura da BB Seguridade](https://www.bbseguridaderi.com.br/a-bb-seguridade/estrutura-societaria) · [Estrutura da Caixa Seguridade](https://www.ri.caixaseguridade.com.br/a-companhia/estrutura-societaria-2/)
 
-A Bradsaúde permanece com **Serviços médicos** no setor cadastral do FCA. O ROE histórico até 2025 usa os demonstrativos da Odontoprev. A incorporação da Bradesco Gestão de Saúde foi concluída em 30/04/2026 e a página identifica essa mudança de perímetro. [Fato relevante da Bradsaúde](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=99&descTipo=IPE&numProtocolo=1514189&numSequencia=1038895&numVersao=1)
+A Bradsaúde permanece com **Serviços médicos** no setor cadastral do FCA. O ROE histórico até 2025 usa os demonstrativos da Odontoprev. A incorporação da Bradesco Gestão de Saúde foi concluída em 30/04/2026 e a página Empresas identifica essa mudança de perímetro. Enquanto o último exercício refletir a Odontoprev, a companhia fica fora dos rankings, da média e dos Z-scores do grupo de ROE e dos modelos de carteira. [Fato relevante da Bradsaúde](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=99&descTipo=IPE&numProtocolo=1514189&numSequencia=1038895&numVersao=1)
 
 O ROIC estimado é o indicador das outras 129 companhias, incluindo Qualicorp, com atividades de corretagem e administração de planos, e Itaúsa, com participações em vários setores. [Perfil da Qualicorp](https://ri.qualicorp.com.br/quali/perfil-corporativo/) · [Atuação da Itaúsa](https://ri.itausa.com.br/servicos-aos-investidores/perguntas-frequentes/)
 
@@ -54,9 +54,13 @@ Na Allos, as contas `2.01.04` e `2.02.01` vêm zeradas de 2021 a 2025. A dívida
 
 ### Risco histórico e endividamento
 
-O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Empresa muito nova** indica que a base tem menos de cinco valores na janela. Um dado em revisão aparece como **Indisponível**. Os dois casos mostram a contagem de exercícios e o motivo.
+O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na janela dos últimos cinco exercícios consecutivos. Por exemplo, de 24% para 15% a queda é de 9 p.p. Uma série completa sem queda tem drawdown de 0 p.p. **Histórico incompleto** indica que faltam exercícios inteiros na base. **Indisponível** indica que uma conta da DFP está ausente, diverge ou está em revisão. Os dois casos mostram a contagem de exercícios e o motivo.
 
 Dívida líquida/EBITDA estimado usa os empréstimos e financiamentos de fechamento menos caixa e equivalentes. O EBITDA soma o EBIT à depreciação e amortização identificadas na DFC do mesmo exercício. A DFC pode informar o total em uma conta ou apresentar depreciação e amortização em contas separadas do mesmo grupo. Os códigos usados acompanham o cálculo. O múltiplo pode ser negativo em empresas com caixa líquido. Um EBITDA ausente ou não positivo deixa o múltiplo indisponível.
+
+As aplicações financeiras de curto prazo do fechamento (conta `1.01.02` do BPA) aparecem ao lado do múltiplo e ficam fora da dívida líquida. O detalhe mostra quanto seria o múltiplo com o desconto, exceto quando há aviso de dívida fora das contas. Sem a conta na DFP, o campo não aparece.
+
+Na DFP de 2025 da Lojas Quero-Quero, a nota 9 informa R$ 1.002,720 milhões em cotas seniores do FIDC Verdecard, remuneradas por CDI mais 1,50% a 2,35% ao ano. Elas estão nas contas `2.01.05.02.04` e `2.02.02.02.03`, fora dos empréstimos e financiamentos. A nota limita a exposição da companhia às cotas subordinadas, de R$ 290,736 milhões. O site avisa e mantém o múltiplo de 0,95×. [DFP de 2025](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155058)
 
 ### Qualidade do reinvestimento e crescimento
 

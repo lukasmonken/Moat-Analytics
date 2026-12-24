@@ -1,5 +1,14 @@
 # Changelog
 
+## Regras de ranking e avisos de dívida
+
+- Um exercício novo só entra no site quando ROE e ROIC alcançam, cada um, 80% da cobertura do último exercício publicado. Antes, uma única empresa bastava.
+- "Empresa muito nova" passa a ser "Histórico incompleto" e vale só quando faltam exercícios. Conta ausente, divergente ou em revisão aparece como "Indisponível".
+- A Bradsaúde sai dos rankings, da média do grupo de ROE e dos modelos de carteira, porque o balanço de 2025 é o da Odontoprev. Ela continua em Empresas e na seleção manual.
+- A busca por nome mantém a posição da empresa no ranking.
+- A Quero-Quero traz um aviso sobre R$ 1,00 bi em cotas seniores do FIDC Verdecard, fora da dívida. O indicador não mudou.
+- As aplicações financeiras de curto prazo aparecem ao lado da dívida líquida, com o múltiplo que resultaria do desconto. A conta não mudou.
+
 ## Correções da auditoria de cálculos
 
 - A Allos aparecia com caixa líquido e ROIC de 7,28% porque a DFP dela zera as contas padrão de empréstimos e publica a dívida em "Outras Obrigações". O site agora usa essas contas, conferidas com a nota auditada de cada ano. Em 2025, o ROIC passa a 5,02% e a dívida líquida/EBITDA, de -0,03× para 2,68×. Na pontuação contábil, a companhia vai da 21ª para a 26ª posição, e cinco empresas sobem uma casa.
