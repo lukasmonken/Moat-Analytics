@@ -1,5 +1,9 @@
 # Changelog
 
+## Conferência do valor de mercado
+
+- A coleta privada compara o valor de mercado da brapi com o preço de fechamento vezes as ações da CVM e registra a razão por código. Nenhum valor é retirado do lote.
+
 ## Múltiplos
 
 - A página **Múltiplos** mostra P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield das 144 empresas, com filtros, ordenação, Excel e comparativo de até quatro empresas.

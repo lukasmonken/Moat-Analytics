@@ -117,6 +117,7 @@ function snapshot(tradeDate = '2020-01-03', generatedAt = '2020-01-04T00:10:00Z'
       {
         name: 'Companhia A',
         ticker: 'TEST3',
+        capCheck: { ratios: { TEST3: 1 } },
         marketCapBrl: 9_999_999,
         valuation: {
           metric: 'operatingYield',

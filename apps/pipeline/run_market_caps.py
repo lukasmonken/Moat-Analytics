@@ -8,6 +8,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from src.moat_cvm.archives import write_snapshot
+from src.moat_cap_check import attach_cap_checks
 from src.moat_market_calendar import completed_b3_trade_date
 from src.moat_market_caps import brapi_quote_reader, collect_market_caps
 from src.moat_market_identity import parse_market_cap_universe
@@ -72,9 +73,8 @@ def main() -> int:
             roic=json.loads((PUBLIC / "cvm-sector-roic.json").read_text(encoding="utf-8")),
             roe=json.loads((PUBLIC / "cvm-sector-comparison.json").read_text(encoding="utf-8")),
         )
-        snapshot = attach_multiples(
-            snapshot, json.loads((PUBLIC / "cvm-sector-multiples.json").read_text(encoding="utf-8")),
-        )
+        accounts = json.loads((PUBLIC / "cvm-sector-multiples.json").read_text(encoding="utf-8"))
+        snapshot = attach_cap_checks(attach_multiples(snapshot, accounts), accounts)
         yields = snapshot["manifest"]["coverage"]["availableYields"]
         write_snapshot(output, snapshot, ignore_generated_at=True)
     except (KeyError, OSError, TypeError, ValueError) as error:

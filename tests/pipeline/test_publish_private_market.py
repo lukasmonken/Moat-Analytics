@@ -50,6 +50,10 @@ class PrivateMarketPublisherTests(unittest.TestCase):
                 "accounting": {"referenceDate": "2025-12-31"},
             },
         }])
+        checked = deepcopy(SOURCE)
+        checked["companies"][0]["capCheck"] = {"ratios": {"TEST3": 1.0}}
+        projected = publisher.projected_snapshot(checked, DIRECTORY, NOW)["companies"][0]
+        self.assertEqual(projected["capCheck"], {"ratios": {"TEST3": 1.0}})
         for market_cap in (0, -1, True, "1", float("nan")):
             source = deepcopy(SOURCE)
             source["companies"][0]["marketCapBrl"] = market_cap

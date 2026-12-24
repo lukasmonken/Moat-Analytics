@@ -103,6 +103,7 @@ def closing_cap(quote: dict | None, ticker: str, trade_date: date) -> tuple[dict
     return {
         "ticker": ticker,
         "marketCapBrl": amount,
+        "closePriceBrl": price,
         "quoteUpdatedAt": updated_at.isoformat(),
         "qualityStatus": "estimated",
     }, ""
@@ -123,6 +124,7 @@ def collect_market_caps(
             candidates.append(observation or {
                 "ticker": ticker,
                 "marketCapBrl": None,
+                "closePriceBrl": None,
                 "quoteUpdatedAt": None,
                 "qualityStatus": "unavailable",
                 "reason": reason,
@@ -146,6 +148,7 @@ def collect_market_caps(
             **(selected or {
                 "ticker": None,
                 "marketCapBrl": None,
+                "closePriceBrl": None,
                 "quoteUpdatedAt": None,
                 "qualityStatus": "unavailable",
             }),

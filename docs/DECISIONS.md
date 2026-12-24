@@ -126,3 +126,4 @@
 - **Endereço fixo.** `dados/empresas.json` e `.csv` mantêm nome e colunas entre versões. Uma coluna nova entra no fim da lista de indicadores; renomear ou remover exige registro aqui.
 - **Múltiplos no lote privado.** `latest.json` guarda os sete múltiplos por empresa, com data do balanço, documento e motivo das lacunas. O balanço só vale quando já estava na CVM na data do pregão.
 - **Comparativo.** O limite de quatro empresas mantém as colunas legíveis no computador.
+- **Conferência do valor de mercado.** Cada lote registra, em `capCheck`, a razão entre o valor de mercado da brapi e o preço vezes as ações em circulação da última DFP. A quantidade de ações é de 31/12, então desdobramentos e emissões posteriores também afastam a razão de 1. A margem que coloca o múltiplo em revisão depende da distribuição medida em uma coleta real e da aprovação do Lukas.
