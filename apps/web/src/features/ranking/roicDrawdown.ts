@@ -2,11 +2,11 @@ import type { SectorRoicCompany, SectorRoicSnapshot } from '@moat/data-contracts
 import { compareNames } from '../screener/presentation';
 
 const windowSize = 5;
-// Um dado em revisão não diz nada sobre a idade da empresa na base.
-const underReview = 'Dado em revisão';
+// Falta o exercício inteiro. Os demais motivos do lote tratam de contas da DFP existente.
+const missingYearReason = /^(DFP |Encerramento fiscal |Exercício anual )/;
 
 export interface HistoryGap {
-  tooNew: boolean;
+  missingYears: boolean;
   reason: string;
 }
 
@@ -40,7 +40,7 @@ export function describeHistoryGap(
   if (yearsByReason.size === 0) return null;
   const entries = [...yearsByReason];
   return {
-    tooNew: entries.every(([reason]) => !reason?.includes(underReview)),
+    missingYears: entries.every(([reason]) => reason === null || missingYearReason.test(reason)),
     reason: entries
       .map(([reason, years]) => `${formatYears(years)}: ${reason ?? 'Exercício ausente na base.'}`)
       .join(' '),
@@ -48,7 +48,7 @@ export function describeHistoryGap(
 }
 
 export function historyGapLabel(gap: HistoryGap | null) {
-  return gap?.tooNew ? 'Empresa muito nova' : 'Indisponível';
+  return gap?.missingYears ? 'Histórico incompleto' : 'Indisponível';
 }
 
 function companyDrawdown(

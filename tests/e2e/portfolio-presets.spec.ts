@@ -22,9 +22,9 @@ test('aplica os quatro modelos de carteira sem sobrescrever a carteira salva', a
   await model.selectOption({ label: 'Maiores ROEs' });
   await expect(page.getByText('Demonstrações da CVM · exercício 2025')).toBeVisible();
   await expect(names).toHaveCount(0);
-  await expect(page.getByText(/reflete a Odontoprev/)).toHaveCount(1);
+  await expect(page.getByText(/BRADSAÚDE S\.A\. fica fora dos modelos/)).toBeVisible();
   await apply.click();
-  await expect(page.getByText(/reflete a Odontoprev/)).toHaveCount(1);
+  await expect(selected.getByRole('rowheader', { name: /BRADSAÚDE/ })).toHaveCount(0);
   await expect(names).toHaveCount(10);
   await expect(names.first()).toHaveText(bbSeguridade);
   await expect(selected.getByRole('cell', { name: '10%' })).toHaveCount(10);
@@ -134,7 +134,6 @@ test('leva as dez primeiras companhias do ranking filtrado para a carteira tempo
   await expect(method).toHaveValue('equal');
   await expect(names).toHaveText([
     bbSeguridade,
-    'BRADSAÚDE S.A.',
     'BCO PINE S.A',
     'CAIXA SEGURIDADE PARTICIPAÇÕES S.A.',
     'BCO BTG PACTUAL S.A.',
@@ -143,6 +142,7 @@ test('leva as dez primeiras companhias do ranking filtrado para a carteira tempo
     'ITAU UNIBANCO HOLDING S.A.',
     'BANCO DO ESTADO DO RIO GRANDE DO SUL SA',
     'BCO BRADESCO S.A.',
+    'BCO SANTANDER (BRASIL) S.A.',
   ]);
   await expect(page.getByText(/Rascunho iniciado com o ranking ROE · Rentabilidade/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(

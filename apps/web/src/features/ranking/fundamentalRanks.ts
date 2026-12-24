@@ -23,7 +23,7 @@ export type ScoreFactor = (typeof corporateFactors)[number];
 export type FundamentalFactor = ScoreFactor | 'accountingScore' | 'score';
 
 export interface FactorGap {
-  status: 'not-applicable' | 'unavailable' | 'too-new';
+  status: 'not-applicable' | 'unavailable' | 'incomplete';
   reason: string;
 }
 
@@ -41,7 +41,6 @@ export interface FundamentalRow extends Record<FundamentalFactor, number | null>
   historyGap: HistoryGap | null;
   priceReferenceDate: string | null;
   lowCapex: boolean;
-  context: { note: string; sourceUrl: string } | null;
 }
 
 function isNumber(value: unknown): value is number {
@@ -175,7 +174,17 @@ export function buildFundamentalRanks(
   const moatByName = matchingCompanies(reinvestment, data.roic.asOf, latest);
   const market = marketYields?.selectionAsOf === data.roic.asOf ? marketYields : null;
   const yieldByName = new Map(market?.companies.map(({ name, valuation }) => [name, valuation]));
-  const rows = data.companies.map((company): FundamentalRow => {
+  const contextOf = (company: Company) =>
+    latest === undefined ? undefined : annualComparisonContext(company, latest);
+  // O balanço de outro perímetro não entra no ranking nem na média do grupo.
+  const excluded = data.companies.flatMap((company) => {
+    const context = contextOf(company);
+    return context
+      ? [{ name: company.name, metric: company.metric, note: context.note, url: context.sourceUrl }]
+      : [];
+  });
+  const eligible = data.companies.filter((company) => !contextOf(company));
+  const rows = eligible.map((company): FundamentalRow => {
     const { name, metric } = company;
     const isRoic = metric === 'ROIC';
     const latestObservation = latest === undefined ? undefined : annualObservation(company, latest);
@@ -213,7 +222,7 @@ export function buildFundamentalRanks(
       gaps.risk = roicOnly;
     } else if (risk === null) {
       gaps.risk = {
-        status: historyGap?.tooNew ? 'too-new' : 'unavailable',
+        status: historyGap?.missingYears ? 'incomplete' : 'unavailable',
         reason: `${validYears} de ${years.length} exercícios. ${historyGap?.reason ?? ''}`.trim(),
       };
     }
@@ -231,7 +240,6 @@ export function buildFundamentalRanks(
           : 'Sem lote de mercado para esta seleção.',
       };
     }
-    const context = latest === undefined ? undefined : annualComparisonContext(company, latest);
     return {
       name,
       sector: comparisonSector(company),
@@ -250,7 +258,6 @@ export function buildFundamentalRanks(
         moatRow?.inputs && leverageRow?.inputs
           ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
           : false,
-      context: context ? { note: context.note, sourceUrl: context.sourceUrl } : null,
       score: null,
       accountingScore: null,
       zScores: {},
@@ -271,6 +278,7 @@ export function buildFundamentalRanks(
   return {
     years,
     rows,
+    excluded,
     selectionAsOf: data.roic.asOf,
     marketTradeDate: market?.tradeDate ?? null,
     source: data.roic.source,

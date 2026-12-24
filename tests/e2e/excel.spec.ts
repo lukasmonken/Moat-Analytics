@@ -549,7 +549,8 @@ test('exporta os rankings com os números da tela, motivos e avisos', async ({ p
     'Ranking',
   );
   if (!banks) throw new Error('Aba ausente.');
-  expect(getAutoFilter(banks)?.ref).toMatch(/^A1:[A-Z]+16$/);
+  // Quatorze empresas: a Bradsaúde fica fora do ranking de ROE.
+  expect(getAutoFilter(banks)?.ref).toMatch(/^A1:[A-Z]+15$/);
 
   await page.goto('./#/screener?ranking=drawdown-roic');
   const drawdown = page.getByRole('region', { name: 'Maiores quedas do ROIC' });

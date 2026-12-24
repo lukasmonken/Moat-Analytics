@@ -11,6 +11,7 @@ import {
   accountingFactors,
   buildFundamentalRanks,
   orderFundamentalRanks,
+  rankPositions,
 } from '../apps/web/src/features/ranking/fundamentalRanks';
 import {
   formatRankingValue,
@@ -143,7 +144,10 @@ describe('Rankings de fundamentos', () => {
     expect(formatRankingValue(bank, 'moat')).toBe('Não se aplica');
     expect(rankingGapReason(bank, 'score')).toBe('Falta: Preço.');
     const vale = company('VALE S.A.');
-    expect(formatRankingValue(vale, 'risk')).toBe('Empresa muito nova');
+    expect(formatRankingValue(vale, 'risk')).toBe('Indisponível');
+    expect(formatRankingValue(company('CAMIL ALIMENTOS S.A.'), 'risk')).toBe(
+      'Histórico incompleto',
+    );
     expect(rankingGapReason(vale, 'risk')).toBe(
       '4 de 5 exercícios. 2021: A conta BPA 1 diverge de seus subtotais.',
     );
@@ -156,18 +160,23 @@ describe('Rankings de fundamentos', () => {
     }
   });
 
-  it('destaca o CAPEX baixo sem mudar a pontuação e traz a nota da Odontoprev', () => {
+  it('destaca o CAPEX baixo sem mudar a pontuação e deixa a Bradsaúde fora do grupo de ROE', () => {
     const { data, leverage, reinvestment } = sources();
-    const { rows } = buildFundamentalRanks(data, leverage, reinvestment);
+    const { rows, excluded } = buildFundamentalRanks(data, leverage, reinvestment);
     const flagged = rows.filter(({ lowCapex }) => lowCapex).map(({ name }) => name);
     expect(flagged).toContain('CPFL ENERGIA S.A.');
     expect(flagged).toContain('LOCALIZA RENT A CAR S.A.');
     expect(flagged).not.toContain('ISA ENERGIA BRASIL');
     expect(flagged).not.toContain('WEG S.A.');
-    expect(rows.filter(({ context }) => context).map(({ name }) => name)).toEqual([
-      'BRADSAÚDE S.A.',
-    ]);
-    expect(rows.find(({ context }) => context)?.context?.note).toContain('Odontoprev');
+    expect(rows.map(({ name }) => name)).not.toContain('BRADSAÚDE S.A.');
+    expect(excluded.map(({ name }) => name)).toEqual(['BRADSAÚDE S.A.']);
+    expect(excluded[0]?.note).toContain('Odontoprev');
+    // Fora também da média: os Z-scores do grupo somam zero sem ela.
+    const banks = rows.filter(({ metric }) => metric === 'ROE');
+    expect(banks).toHaveLength(14);
+    expect(
+      banks.reduce((total, { zScores }) => total + (zScores.profitability ?? 0), 0),
+    ).toBeCloseTo(0, 10);
   });
 
   it('informa o exercício do preço quando difere do ano comum e exporta os mesmos números', () => {
@@ -203,6 +212,7 @@ describe('Rankings de fundamentos', () => {
       metric: 'ROIC',
       criterion: 'NOPAT/EV',
       filters: [['Busca aplicada', 'teste']],
+      positions: rankPositions(ordered, 'price'),
     });
     const sheet = report.sheets[0];
     const labels = sheet?.columns.map(({ label }) => label) ?? [];
@@ -229,7 +239,13 @@ describe('Rankings de fundamentos', () => {
       buildFundamentalRanks(data, leverage, reinvestment),
       ordered,
       'accountingScore',
-      { scope: 'all', metric: 'ROIC', criterion: 'Pontuação contábil', filters: [] },
+      {
+        scope: 'all',
+        metric: 'ROIC',
+        criterion: 'Pontuação contábil',
+        filters: [],
+        positions: new Map(),
+      },
     );
     expect(withoutPrice.sheets[0]?.columns.map(({ label }) => label)).not.toContain('NOPAT/EV');
   });

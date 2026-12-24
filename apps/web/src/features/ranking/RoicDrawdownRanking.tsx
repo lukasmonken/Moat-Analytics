@@ -248,8 +248,8 @@ function RankingResults({
         </div>
       )}
       <p>
-        “Empresa muito nova” indica menos de cinco exercícios com ROIC disponível na base. Um dado
-        em revisão aparece como “Indisponível”.
+        “Histórico incompleto” indica que faltam exercícios na base. “Indisponível” indica que uma
+        conta da DFP está ausente, diverge ou está em revisão.
       </p>
     </>
   );

@@ -199,6 +199,10 @@ function RankingResults({ data }: { data: RankingData }) {
   const otherMatches = query
     ? rows.filter((row) => row.metric === otherGroup && normalizeSearch(row.name).includes(query))
     : [];
+  const excluded = data.excluded.filter(
+    ({ name, metric }) =>
+      metric === group || (query !== '' && normalizeSearch(name).includes(query)),
+  );
   const hasFilters = Boolean(
     query ||
     sector ||
@@ -207,11 +211,10 @@ function RankingResults({ data }: { data: RankingData }) {
     (isRoic && (leverageRange !== 'all' || reinvestmentRange !== 'all')),
   );
 
-  const matches = orderFundamentalRanks(
+  const ranked = orderFundamentalRanks(
     groupRows.filter(
       (row) =>
         (!sector || row.sector === sector) &&
-        normalizeSearch(row.name).includes(query) &&
         (!isRoic ||
           (matchesRatioRange(row.leverage, leverageRange) &&
             matchesRatioRange(row.moat, reinvestmentRange))) &&
@@ -221,6 +224,9 @@ function RankingResults({ data }: { data: RankingData }) {
     ),
     factor,
   );
+  // A busca por nome não muda a posição. Os demais filtros definem o recorte ordenado.
+  const rankByValue = rankPositions(ranked, factor);
+  const matches = ranked.filter((row) => normalizeSearch(row.name).includes(query));
   const pageSize = Number(defaultPageSize);
   const offset = (page - 1) * pageSize;
   const tableLabel = `Ranking de ${criterion.toLowerCase()}`;
@@ -231,7 +237,6 @@ function RankingResults({ data }: { data: RankingData }) {
     .slice(0, rankingPortfolioLimit)
     .map(({ name }) => name);
   const showGrowth = factor === 'growth';
-  const rankByValue = rankPositions(matches, factor);
   const visible = matches.slice(offset, offset + pageSize);
   const expanded = visible.find(({ name }) => name === expandedName);
 
@@ -279,12 +284,14 @@ function RankingResults({ data }: { data: RankingData }) {
       filters.push(['Faixa de NOPAT/reinvestimento', ratioRangeLabel(reinvestmentRange)]);
     if (requireHistory) filters.push(['Filtro de histórico', 'Somente 5 anos de histórico']);
     if (hideUnavailable) filters.push(['Filtro de dados', 'Sem indicadores indisponíveis']);
-    return fundamentalRankingReport(
-      data,
-      scope === 'filtered' ? matches : orderFundamentalRanks(groupRows, factor),
-      factor,
-      { scope, metric: group, criterion: factor === 'price' ? priceLabel : criterion, filters },
-    );
+    const all = orderFundamentalRanks(groupRows, factor);
+    return fundamentalRankingReport(data, scope === 'filtered' ? matches : all, factor, {
+      scope,
+      metric: group,
+      criterion: factor === 'price' ? priceLabel : criterion,
+      filters,
+      positions: scope === 'filtered' ? rankByValue : rankPositions(all, factor),
+    });
   }
 
   function createPortfolio() {
@@ -422,6 +429,14 @@ function RankingResults({ data }: { data: RankingData }) {
           <Button onClick={showOtherGroup}>Ver no grupo de {otherGroup}</Button>
         </div>
       )}
+      {excluded.map(({ name, note, url }) => (
+        <p key={name}>
+          {name} fica fora dos rankings e dos modelos de carteira. {note}{' '}
+          <a href={url} target="_blank" rel="noreferrer">
+            Fato relevante na CVM
+          </a>
+        </p>
+      ))}
       <FundamentalComparison
         key={group}
         rows={groupRows}
@@ -553,9 +568,6 @@ function RankingResults({ data }: { data: RankingData }) {
                             {row.name}
                           </button>
                           <small>{row.sector}</small>
-                          {row.context && (
-                            <small className="ranking-flag">{row.context.note}</small>
-                          )}
                           {usesCapex && row.lowCapex && (
                             <small className="ranking-flag">{lowCapexNotice}</small>
                           )}

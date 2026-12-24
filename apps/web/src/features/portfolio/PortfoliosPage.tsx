@@ -58,13 +58,11 @@ function ComparisonNotes({ data, names }: { data: ComparisonData; names: string[
 }
 
 function PortfolioPresetSelection({
-  draft,
   state,
   onRequest,
   onReload,
   onApply,
 }: {
-  draft: PortfolioDraft;
   state: ComparisonState;
   onRequest: () => void;
   onReload: () => void;
@@ -74,7 +72,6 @@ function PortfolioPresetSelection({
   const comparison = state.status === 'ready' ? state.data : null;
   const models = useMemo(() => comparison && buildPortfolioPresets(comparison), [comparison]);
   const names = preset && models ? models.presets[preset] : [];
-  const drafted = new Set(draft.positions.map(({ name }) => name));
 
   return (
     <div className="portfolio-presets">
@@ -114,9 +111,12 @@ function PortfolioPresetSelection({
             : `Demonstrações da CVM · exercício ${models.year} · ${names.length} ${names.length === 1 ? 'companhia' : 'companhias'} com pesos iguais.`}
         </p>
       )}
-      {comparison && (
-        <ComparisonNotes data={comparison} names={names.filter((name) => !drafted.has(name))} />
-      )}
+      {(preset === 'top-roe' || preset === 'mixed') &&
+        models?.excluded.map(({ name, note }) => (
+          <p key={name}>
+            {name} fica fora dos modelos. {note}
+          </p>
+        ))}
     </div>
   );
 }
@@ -515,7 +515,6 @@ export function PortfoliosPage() {
         )}
         {directory.status === 'ready' && (
           <PortfolioPresetSelection
-            draft={draft}
             state={comparison}
             onRequest={() => setModelRequested(true)}
             onReload={reloadComparison}

@@ -59,6 +59,13 @@ describe('Carteiras predefinidas', () => {
     expect(new Set(sectors).size).toBe(sectorWinners.length);
   });
 
+  it('deixa a Bradsaúde fora dos modelos e informa o motivo', () => {
+    const { presets, excluded } = buildPortfolioPresets(comparison);
+    expect(Object.values(presets).flat()).not.toContain('BRADSAÚDE S.A.');
+    expect(excluded.map(({ name }) => name)).toEqual(['BRADSAÚDE S.A.']);
+    expect(excluded[0]?.note).toContain('Odontoprev');
+  });
+
   it('respeita o exercício comum, lacunas, empates e o limite por indicador', () => {
     const { year, presets } = buildPortfolioPresets({
       roe: { ...comparison.roe, years: [2024, 2025, 2026] },
@@ -109,6 +116,7 @@ describe('Carteiras predefinidas', () => {
     ).toEqual({
       year: null,
       presets: { 'top-roe': [], 'top-roic': [], mixed: [], 'sector-roic': [] },
+      excluded: [],
     });
   });
 

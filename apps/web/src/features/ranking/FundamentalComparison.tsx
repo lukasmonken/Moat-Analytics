@@ -91,10 +91,9 @@ export function FundamentalComparison({
                 <thead>
                   <tr>
                     <th scope="col">Indicador</th>
-                    {selected.map(({ name, context }) => (
+                    {selected.map(({ name }) => (
                       <th key={name} scope="col">
                         {name}
-                        {context && <small>{context.note}</small>}
                       </th>
                     ))}
                   </tr>

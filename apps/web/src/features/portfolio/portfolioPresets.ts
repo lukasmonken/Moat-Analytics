@@ -1,4 +1,5 @@
 import {
+  annualComparisonContext,
   annualObservation,
   annualRate,
   comparisonSector,
@@ -13,7 +14,9 @@ export type PortfolioPresetId = 'top-roe' | 'top-roic' | 'mixed' | 'sector-roic'
 function rankedCompanies(companies: Company[], year: number, metric: Company['metric']) {
   const eligible = companies.filter(
     (company) =>
-      company.metric === metric && Number.isFinite(annualRate(annualObservation(company, year))),
+      company.metric === metric &&
+      !annualComparisonContext(company, year) &&
+      Number.isFinite(annualRate(annualObservation(company, year))),
   );
   return orderByAnnualReturn(eligible, year);
 }
@@ -21,10 +24,15 @@ function rankedCompanies(companies: Company[], year: number, metric: Company['me
 export function buildPortfolioPresets(data: ComparisonData): {
   year: number | null;
   presets: Record<PortfolioPresetId, string[]>;
+  excluded: { name: string; note: string }[];
 } {
   const commonYears = data.roe.years.filter((year) => data.roic.years.includes(year));
   if (commonYears.length === 0) {
-    return { year: null, presets: { 'top-roe': [], 'top-roic': [], mixed: [], 'sector-roic': [] } };
+    return {
+      year: null,
+      presets: { 'top-roe': [], 'top-roic': [], mixed: [], 'sector-roic': [] },
+      excluded: [],
+    };
   }
 
   const year = Math.max(...commonYears);
@@ -48,6 +56,10 @@ export function buildPortfolioPresets(data: ComparisonData): {
       mixed: [...roe.slice(0, 5), ...roic.slice(0, 5)].map(({ name }) => name),
       'sector-roic': sectorLeaders,
     },
+    excluded: data.companies.flatMap((company) => {
+      const context = annualComparisonContext(company, year);
+      return context ? [{ name: company.name, note: context.note }] : [];
+    }),
   };
 }
 

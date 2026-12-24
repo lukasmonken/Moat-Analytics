@@ -24,7 +24,7 @@ export const rankingFactorLabels: Record<FundamentalFactor, string> = {
 export const gapLabels: Record<FactorGap['status'], string> = {
   'not-applicable': 'Não se aplica',
   unavailable: 'Indisponível',
-  'too-new': 'Empresa muito nova',
+  incomplete: 'Histórico incompleto',
 };
 
 export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';

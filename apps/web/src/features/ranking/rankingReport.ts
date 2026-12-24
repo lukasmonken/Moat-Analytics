@@ -3,7 +3,6 @@ import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat, ReportValue, WorkbookReport } from '../../shared/export/report';
 import type { ScreenerExportScope } from '../screener/ScreenerExport';
 import {
-  rankPositions,
   type buildFundamentalRanks,
   type FundamentalFactor,
   type FundamentalRow,
@@ -57,20 +56,21 @@ export function fundamentalRankingReport(
     metric,
     criterion,
     filters,
+    positions,
   }: {
     scope: ScreenerExportScope;
     metric: FundamentalRow['metric'];
     criterion: string;
     filters: readonly (readonly [string, string])[];
+    positions: Map<number, number>;
   },
 ): WorkbookReport {
-  const { years, marketTradeDate, selectionAsOf, source } = data;
+  const { years, marketTradeDate, selectionAsOf, source, excluded } = data;
   const isRoic = metric === 'ROIC';
   const earnings = isRoic ? 'NOPAT' : 'Lucro atribuível';
   const factors = rankingFactors(metric, years, marketTradeDate).filter(
     (entry) => marketTradeDate !== null || (entry.factor !== 'price' && entry.factor !== 'score'),
   );
-  const positions = rankPositions(rows, factor);
   const columns: Column[] = [
     { label: 'Posição', format: 'integer', width: 11 },
     { label: 'Companhia', width: 52 },
@@ -107,7 +107,6 @@ export function fundamentalRankingReport(
           });
           if (row.historyGap) gaps.push(`Histórico de ${metric}. ${row.historyGap.reason}`);
           const notices = [
-            row.context?.note,
             row.lowCapex ? lowCapexNotice : null,
             priceYearNotice(row, years),
           ].filter(Boolean);
@@ -138,6 +137,9 @@ export function fundamentalRankingReport(
       ['Escopo', scope === 'filtered' ? 'Companhias filtradas' : 'Todas as companhias do grupo'],
       ...(scope === 'filtered' ? filters : []),
       ['Companhias exportadas', rows.length],
+      ...excluded
+        .filter((company) => company.metric === metric)
+        .map(({ name, note }): [string, string] => ['Fora do ranking', `${name}. ${note}`]),
       [
         'Z-score',
         `Calculado no grupo completo de ${metric}. Acima de zero é melhor que a média do grupo.`,

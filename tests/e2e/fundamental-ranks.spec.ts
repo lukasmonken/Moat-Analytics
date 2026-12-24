@@ -378,7 +378,7 @@ test('abre os fatores de uma empresa pelo teclado e mostra os motivos', async ({
   await ranking.selectOption('risk');
   await company.fill('VALE S.A.');
   await expect(region.getByRole('row', { name: /^\S+ Ver fatores de VALE S\.A\./ })).toContainText(
-    /Empresa muito nova\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge/,
+    /Indisponível\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge/,
   );
   await region.getByLabel('Grupo do indicador').selectOption('ROE');
   await company.fill('Itaú Unibanco');
@@ -390,7 +390,7 @@ test('abre os fatores de uma empresa pelo teclado e mostra os motivos', async ({
   ).toContainText('Não se aplica');
 });
 
-test('avisa sobre o CAPEX parcial e o balanço da Odontoprev', async ({ page }) => {
+test('avisa sobre o CAPEX parcial e deixa a Bradsaúde fora do ranking', async ({ page }) => {
   await serveCvm2025(page);
   await page.goto('./#/screener');
   const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
@@ -410,7 +410,8 @@ test('avisa sobre o CAPEX parcial e o balanço da Odontoprev', async ({ page }) 
   await region.getByLabel('Grupo do indicador').selectOption('ROE');
   await expect(region.getByText(/Frota, ativos de contrato e imóveis/)).toHaveCount(0);
   await company.fill('');
-  await expect(region.getByRole('row', { name: /BRADSAÚDE/ })).toContainText(
+  await expect(region.getByRole('row', { name: /BRADSAÚDE/ })).toHaveCount(0);
+  await expect(region.getByText(/BRADSAÚDE S\.A\. fica fora dos rankings/)).toContainText(
     'reflete a Odontoprev',
   );
 });

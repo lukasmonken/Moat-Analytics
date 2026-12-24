@@ -67,14 +67,6 @@ export function RankingDetail({
           </div>
         )}
       </div>
-      {row.context && (
-        <p className="growth-detail__flag">
-          {row.context.note}{' '}
-          <a href={row.context.sourceUrl} target="_blank" rel="noreferrer">
-            Fato relevante na CVM
-          </a>
-        </p>
-      )}
       {row.lowCapex && (
         <p className="growth-detail__flag">
           <strong>{lowCapexNotice}</strong> O NOPAT/reinvestimento pode estar mais alto porque parte
