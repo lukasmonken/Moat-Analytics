@@ -26,12 +26,12 @@ class MultiplesTest(unittest.TestCase):
 
     def test_attaches_only_accounts_known_on_the_trade_date(self):
         def company(name, received):
-            return {**CASES[0]["base"], "name": name, "filing": {
+            return {**CASES[0]["base"], "name": name, "startDate": "2025-01-01", "filing": {
                 "referenceDate": "2025-12-31", "receivedAt": received, "filingUrl": "https://www.rad.cvm.gov.br/x",
             }}
 
         base = {
-            "manifest": {"methodologyVersion": "multiples-base-dfp.v1", "asOf": "2026-11-18"},
+            "manifest": {"methodologyVersion": "multiples-base-ltm.v1", "asOf": "2026-11-18"},
             "companies": [company("A", "2026-03-01"), company("B", "2026-12-20")],
         }
         snapshot = {
@@ -41,6 +41,7 @@ class MultiplesTest(unittest.TestCase):
         first, late, unknown = attach_multiples(snapshot, base)["companies"]
         self.assertEqual(first["multiples"]["priceEarnings"]["value"], 10)
         self.assertEqual(first["multiples"]["accountingDate"], "2025-12-31")
+        self.assertEqual(first["multiples"]["startDate"], "2025-01-01")
         self.assertIsNone(late["multiples"])
         self.assertIsNone(unknown["multiples"])
         with self.assertRaisesRegex(ValueError, "não correspondem"):

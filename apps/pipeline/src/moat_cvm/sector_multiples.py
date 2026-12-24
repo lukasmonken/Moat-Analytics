@@ -97,6 +97,8 @@ def _parent_income(rows: dict[str, dict[str, list[CsvRow]]], individual: bool) -
     # Pela equivalência patrimonial, o lucro individual da controladora é o atribuído aos seus sócios.
     if own is not None and parent in (None, 0, own):
         return own
+    if own is not None and minority is not None and abs(total - minority - own) <= 2000:
+        return own
     raise ValueError("O lucro dos controladores não fecha com o lucro consolidado da DRE.")
 
 

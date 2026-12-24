@@ -111,6 +111,10 @@ python3 apps/pipeline/run_market_closes.py \
 
 A saída padrão `data/processed/market-closes/market-closes.json` é ignorada pelo Git e lida via loopback em `npm run dev`. O importador preserva o último fechamento válido de cada ticker em lotes parciais. Uma linha inválida ou uma data esperada anterior à do lote existente impede a atualização. [Fontes de fechamentos](../../docs/DATA_SOURCES.md#fechamentos-de-mercado)
 
+## Somar as contas de 12 meses
+
+`python3 apps/pipeline/run_trailing_accounts.py` baixa a DFP do ano-base e os ITRs desse ano e do seguinte e grava `data/public/cvm-trailing-accounts.json`. Com `--offline`, usa os ZIPs já baixados. Execute antes de `run_market_prices.py`, que lê esse arquivo.
+
 ## Atualizar valor de mercado e rendimento implícito
 
 Execute `python3 apps/pipeline/run_market_caps.py` depois das 20h20, em dia de pregão. O comando usa o Yahoo Finance e as ações do último balanço da CVM, sem chave. A saída é `data/processed/market-caps/latest.json`, ignorada pelo Git. O `npm run dev` lê esse lote no computador local.

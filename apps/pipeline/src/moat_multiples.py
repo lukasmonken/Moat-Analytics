@@ -4,7 +4,8 @@ As regras repetem as de apps/web/src/shared/analytics/multiples.ts. Os dois lado
 casos de tests/fixtures/multiples-cases.json.
 """
 
-METHOD = "price-multiples.v1"
+METHOD = "price-multiples.v2"
+BASE_METHOD = "multiples-base-ltm.v1"
 FINANCIAL = "Sem uso em bancos e seguradoras."
 # Múltiplo → (usa valor da firma, denominador, motivo quando o denominador não é positivo).
 RATIOS = {
@@ -54,9 +55,9 @@ def price_multiples(base: dict, market_cap: float | None) -> dict[str, dict]:
 
 
 def attach_multiples(snapshot: dict, base: dict) -> dict:
-    """Acrescenta ao lote privado os múltiplos e a base contábil de cada companhia."""
+    """Acrescenta ao lote os múltiplos com as contas dos últimos 12 meses de cada companhia."""
     manifest, accounting = snapshot["manifest"], base["manifest"]
-    if accounting["methodologyVersion"] != "multiples-base-dfp.v1" or accounting["asOf"] != manifest["selectionAsOf"]:
+    if accounting["methodologyVersion"] != BASE_METHOD or accounting["asOf"] != manifest["selectionAsOf"]:
         raise ValueError("As bases contábeis dos múltiplos não correspondem à seleção do lote.")
     bases = {company["name"]: company for company in base["companies"]}
     companies = []
@@ -67,6 +68,7 @@ def attach_multiples(snapshot: dict, base: dict) -> dict:
             multiples = None
         else:
             multiples = {
+                "startDate": row["startDate"],
                 "accountingDate": filing["referenceDate"] if filing else None,
                 "filingUrl": filing["filingUrl"] if filing else None,
                 **price_multiples(row, company.get("marketCapBrl")),

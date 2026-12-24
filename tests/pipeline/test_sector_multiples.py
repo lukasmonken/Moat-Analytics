@@ -47,6 +47,8 @@ class SectorMultiplesTest(unittest.TestCase):
         self.assertEqual(_parent_income(income(100, 0, 0, own=70), False), 70_000)
         # Sinal trocado nos minoritários: a DRE individual confirma os controladores.
         self.assertEqual(_parent_income(income(100, 80, -20, own=80), False), 80_000)
+        # Atribuição incompleta: o individual fecha com o total menos os minoritários, como na Eneva em 2026.
+        self.assertEqual(_parent_income(income(100, 65, 30, own=70), False), 70_000)
         self.assertEqual(_parent_income({"con": {}, "ind": grouped([("3.11", "Lucro/Prejuízo do Período", 9)])}, True), 9_000)
         for rows in (income(100, 80, 5, own=75), income(100, 0, 0), income(100, 60, 20)):
             with self.assertRaisesRegex(ValueError, "não fecha"):

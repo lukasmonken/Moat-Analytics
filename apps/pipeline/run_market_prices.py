@@ -57,7 +57,7 @@ def collect_batch(trade_date: date, *, raw_dir: Path, accounts_dir: Path, ticker
         roic=read_json(accounts_dir / "cvm-sector-roic.json"),
         roe=read_json(accounts_dir / "cvm-sector-comparison.json"),
     )
-    return attach_multiples(snapshot, accounts)
+    return attach_multiples(snapshot, read_json(accounts_dir / "cvm-trailing-accounts.json"))
 
 
 def main() -> int:

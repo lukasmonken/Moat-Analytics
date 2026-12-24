@@ -89,7 +89,8 @@ def main() -> int:
             roe=json.loads((PUBLIC / "cvm-sector-comparison.json").read_text(encoding="utf-8")),
         )
         accounts = json.loads((PUBLIC / "cvm-sector-multiples.json").read_text(encoding="utf-8"))
-        snapshot = attach_cap_checks(attach_multiples(snapshot, accounts), accounts)
+        trailing = json.loads((PUBLIC / "cvm-trailing-accounts.json").read_text(encoding="utf-8"))
+        snapshot = attach_cap_checks(attach_multiples(snapshot, trailing), accounts)
         yields = snapshot["manifest"]["coverage"]["availableYields"]
         write_snapshot(output, snapshot, ignore_generated_at=True)
     except (BadZipFile, IndexError, KeyError, OSError, TypeError, ValueError) as error:

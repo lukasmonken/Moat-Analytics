@@ -1,0 +1,6546 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "multiples-base-ltm.v1",
+    "asOf": "2026-11-18",
+    "baseYear": 2025,
+    "cutoffDate": "2026-12-23",
+    "generatedAt": "2026-12-24T22:25:27+00:00",
+    "source": {
+      "name": "Comissão de Valores Mobiliários (CVM)",
+      "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "archives": [
+      {
+        "kind": "dfp",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
+        "retrievedAt": "2026-12-24T21:30:32+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+        "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
+        "retrievedAt": "2026-12-24T21:30:31+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2026,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
+        "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
+        "retrievedAt": "2026-12-24T21:30:33+00:00"
+      }
+    ]
+  },
+  "companies": [
+    {
+      "name": "BANCO BMG S/A",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-26",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162861"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 629822000,
+      "dividendsJcpBrl": 336215000,
+      "equityBrl": 5142122000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 579466000,
+          "current": 460387000,
+          "prior": 410031000
+        },
+        "dividendsJcpBrl": {
+          "annual": 236000000,
+          "current": 216800000,
+          "prior": 116585000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162366"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1422457000,
+      "dividendsJcpBrl": 628998000,
+      "equityBrl": 11903716000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 1713913000,
+          "current": 704022000,
+          "prior": 995478000
+        },
+        "dividendsJcpBrl": {
+          "annual": 655978000,
+          "current": 298998000,
+          "prior": 325978000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161945"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 9188294000,
+      "dividendsJcpBrl": 8906219000,
+      "equityBrl": 13478585000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 9017329000,
+          "current": 6885491000,
+          "prior": 6714526000
+        },
+        "dividendsJcpBrl": {
+          "annual": 8273740000,
+          "current": 8906219000,
+          "prior": 8273740000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO ABC BRASIL S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162027"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1036748000,
+      "dividendsJcpBrl": 682625000,
+      "equityBrl": 7520365000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 1002000000,
+          "current": 761225000,
+          "prior": 726477000
+        },
+        "dividendsJcpBrl": {
+          "annual": 630809000,
+          "current": 454158000,
+          "prior": 402342000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO BRADESCO S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161840"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 26148439000,
+      "dividendsJcpBrl": 18322943000,
+      "equityBrl": 195045587000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 23672706000,
+          "current": 19647948000,
+          "prior": 17172215000
+        },
+        "dividendsJcpBrl": {
+          "annual": 11834032000,
+          "current": 15652965000,
+          "prior": 9164054000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO BRASIL S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162333"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 11016424000,
+      "dividendsJcpBrl": 3895683000,
+      "equityBrl": 186146636000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 13698124000,
+          "current": 5776488000,
+          "prior": 8458188000
+        },
+        "dividendsJcpBrl": {
+          "annual": 6680889000,
+          "current": 3223466000,
+          "prior": 6008672000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO BTG PACTUAL S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162649"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 19060840000,
+      "dividendsJcpBrl": 5449999000,
+      "equityBrl": 85158757000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 16005964000,
+          "current": 14674770000,
+          "prior": 11619894000
+        },
+        "dividendsJcpBrl": {
+          "annual": 4019818000,
+          "current": 5449999000,
+          "prior": 4019818000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO PINE S.A",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162636"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 684892000,
+      "dividendsJcpBrl": 192748000,
+      "equityBrl": 1864105000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 430515000,
+          "current": 501465000,
+          "prior": 247088000
+        },
+        "dividendsJcpBrl": {
+          "annual": 123902000,
+          "current": 124309000,
+          "prior": 55463000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BCO SANTANDER (BRASIL) S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161875"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 12797015000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 128314351000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 12766035000,
+          "current": 8896051000,
+          "prior": 8865071000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-21",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161789"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "dividendsJcpBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "parts": {},
+      "restated": false,
+      "gaps": {
+        "netIncomeBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "dividendsJcpBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
+        "equityBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
+      }
+    },
+    {
+      "name": "BRBI BR PARTNERS S.A",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162044"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 140871000,
+      "dividendsJcpBrl": 144545000,
+      "equityBrl": 831340000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 175073000,
+          "current": 96337000,
+          "prior": 130539000
+        },
+        "dividendsJcpBrl": {
+          "annual": 195293000,
+          "current": 37798000,
+          "prior": 88546000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162175"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 4561660000,
+      "dividendsJcpBrl": 4047450000,
+      "equityBrl": 14010008000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 4291560000,
+          "current": 3489681000,
+          "prior": 3219581000
+        },
+        "dividendsJcpBrl": {
+          "annual": 3785467000,
+          "current": 3087451000,
+          "prior": 2825468000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162482"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -298034000,
+      "dividendsJcpBrl": 127017000,
+      "equityBrl": 4833257000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 390945000,
+          "current": -336006000,
+          "prior": 352973000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 127017000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161944"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 47749000000,
+      "dividendsJcpBrl": 31962000000,
+      "equityBrl": 229270000000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 44857000000,
+          "current": 35842000000,
+          "prior": 32950000000
+        },
+        "dividendsJcpBrl": {
+          "annual": 48299000000,
+          "current": 11474000000,
+          "prior": 27811000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "PORTO SEGURO S.A.",
+      "metric": "ROE",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162028"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 3691122000,
+      "dividendsJcpBrl": 1634909000,
+      "equityBrl": 16710470000,
+      "netDebtBrl": null,
+      "parts": {
+        "netIncomeBrl": {
+          "annual": 3380884000,
+          "current": 2852457000,
+          "prior": 2542219000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1190052000,
+          "current": 1095283000,
+          "prior": 650426000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ALLOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162058"
+      },
+      "revenueBrl": 2948882000,
+      "ebitBrl": 1712647000,
+      "ebitdaBrl": 2312268000,
+      "netIncomeBrl": 1099935000,
+      "dividendsJcpBrl": 1563000000,
+      "equityBrl": 12716491000,
+      "netDebtBrl": 6773559000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2859106000,
+          "current": 2115820000,
+          "prior": 2026044000
+        },
+        "ebitBrl": {
+          "annual": 1539360000,
+          "current": 1312327000,
+          "prior": 1139040000
+        },
+        "ebitdaBrl": {
+          "annual": 2174185000,
+          "current": 1730339000,
+          "prior": 1592256000
+        },
+        "netIncomeBrl": {
+          "annual": 834166000,
+          "current": 847706000,
+          "prior": 581937000
+        },
+        "dividendsJcpBrl": {
+          "annual": 708000000,
+          "current": 1314000000,
+          "prior": 459000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ALPARGATAS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162098"
+      },
+      "revenueBrl": 4950701000,
+      "ebitBrl": 786986000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 705247000,
+      "dividendsJcpBrl": 336835000,
+      "equityBrl": 3813770000,
+      "netDebtBrl": 369770000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4564874000,
+          "current": 3695473000,
+          "prior": 3309646000
+        },
+        "ebitBrl": {
+          "annual": 594748000,
+          "current": 625876000,
+          "prior": 433638000
+        },
+        "netIncomeBrl": {
+          "annual": 568809000,
+          "current": 507994000,
+          "prior": 371556000
+        },
+        "dividendsJcpBrl": {
+          "annual": 304065000,
+          "current": 93915000,
+          "prior": 61145000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162063"
+      },
+      "revenueBrl": 5223188000,
+      "ebitBrl": 2965752000,
+      "ebitdaBrl": 3179057000,
+      "netIncomeBrl": 1030741000,
+      "dividendsJcpBrl": 356940000,
+      "equityBrl": 9668525000,
+      "netDebtBrl": 14431199000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4397883000,
+          "current": 4059529000,
+          "prior": 3234224000
+        },
+        "ebitBrl": {
+          "annual": 3114519000,
+          "current": 2234598000,
+          "prior": 2383365000
+        },
+        "ebitdaBrl": {
+          "annual": 3300311000,
+          "current": 2396443000,
+          "prior": 2517697000
+        },
+        "netIncomeBrl": {
+          "annual": 1215559000,
+          "current": 748216000,
+          "prior": 933034000
+        },
+        "dividendsJcpBrl": {
+          "annual": 290580000,
+          "current": 287718000,
+          "prior": 221358000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "AMBEV S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161890"
+      },
+      "revenueBrl": 89015602000,
+      "ebitBrl": 23391259000,
+      "ebitdaBrl": 29606414000,
+      "netIncomeBrl": 15747175000,
+      "dividendsJcpBrl": 11961514000,
+      "equityBrl": 90895723000,
+      "netDebtBrl": -16473490000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 88242467000,
+          "current": 64207969000,
+          "prior": 63434834000
+        },
+        "ebitBrl": {
+          "annual": 23423386000,
+          "current": 16374146000,
+          "prior": 16406273000
+        },
+        "ebitdaBrl": {
+          "annual": 29820254000,
+          "current": 21003247000,
+          "prior": 21217087000
+        },
+        "netIncomeBrl": {
+          "annual": 15503400000,
+          "current": 11400571000,
+          "prior": 11156796000
+        },
+        "dividendsJcpBrl": {
+          "annual": 20239792000,
+          "current": 2284922000,
+          "prior": 10563200000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ANIMA HOLDING S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162057"
+      },
+      "revenueBrl": 4228593000,
+      "ebitBrl": 1125614000,
+      "ebitdaBrl": 1525467000,
+      "netIncomeBrl": 205981000,
+      "dividendsJcpBrl": 29337000,
+      "equityBrl": 2492857000,
+      "netDebtBrl": 5961856000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4023697000,
+          "current": 3256273000,
+          "prior": 3051377000
+        },
+        "ebitBrl": {
+          "annual": 1002017000,
+          "current": 910121000,
+          "prior": 786524000
+        },
+        "ebitdaBrl": {
+          "annual": 1429485000,
+          "current": 1205467000,
+          "prior": 1109485000
+        },
+        "netIncomeBrl": {
+          "annual": 123755000,
+          "current": 224032000,
+          "prior": 141806000
+        },
+        "dividendsJcpBrl": {
+          "annual": 20307000,
+          "current": 29335000,
+          "prior": 20305000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162256"
+      },
+      "revenueBrl": 2105730000,
+      "ebitBrl": 515763000,
+      "ebitdaBrl": 863692000,
+      "netIncomeBrl": 64192000,
+      "dividendsJcpBrl": 23600000,
+      "equityBrl": 1479766000,
+      "netDebtBrl": 3264139000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1887757000,
+          "current": 1603936000,
+          "prior": 1385963000
+        },
+        "ebitBrl": {
+          "annual": 422487000,
+          "current": 408042000,
+          "prior": 314766000
+        },
+        "ebitdaBrl": {
+          "annual": 662930000,
+          "current": 689050000,
+          "prior": 488288000
+        },
+        "netIncomeBrl": {
+          "annual": 67080000,
+          "current": 41546000,
+          "prior": 44434000
+        },
+        "dividendsJcpBrl": {
+          "annual": 26000000,
+          "current": 23600000,
+          "prior": 26000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "AUREN ENERGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162234"
+      },
+      "revenueBrl": 13234400000,
+      "ebitBrl": 1970005000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -652881000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 11557190000,
+      "netDebtBrl": 20303452000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 13176952000,
+          "current": 9432671000,
+          "prior": 9375223000
+        },
+        "ebitBrl": {
+          "annual": 2316124000,
+          "current": 912328000,
+          "prior": 1258447000
+        },
+        "netIncomeBrl": {
+          "annual": -664032000,
+          "current": -992777000,
+          "prior": -1003928000
+        },
+        "dividendsJcpBrl": {
+          "annual": 59586000,
+          "current": 0,
+          "prior": 59586000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "AXIA ENERGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161996"
+      },
+      "revenueBrl": 44602668000,
+      "ebitBrl": 16637132000,
+      "ebitdaBrl": 21609249000,
+      "netIncomeBrl": 18617253000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 118289932000,
+      "netDebtBrl": 69043720000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 41281596000,
+          "current": 33936708000,
+          "prior": 30615636000
+        },
+        "ebitBrl": {
+          "annual": 3946582000,
+          "current": 13372561000,
+          "prior": 682011000
+        },
+        "ebitdaBrl": {
+          "annual": 8523501000,
+          "current": 17166984000,
+          "prior": 4081236000
+        },
+        "netIncomeBrl": {
+          "annual": 6558475000,
+          "current": 4931662000,
+          "prior": -7127116000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "AZZAS 2154 S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162339"
+      },
+      "revenueBrl": 11251147000,
+      "ebitBrl": 820977000,
+      "ebitdaBrl": 1482759000,
+      "netIncomeBrl": 336937000,
+      "dividendsJcpBrl": 500000000,
+      "equityBrl": 8222233000,
+      "netDebtBrl": 2874183000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 11819492000,
+          "current": 7987768000,
+          "prior": 8556113000
+        },
+        "ebitBrl": {
+          "annual": 1138192000,
+          "current": 585532000,
+          "prior": 902747000
+        },
+        "ebitdaBrl": {
+          "annual": 1835698000,
+          "current": 1078948000,
+          "prior": 1431887000
+        },
+        "netIncomeBrl": {
+          "annual": 911249000,
+          "current": 246120000,
+          "prior": 820432000
+        },
+        "dividendsJcpBrl": {
+          "annual": 500000000,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162472"
+      },
+      "revenueBrl": 12309414000,
+      "ebitBrl": 7377003000,
+      "ebitdaBrl": 7760159000,
+      "netIncomeBrl": 5710039000,
+      "dividendsJcpBrl": 3568529000,
+      "equityBrl": 18880186000,
+      "netDebtBrl": 13939795000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 11121545000,
+          "current": 9357702000,
+          "prior": 8169833000
+        },
+        "ebitBrl": {
+          "annual": 6638037000,
+          "current": 5642856000,
+          "prior": 4903890000
+        },
+        "ebitdaBrl": {
+          "annual": 7025060000,
+          "current": 5929100000,
+          "prior": 5194001000
+        },
+        "netIncomeBrl": {
+          "annual": 4585619000,
+          "current": 4802255000,
+          "prior": 3677835000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1444745000,
+          "current": 3017035000,
+          "prior": 893251000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "BEMOBI MOBILE TECH S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162431"
+      },
+      "revenueBrl": 1967337000,
+      "ebitBrl": 195280000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 161441000,
+      "dividendsJcpBrl": 157902000,
+      "equityBrl": 971509000,
+      "netDebtBrl": -245896000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1696407000,
+          "current": 1505434000,
+          "prior": 1234504000
+        },
+        "ebitBrl": {
+          "annual": 143651000,
+          "current": 160473000,
+          "prior": 108844000
+        },
+        "netIncomeBrl": {
+          "annual": 156660000,
+          "current": 110205000,
+          "prior": 105424000
+        },
+        "dividendsJcpBrl": {
+          "annual": 265424000,
+          "current": 28304000,
+          "prior": 135826000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "BOA SAFRA SEMENTES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162363"
+      },
+      "revenueBrl": 2517480000,
+      "ebitBrl": 133329000,
+      "ebitdaBrl": 178887000,
+      "netIncomeBrl": 15921000,
+      "dividendsJcpBrl": 39990000,
+      "equityBrl": 1368756000,
+      "netDebtBrl": 1810493000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2622416000,
+          "current": 1282501000,
+          "prior": 1387437000
+        },
+        "ebitBrl": {
+          "annual": 92281000,
+          "current": 132059000,
+          "prior": 91011000
+        },
+        "ebitdaBrl": {
+          "annual": 131715000,
+          "current": 168805000,
+          "prior": 121633000
+        },
+        "netIncomeBrl": {
+          "annual": 20000000,
+          "current": 37292000,
+          "prior": 41371000
+        },
+        "dividendsJcpBrl": {
+          "annual": 57722000,
+          "current": 0,
+          "prior": 17732000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "BRADESPAR S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162365"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "dividendsJcpBrl": 826105000,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "parts": {
+        "dividendsJcpBrl": {
+          "annual": 939563000,
+          "current": 305203000,
+          "prior": 418661000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "revenueBrl": "DRE anual indisponível na base da mesma DFP do ROIC.",
+        "ebitBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "ebitdaBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netIncomeBrl": "Lucro do exercício ausente na DRE.",
+        "equityBrl": "Patrimônio dos controladores ausente no balanço.",
+        "netDebtBrl": "Conta ausente ou com classificação divergente em BPP 2.03."
+      }
+    },
+    {
+      "name": "BRAVA ENERGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162192"
+      },
+      "revenueBrl": 12668472000,
+      "ebitBrl": 2864657000,
+      "ebitdaBrl": 5780386000,
+      "netIncomeBrl": -221923000,
+      "dividendsJcpBrl": 57421000,
+      "equityBrl": 12136395000,
+      "netDebtBrl": 13831405000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 11622991000,
+          "current": 10120810000,
+          "prior": 9075329000
+        },
+        "ebitBrl": {
+          "annual": 2216183000,
+          "current": 3085001000,
+          "prior": 2436527000
+        },
+        "ebitdaBrl": {
+          "annual": 4651942000,
+          "current": 5271058000,
+          "prior": 4142614000
+        },
+        "netIncomeBrl": {
+          "annual": 1411225000,
+          "current": 365779000,
+          "prior": 1998927000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 57421000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "C&A MODAS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161997"
+      },
+      "revenueBrl": 8056423000,
+      "ebitBrl": 1118739000,
+      "ebitdaBrl": 1483710000,
+      "netIncomeBrl": 663079000,
+      "dividendsJcpBrl": 241713000,
+      "equityBrl": 3939863000,
+      "netDebtBrl": 422685000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7982958000,
+          "current": 5584871000,
+          "prior": 5511406000
+        },
+        "ebitBrl": {
+          "annual": 1044549000,
+          "current": 676848000,
+          "prior": 602658000
+        },
+        "ebitdaBrl": {
+          "annual": 1389161000,
+          "current": 953162000,
+          "prior": 858613000
+        },
+        "netIncomeBrl": {
+          "annual": 587087000,
+          "current": 349849000,
+          "prior": 273857000
+        },
+        "dividendsJcpBrl": {
+          "annual": 101934000,
+          "current": 139779000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CAMIL ALIMENTOS S.A.",
+      "metric": "ROIC",
+      "startDate": null,
+      "filing": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "dividendsJcpBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "parts": {},
+      "restated": false,
+      "gaps": {
+        "revenueBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitdaBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netIncomeBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+      }
+    },
+    {
+      "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162485"
+      },
+      "revenueBrl": 44283156000,
+      "ebitBrl": 8054022000,
+      "ebitdaBrl": 9716338000,
+      "netIncomeBrl": 5515346000,
+      "dividendsJcpBrl": 3607189000,
+      "equityBrl": 30717969000,
+      "netDebtBrl": 21694111000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 42751283000,
+          "current": 32782140000,
+          "prior": 31250267000
+        },
+        "ebitBrl": {
+          "annual": 6750308000,
+          "current": 5530752000,
+          "prior": 4227038000
+        },
+        "ebitdaBrl": {
+          "annual": 8283724000,
+          "current": 6769824000,
+          "prior": 5337210000
+        },
+        "netIncomeBrl": {
+          "annual": 4897409000,
+          "current": 3640085000,
+          "prior": 3022148000
+        },
+        "dividendsJcpBrl": {
+          "annual": 3966145000,
+          "current": 1415670000,
+          "prior": 1774626000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162190"
+      },
+      "revenueBrl": 2239279000,
+      "ebitBrl": 39211000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 167918000,
+      "dividendsJcpBrl": 213000000,
+      "equityBrl": 3353812000,
+      "netDebtBrl": 7746000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2334454000,
+          "current": 1636683000,
+          "prior": 1731858000
+        },
+        "ebitBrl": {
+          "annual": 47089000,
+          "current": 34826000,
+          "prior": 42704000
+        },
+        "netIncomeBrl": {
+          "annual": 188378000,
+          "current": 68220000,
+          "prior": 88680000
+        },
+        "dividendsJcpBrl": {
+          "annual": 108515000,
+          "current": 130985000,
+          "prior": 26500000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162420"
+      },
+      "revenueBrl": 28127319000,
+      "ebitBrl": 6062464000,
+      "ebitdaBrl": 7672663000,
+      "netIncomeBrl": 3436827000,
+      "dividendsJcpBrl": 2968046000,
+      "equityBrl": 24835849000,
+      "netDebtBrl": 20336988000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 26116856000,
+          "current": 20938880000,
+          "prior": 18928417000
+        },
+        "ebitBrl": {
+          "annual": 5045011000,
+          "current": 4602705000,
+          "prior": 3585252000
+        },
+        "ebitdaBrl": {
+          "annual": 6526897000,
+          "current": 5823773000,
+          "prior": 4678007000
+        },
+        "netIncomeBrl": {
+          "annual": 2688614000,
+          "current": 2370083000,
+          "prior": 1621870000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1249045000,
+          "current": 2968038000,
+          "prior": 1249037000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162048"
+      },
+      "revenueBrl": 41591014000,
+      "ebitBrl": 13672992000,
+      "ebitdaBrl": 16390970000,
+      "netIncomeBrl": 7265443000,
+      "dividendsJcpBrl": 1687300000,
+      "equityBrl": 46719527000,
+      "netDebtBrl": 42328881000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 38092050000,
+          "current": 30314585000,
+          "prior": 26815621000
+        },
+        "ebitBrl": {
+          "annual": 12599621000,
+          "current": 9797176000,
+          "prior": 8723805000
+        },
+        "ebitdaBrl": {
+          "annual": 14808383000,
+          "current": 11968399000,
+          "prior": 10385812000
+        },
+        "netIncomeBrl": {
+          "annual": 8462059000,
+          "current": 4580003000,
+          "prior": 5776619000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2363776000,
+          "current": 1687301000,
+          "prior": 2363777000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162144"
+      },
+      "revenueBrl": 8971840000,
+      "ebitBrl": 2007485000,
+      "ebitdaBrl": 3042118000,
+      "netIncomeBrl": 1267950000,
+      "dividendsJcpBrl": 784976000,
+      "equityBrl": 9092225000,
+      "netDebtBrl": 8240219000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 8330190000,
+          "current": 6797418000,
+          "prior": 6155768000
+        },
+        "ebitBrl": {
+          "annual": 2007059000,
+          "current": 1523974000,
+          "prior": 1523548000
+        },
+        "ebitdaBrl": {
+          "annual": 2953498000,
+          "current": 2311153000,
+          "prior": 2222533000
+        },
+        "netIncomeBrl": {
+          "annual": 1415744000,
+          "current": 930986000,
+          "prior": 1078780000
+        },
+        "dividendsJcpBrl": {
+          "annual": 827570000,
+          "current": 426786000,
+          "prior": 469380000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162447"
+      },
+      "revenueBrl": 7678908000,
+      "ebitBrl": 2179232000,
+      "ebitdaBrl": 2872408000,
+      "netIncomeBrl": 511382000,
+      "dividendsJcpBrl": 524214000,
+      "equityBrl": 12406407000,
+      "netDebtBrl": 2422181000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7205727000,
+          "current": 5787956000,
+          "prior": 5314775000
+        },
+        "ebitBrl": {
+          "annual": 2337506000,
+          "current": 1589008000,
+          "prior": 1747282000
+        },
+        "ebitdaBrl": {
+          "annual": 2963757000,
+          "current": 2116161000,
+          "prior": 2207510000
+        },
+        "netIncomeBrl": {
+          "annual": 2079568000,
+          "current": 150056000,
+          "prior": 1718242000
+        },
+        "dividendsJcpBrl": {
+          "annual": 412743000,
+          "current": 524206000,
+          "prior": 412735000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CIA SIDERURGICA NACIONAL",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162507"
+      },
+      "revenueBrl": 43798904000,
+      "ebitBrl": 1050535000,
+      "ebitdaBrl": 5467670000,
+      "netIncomeBrl": -3608943000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 10782827000,
+      "netDebtBrl": 42239578000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 44797946000,
+          "current": 32395741000,
+          "prior": 33394783000
+        },
+        "ebitBrl": {
+          "annual": 4816674000,
+          "current": 487683000,
+          "prior": 4253822000
+        },
+        "ebitdaBrl": {
+          "annual": 8967149000,
+          "current": 3842639000,
+          "prior": 7342118000
+        },
+        "netIncomeBrl": {
+          "annual": -2002374000,
+          "current": -2528795000,
+          "prior": -922226000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162313"
+      },
+      "revenueBrl": 7752202000,
+      "ebitBrl": 1331810000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 473028000,
+      "dividendsJcpBrl": 146603000,
+      "equityBrl": 13697555000,
+      "netDebtBrl": 6485368000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7016663000,
+          "current": 5551136000,
+          "prior": 4815597000
+        },
+        "ebitBrl": {
+          "annual": 1307019000,
+          "current": 825006000,
+          "prior": 800215000
+        },
+        "netIncomeBrl": {
+          "annual": 625519000,
+          "current": 253022000,
+          "prior": 405513000
+        },
+        "dividendsJcpBrl": {
+          "annual": 120297000,
+          "current": 146603000,
+          "prior": 120297000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161995"
+      },
+      "revenueBrl": 9724292000,
+      "ebitBrl": 1116352000,
+      "ebitdaBrl": 1947895000,
+      "netIncomeBrl": 1073582000,
+      "dividendsJcpBrl": 28747000,
+      "equityBrl": 5674743000,
+      "netDebtBrl": 3124153000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 8788797000,
+          "current": 7530253000,
+          "prior": 6594758000
+        },
+        "ebitBrl": {
+          "annual": 578807000,
+          "current": 1221901000,
+          "prior": 684356000
+        },
+        "ebitdaBrl": {
+          "annual": 1337042000,
+          "current": 1832676000,
+          "prior": 1221823000
+        },
+        "netIncomeBrl": {
+          "annual": 121040000,
+          "current": 1266760000,
+          "prior": 314218000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 28747000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CONSTRUTORA TENDA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162016"
+      },
+      "revenueBrl": 4910259000,
+      "ebitBrl": 946647000,
+      "ebitdaBrl": 1016927000,
+      "netIncomeBrl": 524416000,
+      "dividendsJcpBrl": 149876000,
+      "equityBrl": 1525707000,
+      "netDebtBrl": 1146265000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4173389000,
+          "current": 3728946000,
+          "prior": 2992076000
+        },
+        "ebitBrl": {
+          "annual": 518700000,
+          "current": 791900000,
+          "prior": 363953000
+        },
+        "ebitdaBrl": {
+          "annual": 583173000,
+          "current": 855397000,
+          "prior": 421643000
+        },
+        "netIncomeBrl": {
+          "annual": 505670000,
+          "current": 419782000,
+          "prior": 401036000
+        },
+        "dividendsJcpBrl": {
+          "annual": 70854000,
+          "current": 100022000,
+          "prior": 21000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "COSAN S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162662"
+      },
+      "revenueBrl": 40706431000,
+      "ebitBrl": 3076794000,
+      "ebitdaBrl": 7047931000,
+      "netIncomeBrl": -7517225000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 5168085000,
+      "netDebtBrl": 49056217000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 40418596000,
+          "current": 31092273000,
+          "prior": 30804438000
+        },
+        "ebitBrl": {
+          "annual": -199864000,
+          "current": 7841213000,
+          "prior": 4564555000
+        },
+        "ebitdaBrl": {
+          "annual": 3690968000,
+          "current": 10882609000,
+          "prior": 7525646000
+        },
+        "netIncomeBrl": {
+          "annual": -9722125000,
+          "current": -1714214000,
+          "prior": -3919114000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CPFL ENERGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162455"
+      },
+      "revenueBrl": 45150855000,
+      "ebitBrl": 11401729000,
+      "ebitdaBrl": 13890570000,
+      "netIncomeBrl": 5905499000,
+      "dividendsJcpBrl": 3559693000,
+      "equityBrl": 23904570000,
+      "netDebtBrl": 29448917000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 44367780000,
+          "current": 33316562000,
+          "prior": 32533487000
+        },
+        "ebitBrl": {
+          "annual": 11054471000,
+          "current": 8598970000,
+          "prior": 8251712000
+        },
+        "ebitdaBrl": {
+          "annual": 13451688000,
+          "current": 10483120000,
+          "prior": 10044238000
+        },
+        "netIncomeBrl": {
+          "annual": 5484324000,
+          "current": 4404981000,
+          "prior": 3983806000
+        },
+        "dividendsJcpBrl": {
+          "annual": 3209618000,
+          "current": 2363810000,
+          "prior": 2013735000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CSN MINERAÇÃO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162505"
+      },
+      "revenueBrl": 15562548000,
+      "ebitBrl": 2454982000,
+      "ebitdaBrl": 3846556000,
+      "netIncomeBrl": 1280155000,
+      "dividendsJcpBrl": 832655000,
+      "equityBrl": 6652305000,
+      "netDebtBrl": 2542137000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 18025121000,
+          "current": 10633084000,
+          "prior": 13095657000
+        },
+        "ebitBrl": {
+          "annual": 5011143000,
+          "current": 1123138000,
+          "prior": 3679299000
+        },
+        "ebitdaBrl": {
+          "annual": 6287137000,
+          "current": 2188460000,
+          "prior": 4629041000
+        },
+        "netIncomeBrl": {
+          "annual": 1649647000,
+          "current": 85572000,
+          "prior": 455064000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2283627000,
+          "current": 0,
+          "prior": 1450972000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162236"
+      },
+      "revenueBrl": 6560577000,
+      "ebitBrl": 1560194000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1157308000,
+      "dividendsJcpBrl": 1483000000,
+      "equityBrl": 1778937000,
+      "netDebtBrl": 315490000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5399424000,
+          "current": 5140862000,
+          "prior": 3979709000
+        },
+        "ebitBrl": {
+          "annual": 1268060000,
+          "current": 1214272000,
+          "prior": 922138000
+        },
+        "netIncomeBrl": {
+          "annual": 975536000,
+          "current": 887231000,
+          "prior": 705459000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1352338000,
+          "current": 460000000,
+          "prior": 329338000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162317"
+      },
+      "revenueBrl": 1472730000,
+      "ebitBrl": 211800000,
+      "ebitdaBrl": 441429000,
+      "netIncomeBrl": -194062000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 301987000,
+      "netDebtBrl": 230902000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1488493000,
+          "current": 1097205000,
+          "prior": 1112968000
+        },
+        "ebitBrl": {
+          "annual": 275257000,
+          "current": 105837000,
+          "prior": 169294000
+        },
+        "ebitdaBrl": {
+          "annual": 504974000,
+          "current": 266879000,
+          "prior": 330424000
+        },
+        "netIncomeBrl": {
+          "annual": -40935000,
+          "current": -166369000,
+          "prior": -13242000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162416"
+      },
+      "revenueBrl": 10122704000,
+      "ebitBrl": 2145899000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1912006000,
+      "dividendsJcpBrl": 1391637000,
+      "equityBrl": 11518193000,
+      "netDebtBrl": 9101446000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9423494000,
+          "current": 6887530000,
+          "prior": 6188320000
+        },
+        "ebitBrl": {
+          "annual": 2296181000,
+          "current": 1373280000,
+          "prior": 1523562000
+        },
+        "netIncomeBrl": {
+          "annual": 2006756000,
+          "current": 1229804000,
+          "prior": 1324554000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1391637000,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "DESKTOP S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162356"
+      },
+      "revenueBrl": 1288554000,
+      "ebitBrl": 410110000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 78203000,
+      "dividendsJcpBrl": 21566000,
+      "equityBrl": 1400088000,
+      "netDebtBrl": 1339004000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1218547000,
+          "current": 972581000,
+          "prior": 902574000
+        },
+        "ebitBrl": {
+          "annual": 382164000,
+          "current": 299195000,
+          "prior": 271249000
+        },
+        "netIncomeBrl": {
+          "annual": 71484000,
+          "current": 56706000,
+          "prior": 49987000
+        },
+        "dividendsJcpBrl": {
+          "annual": 4266000,
+          "current": 21566000,
+          "prior": 4266000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "DEXCO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161991"
+      },
+      "revenueBrl": 8682527000,
+      "ebitBrl": 609772000,
+      "ebitdaBrl": 2053766000,
+      "netIncomeBrl": -208979000,
+      "dividendsJcpBrl": 43361000,
+      "equityBrl": 6807206000,
+      "netDebtBrl": 4540905000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 8248752000,
+          "current": 6585998000,
+          "prior": 6152223000
+        },
+        "ebitBrl": {
+          "annual": 740303000,
+          "current": 459204000,
+          "prior": 589735000
+        },
+        "ebitdaBrl": {
+          "annual": 1993206000,
+          "current": 1605469000,
+          "prior": 1544909000
+        },
+        "netIncomeBrl": {
+          "annual": 1182000,
+          "current": -121525000,
+          "prior": 88636000
+        },
+        "dividendsJcpBrl": {
+          "annual": 43361000,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "DIAGNOSTICOS DA AMERICA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162079"
+      },
+      "revenueBrl": 9125590000,
+      "ebitBrl": 598097000,
+      "ebitdaBrl": 1548057000,
+      "netIncomeBrl": -825162000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 7020333000,
+      "netDebtBrl": 5044704000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 11170362000,
+          "current": 6855914000,
+          "prior": 8900686000
+        },
+        "ebitBrl": {
+          "annual": 902806000,
+          "current": 956173000,
+          "prior": 1260882000
+        },
+        "ebitdaBrl": {
+          "annual": 2026110000,
+          "current": 1659170000,
+          "prior": 2137223000
+        },
+        "netIncomeBrl": {
+          "annual": -1151989000,
+          "current": 129782000,
+          "prior": -197045000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162073"
+      },
+      "revenueBrl": 6098033000,
+      "ebitBrl": 294452000,
+      "ebitdaBrl": 541103000,
+      "netIncomeBrl": 148497000,
+      "dividendsJcpBrl": 35863000,
+      "equityBrl": 1341787000,
+      "netDebtBrl": 1314588000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5512118000,
+          "current": 4532345000,
+          "prior": 3946430000
+        },
+        "ebitBrl": {
+          "annual": 254693000,
+          "current": 217466000,
+          "prior": 177707000
+        },
+        "ebitdaBrl": {
+          "annual": 487233000,
+          "current": 405059000,
+          "prior": 351189000
+        },
+        "netIncomeBrl": {
+          "annual": 124605000,
+          "current": 105750000,
+          "prior": 81858000
+        },
+        "dividendsJcpBrl": {
+          "annual": 26455000,
+          "current": 35603000,
+          "prior": 26195000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "DIRECIONAL ENGENHARIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162147"
+      },
+      "revenueBrl": 4828727000,
+      "ebitBrl": 1173705000,
+      "ebitdaBrl": 1265352000,
+      "netIncomeBrl": 826977000,
+      "dividendsJcpBrl": 804742000,
+      "equityBrl": 2511965000,
+      "netDebtBrl": 1657356000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4343008000,
+          "current": 3602884000,
+          "prior": 3117165000
+        },
+        "ebitBrl": {
+          "annual": 1003135000,
+          "current": 875110000,
+          "prior": 704540000
+        },
+        "ebitdaBrl": {
+          "annual": 1083878000,
+          "current": 944066000,
+          "prior": 762592000
+        },
+        "netIncomeBrl": {
+          "annual": 789342000,
+          "current": 615545000,
+          "prior": 577910000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1450771000,
+          "current": 34000,
+          "prior": 646063000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162149"
+      },
+      "revenueBrl": 12541495000,
+      "ebitBrl": 3930512000,
+      "ebitdaBrl": 5534477000,
+      "netIncomeBrl": 523477000,
+      "dividendsJcpBrl": 210387000,
+      "equityBrl": 4521071000,
+      "netDebtBrl": 27835194000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 11521073000,
+          "current": 9158008000,
+          "prior": 8137586000
+        },
+        "ebitBrl": {
+          "annual": 4281662000,
+          "current": 2892341000,
+          "prior": 3243491000
+        },
+        "ebitdaBrl": {
+          "annual": 5639929000,
+          "current": 4125523000,
+          "prior": 4230975000
+        },
+        "netIncomeBrl": {
+          "annual": 885851000,
+          "current": 418250000,
+          "prior": 780624000
+        },
+        "dividendsJcpBrl": {
+          "annual": 214720000,
+          "current": 210387000,
+          "prior": 214720000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "EMBRAER S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162196"
+      },
+      "revenueBrl": 45328149000,
+      "ebitBrl": 4302493000,
+      "ebitdaBrl": 5690227000,
+      "netIncomeBrl": 2073122000,
+      "dividendsJcpBrl": 458778000,
+      "equityBrl": 18099763000,
+      "netDebtBrl": 4182316000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 41883234000,
+          "current": 30987231000,
+          "prior": 27542316000
+        },
+        "ebitBrl": {
+          "annual": 3348114000,
+          "current": 3127475000,
+          "prior": 2173096000
+        },
+        "ebitdaBrl": {
+          "annual": 4789271000,
+          "current": 4095326000,
+          "prior": 3194370000
+        },
+        "netIncomeBrl": {
+          "annual": 1952951000,
+          "current": 1625701000,
+          "prior": 1505530000
+        },
+        "dividendsJcpBrl": {
+          "annual": 130811000,
+          "current": 379708000,
+          "prior": 51741000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161971"
+      },
+      "revenueBrl": 15846432000,
+      "ebitBrl": 969475000,
+      "ebitdaBrl": 1521902000,
+      "netIncomeBrl": 346171000,
+      "dividendsJcpBrl": 103036000,
+      "equityBrl": 3497452000,
+      "netDebtBrl": 1484864000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 14906429000,
+          "current": 11857302000,
+          "prior": 10917299000
+        },
+        "ebitBrl": {
+          "annual": 861173000,
+          "current": 729568000,
+          "prior": 621266000
+        },
+        "ebitdaBrl": {
+          "annual": 1387521000,
+          "current": 1147141000,
+          "prior": 1012760000
+        },
+        "netIncomeBrl": {
+          "annual": 260282000,
+          "current": 216921000,
+          "prior": 131032000
+        },
+        "dividendsJcpBrl": {
+          "annual": 176414000,
+          "current": 52035000,
+          "prior": 125413000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ENERGISA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162254"
+      },
+      "revenueBrl": 36975618000,
+      "ebitBrl": 6802089000,
+      "ebitdaBrl": 9087859000,
+      "netIncomeBrl": 1811041000,
+      "dividendsJcpBrl": 569248000,
+      "equityBrl": 19970196000,
+      "netDebtBrl": 39281399000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 35441353000,
+          "current": 27689731000,
+          "prior": 26155466000
+        },
+        "ebitBrl": {
+          "annual": 6752947000,
+          "current": 5321421000,
+          "prior": 5272279000
+        },
+        "ebitdaBrl": {
+          "annual": 8874779000,
+          "current": 7057501000,
+          "prior": 6844421000
+        },
+        "netIncomeBrl": {
+          "annual": 2214439000,
+          "current": 1068150000,
+          "prior": 1471548000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1640940000,
+          "current": 251401000,
+          "prior": 1323093000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ENEVA S.A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162311"
+      },
+      "revenueBrl": 17369247000,
+      "ebitBrl": 3374422000,
+      "ebitdaBrl": 5748603000,
+      "netIncomeBrl": 933801000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 20709757000,
+      "netDebtBrl": 19995851000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 18416056000,
+          "current": 11318748000,
+          "prior": 12365557000
+        },
+        "ebitBrl": {
+          "annual": 3713199000,
+          "current": 2703238000,
+          "prior": 3042015000
+        },
+        "ebitdaBrl": {
+          "annual": 6506801000,
+          "current": 4260852000,
+          "prior": 5019050000
+        },
+        "netIncomeBrl": {
+          "annual": 1157575000,
+          "current": 876807000,
+          "prior": 1100581000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "ENGIE BRASIL ENERGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162248"
+      },
+      "revenueBrl": 14007483000,
+      "ebitBrl": 6626789000,
+      "ebitdaBrl": 8238386000,
+      "netIncomeBrl": 3935787000,
+      "dividendsJcpBrl": 2079347000,
+      "equityBrl": 21317608000,
+      "netDebtBrl": 25497309000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 12860075000,
+          "current": 10589854000,
+          "prior": 9442446000
+        },
+        "ebitBrl": {
+          "annual": 6268325000,
+          "current": 5148581000,
+          "prior": 4790117000
+        },
+        "ebitdaBrl": {
+          "annual": 7660496000,
+          "current": 6376338000,
+          "prior": 5798448000
+        },
+        "netIncomeBrl": {
+          "annual": 2582841000,
+          "current": 3318336000,
+          "prior": 1965390000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2601267000,
+          "current": 653847000,
+          "prior": 1175767000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "EQUATORIAL S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162294"
+      },
+      "revenueBrl": 53557330000,
+      "ebitBrl": 7866380000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1247005000,
+      "dividendsJcpBrl": 1683508000,
+      "equityBrl": 26898916000,
+      "netDebtBrl": 59399745000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 52073804000,
+          "current": 40133042000,
+          "prior": 38649516000
+        },
+        "ebitBrl": {
+          "annual": 8136912000,
+          "current": 7485576000,
+          "prior": 7756108000
+        },
+        "netIncomeBrl": {
+          "annual": 1678352000,
+          "current": 1667323000,
+          "prior": 2098670000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2645506000,
+          "current": 92000,
+          "prior": 962090000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162412"
+      },
+      "revenueBrl": 1255756000,
+      "ebitBrl": 119319000,
+      "ebitdaBrl": 123779000,
+      "netIncomeBrl": 128261000,
+      "dividendsJcpBrl": 179999000,
+      "equityBrl": 1944757000,
+      "netDebtBrl": 1470568000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1920257000,
+          "current": 771395000,
+          "prior": 1435896000
+        },
+        "ebitBrl": {
+          "annual": 251906000,
+          "current": 54724000,
+          "prior": 187311000
+        },
+        "ebitdaBrl": {
+          "annual": 256033000,
+          "current": 58097000,
+          "prior": 190351000
+        },
+        "netIncomeBrl": {
+          "annual": 237691000,
+          "current": 83390000,
+          "prior": 192820000
+        },
+        "dividendsJcpBrl": {
+          "annual": 149988000,
+          "current": 30011000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162069"
+      },
+      "revenueBrl": 1314604000,
+      "ebitBrl": 299619000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 433110000,
+      "dividendsJcpBrl": 274658000,
+      "equityBrl": 5291446000,
+      "netDebtBrl": 1789438000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1498822000,
+          "current": 1045639000,
+          "prior": 1229857000
+        },
+        "ebitBrl": {
+          "annual": 441857000,
+          "current": 212683000,
+          "prior": 354921000
+        },
+        "netIncomeBrl": {
+          "annual": 535012000,
+          "current": 315557000,
+          "prior": 417459000
+        },
+        "dividendsJcpBrl": {
+          "annual": 338883000,
+          "current": 54657000,
+          "prior": 118882000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "FLEURY S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162045"
+      },
+      "revenueBrl": 9085377000,
+      "ebitBrl": 1416000000,
+      "ebitdaBrl": 2326822000,
+      "netIncomeBrl": 783698000,
+      "dividendsJcpBrl": 767850000,
+      "equityBrl": 5472126000,
+      "netDebtBrl": 6410573000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 8291182000,
+          "current": 7024780000,
+          "prior": 6230585000
+        },
+        "ebitBrl": {
+          "annual": 1221148000,
+          "current": 1201359000,
+          "prior": 1006507000
+        },
+        "ebitdaBrl": {
+          "annual": 2121459000,
+          "current": 1875789000,
+          "prior": 1670426000
+        },
+        "netIncomeBrl": {
+          "annual": 612831000,
+          "current": 687369000,
+          "prior": 516502000
+        },
+        "dividendsJcpBrl": {
+          "annual": 513055000,
+          "current": 508840000,
+          "prior": 254045000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "FRASLE MOBILITY S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162293"
+      },
+      "revenueBrl": 5400490000,
+      "ebitBrl": 700514000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 287361000,
+      "dividendsJcpBrl": 172179000,
+      "equityBrl": 2505102000,
+      "netDebtBrl": 1273009000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5490878000,
+          "current": 4015537000,
+          "prior": 4105925000
+        },
+        "ebitBrl": {
+          "annual": 724106000,
+          "current": 553379000,
+          "prior": 576971000
+        },
+        "netIncomeBrl": {
+          "annual": 276895000,
+          "current": 232818000,
+          "prior": 222352000
+        },
+        "dividendsJcpBrl": {
+          "annual": 163658000,
+          "current": 172179000,
+          "prior": 163658000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "GERDAU S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161844"
+      },
+      "revenueBrl": 70251114000,
+      "ebitBrl": 6091032000,
+      "ebitdaBrl": 9787754000,
+      "netIncomeBrl": 2711842000,
+      "dividendsJcpBrl": 1501147000,
+      "equityBrl": 54655020000,
+      "netDebtBrl": 8033334000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 69858532000,
+          "current": 53276811000,
+          "prior": 52884229000
+        },
+        "ebitBrl": {
+          "annual": 3739068000,
+          "current": 6881956000,
+          "prior": 4529992000
+        },
+        "ebitdaBrl": {
+          "annual": 7422653000,
+          "current": 9643026000,
+          "prior": 7277925000
+        },
+        "netIncomeBrl": {
+          "annual": 1387020000,
+          "current": 4009996000,
+          "prior": 2685174000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1232999000,
+          "current": 949007000,
+          "prior": 680859000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162453"
+      },
+      "revenueBrl": 18193432000,
+      "ebitBrl": 1717775000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 921049000,
+      "dividendsJcpBrl": 219992000,
+      "equityBrl": 4640873000,
+      "netDebtBrl": 1896044000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 17283159000,
+          "current": 13775056000,
+          "prior": 12864783000
+        },
+        "ebitBrl": {
+          "annual": 1433774000,
+          "current": 1279088000,
+          "prior": 995087000
+        },
+        "netIncomeBrl": {
+          "annual": 684022000,
+          "current": 658983000,
+          "prior": 421956000
+        },
+        "dividendsJcpBrl": {
+          "annual": 219276000,
+          "current": 219992000,
+          "prior": 219276000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "GRENDENE S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162071"
+      },
+      "revenueBrl": 2533951000,
+      "ebitBrl": 269501000,
+      "ebitdaBrl": 368060000,
+      "netIncomeBrl": 562670000,
+      "dividendsJcpBrl": 1342558000,
+      "equityBrl": 3291382000,
+      "netDebtBrl": 184704000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2584341000,
+          "current": 1828813000,
+          "prior": 1879203000
+        },
+        "ebitBrl": {
+          "annual": 324895000,
+          "current": 113481000,
+          "prior": 168875000
+        },
+        "ebitdaBrl": {
+          "annual": 425165000,
+          "current": 187703000,
+          "prior": 244808000
+        },
+        "netIncomeBrl": {
+          "annual": 644808000,
+          "current": 313286000,
+          "prior": 395424000
+        },
+        "dividendsJcpBrl": {
+          "annual": 556589000,
+          "current": 1177398000,
+          "prior": 391429000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "GRUPO MATEUS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162430"
+      },
+      "revenueBrl": 40520819000,
+      "ebitBrl": 1939185000,
+      "ebitdaBrl": 2604848000,
+      "netIncomeBrl": 1086016000,
+      "dividendsJcpBrl": 145544000,
+      "equityBrl": 11484075000,
+      "netDebtBrl": 1140724000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 38424403000,
+          "current": 29970895000,
+          "prior": 27874479000
+        },
+        "ebitBrl": {
+          "annual": 2260989000,
+          "current": 1485729000,
+          "prior": 1807533000
+        },
+        "ebitdaBrl": {
+          "annual": 2800585000,
+          "current": 1992348000,
+          "prior": 2188085000
+        },
+        "netIncomeBrl": {
+          "annual": 1832920000,
+          "current": 761751000,
+          "prior": 1508655000
+        },
+        "dividendsJcpBrl": {
+          "annual": 145544000,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "GRUPO SBF S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162148"
+      },
+      "revenueBrl": 8468401000,
+      "ebitBrl": 591818000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 315350000,
+      "dividendsJcpBrl": 119752000,
+      "equityBrl": 3217790000,
+      "netDebtBrl": 2869798000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7736413000,
+          "current": 6040569000,
+          "prior": 5308581000
+        },
+        "ebitBrl": {
+          "annual": 528561000,
+          "current": 426514000,
+          "prior": 363257000
+        },
+        "netIncomeBrl": {
+          "annual": 328062000,
+          "current": 187269000,
+          "prior": 199981000
+        },
+        "dividendsJcpBrl": {
+          "annual": 127358000,
+          "current": 119752000,
+          "prior": 127358000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162172"
+      },
+      "revenueBrl": 10724317000,
+      "ebitBrl": 2381144000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 1542863000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 5445343000,
+      "netDebtBrl": 1510662000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 10497046000,
+          "current": 7519819000,
+          "prior": 7292548000
+        },
+        "ebitBrl": {
+          "annual": 2375728000,
+          "current": 533115000,
+          "prior": 527699000
+        },
+        "netIncomeBrl": {
+          "annual": 1475168000,
+          "current": 257839000,
+          "prior": 190144000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+        "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
+      }
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162334"
+      },
+      "revenueBrl": 32422354000,
+      "ebitBrl": 1677183000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -159690000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 48240711000,
+      "netDebtBrl": 12398782000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 31577240000,
+          "current": 24528308000,
+          "prior": 23683194000
+        },
+        "ebitBrl": {
+          "annual": 1456626000,
+          "current": 1387978000,
+          "prior": 1167421000
+        },
+        "netIncomeBrl": {
+          "annual": -141747000,
+          "current": -76178000,
+          "prior": -58235000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162168"
+      },
+      "revenueBrl": 2248031000,
+      "ebitBrl": 519980000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -215766000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 2173037000,
+      "netDebtBrl": 2422078000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2241099000,
+          "current": 1761872000,
+          "prior": 1754940000
+        },
+        "ebitBrl": {
+          "annual": 570343000,
+          "current": 551542000,
+          "prior": 601905000
+        },
+        "netIncomeBrl": {
+          "annual": -140918000,
+          "current": 145612000,
+          "prior": 220460000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "HYPERA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161863"
+      },
+      "revenueBrl": 9027360000,
+      "ebitBrl": 2544523000,
+      "ebitdaBrl": 2872109000,
+      "netIncomeBrl": 1811753000,
+      "dividendsJcpBrl": 754096000,
+      "equityBrl": 14769435000,
+      "netDebtBrl": 5591060000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7699157000,
+          "current": 6790293000,
+          "prior": 5462090000
+        },
+        "ebitBrl": {
+          "annual": 1764276000,
+          "current": 1878069000,
+          "prior": 1097822000
+        },
+        "ebitdaBrl": {
+          "annual": 2081499000,
+          "current": 2123669000,
+          "prior": 1333059000
+        },
+        "netIncomeBrl": {
+          "annual": 1195369000,
+          "current": 1360764000,
+          "prior": 744380000
+        },
+        "dividendsJcpBrl": {
+          "annual": 627785000,
+          "current": 175265000,
+          "prior": 48954000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "IGUATEMI S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162250"
+      },
+      "revenueBrl": 1561602000,
+      "ebitBrl": 1487517000,
+      "ebitdaBrl": 1638268000,
+      "netIncomeBrl": 952661000,
+      "dividendsJcpBrl": 199741000,
+      "equityBrl": 5368175000,
+      "netDebtBrl": 3976334000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1486833000,
+          "current": 1149979000,
+          "prior": 1075210000
+        },
+        "ebitBrl": {
+          "annual": 1122829000,
+          "current": 1225753000,
+          "prior": 861065000
+        },
+        "ebitdaBrl": {
+          "annual": 1250129000,
+          "current": 1337155000,
+          "prior": 949016000
+        },
+        "netIncomeBrl": {
+          "annual": 582460000,
+          "current": 807593000,
+          "prior": 437392000
+        },
+        "dividendsJcpBrl": {
+          "annual": 199740000,
+          "current": 149805000,
+          "prior": 149804000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161879"
+      },
+      "revenueBrl": 4604188000,
+      "ebitBrl": 541818000,
+      "ebitdaBrl": 657494000,
+      "netIncomeBrl": 624892000,
+      "dividendsJcpBrl": 384935000,
+      "equityBrl": 3366249000,
+      "netDebtBrl": -666962000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4460379000,
+          "current": 3436213000,
+          "prior": 3292404000
+        },
+        "ebitBrl": {
+          "annual": 425152000,
+          "current": 409046000,
+          "prior": 292380000
+        },
+        "ebitdaBrl": {
+          "annual": 541777000,
+          "current": 495274000,
+          "prior": 379557000
+        },
+        "netIncomeBrl": {
+          "annual": 482772000,
+          "current": 488164000,
+          "prior": 346044000
+        },
+        "dividendsJcpBrl": {
+          "annual": 459220000,
+          "current": 84935000,
+          "prior": 159220000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "IOCHPE MAXION S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161972"
+      },
+      "revenueBrl": 15743829000,
+      "ebitBrl": 958490000,
+      "ebitdaBrl": 1489002000,
+      "netIncomeBrl": 40311000,
+      "dividendsJcpBrl": 32562000,
+      "equityBrl": 4047442000,
+      "netDebtBrl": 3726426000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 15366537000,
+          "current": 12224709000,
+          "prior": 11847417000
+        },
+        "ebitBrl": {
+          "annual": 941914000,
+          "current": 762373000,
+          "prior": 745797000
+        },
+        "ebitdaBrl": {
+          "annual": 1493453000,
+          "current": 1160824000,
+          "prior": 1165275000
+        },
+        "netIncomeBrl": {
+          "annual": 98383000,
+          "current": 74709000,
+          "prior": 132781000
+        },
+        "dividendsJcpBrl": {
+          "annual": 94456000,
+          "current": 42243000,
+          "prior": 104137000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "IRANI PAPEL E EMBALAGEM S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161913"
+      },
+      "revenueBrl": 1714306000,
+      "ebitBrl": 343228000,
+      "ebitdaBrl": 576979000,
+      "netIncomeBrl": 144853000,
+      "dividendsJcpBrl": 92705000,
+      "equityBrl": 1475148000,
+      "netDebtBrl": 1006331000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1686311000,
+          "current": 1298310000,
+          "prior": 1270315000
+        },
+        "ebitBrl": {
+          "annual": 447806000,
+          "current": 266108000,
+          "prior": 370686000
+        },
+        "ebitdaBrl": {
+          "annual": 652559000,
+          "current": 448487000,
+          "prior": 524067000
+        },
+        "netIncomeBrl": {
+          "annual": 242050000,
+          "current": 106856000,
+          "prior": 204053000
+        },
+        "dividendsJcpBrl": {
+          "annual": 169796000,
+          "current": 82382000,
+          "prior": 159473000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ISA ENERGIA BRASIL",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161951"
+      },
+      "revenueBrl": 10449237000,
+      "ebitBrl": 5277713000,
+      "ebitdaBrl": 5319846000,
+      "netIncomeBrl": 2946198000,
+      "dividendsJcpBrl": 1029270000,
+      "equityBrl": 23852584000,
+      "netDebtBrl": 19363651000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9411153000,
+          "current": 7441969000,
+          "prior": 6403885000
+        },
+        "ebitBrl": {
+          "annual": 4131906000,
+          "current": 4099289000,
+          "prior": 2953482000
+        },
+        "ebitdaBrl": {
+          "annual": 4166598000,
+          "current": 4132361000,
+          "prior": 2979113000
+        },
+        "netIncomeBrl": {
+          "annual": 2447899000,
+          "current": 2211528000,
+          "prior": 1713229000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1701314000,
+          "current": 663791000,
+          "prior": 1335835000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ITAÚSA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162174"
+      },
+      "revenueBrl": 8683000000,
+      "ebitBrl": 19554000000,
+      "ebitdaBrl": 21005000000,
+      "netIncomeBrl": 18909000000,
+      "dividendsJcpBrl": 12074000000,
+      "equityBrl": 97973000000,
+      "netDebtBrl": 5402000000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 8249000000,
+          "current": 6586000000,
+          "prior": 6152000000
+        },
+        "ebitBrl": {
+          "annual": 18119000000,
+          "current": 14900000000,
+          "prior": 13465000000
+        },
+        "ebitdaBrl": {
+          "annual": 19380000000,
+          "current": 16052000000,
+          "prior": 14427000000
+        },
+        "netIncomeBrl": {
+          "annual": 16487000000,
+          "current": 14609000000,
+          "prior": 12187000000
+        },
+        "dividendsJcpBrl": {
+          "annual": 18874000000,
+          "current": 3330000000,
+          "prior": 10130000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "JHSF PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162417"
+      },
+      "revenueBrl": 4391359000,
+      "ebitBrl": 2654226000,
+      "ebitdaBrl": 2720764000,
+      "netIncomeBrl": 2119537000,
+      "dividendsJcpBrl": 475095000,
+      "equityBrl": 7804095000,
+      "netDebtBrl": 4601741000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3479142000,
+          "current": 2328304000,
+          "prior": 1416087000
+        },
+        "ebitBrl": {
+          "annual": 2460930000,
+          "current": 1520817000,
+          "prior": 1327521000
+        },
+        "ebitdaBrl": {
+          "annual": 2511928000,
+          "current": 1591552000,
+          "prior": 1382716000
+        },
+        "netIncomeBrl": {
+          "annual": 1893836000,
+          "current": 1108817000,
+          "prior": 883116000
+        },
+        "dividendsJcpBrl": {
+          "annual": 250000000,
+          "current": 412595000,
+          "prior": 187500000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "JSL S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161903"
+      },
+      "revenueBrl": 9951753000,
+      "ebitBrl": 918168000,
+      "ebitdaBrl": 1792241000,
+      "netIncomeBrl": -98070000,
+      "dividendsJcpBrl": 104261000,
+      "equityBrl": 1208247000,
+      "netDebtBrl": 7759808000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9640608000,
+          "current": 7497731000,
+          "prior": 7186586000
+        },
+        "ebitBrl": {
+          "annual": 1141757000,
+          "current": 643526000,
+          "prior": 867115000
+        },
+        "ebitdaBrl": {
+          "annual": 1959127000,
+          "current": 1294226000,
+          "prior": 1461112000
+        },
+        "netIncomeBrl": {
+          "annual": 81704000,
+          "current": -108379000,
+          "prior": 71395000
+        },
+        "dividendsJcpBrl": {
+          "annual": 106546000,
+          "current": 104261000,
+          "prior": 106546000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "KEPLER WEBER S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162281"
+      },
+      "revenueBrl": 1360004000,
+      "ebitBrl": 109997000,
+      "ebitdaBrl": 153150000,
+      "netIncomeBrl": 101604000,
+      "dividendsJcpBrl": 50000000,
+      "equityBrl": 811591000,
+      "netDebtBrl": -12494000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1490300000,
+          "current": 961342000,
+          "prior": 1091638000
+        },
+        "ebitBrl": {
+          "annual": 193920000,
+          "current": 52403000,
+          "prior": 136326000
+        },
+        "ebitdaBrl": {
+          "annual": 231920000,
+          "current": 85628000,
+          "prior": 164398000
+        },
+        "netIncomeBrl": {
+          "annual": 156270000,
+          "current": 36852000,
+          "prior": 91518000
+        },
+        "dividendsJcpBrl": {
+          "annual": 145000000,
+          "current": 0,
+          "prior": 95000000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "KLABIN S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161867"
+      },
+      "revenueBrl": 20827973000,
+      "ebitBrl": 2654035000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 69421000,
+      "dividendsJcpBrl": 928619000,
+      "equityBrl": 9882846000,
+      "netDebtBrl": 26265754000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 20697507000,
+          "current": 15662669000,
+          "prior": 15532203000
+        },
+        "ebitBrl": {
+          "annual": 4480349000,
+          "current": 1744897000,
+          "prior": 3571211000
+        },
+        "netIncomeBrl": {
+          "annual": 1403135000,
+          "current": -11832000,
+          "prior": 1321882000
+        },
+        "dividendsJcpBrl": {
+          "annual": 957000000,
+          "current": 834000000,
+          "prior": 862381000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162040"
+      },
+      "revenueBrl": 1930334000,
+      "ebitBrl": 451607000,
+      "ebitdaBrl": 463899000,
+      "netIncomeBrl": 347787000,
+      "dividendsJcpBrl": 404692000,
+      "equityBrl": 1538438000,
+      "netDebtBrl": 1334847000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1761398000,
+          "current": 1400213000,
+          "prior": 1231277000
+        },
+        "ebitBrl": {
+          "annual": 472961000,
+          "current": 322359000,
+          "prior": 343713000
+        },
+        "ebitdaBrl": {
+          "annual": 483824000,
+          "current": 332308000,
+          "prior": 352233000
+        },
+        "netIncomeBrl": {
+          "annual": 414072000,
+          "current": 243149000,
+          "prior": 309434000
+        },
+        "dividendsJcpBrl": {
+          "annual": 403531000,
+          "current": 130000000,
+          "prior": 128839000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "LOCALIZA RENT A CAR S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162080"
+      },
+      "revenueBrl": 47899371000,
+      "ebitBrl": 9968317000,
+      "ebitdaBrl": 15627357000,
+      "netIncomeBrl": 4290271000,
+      "dividendsJcpBrl": 2187751000,
+      "equityBrl": 27560186000,
+      "netDebtBrl": 43898060000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 41781588000,
+          "current": 36889148000,
+          "prior": 30771365000
+        },
+        "ebitBrl": {
+          "annual": 7811656000,
+          "current": 7573457000,
+          "prior": 5416796000
+        },
+        "ebitdaBrl": {
+          "annual": 13753405000,
+          "current": 11900055000,
+          "prior": 10026103000
+        },
+        "netIncomeBrl": {
+          "annual": 1875473000,
+          "current": 3350308000,
+          "prior": 935510000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1755556000,
+          "current": 1706643000,
+          "prior": 1274448000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162143"
+      },
+      "revenueBrl": 254980000,
+      "ebitBrl": 586257000,
+      "ebitdaBrl": 592063000,
+      "netIncomeBrl": 384330000,
+      "dividendsJcpBrl": 586867000,
+      "equityBrl": 3618699000,
+      "netDebtBrl": 2134209000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 248759000,
+          "current": 189757000,
+          "prior": 183536000
+        },
+        "ebitBrl": {
+          "annual": 595485000,
+          "current": 439582000,
+          "prior": 448810000
+        },
+        "ebitdaBrl": {
+          "annual": 602054000,
+          "current": 443950000,
+          "prior": 453941000
+        },
+        "netIncomeBrl": {
+          "annual": 354605000,
+          "current": 314251000,
+          "prior": 284526000
+        },
+        "dividendsJcpBrl": {
+          "annual": 346144000,
+          "current": 281875000,
+          "prior": 41152000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "LOJAS QUERO QUERO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162052"
+      },
+      "revenueBrl": 2927224000,
+      "ebitBrl": -1831000,
+      "ebitdaBrl": 137565000,
+      "netIncomeBrl": -202467000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 245308000,
+      "netDebtBrl": 329908000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2788412000,
+          "current": 2173149000,
+          "prior": 2034337000
+        },
+        "ebitBrl": {
+          "annual": 13170000,
+          "current": -11575000,
+          "prior": 3426000
+        },
+        "ebitdaBrl": {
+          "annual": 151473000,
+          "current": 93325000,
+          "prior": 107233000
+        },
+        "netIncomeBrl": {
+          "annual": -161941000,
+          "current": -159779000,
+          "prior": -119253000
+        },
+        "dividendsJcpBrl": {
+          "annual": 21580000,
+          "current": 0,
+          "prior": 21580000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "LOJAS RENNER S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162059"
+      },
+      "revenueBrl": 15930029000,
+      "ebitBrl": 1751424000,
+      "ebitdaBrl": 3060429000,
+      "netIncomeBrl": 1460984000,
+      "dividendsJcpBrl": 763754000,
+      "equityBrl": 10212929000,
+      "netDebtBrl": -463318000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 15829460000,
+          "current": 11089183000,
+          "prior": 10988614000
+        },
+        "ebitBrl": {
+          "annual": 1797160000,
+          "current": 1063874000,
+          "prior": 1109610000
+        },
+        "ebitdaBrl": {
+          "annual": 3088118000,
+          "current": 2051519000,
+          "prior": 2079208000
+        },
+        "netIncomeBrl": {
+          "annual": 1457566000,
+          "current": 908342000,
+          "prior": 904924000
+        },
+        "dividendsJcpBrl": {
+          "annual": 686478000,
+          "current": 574394000,
+          "prior": 497118000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "LWSA S/A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162411"
+      },
+      "revenueBrl": 1500351000,
+      "ebitBrl": 195326000,
+      "ebitdaBrl": 336930000,
+      "netIncomeBrl": 122274000,
+      "dividendsJcpBrl": 163399000,
+      "equityBrl": 2379116000,
+      "netDebtBrl": -249713000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1488531000,
+          "current": 1118891000,
+          "prior": 1107071000
+        },
+        "ebitBrl": {
+          "annual": -276709000,
+          "current": 140431000,
+          "prior": -331604000
+        },
+        "ebitdaBrl": {
+          "annual": -134682000,
+          "current": 247320000,
+          "prior": -224292000
+        },
+        "netIncomeBrl": {
+          "annual": -225450000,
+          "current": 90513000,
+          "prior": -257211000
+        },
+        "dividendsJcpBrl": {
+          "annual": 28600000,
+          "current": 163399000,
+          "prior": 28600000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162435"
+      },
+      "revenueBrl": 10375743000,
+      "ebitBrl": 598505000,
+      "ebitdaBrl": 1015595000,
+      "netIncomeBrl": 590900000,
+      "dividendsJcpBrl": 320759000,
+      "equityBrl": 8617826000,
+      "netDebtBrl": -991114000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 10437548000,
+          "current": 7654886000,
+          "prior": 7716691000
+        },
+        "ebitBrl": {
+          "annual": 691232000,
+          "current": 431340000,
+          "prior": 524067000
+        },
+        "ebitdaBrl": {
+          "annual": 1103290000,
+          "current": 736212000,
+          "prior": 823907000
+        },
+        "netIncomeBrl": {
+          "annual": 659817000,
+          "current": 432950000,
+          "prior": 501867000
+        },
+        "dividendsJcpBrl": {
+          "annual": 439034000,
+          "current": 90576000,
+          "prior": 208851000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MAGAZINE LUIZA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162170"
+      },
+      "revenueBrl": 38201173000,
+      "ebitBrl": 1671605000,
+      "ebitdaBrl": 2996318000,
+      "netIncomeBrl": -6777000,
+      "dividendsJcpBrl": 63000000,
+      "equityBrl": 11171247000,
+      "netDebtBrl": 3577339000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 38703387000,
+          "current": 27048088000,
+          "prior": 27550302000
+        },
+        "ebitBrl": {
+          "annual": 1918683000,
+          "current": 1047041000,
+          "prior": 1294119000
+        },
+        "ebitdaBrl": {
+          "annual": 3203470000,
+          "current": 2048549000,
+          "prior": 2255701000
+        },
+        "netIncomeBrl": {
+          "annual": 204603000,
+          "current": -138383000,
+          "prior": 72997000
+        },
+        "dividendsJcpBrl": {
+          "annual": 225000000,
+          "current": 63000000,
+          "prior": 225000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MAHLE METAL LEVE S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162288"
+      },
+      "revenueBrl": 5324427000,
+      "ebitBrl": 920832000,
+      "ebitdaBrl": 1048462000,
+      "netIncomeBrl": 667275000,
+      "dividendsJcpBrl": 386161000,
+      "equityBrl": 1113501000,
+      "netDebtBrl": 888945000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5406682000,
+          "current": 3998889000,
+          "prior": 4081144000
+        },
+        "ebitBrl": {
+          "annual": 916237000,
+          "current": 716491000,
+          "prior": 711896000
+        },
+        "ebitdaBrl": {
+          "annual": 1043737000,
+          "current": 812754000,
+          "prior": 808029000
+        },
+        "netIncomeBrl": {
+          "annual": 608649000,
+          "current": 531263000,
+          "prior": 472637000
+        },
+        "dividendsJcpBrl": {
+          "annual": 366906000,
+          "current": 299935000,
+          "prior": 280680000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MARCOPOLO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161942"
+      },
+      "revenueBrl": 8891561000,
+      "ebitBrl": 1173912000,
+      "ebitdaBrl": 1343473000,
+      "netIncomeBrl": 1064331000,
+      "dividendsJcpBrl": 1128004000,
+      "equityBrl": 4260792000,
+      "netDebtBrl": 1798551000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9057548000,
+          "current": 6321983000,
+          "prior": 6487970000
+        },
+        "ebitBrl": {
+          "annual": 1349620000,
+          "current": 788348000,
+          "prior": 964056000
+        },
+        "ebitdaBrl": {
+          "annual": 1506091000,
+          "current": 917447000,
+          "prior": 1080065000
+        },
+        "netIncomeBrl": {
+          "annual": 1223349000,
+          "current": 725491000,
+          "prior": 884509000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1408273000,
+          "current": 260488000,
+          "prior": 540757000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MARFRIG GLOBAL FOODS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162437"
+      },
+      "revenueBrl": 165512551000,
+      "ebitBrl": 6154890000,
+      "ebitdaBrl": 12785305000,
+      "netIncomeBrl": 480987000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 11387953000,
+      "netDebtBrl": 68032132000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 163962737000,
+          "current": 121597253000,
+          "prior": 120047439000
+        },
+        "ebitBrl": {
+          "annual": 5577385000,
+          "current": 4564415000,
+          "prior": 3986910000
+        },
+        "ebitdaBrl": {
+          "annual": 12810024000,
+          "current": 9527530000,
+          "prior": 9552249000
+        },
+        "netIncomeBrl": {
+          "annual": 358228000,
+          "current": 389908000,
+          "prior": 267149000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "dividendsJcpBrl": "A DFC individual soma dividendos pagos e recebidos na mesma conta."
+      }
+    },
+    {
+      "name": "METALURGICA GERDAU S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161846"
+      },
+      "revenueBrl": 70251114000,
+      "ebitBrl": 6079473000,
+      "ebitdaBrl": 9776195000,
+      "netIncomeBrl": 968160000,
+      "dividendsJcpBrl": 495854000,
+      "equityBrl": 19660105000,
+      "netDebtBrl": 7964243000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 69858532000,
+          "current": 53276811000,
+          "prior": 52884229000
+        },
+        "ebitBrl": {
+          "annual": 3727878000,
+          "current": 6872871000,
+          "prior": 4521276000
+        },
+        "ebitdaBrl": {
+          "annual": 7411463000,
+          "current": 9633941000,
+          "prior": 7269209000
+        },
+        "netIncomeBrl": {
+          "annual": 476492000,
+          "current": 1431261000,
+          "prior": 939593000
+        },
+        "dividendsJcpBrl": {
+          "annual": 397386000,
+          "current": 307176000,
+          "prior": 208708000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162006"
+      },
+      "revenueBrl": 1918977000,
+      "ebitBrl": 778655000,
+      "ebitdaBrl": 1099510000,
+      "netIncomeBrl": 512521000,
+      "dividendsJcpBrl": 192533000,
+      "equityBrl": 2020841000,
+      "netDebtBrl": 1338612000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1837835000,
+          "current": 1426237000,
+          "prior": 1345095000
+        },
+        "ebitBrl": {
+          "annual": 622588000,
+          "current": 615656000,
+          "prior": 459589000
+        },
+        "ebitdaBrl": {
+          "annual": 898445000,
+          "current": 860064000,
+          "prior": 658999000
+        },
+        "netIncomeBrl": {
+          "annual": 300845000,
+          "current": 434045000,
+          "prior": 222369000
+        },
+        "dividendsJcpBrl": {
+          "annual": 157025000,
+          "current": 149996000,
+          "prior": 114488000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MINERVA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162308"
+      },
+      "revenueBrl": 56235956000,
+      "ebitBrl": 3667526000,
+      "ebitdaBrl": 4716061000,
+      "netIncomeBrl": -378635000,
+      "dividendsJcpBrl": 162122000,
+      "equityBrl": 722945000,
+      "netDebtBrl": 17585539000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 54830072000,
+          "current": 42032191000,
+          "prior": 40626307000
+        },
+        "ebitBrl": {
+          "annual": 3848351000,
+          "current": 2744801000,
+          "prior": 2925626000
+        },
+        "ebitdaBrl": {
+          "annual": 4822768000,
+          "current": 3546544000,
+          "prior": 3653251000
+        },
+        "netIncomeBrl": {
+          "annual": 810488000,
+          "current": -471900000,
+          "prior": 717223000
+        },
+        "dividendsJcpBrl": {
+          "annual": 162122000,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161880"
+      },
+      "revenueBrl": 18007372000,
+      "ebitBrl": 6662915000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 6069757000,
+      "dividendsJcpBrl": 1670246000,
+      "equityBrl": 18836000000,
+      "netDebtBrl": 35496000000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 18850645000,
+          "current": 14762000000,
+          "prior": 15605273000
+        },
+        "ebitBrl": {
+          "annual": 7268199000,
+          "current": 6025000000,
+          "prior": 6630284000
+        },
+        "netIncomeBrl": {
+          "annual": 3279585000,
+          "current": 5464000000,
+          "prior": 2673828000
+        },
+        "dividendsJcpBrl": {
+          "annual": 974747000,
+          "current": 1376000000,
+          "prior": 680501000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "MOURA DUBEUX ENGENHARIA S/A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-16",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162704"
+      },
+      "revenueBrl": 2772804000,
+      "ebitBrl": 573846000,
+      "ebitdaBrl": 592875000,
+      "netIncomeBrl": 592423000,
+      "dividendsJcpBrl": 250746000,
+      "equityBrl": 2438506000,
+      "netDebtBrl": 691629000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2356938000,
+          "current": 2068122000,
+          "prior": 1652256000
+        },
+        "ebitBrl": {
+          "annual": 446638000,
+          "current": 450986000,
+          "prior": 323778000
+        },
+        "ebitdaBrl": {
+          "annual": 462664000,
+          "current": 465524000,
+          "prior": 335313000
+        },
+        "netIncomeBrl": {
+          "annual": 420445000,
+          "current": 480554000,
+          "prior": 308576000
+        },
+        "dividendsJcpBrl": {
+          "annual": 100746000,
+          "current": 200000000,
+          "prior": 50000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MOVIDA PARTICIPACOES SA",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161864"
+      },
+      "revenueBrl": 15075517000,
+      "ebitBrl": 3870114000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 514607000,
+      "dividendsJcpBrl": 195593000,
+      "equityBrl": 4190639000,
+      "netDebtBrl": 22988970000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 14672054000,
+          "current": 11416542000,
+          "prior": 11013079000
+        },
+        "ebitBrl": {
+          "annual": 3256129000,
+          "current": 3019422000,
+          "prior": 2405437000
+        },
+        "netIncomeBrl": {
+          "annual": 318364000,
+          "current": 412261000,
+          "prior": 216018000
+        },
+        "dividendsJcpBrl": {
+          "annual": 55050000,
+          "current": 195593000,
+          "prior": 55050000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162323"
+      },
+      "revenueBrl": 12413521000,
+      "ebitBrl": 1095273000,
+      "ebitdaBrl": 1335125000,
+      "netIncomeBrl": -510192000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 4666213000,
+      "netDebtBrl": 8186956000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 10906236000,
+          "current": 9375430000,
+          "prior": 7868145000
+        },
+        "ebitBrl": {
+          "annual": 201196000,
+          "current": 703456000,
+          "prior": -190621000
+        },
+        "ebitdaBrl": {
+          "annual": 452804000,
+          "current": 884136000,
+          "prior": 1815000
+        },
+        "netIncomeBrl": {
+          "annual": -1042256000,
+          "current": -551601000,
+          "prior": -1083665000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161900"
+      },
+      "revenueBrl": 3421657000,
+      "ebitBrl": 2381567000,
+      "ebitdaBrl": 2520968000,
+      "netIncomeBrl": 1548300000,
+      "dividendsJcpBrl": 485216000,
+      "equityBrl": 6966165000,
+      "netDebtBrl": 5004707000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2739082000,
+          "current": 2519846000,
+          "prior": 1837271000
+        },
+        "ebitBrl": {
+          "annual": 1865595000,
+          "current": 1707967000,
+          "prior": 1191995000
+        },
+        "ebitdaBrl": {
+          "annual": 2003352000,
+          "current": 1813868000,
+          "prior": 1296252000
+        },
+        "netIncomeBrl": {
+          "annual": 1141120000,
+          "current": 1126732000,
+          "prior": 719552000
+        },
+        "dividendsJcpBrl": {
+          "annual": 492046000,
+          "current": 309612000,
+          "prior": 316442000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "MÉLIUZ S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162004"
+      },
+      "revenueBrl": 468322000,
+      "ebitBrl": -8051000,
+      "ebitdaBrl": 6980000,
+      "netIncomeBrl": -2367000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 502503000,
+      "netDebtBrl": -61537000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 460204000,
+          "current": 329993000,
+          "prior": 321875000
+        },
+        "ebitBrl": {
+          "annual": 19494000,
+          "current": 12258000,
+          "prior": 39803000
+        },
+        "ebitdaBrl": {
+          "annual": 37162000,
+          "current": 24158000,
+          "prior": 54340000
+        },
+        "netIncomeBrl": {
+          "annual": -621000,
+          "current": 31300000,
+          "prior": 33046000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 0,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "NATURA COSMÉTICOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162433"
+      },
+      "revenueBrl": 21148122000,
+      "ebitBrl": 954526000,
+      "ebitdaBrl": 1869623000,
+      "netIncomeBrl": -681581000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 12571282000,
+      "netDebtBrl": 4176537000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 21823488000,
+          "current": 14953175000,
+          "prior": 15628541000
+        },
+        "ebitBrl": {
+          "annual": 1415968000,
+          "current": 751659000,
+          "prior": 1213101000
+        },
+        "ebitdaBrl": {
+          "annual": 2229900000,
+          "current": 1427255000,
+          "prior": 1787532000
+        },
+        "netIncomeBrl": {
+          "annual": -1785238000,
+          "current": -360409000,
+          "prior": -1464066000
+        },
+        "dividendsJcpBrl": {
+          "annual": 144835000,
+          "current": 0,
+          "prior": 144835000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162193"
+      },
+      "revenueBrl": 2542726000,
+      "ebitBrl": 373064000,
+      "ebitdaBrl": 754236000,
+      "netIncomeBrl": 140935000,
+      "dividendsJcpBrl": 19373000,
+      "equityBrl": 3935532000,
+      "netDebtBrl": 5338221000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2133917000,
+          "current": 1990262000,
+          "prior": 1581453000
+        },
+        "ebitBrl": {
+          "annual": 328424000,
+          "current": 290395000,
+          "prior": 245755000
+        },
+        "ebitdaBrl": {
+          "annual": 652446000,
+          "current": 579969000,
+          "prior": 478179000
+        },
+        "netIncomeBrl": {
+          "annual": 105489000,
+          "current": 117048000,
+          "prior": 81602000
+        },
+        "dividendsJcpBrl": {
+          "annual": 0,
+          "current": 19373000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162506"
+      },
+      "revenueBrl": 2308545000,
+      "ebitBrl": 429738000,
+      "ebitdaBrl": 740434000,
+      "netIncomeBrl": 55331000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 4882467000,
+      "netDebtBrl": 2668176000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1050340000,
+          "current": 2044236000,
+          "prior": 786031000
+        },
+        "ebitBrl": {
+          "annual": 309951000,
+          "current": 345122000,
+          "prior": 225335000
+        },
+        "ebitdaBrl": {
+          "annual": 491129000,
+          "current": 610851000,
+          "prior": 361546000
+        },
+        "netIncomeBrl": {
+          "annual": 60142000,
+          "current": 36001000,
+          "prior": 40812000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162255"
+      },
+      "revenueBrl": 589940000000,
+      "ebitBrl": 201600000000,
+      "ebitdaBrl": 289816000000,
+      "netIncomeBrl": 140421000000,
+      "dividendsJcpBrl": 35433000000,
+      "equityBrl": 504698000000,
+      "netDebtBrl": 326936000000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 497549000000,
+          "current": 462569000000,
+          "prior": 370178000000
+        },
+        "ebitBrl": {
+          "annual": 145628000000,
+          "current": 173115000000,
+          "prior": 117143000000
+        },
+        "ebitdaBrl": {
+          "annual": 230016000000,
+          "current": 239260000000,
+          "prior": 179460000000
+        },
+        "netIncomeBrl": {
+          "annual": 110129000000,
+          "current": 124858000000,
+          "prior": 94566000000
+        },
+        "dividendsJcpBrl": {
+          "annual": 45205000000,
+          "current": 27355000000,
+          "prior": 37127000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "PETRORECÔNCAVO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162067"
+      },
+      "revenueBrl": 2982823000,
+      "ebitBrl": 675030000,
+      "ebitdaBrl": 1361078000,
+      "netIncomeBrl": 613311000,
+      "dividendsJcpBrl": 200000000,
+      "equityBrl": 4423815000,
+      "netDebtBrl": 2827110000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3157609000,
+          "current": 2278653000,
+          "prior": 2453439000
+        },
+        "ebitBrl": {
+          "annual": 721579000,
+          "current": 549225000,
+          "prior": 595774000
+        },
+        "ebitdaBrl": {
+          "annual": 1442656000,
+          "current": 1065995000,
+          "prior": 1147573000
+        },
+        "netIncomeBrl": {
+          "annual": 638352000,
+          "current": 562563000,
+          "prior": 587604000
+        },
+        "dividendsJcpBrl": {
+          "annual": 238158000,
+          "current": 200000000,
+          "prior": 238158000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162299"
+      },
+      "revenueBrl": 3600899000,
+      "ebitBrl": 442992000,
+      "ebitdaBrl": 467713000,
+      "netIncomeBrl": 281636000,
+      "dividendsJcpBrl": 100000000,
+      "equityBrl": 1172823000,
+      "netDebtBrl": 386971000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3281707000,
+          "current": 2525710000,
+          "prior": 2206518000
+        },
+        "ebitBrl": {
+          "annual": 515029000,
+          "current": 272778000,
+          "prior": 344815000
+        },
+        "ebitdaBrl": {
+          "annual": 537822000,
+          "current": 291587000,
+          "prior": 361696000
+        },
+        "netIncomeBrl": {
+          "annual": 362009000,
+          "current": 148249000,
+          "prior": 228622000
+        },
+        "dividendsJcpBrl": {
+          "annual": 200000000,
+          "current": 100000000,
+          "prior": 200000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "POSITIVO TECNOLOGIA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162307"
+      },
+      "revenueBrl": 3668956000,
+      "ebitBrl": 269712000,
+      "ebitdaBrl": 361643000,
+      "netIncomeBrl": 19186000,
+      "dividendsJcpBrl": 24996000,
+      "equityBrl": 1557000000,
+      "netDebtBrl": 763079000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3354898000,
+          "current": 2677352000,
+          "prior": 2363294000
+        },
+        "ebitBrl": {
+          "annual": 230002000,
+          "current": 178021000,
+          "prior": 138311000
+        },
+        "ebitdaBrl": {
+          "annual": 312614000,
+          "current": 244025000,
+          "prior": 194996000
+        },
+        "netIncomeBrl": {
+          "annual": 8638000,
+          "current": -2064000,
+          "prior": -12612000
+        },
+        "dividendsJcpBrl": {
+          "annual": 38174000,
+          "current": 24996000,
+          "prior": 38174000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162403"
+      },
+      "revenueBrl": 1864451000,
+      "ebitBrl": 180224000,
+      "ebitdaBrl": 321979000,
+      "netIncomeBrl": 48628000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 480962000,
+      "netDebtBrl": 637021000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1563623000,
+          "current": 1390701000,
+          "prior": 1089873000
+        },
+        "ebitBrl": {
+          "annual": 95662000,
+          "current": 151684000,
+          "prior": 67122000
+        },
+        "ebitdaBrl": {
+          "annual": 184649000,
+          "current": 260023000,
+          "prior": 122693000
+        },
+        "netIncomeBrl": {
+          "annual": -11811000,
+          "current": 57056000,
+          "prior": -3383000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2410000,
+          "current": 0,
+          "prior": 2410000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "PRIO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161976"
+      },
+      "revenueBrl": 26166362000,
+      "ebitBrl": 9495878000,
+      "ebitdaBrl": 16676123000,
+      "netIncomeBrl": 6156242000,
+      "dividendsJcpBrl": null,
+      "equityBrl": 30852862000,
+      "netDebtBrl": 18533374000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 15583960000,
+          "current": 21914083000,
+          "prior": 11331681000
+        },
+        "ebitBrl": {
+          "annual": 1809322000,
+          "current": 9432708000,
+          "prior": 1746152000
+        },
+        "ebitdaBrl": {
+          "annual": 7665240000,
+          "current": 14761762000,
+          "prior": 5750879000
+        },
+        "netIncomeBrl": {
+          "annual": 2251479000,
+          "current": 7006801000,
+          "prior": 3102038000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+      }
+    },
+    {
+      "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162322"
+      },
+      "revenueBrl": 1317040000,
+      "ebitBrl": 295276000,
+      "ebitdaBrl": 531346000,
+      "netIncomeBrl": -25112000,
+      "dividendsJcpBrl": 1556000,
+      "equityBrl": 1313772000,
+      "netDebtBrl": 899442000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1426845000,
+          "current": 961182000,
+          "prior": 1070987000
+        },
+        "ebitBrl": {
+          "annual": 279975000,
+          "current": 204919000,
+          "prior": 189618000
+        },
+        "ebitdaBrl": {
+          "annual": 580300000,
+          "current": 371273000,
+          "prior": 420227000
+        },
+        "netIncomeBrl": {
+          "annual": 10665000,
+          "current": 8367000,
+          "prior": 44144000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1549000,
+          "current": 7000,
+          "prior": 0
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "RAIA DROGASIL S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161943"
+      },
+      "revenueBrl": 45143474000,
+      "ebitBrl": 2817611000,
+      "ebitdaBrl": 5042478000,
+      "netIncomeBrl": 1296660000,
+      "dividendsJcpBrl": 591223000,
+      "equityBrl": 7551491000,
+      "netDebtBrl": 3001896000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 44250449000,
+          "current": 33039993000,
+          "prior": 32146968000
+        },
+        "ebitBrl": {
+          "annual": 2743567000,
+          "current": 2122331000,
+          "prior": 2048287000
+        },
+        "ebitdaBrl": {
+          "annual": 4818346000,
+          "current": 3789351000,
+          "prior": 3565219000
+        },
+        "netIncomeBrl": {
+          "annual": 1296861000,
+          "current": 991742000,
+          "prior": 991943000
+        },
+        "dividendsJcpBrl": {
+          "annual": 652764000,
+          "current": 246897000,
+          "prior": 308438000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "RANDONCORP S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162494"
+      },
+      "revenueBrl": 13143995000,
+      "ebitBrl": 904356000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": -350098000,
+      "dividendsJcpBrl": 1000,
+      "equityBrl": 3036615000,
+      "netDebtBrl": 5629124000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 13143266000,
+          "current": 9934696000,
+          "prior": 9933967000
+        },
+        "ebitBrl": {
+          "annual": 856397000,
+          "current": 872294000,
+          "prior": 824335000
+        },
+        "netIncomeBrl": {
+          "annual": -250743000,
+          "current": -118805000,
+          "prior": -19450000
+        },
+        "dividendsJcpBrl": {
+          "annual": 84066000,
+          "current": 1000,
+          "prior": 84066000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "REDE D'OR SÃO LUIZ S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162401"
+      },
+      "revenueBrl": 58618844000,
+      "ebitBrl": 11377888000,
+      "ebitdaBrl": 13157907000,
+      "netIncomeBrl": 4625196000,
+      "dividendsJcpBrl": 7109710000,
+      "equityBrl": 21345975000,
+      "netDebtBrl": 46450739000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 55725852000,
+          "current": 44242408000,
+          "prior": 41349416000
+        },
+        "ebitBrl": {
+          "annual": 9886202000,
+          "current": 8717892000,
+          "prior": 7226206000
+        },
+        "ebitdaBrl": {
+          "annual": 11718032000,
+          "current": 10070762000,
+          "prior": 8630887000
+        },
+        "netIncomeBrl": {
+          "annual": 4688418000,
+          "current": 3452752000,
+          "prior": 3515974000
+        },
+        "dividendsJcpBrl": {
+          "annual": 6337364000,
+          "current": 1594624000,
+          "prior": 822278000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "RUMO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162521"
+      },
+      "revenueBrl": 14526853000,
+      "ebitBrl": 5117369000,
+      "ebitdaBrl": 7290964000,
+      "netIncomeBrl": 1247182000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 14884481000,
+      "netDebtBrl": 18715048000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 13847776000,
+          "current": 11176485000,
+          "prior": 10497408000
+        },
+        "ebitBrl": {
+          "annual": 4579664000,
+          "current": 4071326000,
+          "prior": 3533621000
+        },
+        "ebitdaBrl": {
+          "annual": 6792995000,
+          "current": 5725905000,
+          "prior": 5227936000
+        },
+        "netIncomeBrl": {
+          "annual": 847057000,
+          "current": 1038473000,
+          "prior": 638348000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1499099000,
+          "current": 0,
+          "prior": 1499100000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "SAO MARTINHO S.A.",
+      "metric": "ROIC",
+      "startDate": null,
+      "filing": null,
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "dividendsJcpBrl": null,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "parts": {},
+      "restated": false,
+      "gaps": {
+        "revenueBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "ebitdaBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netIncomeBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
+        "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+      }
+    },
+    {
+      "name": "SENDAS DISTRIBUIDORA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162076"
+      },
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": null,
+      "dividendsJcpBrl": 122000000,
+      "equityBrl": null,
+      "netDebtBrl": null,
+      "parts": {
+        "dividendsJcpBrl": {
+          "annual": 128000000,
+          "current": 122000000,
+          "prior": 128000000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "revenueBrl": "DRE anual indisponível na base da mesma DFP do ROIC.",
+        "ebitBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "ebitdaBrl": "DFP consolidada ou balanço de abertura indisponível na janela civil.",
+        "netIncomeBrl": "Lucro do exercício ausente na DRE.",
+        "equityBrl": "Patrimônio dos controladores ausente no balanço.",
+        "netDebtBrl": "Conta ausente ou com classificação divergente em BPP 2.03."
+      }
+    },
+    {
+      "name": "SER EDUCACIONAL S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162285"
+      },
+      "revenueBrl": 2309631000,
+      "ebitBrl": 496252000,
+      "ebitdaBrl": 721669000,
+      "netIncomeBrl": 293312000,
+      "dividendsJcpBrl": 87076000,
+      "equityBrl": 1508355000,
+      "netDebtBrl": 336334000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2216531000,
+          "current": 1736777000,
+          "prior": 1643677000
+        },
+        "ebitBrl": {
+          "annual": 444661000,
+          "current": 370530000,
+          "prior": 318939000
+        },
+        "ebitdaBrl": {
+          "annual": 669301000,
+          "current": 536457000,
+          "prior": 484089000
+        },
+        "netIncomeBrl": {
+          "annual": 214436000,
+          "current": 218754000,
+          "prior": 139878000
+        },
+        "dividendsJcpBrl": {
+          "annual": 19607000,
+          "current": 87076000,
+          "prior": 19607000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "SIMPAR S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162002"
+      },
+      "revenueBrl": 44728005000,
+      "ebitBrl": 8749430000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 99069000,
+      "dividendsJcpBrl": 99966000,
+      "equityBrl": 5905942000,
+      "netDebtBrl": 55856387000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 43528375000,
+          "current": 33732765000,
+          "prior": 32533135000
+        },
+        "ebitBrl": {
+          "annual": 8170181000,
+          "current": 6024056000,
+          "prior": 5444807000
+        },
+        "netIncomeBrl": {
+          "annual": 39471000,
+          "current": -333839000,
+          "prior": -393437000
+        },
+        "dividendsJcpBrl": {
+          "annual": 60000000,
+          "current": 99966000,
+          "prior": 60000000
+        }
+      },
+      "restated": true,
+      "gaps": {
+        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
+      }
+    },
+    {
+      "name": "SLC AGRICOLA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162314"
+      },
+      "revenueBrl": 10097478000,
+      "ebitBrl": 2066487000,
+      "ebitdaBrl": 2424997000,
+      "netIncomeBrl": 596657000,
+      "dividendsJcpBrl": 397287000,
+      "equityBrl": 5573895000,
+      "netDebtBrl": 6934557000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9759214000,
+          "current": 7806831000,
+          "prior": 7468567000
+        },
+        "ebitBrl": {
+          "annual": 1812542000,
+          "current": 1857325000,
+          "prior": 1603380000
+        },
+        "ebitdaBrl": {
+          "annual": 2193133000,
+          "current": 2139969000,
+          "prior": 1908105000
+        },
+        "netIncomeBrl": {
+          "annual": 555573000,
+          "current": 652456000,
+          "prior": 611372000
+        },
+        "dividendsJcpBrl": {
+          "annual": 638311000,
+          "current": 303000,
+          "prior": 241327000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161993"
+      },
+      "revenueBrl": 8576130000,
+      "ebitBrl": 2058897000,
+      "ebitdaBrl": 4117114000,
+      "netIncomeBrl": 754403000,
+      "dividendsJcpBrl": 223450000,
+      "equityBrl": 6086890000,
+      "netDebtBrl": 6538771000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 7241694000,
+          "current": 6627905000,
+          "prior": 5293469000
+        },
+        "ebitBrl": {
+          "annual": 1697845000,
+          "current": 1602121000,
+          "prior": 1241069000
+        },
+        "ebitdaBrl": {
+          "annual": 3455046000,
+          "current": 3182983000,
+          "prior": 2520915000
+        },
+        "netIncomeBrl": {
+          "annual": 638688000,
+          "current": 540125000,
+          "prior": 424410000
+        },
+        "dividendsJcpBrl": {
+          "annual": 187234000,
+          "current": 185659000,
+          "prior": 149443000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "SUZANO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162068"
+      },
+      "revenueBrl": 52187811000,
+      "ebitBrl": 9712457000,
+      "ebitdaBrl": 22458348000,
+      "netIncomeBrl": 8319120000,
+      "dividendsJcpBrl": 1379504000,
+      "equityBrl": 51627853000,
+      "netDebtBrl": 84436629000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 50115679000,
+          "current": 39074093000,
+          "prior": 37001961000
+        },
+        "ebitBrl": {
+          "annual": 10649009000,
+          "current": 6167162000,
+          "prior": 7103714000
+        },
+        "ebitdaBrl": {
+          "annual": 21946267000,
+          "current": 15842012000,
+          "prior": 15329931000
+        },
+        "netIncomeBrl": {
+          "annual": 13408189000,
+          "current": 8209902000,
+          "prior": 13298971000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2192916000,
+          "current": 1379504000,
+          "prior": 2192916000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "TEGMA GESTAO LOGISTICA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161967"
+      },
+      "revenueBrl": 2632309000,
+      "ebitBrl": 366311000,
+      "ebitdaBrl": 400420000,
+      "netIncomeBrl": 291150000,
+      "dividendsJcpBrl": 239354000,
+      "equityBrl": 1035995000,
+      "netDebtBrl": 4099000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2225428000,
+          "current": 2022001000,
+          "prior": 1615120000
+        },
+        "ebitBrl": {
+          "annual": 326884000,
+          "current": 296790000,
+          "prior": 257363000
+        },
+        "ebitdaBrl": {
+          "annual": 358143000,
+          "current": 322674000,
+          "prior": 280397000
+        },
+        "netIncomeBrl": {
+          "annual": 242963000,
+          "current": 238931000,
+          "prior": 190744000
+        },
+        "dividendsJcpBrl": {
+          "annual": 292104000,
+          "current": 75169000,
+          "prior": 127919000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "TELEFÔNICA BRASIL S.A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162224"
+      },
+      "revenueBrl": 62847727000,
+      "ebitBrl": 11304606000,
+      "ebitdaBrl": 26605496000,
+      "netIncomeBrl": 7166941000,
+      "dividendsJcpBrl": 2819290000,
+      "equityBrl": 66759879000,
+      "netDebtBrl": 13962455000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 59595000000,
+          "current": 47237148000,
+          "prior": 43984421000
+        },
+        "ebitBrl": {
+          "annual": 9859278000,
+          "current": 8443504000,
+          "prior": 6998176000
+        },
+        "ebitdaBrl": {
+          "annual": 24803682000,
+          "current": 19922190000,
+          "prior": 18120376000
+        },
+        "netIncomeBrl": {
+          "annual": 6167906000,
+          "current": 5290060000,
+          "prior": 4291025000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2185427000,
+          "current": 2503324000,
+          "prior": 1869461000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "TIM S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162171"
+      },
+      "revenueBrl": 27761140000,
+      "ebitBrl": 6638777000,
+      "ebitdaBrl": 13809233000,
+      "netIncomeBrl": 4108679000,
+      "dividendsJcpBrl": 4803023000,
+      "equityBrl": 25243214000,
+      "netDebtBrl": -1240705000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 26624721000,
+          "current": 20840980000,
+          "prior": 19704561000
+        },
+        "ebitBrl": {
+          "annual": 6344032000,
+          "current": 4800607000,
+          "prior": 4505862000
+        },
+        "ebitdaBrl": {
+          "annual": 13421719000,
+          "current": 10193922000,
+          "prior": 9806408000
+        },
+        "netIncomeBrl": {
+          "annual": 4311984000,
+          "current": 2777409000,
+          "prior": 2980714000
+        },
+        "dividendsJcpBrl": {
+          "annual": 5360083000,
+          "current": 2030648000,
+          "prior": 2587708000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "TOTVS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161966"
+      },
+      "revenueBrl": 6854051000,
+      "ebitBrl": 1333332000,
+      "ebitdaBrl": 1770133000,
+      "netIncomeBrl": 1420291000,
+      "dividendsJcpBrl": 396017000,
+      "equityBrl": 5312707000,
+      "netDebtBrl": 3317694000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5771867000,
+          "current": 5594582000,
+          "prior": 4512398000
+        },
+        "ebitBrl": {
+          "annual": 1122728000,
+          "current": 1062213000,
+          "prior": 851609000
+        },
+        "ebitdaBrl": {
+          "annual": 1463812000,
+          "current": 1426040000,
+          "prior": 1119719000
+        },
+        "netIncomeBrl": {
+          "annual": 891741000,
+          "current": 1155224000,
+          "prior": 626674000
+        },
+        "dividendsJcpBrl": {
+          "annual": 357783000,
+          "current": 208194000,
+          "prior": 169960000
+        }
+      },
+      "restated": true,
+      "gaps": {}
+    },
+    {
+      "name": "TRACK & FIELD CO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162446"
+      },
+      "revenueBrl": 1128446000,
+      "ebitBrl": 230853000,
+      "ebitdaBrl": 275118000,
+      "netIncomeBrl": 152141000,
+      "dividendsJcpBrl": 41963000,
+      "equityBrl": 634992000,
+      "netDebtBrl": 134127000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 1046512000,
+          "current": 805340000,
+          "prior": 723406000
+        },
+        "ebitBrl": {
+          "annual": 212454000,
+          "current": 165269000,
+          "prior": 146870000
+        },
+        "ebitdaBrl": {
+          "annual": 252061000,
+          "current": 198728000,
+          "prior": 175671000
+        },
+        "netIncomeBrl": {
+          "annual": 143927000,
+          "current": 107128000,
+          "prior": 98914000
+        },
+        "dividendsJcpBrl": {
+          "annual": 32125000,
+          "current": 40732000,
+          "prior": 30894000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162336"
+      },
+      "revenueBrl": 4027931000,
+      "ebitBrl": 2998959000,
+      "ebitdaBrl": 3086974000,
+      "netIncomeBrl": 1645594000,
+      "dividendsJcpBrl": 1228440000,
+      "equityBrl": 8224860000,
+      "netDebtBrl": 13324171000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 4624113000,
+          "current": 2829096000,
+          "prior": 3425278000
+        },
+        "ebitBrl": {
+          "annual": 2736283000,
+          "current": 2335275000,
+          "prior": 2072599000
+        },
+        "ebitdaBrl": {
+          "annual": 2799541000,
+          "current": 2388982000,
+          "prior": 2101549000
+        },
+        "netIncomeBrl": {
+          "annual": 1579863000,
+          "current": 1281517000,
+          "prior": 1215786000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1020493000,
+          "current": 828578000,
+          "prior": 620631000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162415"
+      },
+      "revenueBrl": 19128373000,
+      "ebitBrl": 703334000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 589796000,
+      "dividendsJcpBrl": 91015000,
+      "equityBrl": 5211334000,
+      "netDebtBrl": 2893892000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 16423694000,
+          "current": 14761543000,
+          "prior": 12056864000
+        },
+        "ebitBrl": {
+          "annual": 538988000,
+          "current": 605947000,
+          "prior": 441601000
+        },
+        "netIncomeBrl": {
+          "annual": 815667000,
+          "current": 501538000,
+          "prior": 727409000
+        },
+        "dividendsJcpBrl": {
+          "annual": 95059000,
+          "current": 91015000,
+          "prior": 95059000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "TUPY S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162062"
+      },
+      "revenueBrl": 9561006000,
+      "ebitBrl": -206199000,
+      "ebitdaBrl": 171042000,
+      "netIncomeBrl": -677359000,
+      "dividendsJcpBrl": 0,
+      "equityBrl": 2339913000,
+      "netDebtBrl": 1735824000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 9692948000,
+          "current": 7377672000,
+          "prior": 7509614000
+        },
+        "ebitBrl": {
+          "annual": -156481000,
+          "current": 160590000,
+          "prior": 210308000
+        },
+        "ebitdaBrl": {
+          "annual": 225013000,
+          "current": 444260000,
+          "prior": 498231000
+        },
+        "netIncomeBrl": {
+          "annual": -656815000,
+          "current": -50288000,
+          "prior": -29744000
+        },
+        "dividendsJcpBrl": {
+          "annual": 189928000,
+          "current": 0,
+          "prior": 189928000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "ULTRAPAR PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162321"
+      },
+      "revenueBrl": 160655722000,
+      "ebitBrl": 10096128000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 5368387000,
+      "dividendsJcpBrl": 2155417000,
+      "equityBrl": 19352599000,
+      "netDebtBrl": 16945873000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 142369540000,
+          "current": 122704342000,
+          "prior": 104418160000
+        },
+        "ebitBrl": {
+          "annual": 4979263000,
+          "current": 8898203000,
+          "prior": 3781338000
+        },
+        "netIncomeBrl": {
+          "annual": 2453853000,
+          "current": 5044932000,
+          "prior": 2130398000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1892861000,
+          "current": 1074122000,
+          "prior": 811566000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162428"
+      },
+      "revenueBrl": 5255665000,
+      "ebitBrl": 460744000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 143512000,
+      "dividendsJcpBrl": 684434000,
+      "equityBrl": 1998075000,
+      "netDebtBrl": 3055219000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5142676000,
+          "current": 4016694000,
+          "prior": 3903705000
+        },
+        "ebitBrl": {
+          "annual": 793527000,
+          "current": 420737000,
+          "prior": 753520000
+        },
+        "netIncomeBrl": {
+          "annual": 488622000,
+          "current": 148647000,
+          "prior": 493757000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1319692000,
+          "current": 294000,
+          "prior": 635552000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162423"
+      },
+      "revenueBrl": 5961623000,
+      "ebitBrl": 497973000,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 220152000,
+      "dividendsJcpBrl": 173925000,
+      "equityBrl": 3251501000,
+      "netDebtBrl": -12924000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3013799000,
+          "current": 5163606000,
+          "prior": 2215782000
+        },
+        "ebitBrl": {
+          "annual": 220109000,
+          "current": 460094000,
+          "prior": 182230000
+        },
+        "netIncomeBrl": {
+          "annual": 109339000,
+          "current": 201662000,
+          "prior": 90849000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1110000,
+          "current": 173925000,
+          "prior": 1110000
+        }
+      },
+      "restated": false,
+      "gaps": {
+        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+      }
+    },
+    {
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161914"
+      },
+      "revenueBrl": 24379876000,
+      "ebitBrl": 1439925000,
+      "ebitdaBrl": 2500198000,
+      "netIncomeBrl": 1448756000,
+      "dividendsJcpBrl": 10000,
+      "equityBrl": 21054251000,
+      "netDebtBrl": 2109652000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 26263450000,
+          "current": 18204789000,
+          "prior": 20088363000
+        },
+        "ebitBrl": {
+          "annual": -1363886000,
+          "current": 1305979000,
+          "prior": -1497832000
+        },
+        "ebitdaBrl": {
+          "annual": -89095000,
+          "current": 2041365000,
+          "prior": -547928000
+        },
+        "netIncomeBrl": {
+          "annual": -3078192000,
+          "current": 1383002000,
+          "prior": -3143946000
+        },
+        "dividendsJcpBrl": {
+          "annual": 20000,
+          "current": 8000,
+          "prior": 18000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VALE S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161911"
+      },
+      "revenueBrl": 215830000000,
+      "ebitBrl": 25203000000,
+      "ebitdaBrl": 43646000000,
+      "netIncomeBrl": 2188000000,
+      "dividendsJcpBrl": 23605000000,
+      "equityBrl": 194758000000,
+      "netDebtBrl": 68862000000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 213595000000,
+          "current": 156154000000,
+          "prior": 153919000000
+        },
+        "ebitBrl": {
+          "annual": 31969000000,
+          "current": 31187000000,
+          "prior": 37953000000
+        },
+        "ebitdaBrl": {
+          "annual": 49275000000,
+          "current": 44981000000,
+          "prior": 50610000000
+        },
+        "netIncomeBrl": {
+          "annual": 13814000000,
+          "current": 23236000000,
+          "prior": 34862000000
+        },
+        "dividendsJcpBrl": {
+          "annual": 19971000000,
+          "current": 23090000000,
+          "prior": 19456000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VALID SOLUÇÕES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162329"
+      },
+      "revenueBrl": 2018499000,
+      "ebitBrl": 311173000,
+      "ebitdaBrl": 432585000,
+      "netIncomeBrl": 223124000,
+      "dividendsJcpBrl": 148821000,
+      "equityBrl": 1748652000,
+      "netDebtBrl": 178521000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2062563000,
+          "current": 1487107000,
+          "prior": 1531171000
+        },
+        "ebitBrl": {
+          "annual": 297853000,
+          "current": 243084000,
+          "prior": 229764000
+        },
+        "ebitdaBrl": {
+          "annual": 416394000,
+          "current": 333143000,
+          "prior": 316952000
+        },
+        "netIncomeBrl": {
+          "annual": 261266000,
+          "current": 138299000,
+          "prior": 176441000
+        },
+        "dividendsJcpBrl": {
+          "annual": 136628000,
+          "current": 117833000,
+          "prior": 105640000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161909"
+      },
+      "revenueBrl": 6261864000,
+      "ebitBrl": 2716080000,
+      "ebitdaBrl": 3915286000,
+      "netIncomeBrl": 416275000,
+      "dividendsJcpBrl": 128764000,
+      "equityBrl": 3452428000,
+      "netDebtBrl": 15502184000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5755712000,
+          "current": 4778841000,
+          "prior": 4272689000
+        },
+        "ebitBrl": {
+          "annual": 2611950000,
+          "current": 2023074000,
+          "prior": 1918944000
+        },
+        "ebitdaBrl": {
+          "annual": 3649781000,
+          "current": 2958376000,
+          "prior": 2692871000
+        },
+        "netIncomeBrl": {
+          "annual": 328702000,
+          "current": 338615000,
+          "prior": 251042000
+        },
+        "dividendsJcpBrl": {
+          "annual": 249104000,
+          "current": 128764000,
+          "prior": 249104000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VIBRA ENERGIA S/A",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162001"
+      },
+      "revenueBrl": 212276000000,
+      "ebitBrl": 11128000000,
+      "ebitdaBrl": 12439000000,
+      "netIncomeBrl": 7106000000,
+      "dividendsJcpBrl": 882000000,
+      "equityBrl": 25379000000,
+      "netDebtBrl": 14724000000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 189075000000,
+          "current": 161950000000,
+          "prior": 138749000000
+        },
+        "ebitBrl": {
+          "annual": 4826000000,
+          "current": 10108000000,
+          "prior": 3806000000
+        },
+        "ebitdaBrl": {
+          "annual": 5894000000,
+          "current": 11125000000,
+          "prior": 4580000000
+        },
+        "netIncomeBrl": {
+          "annual": 2004000000,
+          "current": 6430000000,
+          "prior": 1328000000
+        },
+        "dividendsJcpBrl": {
+          "annual": 1545000000,
+          "current": 321000000,
+          "prior": 984000000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VITRU EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162345"
+      },
+      "revenueBrl": 2377576000,
+      "ebitBrl": 684701000,
+      "ebitdaBrl": 916448000,
+      "netIncomeBrl": 1090389000,
+      "dividendsJcpBrl": 3520000,
+      "equityBrl": 4110381000,
+      "netDebtBrl": 2145698000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 2259078000,
+          "current": 1819460000,
+          "prior": 1700962000
+        },
+        "ebitBrl": {
+          "annual": 587953000,
+          "current": 548087000,
+          "prior": 451339000
+        },
+        "ebitdaBrl": {
+          "annual": 812553000,
+          "current": 721198000,
+          "prior": 617303000
+        },
+        "netIncomeBrl": {
+          "annual": 369891000,
+          "current": 995958000,
+          "prior": 275460000
+        },
+        "dividendsJcpBrl": {
+          "annual": 2558000,
+          "current": 3519000,
+          "prior": 2557000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VIVARA PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162150"
+      },
+      "revenueBrl": 3185509488,
+      "ebitBrl": 633906333,
+      "ebitdaBrl": 801127686,
+      "netIncomeBrl": 516468773,
+      "dividendsJcpBrl": 163998167,
+      "equityBrl": 3287223324,
+      "netDebtBrl": 106142700,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3026581564,
+          "current": 2121532622,
+          "prior": 1962604698
+        },
+        "ebitBrl": {
+          "annual": 726321236,
+          "current": 390463890,
+          "prior": 482878793
+        },
+        "ebitdaBrl": {
+          "annual": 889179247,
+          "current": 516279755,
+          "prior": 604331316
+        },
+        "netIncomeBrl": {
+          "annual": 619502299,
+          "current": 338940721,
+          "prior": 441974247
+        },
+        "dividendsJcpBrl": {
+          "annual": 319175185,
+          "current": 0,
+          "prior": 155177018
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "VULCABRAS S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162217"
+      },
+      "revenueBrl": 3757416000,
+      "ebitBrl": 651886000,
+      "ebitdaBrl": 788055000,
+      "netIncomeBrl": 527004000,
+      "dividendsJcpBrl": 373674000,
+      "equityBrl": 2799583000,
+      "netDebtBrl": 442007000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 3560287000,
+          "current": 2748810000,
+          "prior": 2551681000
+        },
+        "ebitBrl": {
+          "annual": 753056000,
+          "current": 464905000,
+          "prior": 566075000
+        },
+        "ebitdaBrl": {
+          "annual": 884008000,
+          "current": 567345000,
+          "prior": 663298000
+        },
+        "netIncomeBrl": {
+          "annual": 1165321000,
+          "current": 368210000,
+          "prior": 1006527000
+        },
+        "dividendsJcpBrl": {
+          "annual": 975106000,
+          "current": 3822000,
+          "prior": 605254000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-21",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161774"
+      },
+      "revenueBrl": 40719467000,
+      "ebitBrl": 7884487000,
+      "ebitdaBrl": 8952604000,
+      "netIncomeBrl": 6268804000,
+      "dividendsJcpBrl": 3955319000,
+      "equityBrl": 19956834000,
+      "netDebtBrl": -1729571000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 40804110000,
+          "current": 30472677000,
+          "prior": 30557320000
+        },
+        "ebitBrl": {
+          "annual": 7998741000,
+          "current": 5887920000,
+          "prior": 6002174000
+        },
+        "ebitdaBrl": {
+          "annual": 9000037000,
+          "current": 6660599000,
+          "prior": 6708032000
+        },
+        "netIncomeBrl": {
+          "annual": 6376219000,
+          "current": 4681042000,
+          "prior": 4788457000
+        },
+        "dividendsJcpBrl": {
+          "annual": 5376507000,
+          "current": 1730223000,
+          "prior": 3151411000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    },
+    {
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "startDate": "2025-10-01",
+      "filing": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162400"
+      },
+      "revenueBrl": 5580408000,
+      "ebitBrl": 866588000,
+      "ebitdaBrl": 1661072000,
+      "netIncomeBrl": 132951000,
+      "dividendsJcpBrl": 149981000,
+      "equityBrl": 3037162000,
+      "netDebtBrl": 4726150000,
+      "parts": {
+        "revenueBrl": {
+          "annual": 5521740000,
+          "current": 4275688000,
+          "prior": 4217020000
+        },
+        "ebitBrl": {
+          "annual": 887347000,
+          "current": 703899000,
+          "prior": 724658000
+        },
+        "ebitdaBrl": {
+          "annual": 1702966000,
+          "current": 1299283000,
+          "prior": 1341177000
+        },
+        "netIncomeBrl": {
+          "annual": 181491000,
+          "current": 181328000,
+          "prior": 229868000
+        },
+        "dividendsJcpBrl": {
+          "annual": 149967000,
+          "current": 149977000,
+          "prior": 149963000
+        }
+      },
+      "restated": false,
+      "gaps": {}
+    }
+  ]
+}

@@ -50,6 +50,13 @@ jobs:
               exit 1
             fi
           done
+      - name: Somar as contas dos últimos 12 meses
+        continue-on-error: true
+        run: |
+          candidate="$RUNNER_TEMP/annual-cvm-candidate"
+          cp -- data/public/cvm-trailing-accounts.json "$candidate/"
+          python3 apps/pipeline/run_trailing_accounts.py --accounts-dir "$candidate" --output "$candidate/cvm-trailing-accounts.json" ||
+            { echo '::warning::As contas de 12 meses não foram atualizadas. O site continua com as últimas publicadas.'; exit 1; }
       - name: Coletar os preços do último pregão
         continue-on-error: true
         run: |
@@ -108,9 +115,11 @@ jobs:
             git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
-          if [[ -s "$candidate/market-prices.json" ]]; then
-            cp -- "$candidate/market-prices.json" data/public/
-          fi
+          for snapshot in cvm-trailing-accounts.json market-prices.json; do
+            if [[ -s "$candidate/$snapshot" ]]; then
+              cp -- "$candidate/$snapshot" data/public/
+            fi
+          done
       - name: Informar o uso dos dados anuais já publicados
         if: github.event_name == 'schedule' && steps.use_annual.outcome != 'success'
         run: |
@@ -156,6 +165,7 @@ jobs:
             data/public/cvm-sector-leverage.json
             data/public/cvm-sector-reinvestment.json
             data/public/cvm-sector-multiples.json
+            data/public/cvm-trailing-accounts.json
             data/public/market-prices.json
           if-no-files-found: error
       - name: Enviar artefato do GitHub Pages
@@ -196,7 +206,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json market-prices.json; do
+          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json market-prices.json; do
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"
           done
