@@ -1,5 +1,9 @@
 # Changelog
 
+## Aviso de falha na coleta
+
+- Quando a coleta diária falha, o GitHub abre uma issue com o motivo e a atribui ao dono do repositório. O aviso se encerra quando a coleta volta.
+
 ## Múltiplos com os últimos 12 meses
 
 - P/L, EV/EBITDA, dividend yield e os demais múltiplos usam os últimos 12 meses, com patrimônio e dívida do balanço mais recente. A atualização é automática a cada trimestre.

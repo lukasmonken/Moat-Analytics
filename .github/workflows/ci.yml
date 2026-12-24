@@ -12,6 +12,10 @@ on:
         description: Publicar no GitHub Pages
         type: boolean
         default: false
+      testar_aviso:
+        description: Abrir um aviso de teste da coleta diária
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -34,6 +38,8 @@ jobs:
       contents: read
     outputs:
       candidate: ${{ steps.candidate.outputs.artifact-id }}
+      trailing: ${{ steps.trailing.outcome }}
+      prices: ${{ steps.prices.outcome }}
     steps:
       - name: Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,6 +57,7 @@ jobs:
             fi
           done
       - name: Somar as contas dos últimos 12 meses
+        id: trailing
         continue-on-error: true
         run: |
           candidate="$RUNNER_TEMP/annual-cvm-candidate"
@@ -58,6 +65,7 @@ jobs:
           python3 apps/pipeline/run_trailing_accounts.py --accounts-dir "$candidate" --output "$candidate/cvm-trailing-accounts.json" ||
             { echo '::warning::As contas de 12 meses não foram atualizadas. O site continua com as últimas publicadas.'; exit 1; }
       - name: Coletar os preços do último pregão
+        id: prices
         continue-on-error: true
         run: |
           candidate="$RUNNER_TEMP/annual-cvm-candidate"
@@ -241,3 +249,63 @@ jobs:
       - name: Publicar artefato validado
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  notify:
+    name: Avisar sobre a coleta diária
+    needs: [refresh_annual, validate, persist_annual, deploy]
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.testar_aviso))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir, atualizar ou encerrar o aviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
+          REFRESH: ${{ needs.refresh_annual.result }}
+          TRAILING: ${{ needs.refresh_annual.outputs.trailing }}
+          PRICES: ${{ needs.refresh_annual.outputs.prices }}
+          VALIDATE: ${{ needs.validate.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='A coleta diária falhou'
+          problems=()
+          if [[ "$TEST" == true ]]; then
+            title='Teste do aviso da coleta diária'
+            problems+=('Este é um teste. Nenhuma coleta falhou.')
+          else
+            if [[ "$REFRESH" != success ]]; then
+              problems+=('Os balanços da CVM não foram atualizados.')
+            else
+              [[ "$TRAILING" == success ]] || problems+=('As contas de 12 meses não foram atualizadas.')
+              [[ "$PRICES" == success ]] || problems+=('Os preços do último pregão não foram atualizados.')
+            fi
+            if [[ "$VALIDATE" != success ]]; then
+              problems+=('Os testes do site falharam, e nada novo foi publicado.')
+            elif [[ "$DEPLOY" != success ]]; then
+              problems+=('O site não foi publicado hoje.')
+            fi
+          fi
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          # Qualquer pessoa pode abrir uma issue com o mesmo título. Só vale a do próprio workflow.
+          open=$(TITLE="$title" gh api "$issues?state=open&per_page=100" \
+            --jq 'map(select(.title == env.TITLE and .user.login == "github-actions[bot]"))[0].number // empty')
+          if (( ${#problems[@]} == 0 )); then
+            if [[ -n "$open" ]]; then
+              gh api "$issues/$open/comments" -f body="A coleta voltou a funcionar. [Ver execução]($RUN_URL)" --silent
+              gh api -X PATCH "$issues/$open" -f state=closed --silent
+            fi
+            exit 0
+          fi
+          body=$(printf -- '- %s\n' "${problems[@]}")
+          body+=$'\n\nO site continua com os últimos dados válidos. Este aviso se encerra sozinho quando a coleta voltar.'
+          body+=$'\n\n'"[Ver execução]($RUN_URL)"
+          if [[ -n "$open" ]]; then
+            gh api -X PATCH "$issues/$open" -f body="$body" --silent
+          else
+            gh api "$issues" -f title="$title" -f body="$body" -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --silent
+          fi

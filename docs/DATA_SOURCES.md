@@ -32,6 +32,8 @@ O [Formulário Cadastral da CVM](https://dados.cvm.gov.br/dataset/cia_aberta-doc
 
 O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O GitHub Actions agenda a conferência para dias úteis às 20h37 de Brasília na branch principal. O cadastro de cada companhia vem do referencial FCA da seleção anual, preservado com a data e o hash do arquivo oficial. A janela avança quando o novo exercício civil tem ao menos um indicador calculável. Uma falha de coleta preserva o último lote publicado e a validação do site continua com os indicadores versionados. O site mostra a data da última conferência publicada. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
 
+Uma falha na coleta, nos testes ou na publicação agendada abre uma issue no repositório. Falhas seguidas atualizam a mesma issue, e a primeira coleta completa a encerra. O aviso não detecta um agendamento que o GitHub deixou de executar.
+
 ### Base dos múltiplos e arquivo público
 
 [O lote de múltiplos](../data/public/cvm-sector-multiples.json) reúne, por companhia, as contas da DFP de 2025 e a composição do capital do mesmo arquivo. Das 144 empresas, 139 têm lucro e patrimônio dos controladores, 134 têm dividendos e JCP pagos, 129 têm quantidade de ações confirmada e 101 têm EBITDA. Camil e São Martinho encerram o exercício fora de dezembro. Bradespar e Assaí não têm DFP consolidada nesse lote.
