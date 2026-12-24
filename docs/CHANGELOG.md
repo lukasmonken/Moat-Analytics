@@ -1,5 +1,9 @@
 # Changelog
 
+## Destaque de drawdown
+
+- O destaque “Menor drawdown do ROIC” considera só empresas que tiveram queda no período. A lista e a pontuação não mudam.
+
 ## Preços diários
 
 - O site público mostra o preço de fechamento, o valor de mercado e os múltiplos do último pregão, sem digitação. O fator Preço e a pontuação final do ranking passam a funcionar no site público.

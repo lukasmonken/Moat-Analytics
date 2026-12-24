@@ -498,3 +498,14 @@ test('avisa quando o lote salvo pertence a outra seleção', async ({ page }) =>
   await region.getByRole('button', { name: 'Remover lote salvo' }).click();
   await expect(notice).toHaveCount(0);
 });
+
+test('não destaca empresa sem queda no menor drawdown do ROIC', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const highlight = page
+    .getByRole('group', { name: 'Destaques dos rankings' })
+    .getByRole('button', { name: /Menor drawdown do ROIC/ });
+  await expect(highlight).toContainText('com queda no período');
+  await expect(highlight).toContainText(/\d p\.p\./);
+  await expect(highlight.getByText(/^0,00/)).toHaveCount(0);
+});

@@ -127,7 +127,10 @@ function RankingShortcuts({
   return (
     <div className="ranking-shortcuts" role="group" aria-label="Destaques dos rankings">
       {views.map((factor) => {
-        const available = rows.filter((row) => row[factor] !== null);
+        // Sem queda no período, não há drawdown para destacar.
+        const available = rows.filter(
+          (row) => row[factor] !== null && (factor !== 'risk' || row.risk !== 0),
+        );
         const leader = orderFundamentalRanks(available, factor).at(0);
         return (
           <button
@@ -146,7 +149,10 @@ function RankingShortcuts({
                 <span className="ranking-shortcut__leader">{leader.name}</span>
               </>
             )}
-            <small>{formatCompanyCount(available.length, rows.length)} com dados</small>
+            <small>
+              {formatCompanyCount(available.length, rows.length)}{' '}
+              {factor === 'risk' ? 'com queda no período' : 'com dados'}
+            </small>
           </button>
         );
       })}
