@@ -159,6 +159,7 @@ export interface CompanyIndicator {
   label: string;
   value: string;
   reason: string | null;
+  notice?: string | null;
 }
 
 export const calculationId = 'company-quality-calculation';
@@ -229,7 +230,7 @@ export function CompanyCalculation({
         <section aria-label={`Outros indicadores de ${year}`}>
           <h4>Outros indicadores de {year}</h4>
           <dl className="company-metadata">
-            {indicators.map(({ label, value, reason }) => (
+            {indicators.map(({ label, value, reason, notice }) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>
@@ -237,6 +238,7 @@ export function CompanyCalculation({
                   {reason && reason !== observation?.reason && (
                     <small className="company-reason">{reason}</small>
                   )}
+                  {notice && <small className="company-reason">{notice}</small>}
                 </dd>
               </div>
             ))}

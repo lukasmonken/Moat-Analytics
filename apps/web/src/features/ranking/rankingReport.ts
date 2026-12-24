@@ -107,6 +107,7 @@ export function fundamentalRankingReport(
           });
           if (row.historyGap) gaps.push(`Histórico de ${metric}. ${row.historyGap.reason}`);
           const notices = [
+            row.debtNotice,
             row.lowCapex ? lowCapexNotice : null,
             priceYearNotice(row, years),
           ].filter(Boolean);

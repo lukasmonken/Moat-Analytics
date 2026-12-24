@@ -416,6 +416,35 @@ test('avisa sobre o CAPEX parcial e deixa a Bradsaúde fora do ranking', async (
   );
 });
 
+test('mantém a posição do ranking ao buscar por nome', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  const rows = region.getByRole('table', { name: /^Ranking de/ }).locator('tbody tr');
+  await region.getByLabel('Ranking', { exact: true }).selectOption('profitability');
+  const eighth = rows.nth(7);
+  const name = await eighth.getByRole('button').innerText();
+  const position = await eighth.locator('td, th').first().innerText();
+  expect(position).toMatch(/^8/);
+  await company.fill(name);
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator('td, th').first()).toHaveText(position);
+});
+
+test('avisa sobre as cotas do FIDC na dívida da Quero-Quero', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/screener');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  await region.getByLabel('Ranking', { exact: true }).selectOption('leverage');
+  await region.getByLabel('Buscar companhia', { exact: true }).fill('Quero');
+  const row = region.getByRole('row', { name: /QUERO QUERO/ });
+  await expect(row).toContainText('0,95×');
+  await expect(row).toContainText('Há dívida com juros fora desta conta.');
+  await row.getByRole('button', { name: /Ver fatores/ }).click();
+  await expect(region.getByText(/R\$ 1,00 bi em cotas seniores do FIDC Verdecard/)).toBeVisible();
+});
+
 test('aponta o resultado da busca no outro grupo', async ({ page }) => {
   await serveCvm2025(page);
   await page.goto('./#/screener');

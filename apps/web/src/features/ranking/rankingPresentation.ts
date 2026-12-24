@@ -1,5 +1,6 @@
 import { unsignedZero } from '../../shared/analytics/unsignedZero';
 import { formatRatio } from '../../shared/analytics/ratios';
+import { formatCompactCurrency } from '../company/financialPresentation';
 import { formatPoints, formatRate } from '../company/QualityHistory';
 import { formatDate } from '../screener/presentation';
 import {
@@ -26,6 +27,15 @@ export const gapLabels: Record<FactorGap['status'], string> = {
   unavailable: 'Indisponível',
   incomplete: 'Histórico incompleto',
 };
+
+export function investmentsNote({ amountBrl, ratio }: NonNullable<FundamentalRow['investments']>) {
+  return (
+    `Aplicações financeiras de curto prazo de ${formatCompactCurrency(amountBrl)} fora da conta.` +
+    (ratio === null ? '' : ` Com o desconto, seria ${formatRatio(ratio)}.`)
+  );
+}
+
+export const outsideDebtNotice = 'Há dívida com juros fora desta conta. Abra os fatores.';
 
 export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';
 

@@ -5,6 +5,7 @@ import type {
   SectorReinvestmentSnapshot,
 } from '@moat/data-contracts';
 import { useEffect, useMemo, useState } from 'react';
+import { debtNotice, investmentsBesideDebt } from '../../shared/analytics/debtNotes';
 import { formatRatio, matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
 import { spreadToRiskFreeRate } from '../../shared/analytics/riskFreeRate';
 import { cdiRateUrl } from '../../shared/data-client/riskFreeRate';
@@ -53,7 +54,7 @@ import {
 } from './companyQualityData';
 import { comparisonReport } from './companyQualityReport';
 import { formatPoints, formatRate } from './QualityHistory';
-import { formatCurrency, formatDate } from './financialPresentation';
+import { formatCompactCurrency, formatCurrency, formatDate } from './financialPresentation';
 import './sector-comparison.css';
 
 type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; data: ComparisonData };
@@ -266,7 +267,21 @@ function ComparisonResults({
         label: 'Dívida líquida/EBITDA',
         value: formatRatio(leverageRow.value, leverageRow.inputs),
         reason: leverageRow.reason,
+        notice: debtNotice(leverageRow.filing?.filingUrl),
       });
+      const investments = investmentsBesideDebt(leverageRow);
+      if (investments) {
+        rows.push({
+          label: 'Aplicações financeiras de curto prazo',
+          value: formatCompactCurrency(investments.amountBrl),
+          reason: null,
+          notice:
+            'Fora da dívida líquida.' +
+            (investments.ratio === null
+              ? ''
+              : ` Com o desconto, a dívida líquida/EBITDA seria ${formatRatio(investments.ratio)}.`),
+        });
+      }
     }
     if (companyMetric === 'ROIC' && reinvestmentRow) {
       rows.push({

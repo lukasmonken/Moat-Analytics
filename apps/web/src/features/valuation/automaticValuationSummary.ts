@@ -1,4 +1,5 @@
 import { isLowCapexCoverage } from '../../shared/analytics/capexCoverage';
+import { debtNotice } from '../../shared/analytics/debtNotes';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
 import type { AutomaticValuationBase, AutomaticValuationResult } from './automaticValuation';
 
@@ -86,7 +87,10 @@ export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuat
     };
   }
 
-  const alerts: string[] = [];
+  const debt = debtNotice(base.filingUrl);
+  const alerts: string[] = debt
+    ? [result.equityValue === null ? debt : `${debt} O patrimônio estimado seria menor.`]
+    : [];
   const notes: string[] = [];
   const { nopatBrl, depreciationBrl, capexBrl, workingCapitalChangeBrl, netDebtBrl } = base;
   if (result.equityValue !== null && result.equityValue < 0) {
@@ -115,6 +119,11 @@ export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuat
       (result.equityValue === null
         ? ''
         : ' O patrimônio estimado não desconta a parte dos acionistas minoritários das controladas.'),
+    ...(base.investmentsBrl
+      ? [
+          `As aplicações financeiras de curto prazo, de ${formatCurrency(base.investmentsBrl)}, ficam fora da dívida líquida.`,
+        ]
+      : []),
     ...terminalNote,
   );
   if (base.depreciationAdjustment === 'separate-right-of-use') {

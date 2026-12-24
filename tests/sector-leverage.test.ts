@@ -1,5 +1,6 @@
 import { parseSectorLeverage } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
+import { debtNotice, investmentsBesideDebt } from '../apps/web/src/shared/analytics/debtNotes';
 import {
   formatRatio,
   matchesRatioRange,
@@ -49,6 +50,48 @@ describe('Dívida líquida/EBITDA da CVM', () => {
     inputs.ebitdaBrl = ebitdaBrl;
     vale.inputs.depreciationAccount.referenceDate = '2024-12-31';
     expect(() => parseSectorLeverage(data)).toThrow();
+  });
+
+  it('mostra as aplicações ao lado da dívida sem mudar o indicador', () => {
+    const data = snapshot();
+    const vale = data.companies.find(({ name }) => name === 'VALE S.A.');
+    if (!vale?.inputs) throw new Error('Vale precisa de insumos no lote.');
+    expect(investmentsBesideDebt(vale)).toBeNull();
+    const account = {
+      statement: 'BPA',
+      code: '1.01.02',
+      label: 'Aplicações Financeiras',
+      referenceDate: '2025-12-31',
+      amountBrl: 13_619_000_000,
+    } as const;
+    vale.inputs.shortTermInvestments = { ...account };
+    expect(parseSectorLeverage(data)).toEqual(data);
+    expect(vale.value).toBeCloseTo(1.27638762);
+    expect(investmentsBesideDebt(vale)).toEqual({ amountBrl: 13_619_000_000, ratio: 1 });
+    for (const change of [
+      { amountBrl: -1 },
+      { referenceDate: '2024-12-31' },
+      { code: '1.01.01' },
+    ]) {
+      Object.assign(vale.inputs, { shortTermInvestments: { ...account, ...change } });
+      expect(() => parseSectorLeverage(data)).toThrow();
+    }
+  });
+
+  it('avisa sobre o FIDC só no documento conferido da Quero-Quero', () => {
+    const noted = snapshot().companies.filter(({ filing }) => debtNotice(filing?.filingUrl));
+    expect(noted.map(({ name }) => name)).toEqual(['LOJAS QUERO QUERO S.A.']);
+    expect(noted[0]?.value).toBeCloseTo(0.9498, 4);
+    expect(debtNotice(null)).toBeNull();
+    if (!noted[0]?.inputs) throw new Error('Insumos ausentes.');
+    noted[0].inputs.shortTermInvestments = {
+      statement: 'BPA',
+      code: '1.01.02',
+      label: 'Aplicações Financeiras',
+      referenceDate: '2025-12-31',
+      amountBrl: 161_586_000,
+    };
+    expect(investmentsBesideDebt(noted[0])).toEqual({ amountBrl: 161_586_000, ratio: null });
   });
 
   it('valida duas contas irmãs e preserva os insumos quando EBITDA não é positivo', () => {

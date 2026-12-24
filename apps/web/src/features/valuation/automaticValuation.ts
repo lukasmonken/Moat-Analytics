@@ -23,6 +23,7 @@ interface DcfBase extends ValuationReference {
   capexReview?: DfpAccountReview;
   workingCapitalChangeBrl: number;
   netDebtBrl: number | null;
+  investmentsBrl?: number;
 }
 
 export type AutomaticValuationBase =
@@ -107,6 +108,7 @@ export function buildAutomaticDcfBase(
     depreciationImpairmentReconciliation,
     depreciationReview,
     netDebtBrl,
+    shortTermInvestments,
   } = leverageCompany.inputs;
   const { capexBrl, capexReview, closingWorkingCapitalBrl, openingWorkingCapitalBrl } =
     reinvestmentCompany.inputs;
@@ -128,6 +130,7 @@ export function buildAutomaticDcfBase(
       capexBrl,
       ...(capexReview && { capexReview }),
       workingCapitalChangeBrl: closingWorkingCapitalBrl - openingWorkingCapitalBrl,
+      ...(shortTermInvestments && { investmentsBrl: shortTermInvestments.amountBrl }),
       netDebtBrl,
     },
   };

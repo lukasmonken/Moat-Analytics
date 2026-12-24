@@ -65,6 +65,7 @@ import {
   formatRankingValue,
   isAggregate,
   lowCapexNotice,
+  outsideDebtNotice,
   priceYearNotice,
   rankingFactorLabels as labels,
   rankingGapReason,
@@ -184,6 +185,7 @@ function RankingResults({ data }: { data: RankingData }) {
       : 'profitability';
   const criterion = labels[factor];
   const { rows, years, marketTradeDate, selectionAsOf } = data;
+  const usesDebt = isRoic && (factor === 'leverage' || isAggregate(factor));
   const aggregate = isAggregate(factor);
   const usesCapex = isRoic && (factor === 'moat' || aggregate);
   const includePrice =
@@ -568,6 +570,9 @@ function RankingResults({ data }: { data: RankingData }) {
                             {row.name}
                           </button>
                           <small>{row.sector}</small>
+                          {usesDebt && row.debtNotice && (
+                            <small className="ranking-flag">{outsideDebtNotice}</small>
+                          )}
                           {usesCapex && row.lowCapex && (
                             <small className="ranking-flag">{lowCapexNotice}</small>
                           )}

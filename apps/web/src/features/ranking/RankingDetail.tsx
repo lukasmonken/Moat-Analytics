@@ -5,6 +5,7 @@ import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
 import {
   formatRankingScore,
   formatRankingValue,
+  investmentsNote,
   isAggregate,
   lowCapexNotice,
   priceYearNotice,
@@ -67,6 +68,7 @@ export function RankingDetail({
           </div>
         )}
       </div>
+      {row.debtNotice && <p className="growth-detail__flag">{row.debtNotice}</p>}
       {row.lowCapex && (
         <p className="growth-detail__flag">
           <strong>{lowCapexNotice}</strong> O NOPAT/reinvestimento pode estar mais alto porque parte
@@ -95,6 +97,7 @@ export function RankingDetail({
             {factors.map(({ factor, label, period }) => {
               const reason = rankingGapReason(row, factor);
               const priceYear = factor === 'price' ? priceYearNotice(row, years) : null;
+              const investments = factor === 'leverage' ? row.investments : null;
               const zScore = isAggregate(factor) ? undefined : row.zScores[factor];
               return (
                 <tr key={factor}>
@@ -106,6 +109,7 @@ export function RankingDetail({
                     {formatRankingValue(row, factor)}
                     {reason && <small>{reason}</small>}
                     {priceYear && <small>{priceYear}</small>}
+                    {investments && <small>{investmentsNote(investments)}</small>}
                   </td>
                   <td>{zScore === undefined ? '—' : formatRankingScore(zScore)}</td>
                 </tr>

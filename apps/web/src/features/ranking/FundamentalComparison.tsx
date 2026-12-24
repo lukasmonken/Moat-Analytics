@@ -110,7 +110,8 @@ export function FundamentalComparison({
                         const notice =
                           rankingGapReason(company, factor) ??
                           (factor === 'price' ? priceYearNotice(company, years) : null) ??
-                          (factor === 'moat' && company.lowCapex ? lowCapexNotice : null);
+                          (factor === 'moat' && company.lowCapex ? lowCapexNotice : null) ??
+                          (factor === 'leverage' ? company.debtNotice : null);
                         const score = showScore ? company.zScores[factor] : undefined;
                         return (
                           <td key={company.name}>
