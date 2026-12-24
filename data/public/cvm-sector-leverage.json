@@ -4,7 +4,7 @@
     "methodologyVersion": "net-debt-ebitda-dfp.v2",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-23T22:32:39+00:00",
+    "generatedAt": "2026-12-24T20:23:16+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -41,6 +41,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2369444000
         }
       }
     },
@@ -78,6 +85,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2542740000
         }
       }
     },
@@ -119,6 +133,13 @@
             "referenceDate": "2025-12-31",
             "amountBrl": -435217000
           }
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1681692000
         }
       }
     },
@@ -143,6 +164,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1485408000
         }
       }
     },
@@ -167,6 +195,13 @@
           "code": "6.01.01.01",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 914902000
         }
       }
     },
@@ -204,6 +239,13 @@
           "code": "6.01.01.05",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 11133842000
         }
       }
     },
@@ -228,6 +270,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 760704000
         }
       }
     },
@@ -252,6 +301,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 13937160000
         }
       }
     },
@@ -289,6 +345,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 468900000
         }
       }
     },
@@ -326,6 +389,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 4714621000
         }
       }
     },
@@ -357,6 +427,13 @@
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31",
           "amountBrl": -344612000
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 268854000
         }
       }
     },
@@ -388,6 +465,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 759702000
         }
       }
     },
@@ -425,6 +509,13 @@
           "code": "6.01.01.11",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 904000
         }
       }
     },
@@ -449,6 +540,13 @@
           "code": "6.01.01.06",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 7707745000
         }
       }
     },
@@ -473,6 +571,13 @@
           "code": "6.01.01.09",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 311379000
         }
       }
     },
@@ -499,6 +604,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -523,6 +635,13 @@
           "code": "6.01.01.05",
           "label": "Depreciação, exaustão e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 642715000
         }
       }
     },
@@ -560,6 +679,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação, amortização e exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 57157000
         }
       }
     },
@@ -584,6 +710,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização (Nota 9 e 10)",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1016758000
         }
       }
     },
@@ -608,6 +741,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -632,6 +772,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 675762000
         }
       }
     },
@@ -656,6 +803,13 @@
           "code": "6.01.01.09",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 18074000
         }
       }
     },
@@ -693,6 +847,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 15732000
         }
       }
     },
@@ -722,6 +883,13 @@
           "documentUrl": "https://api.mziq.com/mzfilemanager/v2/d/d7617e78-1c42-4341-83ae-a1faa8569ca8/94fc56d7-8c92-79a5-4365-560e5f1accd1?origin=2",
           "page": 67,
           "accountCode": "6.01.01.01"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 3255010000
         }
       }
     },
@@ -759,6 +927,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação, amortização e exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 350538000
         }
       }
     },
@@ -783,6 +958,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -807,6 +989,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 386751000
         }
       }
     },
@@ -831,6 +1020,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 983456000
         }
       }
     },
@@ -855,6 +1051,13 @@
           "code": "6.01.01.03",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 3594296000
         }
       }
     },
@@ -879,6 +1082,13 @@
           "code": "6.01.01.02",
           "label": "Despesas com depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 3720176000
         }
       }
     },
@@ -903,6 +1113,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 37000
         }
       }
     },
@@ -927,6 +1144,13 @@
           "code": "6.01.01.06",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 9087240000
         }
       }
     },
@@ -951,6 +1175,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 502564000
         }
       }
     },
@@ -975,6 +1206,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1012,6 +1250,13 @@
           "code": "6.01.01.03",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 966052000
         }
       }
     },
@@ -1049,6 +1294,13 @@
           "code": "6.01.01.04",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2140619000
         }
       }
     },
@@ -1086,6 +1338,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 445627000
         }
       }
     },
@@ -1123,6 +1382,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 987916000
         }
       }
     },
@@ -1147,6 +1413,13 @@
           "code": "6.01.01.01",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1223,6 +1496,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1247,6 +1527,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1717841000
         }
       }
     },
@@ -1281,7 +1568,14 @@
             "referenceDate": "2025-12-31",
             "amountBrl": 48881000
           }
-        ]
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 13086000
+        }
       }
     },
     {
@@ -1305,6 +1599,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1329,6 +1630,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1353,6 +1661,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 808924000
         }
       }
     },
@@ -1377,6 +1692,13 @@
           "code": "6.01.01.06",
           "label": "Depreciação, Amortização e exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1880000000
         }
       }
     },
@@ -1401,6 +1723,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização de bens ativo imobilizado e intangível",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1658373000
         }
       }
     },
@@ -1425,6 +1754,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização (nota 28)",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1239531000
         }
       }
     },
@@ -1449,6 +1785,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1486,6 +1829,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação de bens do ativo imobilizado e intangivel",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 721673000
         }
       }
     },
@@ -1510,6 +1860,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 8887354000
         }
       }
     },
@@ -1534,6 +1891,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 13418000
         }
       }
     },
@@ -1558,6 +1922,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 161586000
         }
       }
     },
@@ -1582,6 +1953,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 924745000
         }
       }
     },
@@ -1606,6 +1984,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 92731000
         }
       }
     },
@@ -1630,6 +2015,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 16420000
         }
       }
     },
@@ -1654,6 +2046,13 @@
           "code": "6.01.01.03",
           "label": "Depreciacao e Amortizacao",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 459927000
         }
       }
     },
@@ -1678,6 +2077,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 23411000
         }
       }
     },
@@ -1702,6 +2108,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 145000
         }
       }
     },
@@ -1726,6 +2139,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 20546198000
         }
       }
     },
@@ -1750,6 +2170,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 445627000
         }
       }
     },
@@ -1774,6 +2201,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 155828000
         }
       }
     },
@@ -1798,6 +2232,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 4828839000
         }
       }
     },
@@ -1835,6 +2276,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 242641000
         }
       }
     },
@@ -1872,6 +2320,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -1896,6 +2351,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 580761000
         }
       }
     },
@@ -1920,6 +2382,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amotização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 16245000
         }
       }
     },
@@ -1944,6 +2413,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1180547000
         }
       }
     },
@@ -1968,6 +2444,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 16096000
         }
       }
     },
@@ -1992,6 +2475,13 @@
           "code": "6.01.01.10",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2016,6 +2506,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação, depleção e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 15000000000
         }
       }
     },
@@ -2040,6 +2537,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação, amortização e depleção",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1395510000
         }
       }
     },
@@ -2064,6 +2568,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 19508000
         }
       }
     },
@@ -2088,6 +2599,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2112,6 +2630,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 11334000
         }
       }
     },
@@ -2136,6 +2661,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2160,6 +2692,13 @@
           "code": "6.01.01.03",
           "label": "Depreciações e amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 666945000
         }
       }
     },
@@ -2184,6 +2723,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 19120000
         }
       }
     },
@@ -2221,6 +2767,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 36855083000
         }
       }
     },
@@ -2245,6 +2798,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2289,6 +2849,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2333,6 +2900,13 @@
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31",
           "amountBrl": -380591000
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2357,6 +2931,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2095336000
         }
       }
     },
@@ -2381,6 +2962,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação, Exaustão e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 9932774000
         }
       }
     },
@@ -2412,6 +3000,13 @@
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31",
           "amountBrl": -31259000
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2436,6 +3031,13 @@
           "code": "6.01.01.02",
           "label": "Depreciações e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 99102000
         }
       }
     },
@@ -2462,6 +3064,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortizações",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2274316000
         }
       }
     },
@@ -2486,6 +3095,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2510,6 +3126,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2534,6 +3157,13 @@
           "code": "6.01.01.03",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2571,6 +3201,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2634,6 +3271,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1801978000
         }
       }
     },
@@ -2658,6 +3302,13 @@
           "code": "6.01.01.06",
           "label": "Depreciação, amortização e exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1066000000
         }
       }
     },
@@ -2692,7 +3343,14 @@
             "referenceDate": "2025-12-31",
             "amountBrl": 54249000
           }
-        ]
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 65735000
+        }
       }
     },
     {
@@ -2716,6 +3374,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 4392585000
         }
       }
     },
@@ -2740,6 +3405,13 @@
           "code": "6.01.01.04",
           "label": "Depreciação e Amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2764,6 +3436,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 675934000
         }
       }
     },
@@ -2788,6 +3467,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 33210886
         }
       }
     },
@@ -2812,6 +3498,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
         }
       }
     },
@@ -2836,6 +3529,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação, Amortização e Exaustão",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 983367000
         }
       }
     },
@@ -2860,6 +3560,13 @@
           "code": "6.01.01.02",
           "label": "Depreciação e amortização",
           "referenceDate": "2025-12-31"
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 495773000
         }
       }
     }

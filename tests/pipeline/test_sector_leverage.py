@@ -197,8 +197,13 @@ class SectorLeverageTest(unittest.TestCase):
             wrong_version = dfc({**document, "VERSAO": 2}, [("7.04.01", dva_label, -98)])
             wrong_period = [{**supporting[0], "DT_INI_EXERC": "2025-06-01", "VL_CONTA": "-4"}]
             consolidated = dfc(document, [("7.04.01", dva_label, -77)])
+            investments = dfc(document, [("1.01.02", "Aplicações Financeiras", 7)])
+            other_filing = dfc({**document, "VERSAO": 2}, [("1.01.02", "Aplicações Financeiras", 70)])
+            other_basis = dfc(document, [("1.01.02", "Aplicações Financeiras", 700)])
             with ZipFile(path, "w") as archive:
                 archive.writestr("dfp_cia_aberta_2025.csv", csv_bytes([document], document))
+                archive.writestr("dfp_cia_aberta_BPA_ind_2025.csv", csv_bytes(investments + other_filing, investments[0]))
+                archive.writestr("dfp_cia_aberta_BPA_con_2025.csv", csv_bytes(other_basis, other_basis[0]))
                 archive.writestr("dfp_cia_aberta_DFC_MD_ind_2025.csv", csv_bytes(target + older, target[0]))
                 archive.writestr("dfp_cia_aberta_DFC_MI_con_2025.csv", csv_bytes(wrong_basis, wrong_basis[0]))
                 archive.writestr(
@@ -217,6 +222,13 @@ class SectorLeverageTest(unittest.TestCase):
         self.assertEqual(result["inputs"]["depreciationBrl"], 12_000)
         self.assertEqual(result["inputs"]["depreciationAccount"]["statement"], "DFC_MD")
         self.assertEqual(result["inputs"]["depreciationDvaAccount"]["amountBrl"], -12_000)
+        self.assertEqual(result["inputs"]["shortTermInvestments"], {
+            "statement": "BPA", "code": "1.01.02", "label": "Aplicações Financeiras",
+            "referenceDate": "2025-12-31", "amountBrl": 7_000,
+        })
+        # A exibição não altera a dívida líquida nem o indicador.
+        self.assertEqual(result["inputs"]["netDebtBrl"], 60_000)
+        self.assertAlmostEqual(result["value"], 60_000 / result["inputs"]["ebitdaBrl"])
 
     def test_negative_net_debt_allowed_and_nonpositive_ebitda_unavailable(self):
         document = filing("000111")

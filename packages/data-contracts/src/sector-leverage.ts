@@ -26,6 +26,14 @@ interface DvaAccount<Code extends string> {
   amountBrl: number;
 }
 
+interface InvestmentsAccount {
+  statement: 'BPA';
+  code: '1.01.02';
+  label: string;
+  referenceDate: string;
+  amountBrl: number;
+}
+
 interface DepreciationImpairmentReconciliation {
   combinedDfcAmountBrl: number;
   impairmentDvaAccount: DvaAccount<'7.02.03'>;
@@ -36,6 +44,8 @@ type LeverageInputs = {
   depreciationBrl: number;
   ebitdaBrl: number;
   netDebtBrl: number;
+  /** Fora da dívida líquida. Serve só para exibição. */
+  shortTermInvestments?: InvestmentsAccount;
 } & (
   | {
       depreciationAccount: DepreciationAccount;
@@ -148,6 +158,18 @@ function reconcilesImpairment(value: unknown, referenceDate: string, depreciatio
   );
 }
 
+function isInvestmentsAccount(account: unknown, referenceDate: string) {
+  return (
+    isObject(account) &&
+    account.statement === 'BPA' &&
+    account.code === '1.01.02' &&
+    isText(account.label) &&
+    account.referenceDate === referenceDate &&
+    isAmount(account.amountBrl) &&
+    account.amountBrl >= 0
+  );
+}
+
 function isLeverageInputs(input: unknown, referenceDate: string): input is LeverageInputs {
   if (
     !isObject(input) ||
@@ -156,6 +178,8 @@ function isLeverageInputs(input: unknown, referenceDate: string): input is Lever
     input.depreciationBrl < 0 ||
     !isAmount(input.ebitdaBrl) ||
     !isAmount(input.netDebtBrl) ||
+    (input.shortTermInvestments !== undefined &&
+      !isInvestmentsAccount(input.shortTermInvestments, referenceDate)) ||
     Math.abs(input.ebitdaBrl - (input.ebitBrl + input.depreciationBrl)) >= 0.005
   ) {
     return false;

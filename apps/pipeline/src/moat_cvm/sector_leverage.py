@@ -22,6 +22,8 @@ AMORTIZATION = {"amortizacao", "amortizacoes", "amotizacao"}
 DEPLETION = {"exaustao", "exaustoes", "deplecao", "deplecoes"}
 ASSETS = ("direito de uso", "direitos de uso", "imobilizado", "intang", "mais valia", "arrendamento", "concessao")
 DVA_CODE = "7.04.01"
+INVESTMENTS_CODE = "1.01.02"
+INVESTMENTS_LABEL = "aplicacoes financeiras"
 DVA_LABEL = "depreciacao, amortizacao e exaustao"
 DVA_IMPAIRMENT_CODE = "7.02.03"
 DVA_IMPAIRMENT_LABEL = "perda/recuperacao de valores ativos"
@@ -245,9 +247,46 @@ def _read_depreciation_rows(
     return rows, dva_rows
 
 
+def _read_investments(
+    archive: ZipFile, year: int, observations: dict[str, dict],
+) -> dict[str, dict]:
+    """Aplicações financeiras de curto prazo no fechamento, só para exibição ao lado da dívida."""
+    reference = f"{year}-12-31"
+    filings = matching_dfp_filings(archive, year, observations)
+    rows: dict[str, list[CsvRow]] = defaultdict(list)
+    for basis in ("con", "ind"):
+        member = f"dfp_cia_aberta_BPA_{basis}_{year}.csv"
+        if member not in archive.namelist():
+            continue
+        for row in csv_rows(archive, member):
+            code = row["CD_CVM"]
+            if row["CD_CONTA"] != INVESTMENTS_CODE or code not in filings or not same_filing(row, filings[code]):
+                continue
+            expected_basis = "ind" if observations[code]["filing"].get("basis") == "individual" else "con"
+            if (
+                basis == expected_basis and row["ORDEM_EXERC"] == NEWEST
+                and row["DT_FIM_EXERC"] == reference and row not in rows[code]
+            ):
+                rows[code].append(row)
+    investments = {}
+    for code, matches in rows.items():
+        if len(matches) != 1 or _label(matches[0]["DS_CONTA"]) != INVESTMENTS_LABEL:
+            continue
+        try:
+            value, _ = normalize(matches[0])
+        except (DecimalException, ValueError):
+            continue
+        if 0 <= value < 2**53:
+            investments[code] = {
+                "statement": "BPA", "code": INVESTMENTS_CODE, "label": matches[0]["DS_CONTA"],
+                "referenceDate": reference, "amountBrl": amount(value),
+            }
+    return investments
+
+
 def _leverage(
     name: str, observation: dict, rows: list[DFCRow], dva_rows: tuple[CsvRow, ...] = (),
-    *, issuer: str = "",
+    *, issuer: str = "", investments: dict | None = None,
 ) -> dict:
     filing = observation.get("filing")
     result = {"name": name, "value": None, "reason": None, "filing": filing, "inputs": None}
@@ -281,6 +320,7 @@ def _leverage(
             "ebitdaBrl": amount(ebitda),
             "netDebtBrl": amount(net_debt),
             **evidence,
+            **({"shortTermInvestments": investments} if investments else {}),
         },
     }
 
@@ -309,9 +349,9 @@ def create_sector_leverage(selection: dict, directory: dict, roic: dict, raw_dir
         ]
         if expected != [checksum]:
             raise ValueError("O ZIP de DFP do exercício difere do usado no ROIC.")
-        rows, dva_rows = _read_depreciation_rows(
-            archive, year, {code: observation for code, (_, observation) in companies.items()},
-        )
+        observations = {code: observation for code, (_, observation) in companies.items()}
+        rows, dva_rows = _read_depreciation_rows(archive, year, observations)
+        investments = _read_investments(archive, year, observations)
     return {
         "manifest": {
             "schemaVersion": "1.0.0",
@@ -326,7 +366,10 @@ def create_sector_leverage(selection: dict, directory: dict, roic: dict, raw_dir
             },
         },
         "companies": [
-            _leverage(name, observation, rows.get(code, []), tuple(dva_rows.get(code, [])), issuer=code)
+            _leverage(
+                name, observation, rows.get(code, []), tuple(dva_rows.get(code, [])),
+                issuer=code, investments=investments.get(code),
+            )
             for code, (name, observation) in companies.items()
         ],
     }
