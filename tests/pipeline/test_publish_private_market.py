@@ -39,16 +39,22 @@ SOURCE = {
 
 
 class PrivateMarketPublisherTests(unittest.TestCase):
-    def test_sends_only_derived_values_for_the_current_selection(self):
+    def test_sends_only_the_fields_used_by_the_private_site_for_the_current_selection(self):
         payload = publisher.projected_snapshot(SOURCE, DIRECTORY, NOW)
         self.assertNotIn("source", payload["manifest"])
         self.assertEqual(payload["companies"], [{
             "name": "EMPRESA A",
+            "marketCapBrl": 2_000_000,
             "valuation": {
                 "metric": "operatingYield", "value": 0.02, "reason": None,
                 "accounting": {"referenceDate": "2025-12-31"},
             },
         }])
+        for market_cap in (0, -1, True, "1", float("nan")):
+            source = deepcopy(SOURCE)
+            source["companies"][0]["marketCapBrl"] = market_cap
+            with self.subTest(market_cap=market_cap), self.assertRaisesRegex(ValueError, "Valor de mercado"):
+                publisher.projected_snapshot(source, DIRECTORY, NOW)
         with self.assertRaises(ValueError):
             publisher.projected_snapshot(SOURCE, {**DIRECTORY, "companies": ["OUTRA COMPANHIA"]}, NOW)
 

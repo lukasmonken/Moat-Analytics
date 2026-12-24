@@ -342,8 +342,9 @@ function projectMarket(input: unknown) {
         generatedAt,
       },
       companies: snapshot.companies.map(
-        ({ name, valuation: { metric, value, accounting, reason } }) => ({
+        ({ name, marketCapBrl = null, valuation: { metric, value, accounting, reason } }) => ({
           name,
+          marketCapBrl,
           valuation: {
             metric,
             value,

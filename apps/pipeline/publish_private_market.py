@@ -40,7 +40,7 @@ def market_date(value: object) -> date:
 
 
 def projected_snapshot(source: dict, directory: dict, now: datetime) -> dict:
-    """Confere a seleção e retém apenas os campos usados pelo ranking."""
+    """Confere a seleção e retém apenas os campos usados pelo ranking e pelos múltiplos."""
     manifest = source["manifest"]
     trade_date = market_date(manifest["tradeDate"])
     selection_date = market_date(manifest["selectionAsOf"])
@@ -86,8 +86,14 @@ def projected_snapshot(source: dict, directory: dict, now: datetime) -> dict:
             or metric is None or reference is None or reason is not None
         ):
             raise ValueError("Rendimento inválido no lote.")
+        market_cap = company["marketCapBrl"]
+        if market_cap is not None and (
+            type(market_cap) not in (int, float) or not isfinite(market_cap) or market_cap <= 0
+        ):
+            raise ValueError("Valor de mercado inválido no lote.")
         result.append({
             "name": name,
+            "marketCapBrl": market_cap,
             "valuation": {
                 "metric": metric,
                 "value": value,

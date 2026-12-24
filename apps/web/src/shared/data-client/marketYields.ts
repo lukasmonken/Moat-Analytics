@@ -48,13 +48,14 @@ export function storeMarketYields(snapshot: MarketYieldsSnapshot | null) {
         tradeDate,
         selectionAsOf,
       },
-      companies: companies.map(({ name, valuation: { metric, value, accounting, reason } }) => ({
+      companies: companies.map(({ name, marketCapBrl = null, valuation }) => ({
         name,
+        marketCapBrl,
         valuation: {
-          metric,
-          value,
-          accounting: accounting && { referenceDate: accounting.referenceDate },
-          reason,
+          metric: valuation.metric,
+          value: valuation.value,
+          accounting: valuation.accounting && { referenceDate: valuation.accounting.referenceDate },
+          reason: valuation.reason,
         },
       })),
     }),

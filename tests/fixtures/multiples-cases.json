@@ -1,0 +1,122 @@
+[
+  {
+    "name": "empresa com dívida",
+    "marketCapBrl": 1000,
+    "base": {
+      "metric": "ROIC",
+      "revenueBrl": 800,
+      "ebitBrl": 160,
+      "ebitdaBrl": 200,
+      "netIncomeBrl": 100,
+      "equityBrl": 500,
+      "netDebtBrl": 600,
+      "dividendsJcpBrl": 50,
+      "gaps": {}
+    },
+    "expected": {
+      "priceEarnings": 10,
+      "priceBook": 2,
+      "priceSales": 1.25,
+      "evEbitda": 8,
+      "evEbit": 10,
+      "evSales": 2,
+      "dividendYield": 0.05
+    }
+  },
+  {
+    "name": "prejuízo, EBITDA negativo e patrimônio negativo não se aplicam",
+    "marketCapBrl": 1000,
+    "base": {
+      "metric": "ROIC",
+      "revenueBrl": 800,
+      "ebitBrl": -10,
+      "ebitdaBrl": 0,
+      "netIncomeBrl": -100,
+      "equityBrl": -5,
+      "netDebtBrl": -200,
+      "dividendsJcpBrl": 0,
+      "gaps": {}
+    },
+    "expected": {
+      "priceEarnings": "notApplicable",
+      "priceBook": "notApplicable",
+      "priceSales": 1.25,
+      "evEbitda": "notApplicable",
+      "evEbit": "notApplicable",
+      "evSales": 1,
+      "dividendYield": 0
+    }
+  },
+  {
+    "name": "caixa líquido maior que o valor de mercado",
+    "marketCapBrl": 1000,
+    "base": {
+      "metric": "ROIC",
+      "revenueBrl": 800,
+      "ebitBrl": 160,
+      "ebitdaBrl": 200,
+      "netIncomeBrl": 100,
+      "equityBrl": 500,
+      "netDebtBrl": -1000,
+      "dividendsJcpBrl": null,
+      "gaps": { "dividendsJcpBrl": "Pagamento indisponível." }
+    },
+    "expected": {
+      "priceEarnings": 10,
+      "priceBook": 2,
+      "priceSales": 1.25,
+      "evEbitda": "notApplicable",
+      "evEbit": "notApplicable",
+      "evSales": "notApplicable",
+      "dividendYield": "unavailable"
+    }
+  },
+  {
+    "name": "banco usa só P/L, P/VP e dividend yield",
+    "marketCapBrl": 1000,
+    "base": {
+      "metric": "ROE",
+      "revenueBrl": null,
+      "ebitBrl": null,
+      "ebitdaBrl": null,
+      "netIncomeBrl": 125,
+      "equityBrl": 800,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 60,
+      "gaps": {}
+    },
+    "expected": {
+      "priceEarnings": 8,
+      "priceBook": 1.25,
+      "priceSales": "notApplicable",
+      "evEbitda": "notApplicable",
+      "evEbit": "notApplicable",
+      "evSales": "notApplicable",
+      "dividendYield": 0.06
+    }
+  },
+  {
+    "name": "sem valor de mercado, o prejuízo continua não se aplicando",
+    "marketCapBrl": null,
+    "base": {
+      "metric": "ROIC",
+      "revenueBrl": 800,
+      "ebitBrl": 160,
+      "ebitdaBrl": 200,
+      "netIncomeBrl": -1,
+      "equityBrl": 500,
+      "netDebtBrl": null,
+      "dividendsJcpBrl": 50,
+      "gaps": { "netDebtBrl": "Dívida indisponível." }
+    },
+    "expected": {
+      "priceEarnings": "notApplicable",
+      "priceBook": "unavailable",
+      "priceSales": "unavailable",
+      "evEbitda": "unavailable",
+      "evEbit": "unavailable",
+      "evSales": "unavailable",
+      "dividendYield": "unavailable"
+    }
+  }
+]

@@ -116,6 +116,7 @@ function snapshot(tradeDate = '2020-01-03', generatedAt = '2020-01-04T00:10:00Z'
     companies: [
       {
         name: 'Companhia A',
+        ticker: 'TEST3',
         marketCapBrl: 9_999_999,
         valuation: {
           metric: 'operatingYield',
@@ -243,6 +244,7 @@ describe('Moat hospedado com acesso privado', () => {
       companies: [
         {
           name: 'Companhia A',
+          marketCapBrl: 9_999_999,
           valuation: {
             metric: 'operatingYield',
             value: 0.07,
