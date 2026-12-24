@@ -6,6 +6,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { parseIndexUniverse } from './packages/data-contracts/src/index-universe.ts';
 import { parseMarketCloseSnapshot } from './packages/data-contracts/src/market-close.ts';
 import { createMarketCapsSync } from './scripts/market-caps-sync.ts';
+import { publicCompanyData } from './scripts/public-data.ts';
 
 const privateUniverse = new URL(
   './data/processed/index-universe/index-universe.json',
@@ -116,6 +117,7 @@ export default defineConfig(async ({ command, mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      publicCompanyData(),
       serveLocalSnapshot('index-universe', privateUniverse),
       serveLocalSnapshot('market-closes', privateCloses),
       serveLocalSnapshot('market-yields', privateYields, syncPrivateCaps),

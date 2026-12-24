@@ -1,0 +1,169 @@
+import { readFile } from 'node:fs/promises';
+import type { Plugin } from 'vite';
+import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
+import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
+import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
+import {
+  accountingMeasures,
+  outstandingShares,
+} from '../apps/web/src/shared/analytics/multiples.ts';
+
+const read = async (name: string): Promise<unknown> =>
+  JSON.parse(await readFile(new URL(`../data/public/${name}.json`, import.meta.url), 'utf8'));
+
+const fields = {
+  empresa: 'Nome oficial na CVM',
+  grupo: 'ROIC (empresas) ou ROE (bancos e seguradoras)',
+  setor: 'Setor cadastral na CVM',
+  data_base: 'Data do balanço',
+  receita_liquida: 'Receita líquida do ano, em reais',
+  ebit: 'Resultado antes do resultado financeiro e dos tributos, em reais',
+  ebitda: 'EBIT mais depreciação e amortização, em reais',
+  lucro_controladores: 'Lucro do ano atribuído aos sócios da controladora, em reais',
+  patrimonio_controladores: 'Patrimônio líquido sem os não controladores, em reais',
+  divida_liquida: 'Empréstimos e financiamentos menos caixa e equivalentes, em reais',
+  dividendos_jcp_pagos: 'Dividendos e JCP pagos no ano pela controladora, em reais',
+  acoes_ordinarias: 'Ações ordinárias em circulação, sem tesouraria',
+  acoes_preferenciais: 'Ações preferenciais em circulação, sem tesouraria',
+  acoes_em_circulacao: 'Total de ações em circulação na data do balanço',
+  lucro_por_acao: 'Lucro dos controladores dividido pelas ações em circulação, em reais',
+  patrimonio_por_acao: 'Patrimônio dos controladores dividido pelas ações em circulação, em reais',
+  roic: 'ROIC estimado, em fração (0,15 = 15%)',
+  roe: 'ROE de bancos e seguradoras, em fração',
+  margem_bruta: 'Resultado bruto dividido pela receita, em fração',
+  margem_ebit: 'EBIT dividido pela receita, em fração',
+  margem_liquida: 'Lucro consolidado dividido pela receita, em fração',
+  divida_liquida_ebitda: 'Dívida líquida dividida pelo EBITDA',
+  aviso: 'Ressalva sobre as contas da empresa',
+  documento_cvm: 'Endereço da DFP usada',
+  lacunas: 'Motivo de cada campo ausente',
+} as const;
+
+type Row = Record<Exclude<keyof typeof fields, 'lacunas'>, string | number | null> & {
+  lacunas: Record<string, string>;
+};
+
+const gapNames = {
+  revenueBrl: 'receita_liquida',
+  ebitBrl: 'ebit',
+  ebitdaBrl: 'ebitda',
+  netIncomeBrl: 'lucro_controladores',
+  equityBrl: 'patrimonio_controladores',
+  netDebtBrl: 'divida_liquida',
+  dividendsJcpBrl: 'dividendos_jcp_pagos',
+  shares: 'acoes_em_circulacao',
+} as const;
+
+/** Uma linha por empresa, só com dados da CVM. Preço e múltiplos de preço ficam de fora. */
+export function companyDataset(multiplesInput: unknown, marginsInput: unknown) {
+  const { manifest, companies } = parseSectorMultiples(multiplesInput);
+  const margins = parseSectorMargins(marginsInput);
+  if (margins.manifest.year !== manifest.year || margins.manifest.asOf !== manifest.asOf)
+    throw new Error('Os lotes de margens e múltiplos têm bases diferentes.');
+  const marginsByName = new Map(margins.companies.map((company) => [company.name, company]));
+  const referenceDate = `${manifest.year}-12-31`;
+  return {
+    titulo: 'Moat Analytics: indicadores contábeis por empresa',
+    exercicio: manifest.year,
+    data_base: referenceDate,
+    selecao_em: manifest.asOf,
+    gerado_em: manifest.generatedAt,
+    fonte: { nome: manifest.source.name, endereco: manifest.source.datasetUrl },
+    licenca: { nome: manifest.source.license, endereco: manifest.source.licenseUrl },
+    atribuicao:
+      'Contém dados da Comissão de Valores Mobiliários (CVM), sob a licença ODbL 1.0. Indicadores calculados pelo Moat Analytics.',
+    observacao:
+      'Campo vazio é dado ausente, com o motivo em lacunas. Este arquivo não traz preço nem múltiplos de preço.',
+    campos: fields,
+    empresas: companies.map((company): Row => {
+      const { gaps, shares, metric, returnRate } = company;
+      const measures = accountingMeasures(company);
+      const margin = marginsByName.get(company.name);
+      const lacunas: Record<string, string> = {};
+      for (const [field, reason] of Object.entries(gaps)) {
+        const name =
+          field === 'returnRate' ? metric.toLowerCase() : gapNames[field as keyof typeof gapNames];
+        lacunas[name] = reason;
+      }
+      return {
+        empresa: company.name,
+        grupo: metric,
+        setor: company.sector,
+        data_base: company.filing?.referenceDate ?? null,
+        receita_liquida: company.revenueBrl,
+        ebit: company.ebitBrl,
+        ebitda: company.ebitdaBrl,
+        lucro_controladores: company.netIncomeBrl,
+        patrimonio_controladores: company.equityBrl,
+        divida_liquida: company.netDebtBrl,
+        dividendos_jcp_pagos: company.dividendsJcpBrl,
+        acoes_ordinarias: shares?.common ?? null,
+        acoes_preferenciais: shares?.preferred ?? null,
+        acoes_em_circulacao: outstandingShares(company),
+        lucro_por_acao: measures.earningsPerShare.value,
+        patrimonio_por_acao: measures.bookPerShare.value,
+        roic: metric === 'ROIC' ? returnRate : null,
+        roe: metric === 'ROE' ? returnRate : null,
+        margem_bruta: margin?.grossMargin ?? null,
+        margem_ebit: measures.operatingMargin.value,
+        margem_liquida: margin?.netMargin ?? null,
+        divida_liquida_ebitda: measures.leverage.value,
+        aviso: debtNotice(company.filing?.filingUrl),
+        documento_cvm: company.filing?.filingUrl ?? null,
+        lacunas,
+      };
+    }),
+  };
+}
+
+export function datasetCsv({ empresas }: ReturnType<typeof companyDataset>) {
+  const columns = Object.keys(fields) as (keyof typeof fields)[];
+  const cell = (value: Row[keyof Row]) => {
+    const text =
+      value === null
+        ? ''
+        : typeof value === 'object'
+          ? Object.entries(value)
+              .map(([field, reason]) => `${field}: ${reason}`)
+              .join(' | ')
+          : String(value);
+    return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  };
+  return [columns, ...empresas.map((row) => columns.map((column) => cell(row[column])))]
+    .map((line) => line.join(',') + '\n')
+    .join('');
+}
+
+async function publicFiles() {
+  const dataset = companyDataset(
+    ...(await Promise.all([read('cvm-sector-multiples'), read('cvm-sector-margins')])),
+  );
+  return [
+    ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
+    ['dados/empresas.csv', 'text/csv', datasetCsv(dataset)],
+  ] as const;
+}
+
+/** Publica os dados por empresa em endereços fixos, no build e no servidor local. */
+export function publicCompanyData(): Plugin {
+  return {
+    name: 'moat-public-company-data',
+    async generateBundle() {
+      for (const [fileName, , source] of await publicFiles())
+        this.emitFile({ type: 'asset', fileName, source });
+    },
+    configureServer(server) {
+      server.middlewares.use('/dados', (request, response, next) => {
+        void publicFiles().then((files) => {
+          const file = files.find(([name]) => request.url?.split('?')[0] === name.slice(5));
+          if (!file) {
+            next();
+            return;
+          }
+          response.setHeader('Content-Type', `${file[1]}; charset=utf-8`);
+          response.end(file[2]);
+        }, next);
+      });
+    },
+  };
+}
