@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { readCvm2025 } from '../fixtures/annual-cvm-2025';
+import { readCvm2025, trailingFrom2025 } from '../fixtures/annual-cvm-2025';
 
 const assets = [
   'cvm-company-selection',
@@ -39,6 +39,9 @@ export async function serveAllos2025(
 export async function serveCvm2025(page: Page) {
   // Os preços mudam todo dia. Sem o lote, a página pede o preço a quem visita.
   await page.route('**/market-prices-*.json', (route) => route.fulfill({ status: 404 }));
+  await page.route('**/cvm-trailing-accounts-*.json', (route) =>
+    route.fulfill({ json: trailingFrom2025() }),
+  );
   for (const name of assets) {
     await page.route(`**/${name}-*.json`, (route) => route.fulfill({ json: readCvm2025(name) }));
   }

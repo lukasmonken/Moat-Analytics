@@ -15,7 +15,7 @@ import {
   unique,
 } from './validation.ts';
 
-const accountFields = [
+export const accountFields = [
   'revenueBrl',
   'ebitBrl',
   'ebitdaBrl',
@@ -25,7 +25,12 @@ const accountFields = [
   'dividendsJcpBrl',
 ] as const;
 /** Contas que um banco ou seguradora não tem na base dos múltiplos. */
-const operatingFields: readonly string[] = ['revenueBrl', 'ebitBrl', 'ebitdaBrl', 'netDebtBrl'];
+export const operatingFields: readonly string[] = [
+  'revenueBrl',
+  'ebitBrl',
+  'ebitdaBrl',
+  'netDebtBrl',
+];
 
 export type MultiplesAccount = (typeof accountFields)[number];
 

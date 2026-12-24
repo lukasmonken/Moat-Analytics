@@ -3,6 +3,7 @@ import type { Plugin } from 'vite';
 import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
+import { parseTrailingAccounts } from '../packages/data-contracts/src/trailing-accounts.ts';
 import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
 import {
   accountingMeasures,
@@ -129,21 +130,41 @@ const priceFields = {
   ev_ebitda: 'Valor da firma dividido pelo EBITDA',
   ev_ebit: 'Valor da firma dividido pelo EBIT',
   ev_receita: 'Valor da firma dividido pela receita líquida',
-  dividend_yield: 'Dividendos e JCP pagos no ano sobre o valor de mercado, em fração',
+  dividend_yield: 'Dividendos e JCP pagos em 12 meses sobre o valor de mercado, em fração',
+  contas_de: 'Início dos 12 meses somados nas contas',
+  contas_ate: 'Fim dos 12 meses e data do patrimônio e da dívida',
+  receita_12m: 'Receita líquida de 12 meses, em reais',
+  ebit_12m: 'EBIT de 12 meses, em reais',
+  ebitda_12m: 'EBITDA de 12 meses, em reais',
+  lucro_12m: 'Lucro dos controladores em 12 meses, em reais',
+  dividendos_jcp_12m: 'Dividendos e JCP pagos em 12 meses pela controladora, em reais',
+  patrimonio_controladores: 'Patrimônio líquido sem os não controladores, em reais',
+  divida_liquida: 'Empréstimos e financiamentos menos caixa e equivalentes, em reais',
+  documento_cvm: 'Endereço do balanço mais recente usado',
   lacunas: 'Motivo de cada campo ausente',
 } as const;
 
+const trailingGapNames = {
+  revenueBrl: 'receita_12m',
+  ebitBrl: 'ebit_12m',
+  ebitdaBrl: 'ebitda_12m',
+  netIncomeBrl: 'lucro_12m',
+  dividendsJcpBrl: 'dividendos_jcp_12m',
+  equityBrl: 'patrimonio_controladores',
+  netDebtBrl: 'divida_liquida',
+} as const;
+
 /** Preço, valor de mercado e múltiplos do último pregão, uma linha por empresa. */
-export function priceDataset(marketInput: unknown, multiplesInput: unknown) {
+export function priceDataset(marketInput: unknown, trailingInput: unknown) {
   const market = parseMarketYieldsSnapshot(marketInput);
-  const { manifest, companies } = parseSectorMultiples(multiplesInput);
+  const { manifest, companies } = parseTrailingAccounts(trailingInput);
   if (market.selectionAsOf !== manifest.asOf)
     throw new Error('Os preços e as contas têm seleções diferentes.');
   const quotes = new Map(market.companies.map((company) => [company.name, company]));
   return {
     titulo: 'Moat Analytics: preços e múltiplos por empresa',
     pregao: market.tradeDate,
-    exercicio_das_contas: manifest.year,
+    contas: 'Últimos 12 meses, com patrimônio e dívida do balanço mais recente.',
     fontes: 'Preços: Yahoo Finance. Contas e quantidade de ações: CVM.',
     observacao: 'Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas.',
     campos: priceFields,
@@ -165,6 +186,10 @@ export function priceDataset(marketInput: unknown, multiplesInput: unknown) {
       if (cap === null)
         lacunas.valor_de_mercado = quote?.valuation.reason ?? 'Valor de mercado indisponível.';
       for (const [name, { reason }] of Object.entries(values)) if (reason) lacunas[name] = reason;
+      for (const [field, name] of Object.entries(trailingGapNames)) {
+        const reason = company.gaps[field as keyof typeof trailingGapNames];
+        if (reason) lacunas[name] = reason;
+      }
       return {
         empresa: company.name,
         codigo: quote?.ticker ?? null,
@@ -177,6 +202,16 @@ export function priceDataset(marketInput: unknown, multiplesInput: unknown) {
         ev_ebit: values.ev_ebit.value,
         ev_receita: values.ev_receita.value,
         dividend_yield: values.dividend_yield.value,
+        contas_de: company.startDate,
+        contas_ate: company.filing?.referenceDate ?? null,
+        receita_12m: company.revenueBrl,
+        ebit_12m: company.ebitBrl,
+        ebitda_12m: company.ebitdaBrl,
+        lucro_12m: company.netIncomeBrl,
+        dividendos_jcp_12m: company.dividendsJcpBrl,
+        patrimonio_controladores: company.equityBrl,
+        divida_liquida: company.netDebtBrl,
+        documento_cvm: company.filing?.filingUrl ?? null,
         lacunas,
       };
     }),
@@ -214,7 +249,7 @@ async function publicFiles() {
     ...(await Promise.all([read('cvm-sector-multiples'), read('cvm-sector-margins')])),
   );
   const prices = priceDataset(
-    ...(await Promise.all([read('market-prices'), read('cvm-sector-multiples')])),
+    ...(await Promise.all([read('market-prices'), read('cvm-trailing-accounts')])),
   );
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],

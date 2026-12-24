@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import {
   parseMarketYieldsSnapshot,
   parseSectorMultiples,
+  parseTrailingAccounts,
   type MultiplesAccounts,
   type SectorMultiplesSnapshot,
 } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import {
+  accountsPeriod,
   buildMultiplesRows,
+  commonAccountsDate,
   formatMeasure,
   hasMarketCaps,
   sortMultiplesRows,
@@ -16,7 +19,7 @@ import {
 import { multiplesReport } from '../apps/web/src/features/multiples/multiplesReport';
 import { accountingMeasures, priceMultiples } from '../apps/web/src/shared/analytics/multiples';
 import { companyDataset, datasetCsv, priceDataset } from '../scripts/public-data';
-import { readCvm2025 } from './fixtures/annual-cvm-2025';
+import { readCvm2025, trailingFrom2025 } from './fixtures/annual-cvm-2025';
 
 interface SharedCase {
   name: string;
@@ -30,6 +33,7 @@ const cases = JSON.parse(
 ) as SharedCase[];
 const readBase = () => readCvm2025('cvm-sector-multiples') as SectorMultiplesSnapshot;
 const base = parseSectorMultiples(readBase());
+const accounts = { annual: base, trailing: parseTrailingAccounts(trailingFrom2025()) };
 
 function company(name: string) {
   const found = base.companies.find((entry) => entry.name === name);
@@ -119,7 +123,7 @@ describe('Linhas da página de múltiplos', () => {
       'COGNA EDUCAÇÃO S.A.': { cap: '5000' },
       'VALE S.A.': { price: '1.000' },
     };
-    const rows = buildMultiplesRows(base, { mode: 'manual', unit: 'price' }, entries);
+    const rows = buildMultiplesRows(accounts, { mode: 'manual', unit: 'price' }, entries);
     const weg = row(rows, 'WEG S.A.');
     expect(weg.marketCap).toBeCloseTo(40 * 4_195_695_973, 0);
     expect(weg.measures.priceEarnings.value).toBeCloseTo(26.3207, 3);
@@ -135,12 +139,13 @@ describe('Linhas da página de múltiplos', () => {
     expect(hasMarketCaps(batch, base.manifest.asOf)).toBe(true);
     expect(hasMarketCaps(batch, '2020-01-01')).toBe(false);
     expect(hasMarketCaps(marketBatch({ 'WEG S.A.': null }), base.manifest.asOf)).toBe(false);
-    const rows = buildMultiplesRows(base, { mode: 'automatic', batch }, {});
+    const rows = buildMultiplesRows(accounts, { mode: 'automatic', batch }, {});
     expect(row(rows, 'WEG S.A.').measures.priceEarnings.value).toBeCloseTo(25.093, 3);
     expect(row(rows, 'VALE S.A.').marketCap).toBeNull();
     const early = { ...batch, tradeDate: '2026-01-05' };
     expect(
-      row(buildMultiplesRows(base, { mode: 'automatic', batch: early }, {}), 'WEG S.A.').marketCap,
+      row(buildMultiplesRows(accounts, { mode: 'automatic', batch: early }, {}), 'WEG S.A.')
+        .marketCap,
     ).toBeNull();
   });
 
@@ -155,7 +160,7 @@ describe('Linhas da página de múltiplos', () => {
       'VALE S.A.': 250e9,
       'LOJAS QUERO QUERO S.A.': 1e9,
     });
-    const rows = buildMultiplesRows(base, { mode: 'automatic', batch }, {});
+    const rows = buildMultiplesRows(accounts, { mode: 'automatic', batch }, {});
     for (const direction of ['ascending', 'descending'] as const) {
       const sorted = sortMultiplesRows(rows, { column: 'priceEarnings', direction });
       expect(sorted.slice(0, 2).map(({ name }) => name)).toEqual(
@@ -172,11 +177,11 @@ describe('Linhas da página de múltiplos', () => {
 
   it('exporta valores, lacunas e fonte para o Excel', () => {
     const rows = buildMultiplesRows(
-      base,
+      accounts,
       { mode: 'manual', unit: 'price' },
       { 'WEG S.A.': { price: '40' } },
     ).filter(({ name }) => name === 'WEG S.A.');
-    const report = multiplesReport(rows, base.manifest, 'Informado', []);
+    const report = multiplesReport(rows, accounts, 'Informado', []);
     const [sheet] = report.sheets;
     expect(sheet?.rows[0]).toHaveLength(sheet?.columns.length ?? 0);
     const cell = (label: string) =>
@@ -184,6 +189,80 @@ describe('Linhas da página de múltiplos', () => {
     expect(cell('P/L')).toBeCloseTo(26.3207, 3);
     expect(cell('Receita líquida')).toBe(company('WEG S.A.').revenueBrl);
     expect(report.notes).toContainEqual(['Licença', 'ODbL-1.0']);
+  });
+});
+
+describe('Contas dos últimos 12 meses', () => {
+  const quarterly = () => {
+    const input = trailingFrom2025();
+    const weg = input.companies.find(({ name }) => name === 'WEG S.A.');
+    if (!weg) throw new Error('WEG ausente.');
+    const change = {
+      startDate: '2025-10-01',
+      filing: {
+        form: 'ITR',
+        referenceDate: '2026-09-30',
+        receivedAt: '2026-10-21',
+        version: 1,
+        filingUrl: weg.filing?.filingUrl,
+      },
+      netIncomeBrl: 1_000_000_000,
+      parts: { netIncomeBrl: { annual: 6e9, current: 1e9, prior: 6e9 } },
+      restated: true,
+    };
+    return { input, weg: Object.assign(weg as object, change) as Record<string, unknown> };
+  };
+
+  it('usa 12 meses nos múltiplos e o exercício nos indicadores sem preço', () => {
+    const trailing = parseTrailingAccounts(quarterly().input);
+    const batch = marketBatch({ 'WEG S.A.': 160e9 }, '2026-12-23');
+    const [weg] = buildMultiplesRows(
+      { annual: base, trailing },
+      { mode: 'automatic', batch },
+      {},
+    ).filter(({ name }) => name === 'WEG S.A.');
+    expect(weg?.measures.priceEarnings.value).toBe(160);
+    expect(weg?.measures.earningsPerShare.value).toBeCloseTo(1.5197, 4);
+    expect(weg?.alerts).toHaveLength(2);
+    expect(weg && accountsPeriod(weg.accounts)).toBe('01/10/2025 a 30/09/2026');
+    // O trimestre entregue depois do pregão ainda não era conhecido.
+    const early = { ...batch, tradeDate: '2026-10-20' };
+    expect(
+      buildMultiplesRows({ annual: base, trailing }, { mode: 'automatic', batch: early }, {}).find(
+        ({ name }) => name === 'WEG S.A.',
+      )?.marketCap,
+    ).toBeNull();
+    expect(commonAccountsDate(trailing)).toBe('2025-12-31');
+  });
+
+  it('recusa parcelas que não somam o valor, lacuna sem motivo e balanço futuro', () => {
+    expect(() => parseTrailingAccounts(quarterly().input)).not.toThrow();
+    for (const change of [
+      { parts: { netIncomeBrl: { annual: 6e9, current: 1e9, prior: 5e9 } } },
+      { equityBrl: null },
+      { filing: null },
+      { startDate: null },
+    ]) {
+      const { input, weg } = quarterly();
+      Object.assign(weg, change);
+      expect(() => parseTrailingAccounts(input)).toThrow('12 meses inválido');
+    }
+    const { input } = quarterly();
+    input.manifest.cutoffDate = '2026-10-20';
+    expect(() => parseTrailingAccounts(input)).toThrow('12 meses inválido');
+  });
+
+  it('publica um lote coerente com a base anual', () => {
+    const read = (name: string): unknown =>
+      JSON.parse(readFileSync(`data/public/${name}.json`, 'utf8'));
+    const annual = parseSectorMultiples(read('cvm-sector-multiples'));
+    const trailing = parseTrailingAccounts(read('cvm-trailing-accounts'));
+    expect(trailing.manifest.asOf).toBe(annual.manifest.asOf);
+    expect(trailing.companies.map(({ name }) => name)).toEqual(
+      annual.companies.map(({ name }) => name),
+    );
+    const withIncome = trailing.companies.filter(({ netIncomeBrl }) => netIncomeBrl !== null);
+    expect(withIncome.length / trailing.companies.length).toBeGreaterThan(0.8);
   });
 });
 
@@ -248,10 +327,17 @@ describe('Arquivo público de preços', () => {
   };
 
   it('traz preço, múltiplos e o motivo de cada lacuna', () => {
-    const dataset = priceDataset(market, readBase());
+    const dataset = priceDataset(market, trailingFrom2025());
     expect(dataset.pregao).toBe('2026-12-23');
     const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
-    expect(row('WEG S.A.')).toMatchObject({ codigo: 'WEGE3', preco: 40, p_l: 10, lacunas: {} });
+    expect(row('WEG S.A.')).toMatchObject({
+      codigo: 'WEGE3',
+      preco: 40,
+      p_l: 10,
+      contas_ate: '2025-12-31',
+      lucro_12m: 6_376_219_000,
+      lacunas: {},
+    });
     expect(row('VALE S.A.')).toMatchObject({
       valor_de_mercado: null,
       p_l: null,
@@ -264,6 +350,6 @@ describe('Arquivo público de preços', () => {
 
   it('recusa preços de outra seleção', () => {
     const other = { ...market, manifest: { ...market.manifest, selectionAsOf: '2025-11-18' } };
-    expect(() => priceDataset(other, readBase())).toThrow('seleções diferentes');
+    expect(() => priceDataset(other, trailingFrom2025())).toThrow('seleções diferentes');
   });
 });

@@ -4,6 +4,7 @@ import { compareNames } from '../screener/presentation';
 import { MarketValue } from './MarketValue';
 import {
   accountingColumns,
+  accountsPeriod,
   awaitsEntry,
   formatMeasure,
   multipleColumns,
@@ -21,6 +22,7 @@ const accounts = [
   ['Dívida líquida', 'netDebtBrl'],
   ['Dividendos e JCP pagos', 'dividendsJcpBrl'],
 ] as const;
+const balances = new Set<string>(['equityBrl', 'netDebtBrl']);
 
 function MeasureCell({ row, column: { key, kind } }: { row: MultiplesRow; column: MeasureColumn }) {
   const measure = row.measures[key];
@@ -123,7 +125,10 @@ export function MultiplesComparison({
                 <tr key={column.key}>
                   <th scope="row">
                     {column.label}
-                    <small>{column.hint}</small>
+                    <small>
+                      {column.hint}
+                      {accountingColumns.includes(column) && ` · ${year}`}
+                    </small>
                   </th>
                   {compared.map((row) => (
                     <td key={row.name}>
@@ -136,15 +141,15 @@ export function MultiplesComparison({
                 <tr key={field}>
                   <th scope="row">
                     {label}
-                    <small>{year}</small>
+                    <small>{balances.has(field) ? 'Fim do período' : '12 meses'}</small>
                   </th>
-                  {compared.map(({ name, company }) => {
-                    const value = company[field];
+                  {compared.map(({ name, accounts: trailing }) => {
+                    const value = trailing[field];
                     return (
                       <td key={name}>
                         {value !== null
                           ? formatCompactCurrency(value)
-                          : company.gaps[field]
+                          : trailing.gaps[field]
                             ? 'Indisponível'
                             : 'Não se aplica'}
                       </td>
@@ -153,7 +158,31 @@ export function MultiplesComparison({
                 </tr>
               ))}
               <tr>
-                <th scope="row">Balanço na CVM</th>
+                <th scope="row">
+                  Período das contas
+                  <small>Múltiplos de preço</small>
+                </th>
+                {compared.map(({ name, accounts: trailing }) => (
+                  <td key={name}>
+                    {accountsPeriod(trailing) ?? 'Indisponível'}
+                    {trailing.filing && (
+                      <small>
+                        <a
+                          href={trailing.filing.filingUrl}
+                          aria-label={`Balanço dos múltiplos de ${name}`}
+                        >
+                          {trailing.filing.form} na CVM
+                        </a>
+                      </small>
+                    )}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">
+                  Balanço anual
+                  <small>Indicadores sem preço</small>
+                </th>
                 {compared.map(({ name, company }) => (
                   <td key={name}>
                     {company.filing ? (
@@ -171,10 +200,11 @@ export function MultiplesComparison({
         </div>
       )}
       {compared.map(
-        ({ name, notice }) =>
-          notice && (
+        ({ name, notice, alerts }) =>
+          (notice || alerts.length > 0) && (
             <p className="ui-notice" key={name}>
-              <strong>{name}.</strong> {notice}
+              <strong>{name}:</strong>{' '}
+              {[notice, ...alerts.map(({ text }) => text)].filter(Boolean).join(' ')}
             </p>
           ),
       )}

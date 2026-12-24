@@ -1,4 +1,3 @@
-import type { SectorMultiplesSnapshot } from '@moat/data-contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { readStoredMarketYields } from '../../shared/data-client/marketYields';
@@ -33,12 +32,14 @@ import {
   accountingColumns,
   awaitsEntry,
   buildMultiplesRows,
+  commonAccountsDate,
   formatMeasure,
   hasMarketCaps,
   multipleColumns,
   readEntries,
   sortMultiplesRows,
   storeEntries,
+  type AccountsBatch,
   type Entries,
   type EntryUnit,
   type MarketSource,
@@ -47,8 +48,7 @@ import {
   type MultiplesSort,
 } from './multiplesRows';
 
-type LoadState =
-  { status: 'loading' | 'error' } | { status: 'ready'; snapshot: SectorMultiplesSnapshot };
+type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; accounts: AccountsBatch };
 
 const marketGaps: Record<string, string> = {
   empty: 'A coleta diária ainda não entregou um lote.',
@@ -67,8 +67,9 @@ function MeasureCell({ row, column }: { row: MultiplesRow; column: MeasureColumn
   );
 }
 
-function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
-  const { manifest } = snapshot;
+function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
+  const { manifest, companies } = accounts.annual;
+  const accountsDate = commonAccountsDate(accounts.trailing);
   const [searchParams] = useSearchParams();
   const accounting = searchParams.get('visao') === 'contabil';
   const { batch: automaticBatch, status: marketStatus } = useMarketYields();
@@ -91,8 +92,8 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
     [batch, unit],
   );
   const rows = useMemo(
-    () => buildMultiplesRows(snapshot, source, entries),
-    [snapshot, source, entries],
+    () => buildMultiplesRows(accounts, source, entries),
+    [accounts, source, entries],
   );
 
   const columns = accounting ? accountingColumns : multipleColumns;
@@ -110,9 +111,7 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
     ),
     activeSort,
   );
-  const sectors = [...new Set(snapshot.companies.map((company) => company.sector))].sort(
-    compareNames,
-  );
+  const sectors = [...new Set(companies.map((company) => company.sector))].sort(compareNames);
   const size = Number(pageSize);
   const totalPages = Math.max(1, Math.ceil(matches.length / size));
   const currentPage = Math.min(page, totalPages);
@@ -204,8 +203,8 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
         ) : batch ? (
           <p>
             Valor de mercado do pregão de{' '}
-            <time dateTime={batch.tradeDate}>{formatDate(batch.tradeDate)}</time>, com as contas de{' '}
-            {manifest.year}.
+            <time dateTime={batch.tradeDate}>{formatDate(batch.tradeDate)}</time>
+            {accountsDate && `, com as contas de 12 meses até ${formatDate(accountsDate)}`}.
           </p>
         ) : marketStatus === 'loading' ? (
           <p role="status">Carregando valores de mercado…</p>
@@ -295,7 +294,7 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
           filename="moat-multiplos.xlsx"
           filteredCount={matches.length}
           build={(scope) =>
-            multiplesReport(scope === 'filtered' ? matches : rows, manifest, marketNote, [
+            multiplesReport(scope === 'filtered' ? matches : rows, accounts, marketNote, [
               ['Linhas', scope === 'filtered' ? 'Companhias filtradas' : 'Todas as companhias'],
               ...(scope === 'filtered' && search.trim()
                 ? [['Busca aplicada', search.trim()] as const]
@@ -359,6 +358,7 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
                             <small>
                               {row.company.sector}
                               {row.notice && ' · Há dívida fora das contas'}
+                              {!accounting && row.alerts.map(({ short }) => short && ` · ${short}`)}
                             </small>
                           </th>
                           {!accounting && (
@@ -386,7 +386,13 @@ function MultiplesResults({ snapshot }: { snapshot: SectorMultiplesSnapshot }) {
         <h2 id="multiples-notes-title">Como ler</h2>
         <ul>
           <li>
-            As contas são do balanço anual de {manifest.year} e não incluem os trimestres seguintes.
+            Os múltiplos usam lucro, receita, EBITDA e dividendos dos últimos 12 meses, e patrimônio
+            e dívida do balanço mais recente. Os indicadores sem preço são do balanço anual de{' '}
+            {manifest.year}.
+          </li>
+          <li>
+            Uma compra ou venda de empresa recente ainda não aparece inteira nos 12 meses. Ganhos e
+            perdas que não se repetem também entram no lucro.
           </li>
           <li>
             Com lucro, EBITDA ou patrimônio negativo, o múltiplo não se aplica. Bancos e seguradoras
@@ -437,8 +443,8 @@ export function MultiplesPage() {
     const controller = new AbortController();
     const { signal } = controller;
     void loadSectorMultiples(signal).then(
-      (snapshot) => {
-        if (!signal.aborted) setState({ status: 'ready', snapshot });
+      (accounts) => {
+        if (!signal.aborted) setState({ status: 'ready', accounts });
       },
       () => {
         if (!signal.aborted) setState({ status: 'error' });
@@ -470,7 +476,7 @@ export function MultiplesPage() {
           </Button>
         </EmptyState>
       )}
-      {state.status === 'ready' && <MultiplesResults snapshot={state.snapshot} />}
+      {state.status === 'ready' && <MultiplesResults accounts={state.accounts} />}
     </div>
   );
 }

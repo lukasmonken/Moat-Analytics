@@ -2,6 +2,8 @@ import type {
   MarketYieldsSnapshot,
   SectorMultiplesCompany,
   SectorMultiplesSnapshot,
+  TrailingAccountsSnapshot,
+  TrailingCompany,
 } from '@moat/data-contracts';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import {
@@ -17,7 +19,7 @@ import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat } from '../../shared/export/report';
 import { formatCurrency } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
-import { compareNames } from '../screener/presentation';
+import { compareNames, formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
 
 export type MeasureKey = MultipleKey | AccountingKey;
@@ -49,7 +51,7 @@ export const multipleColumns: readonly MeasureColumn[] = [
   {
     key: 'dividendYield',
     label: 'Dividend yield',
-    hint: 'Dividendos e JCP pagos no ano ÷ valor de mercado',
+    hint: 'Dividendos e JCP pagos em 12 meses ÷ valor de mercado',
     kind: 'rate',
   },
 ];
@@ -87,8 +89,20 @@ export const reportFormats: Record<MeasureKind, ReportFormat> = {
 export type EntryUnit = 'price' | 'cap';
 export type Entries = Record<string, Partial<Record<EntryUnit, string>>>;
 
+/** Contas do balanço anual e dos últimos 12 meses da mesma seleção. */
+export interface AccountsBatch {
+  annual: SectorMultiplesSnapshot;
+  trailing: TrailingAccountsSnapshot;
+}
+
+/** Acima disso, o lucro do período é tão baixo que o P/L deixa de comparar preços. */
+const highPriceEarnings = 50;
+
 export interface MultiplesRow {
+  /** Exercício anual, usado nos indicadores sem preço. */
   company: SectorMultiplesCompany;
+  /** Últimos 12 meses, usados nos múltiplos de preço. */
+  accounts: TrailingCompany;
   name: string;
   marketCap: number | null;
   /** Código e fechamento, quando o lote traz o preço. */
@@ -98,6 +112,8 @@ export interface MultiplesRow {
   entry: string;
   invalidEntry: boolean;
   notice: string | null;
+  /** Ressalvas sobre as contas de 12 meses. */
+  alerts: { short: string | null; text: string }[];
   measures: Record<MeasureKey, Measure>;
 }
 
@@ -113,7 +129,7 @@ export function hasMarketCaps(batch: MarketYieldsSnapshot | null, asOf: string) 
 }
 
 export function buildMultiplesRows(
-  { companies }: SectorMultiplesSnapshot,
+  { annual, trailing }: AccountsBatch,
   source: MarketSource,
   entries: Entries,
 ): MultiplesRow[] {
@@ -121,8 +137,12 @@ export function buildMultiplesRows(
     source.mode === 'automatic'
       ? new Map(source.batch.companies.map((entry) => [entry.name, entry]))
       : null;
-  return companies.map((company) => {
-    const { name, filing } = company;
+  const trailingByName = new Map(trailing.companies.map((entry) => [entry.name, entry]));
+  return annual.companies.map((company) => {
+    const { name } = company;
+    const accounts = trailingByName.get(name);
+    if (!accounts) throw new Error(`Contas de 12 meses ausentes: ${name}.`);
+    const { filing } = accounts;
     const shares = outstandingShares(company);
     let marketCap: number | null = null;
     let quote: MultiplesRow['quote'] = null;
@@ -137,7 +157,7 @@ export function buildMultiplesRows(
         if (listed?.ticker && listed.closePriceBrl)
           quote = { ticker: listed.ticker, closePriceBrl: listed.closePriceBrl };
       }
-    } else if (company.netIncomeBrl !== null || company.equityBrl !== null) {
+    } else if (accounts.netIncomeBrl !== null || accounts.equityBrl !== null) {
       entryUnit = source.unit === 'price' && shares !== null ? 'price' : 'cap';
       entry = entries[name]?.[entryUnit] ?? '';
       const value = parseDecimal(entry);
@@ -145,18 +165,47 @@ export function buildMultiplesRows(
         marketCap = value * (entryUnit === 'price' ? (shares ?? 0) : 1_000_000);
       else invalidEntry = entry.trim() !== '';
     }
+    const multiples = priceMultiples(accounts, marketCap);
+    const alerts: MultiplesRow['alerts'] = [];
+    if ((multiples.priceEarnings.value ?? 0) > highPriceEarnings)
+      alerts.push({
+        short: 'Lucro muito baixo em 12 meses',
+        text: 'O lucro dos últimos 12 meses foi muito baixo para o tamanho da empresa. O P/L fica alto por isso e diz pouco sobre o preço.',
+      });
+    if (accounts.restated)
+      alerts.push({
+        short: null,
+        text: 'A empresa mudou depois os números do ano anterior. A soma de 12 meses usa a versão original, que combina com o balanço anual.',
+      });
     return {
       company,
+      accounts,
       name,
       marketCap,
       quote,
       entryUnit,
       entry,
       invalidEntry,
-      notice: debtNotice(filing?.filingUrl),
-      measures: { ...priceMultiples(company, marketCap), ...accountingMeasures(company) },
+      notice: debtNotice(company.filing?.filingUrl),
+      alerts,
+      measures: { ...multiples, ...accountingMeasures(company) },
     };
   });
+}
+
+/** Período dos resultados usados nos múltiplos de uma empresa. */
+export function accountsPeriod({ startDate, filing }: TrailingCompany) {
+  return filing && startDate
+    ? `${formatDate(startDate)} a ${formatDate(filing.referenceDate)}`
+    : null;
+}
+
+/** Fim de período mais comum entre as empresas, para o texto da página. */
+export function commonAccountsDate({ companies }: TrailingAccountsSnapshot) {
+  const counts = new Map<string, number>();
+  for (const { filing } of companies)
+    if (filing) counts.set(filing.referenceDate, (counts.get(filing.referenceDate) ?? 0) + 1);
+  return [...counts].sort((left, right) => right[1] - left[1])[0]?.[0] ?? null;
 }
 
 export function formatMeasure(measure: Measure, kind: MeasureKind) {
