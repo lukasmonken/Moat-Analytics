@@ -36,6 +36,8 @@ O portal da CVM atualiza semanalmente as DFPs, incluindo reapresentações. O Gi
 
 [O lote de múltiplos](../data/public/cvm-sector-multiples.json) reúne, por companhia, as contas da DFP de 2025 e a composição do capital do mesmo arquivo. Das 144 empresas, 139 têm lucro e patrimônio dos controladores, 134 têm dividendos e JCP pagos, 129 têm quantidade de ações confirmada e 101 têm EBITDA. Camil e São Martinho encerram o exercício fora de dezembro. Bradespar e Assaí não têm DFP consolidada nesse lote.
 
+[O lote de 12 meses](../data/public/cvm-trailing-accounts.json) soma a DFP de 2025 e os ITRs de 2025 e 2026, com as três parcelas de cada conta. `run_trailing_accounts.py` confere os arquivos da CVM em cada coleta diária e só usa balanços recebidos até o último pregão. Em 23/12/2026, 142 empresas têm contas até 30/09/2026. O dividendo do Santander fica ausente porque o ITR não abre a linha. O EBITDA da Cyrela fica ausente porque a depreciação do trimestre mistura contas. [Catálogo ITR](https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr)
+
 O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado e múltiplos ficam em `dados/multiplos.json` e `.csv`.
 
 ## CDI atual

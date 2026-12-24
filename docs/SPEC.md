@@ -87,7 +87,7 @@ Histórico mínimo desejado: **5 exercícios**, idealmente **10 a 20+ anos**, qu
 
 ### Múltiplos
 
-A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. O site público usa o fechamento do último pregão, coletado uma vez por dia útil. Sem o lote, calcula com o preço digitado pelo visitante. A versão privada usa a mesma fonte, em coleta própria. Os indicadores contábeis e os múltiplos por empresa saem em JSON e CSV, em endereço fixo.
+A página **Múltiplos** reúne P/L, P/VP, P/Receita, EV/EBITDA, EV/EBIT, EV/Receita e dividend yield, com filtros, ordenação, Excel e comparativo de até quatro empresas. As contas são dos últimos 12 meses, atualizadas a cada ITR ou DFP. O site público usa o fechamento do último pregão, coletado uma vez por dia útil. Sem o lote, calcula com o preço digitado pelo visitante. A versão privada usa a mesma fonte, em coleta própria. Os indicadores contábeis e os múltiplos por empresa saem em JSON e CSV, em endereço fixo.
 
 ## 5. Dados e automação
 

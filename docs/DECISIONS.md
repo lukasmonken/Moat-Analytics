@@ -120,11 +120,12 @@
 
 ## Múltiplos
 
+- **Contas de 12 meses.** Decisão do Lukas em 24/12/2026, com a simulação por empresa. O P/L mudava mais de 20% em 60 de 112 empresas. Os múltiplos usam os últimos 12 meses; ranking, ROIC, ROE e Valuation seguem no ano fechado. Em `dados/multiplos.json`, `contas` substitui `exercicio_das_contas`, e cada empresa ganha o período e as contas usadas.
 - **Preço fora do site público.** Substituída em 24/12/2026 por [Preços diários no site público](#preços-diários-no-site-público). Os termos da brapi restringem a redistribuição. O visitante digita o preço, que fica no `localStorage`. A versão privada usa o valor de mercado do lote semanal. Uma fonte licenciada entra na mesma página.
 - **Lote próprio.** `cvm-sector-multiples.json` repete receita, EBIT, EBITDA e dívida líquida dos outros lotes, para que página, arquivo público e pipeline privado leiam um arquivo só. Um teste compara os valores com os lotes de origem.
 - **Escala das ações pelo LPA.** O campo da CVM vem em unidades ou milhares sem aviso. O lucro por ação da mesma DFP confirma a escala. Em 2025, a regra barrou quantidades erradas, como a da CSN Mineração. Não há escala presumida.
 - **Endereço fixo.** `dados/empresas.json` e `.csv` mantêm nome e colunas entre versões. Uma coluna nova entra no fim da lista de indicadores; renomear ou remover exige registro aqui.
-- **Múltiplos no lote privado.** `latest.json` guarda os sete múltiplos por empresa, com data do balanço, documento e motivo das lacunas. O balanço só vale quando já estava na CVM na data do pregão.
+- **Múltiplos no lote privado.** `latest.json` guarda os sete múltiplos por empresa, com início e fim do período, documento e motivo das lacunas. O balanço só vale quando já estava na CVM na data do pregão.
 - **Comparativo.** O limite de quatro empresas mantém as colunas legíveis no computador.
 - **Conferência do valor de mercado.** Cada lote registra, em `capCheck`, a razão entre o valor de mercado da brapi e o preço vezes as ações em circulação da última DFP. A quantidade de ações é de 31/12, então desdobramentos e emissões posteriores também afastam a razão de 1. A margem que coloca o múltiplo em revisão depende da distribuição medida em uma coleta real e da aprovação do Lukas.
 

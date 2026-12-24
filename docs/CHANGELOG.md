@@ -1,5 +1,12 @@
 # Changelog
 
+## Múltiplos com os últimos 12 meses
+
+- P/L, EV/EBITDA, dividend yield e os demais múltiplos usam os últimos 12 meses, com patrimônio e dívida do balanço mais recente. A atualização é automática a cada trimestre.
+- O comparativo e o Excel mostram o período das contas e o documento da CVM.
+- `dados/multiplos.json` e `.csv` trazem também o período, o lucro, a receita, o EBITDA e as demais contas usadas.
+- Um aviso aparece quando o lucro muito baixo distorce o P/L.
+
 ## CDI e IPCA
 
 - Quando o Banco Central responde à consulta do último valor sem o dado, o site consulta as cinco últimas observações e usa a mais recente.

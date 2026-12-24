@@ -87,22 +87,32 @@ Para as empresas com ROIC, a margem bruta divide o resultado bruto (`3.03`) pela
 
 ### Múltiplos de preço
 
-Os múltiplos usam o último exercício anual comum, `multiples-base-dfp.v1`, e o valor de mercado do lote privado ou o preço informado por quem usa a página.
+Os múltiplos usam as contas dos últimos 12 meses, `multiples-base-ltm.v1`, e o valor de mercado do último pregão ou o preço informado por quem usa a página. Os indicadores sem preço, o ROIC, o ROE, o ranking e o Valuation continuam no exercício anual.
 
-| Múltiplo       | Conta                                                  |
-| -------------- | ------------------------------------------------------ |
-| P/L            | Valor de mercado ÷ lucro atribuível aos controladores  |
-| P/VP           | Valor de mercado ÷ patrimônio dos controladores        |
-| P/Receita      | Valor de mercado ÷ receita líquida                     |
-| EV/EBITDA      | (Valor de mercado + dívida líquida) ÷ EBITDA           |
-| EV/EBIT        | (Valor de mercado + dívida líquida) ÷ EBIT             |
-| EV/Receita     | (Valor de mercado + dívida líquida) ÷ receita líquida  |
-| Dividend yield | Dividendos e JCP pagos no exercício ÷ valor de mercado |
+`12 meses = ano da DFP + período do ano corrente no ITR − mesmo período do ano da DFP`
+
+A soma vale para receita, EBIT, EBITDA, lucro e dividendos. Patrimônio e dívida líquida são saldos e vêm do balanço mais recente.
+
+| Múltiplo       | Conta                                                 |
+| -------------- | ----------------------------------------------------- |
+| P/L            | Valor de mercado ÷ lucro atribuível aos controladores |
+| P/VP           | Valor de mercado ÷ patrimônio dos controladores       |
+| P/Receita      | Valor de mercado ÷ receita líquida                    |
+| EV/EBITDA      | (Valor de mercado + dívida líquida) ÷ EBITDA          |
+| EV/EBIT        | (Valor de mercado + dívida líquida) ÷ EBIT            |
+| EV/Receita     | (Valor de mercado + dívida líquida) ÷ receita líquida |
+| Dividend yield | Dividendos e JCP pagos em 12 meses ÷ valor de mercado |
 
 Denominador ou valor da firma zero ou negativo resulta em "Não se aplica". Bancos e seguradoras têm só P/L, P/VP e dividend yield. O valor da firma não soma a participação dos não controladores.
 
-- **Lucro.** Conta 3.11.01 da DRE consolidada, quando ela e a 3.11.02 somam o lucro consolidado. Se a 3.11.01 vier zerada ou a soma não fechar, vale o lucro da DRE individual da controladora, desde que não contradiga a 3.11.01. No grupo de ROE, vale a conta já conciliada no indicador.
-- **Patrimônio.** Conta 2.03 menos 2.03.09, no fim do exercício.
+- **Período anterior.** Vale o número publicado na época, no ITR do ano da DFP. O comparativo reapresentado no ITR novo pode excluir um negócio que a DFP ainda soma. Ele só entra quando falta o original. O site avisa quando a diferença passa de 2% em receita, EBIT ou lucro.
+- **Sem trimestre posterior.** Valem as contas da DFP. Quando a base anual avança, quem ainda não entregou a DFP nova mantém os 12 meses já publicados.
+- **Depreciação.** Segue a leitura da DFC usada no ano. Se a conta mudar de nome no ITR, vale a DVA ou o total da DFC, desde que repita no ano a depreciação já aceita e que o resto do ano não seja negativo nem maior que o dobro do ritmo médio.
+- **Dividendos ausentes no trimestre.** Contam como zero só quando o grupo de financiamento da DFC individual fecha com o total sem nenhuma saída aos sócios.
+- **Bancos.** Se a atribuição da DRE não soma o lucro consolidado, vale o lucro individual da controladora ou a DMPL do mesmo formulário, quando fecham com o total.
+- **P/L acima de 50.** O site avisa que o lucro do período foi muito baixo. O número continua visível.
+- **Lucro.** Conta 3.11.01 da DRE consolidada, quando ela e a 3.11.02 somam o lucro consolidado. Se a 3.11.01 vier zerada ou a soma não fechar, vale o lucro da DRE individual da controladora, desde que não contradiga a 3.11.01 ou que feche com o total menos os não controladores. No grupo de ROE, vale a conta já conciliada no indicador.
+- **Patrimônio.** Conta 2.03 menos 2.03.09, no fim do período.
 - **Dividendos e JCP.** Saídas de financiamento da DFC individual cujo nome cita dividendos, JCP, proventos ou distribuição de lucros, sem as linhas de não controladores. A conta que mistura valores pagos e recebidos fica ausente. O zero só aparece quando a companhia publica a linha com zero.
 - **Ações em circulação.** Capital integralizado menos tesouraria, em 31/12. A CVM não informa se a quantidade está em unidades ou milhares, e há erros de digitação. O lucro dividido pelo lucro básico por ação da mesma DFP precisa ficar a menos de três vezes da quantidade em uma única escala, com pelo menos dez milhões de ações. Sem essa confirmação, a quantidade, o lucro e o patrimônio por ação ficam ausentes.
 - **Preço digitado.** O preço multiplica todas as ações, ordinárias e preferenciais. Units, desdobramentos e emissões posteriores ao balanço exigem o valor de mercado.
