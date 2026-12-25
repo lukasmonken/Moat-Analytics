@@ -533,7 +533,8 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
           )}
           {!privateHostEnabled && batch && (
             <li>
-              Preços do Yahoo Finance, atualizados após o fechamento. Preços e múltiplos em arquivo:{' '}
+              Preços do Yahoo Finance, atualizados após o fechamento. Preços, múltiplos e
+              indicadores de 12 meses em arquivo:{' '}
               <a href={`${import.meta.env.BASE_URL}dados/multiplos.json`}>JSON</a> ou{' '}
               <a href={`${import.meta.env.BASE_URL}dados/multiplos.csv`}>CSV</a>. Medianas por
               setor: <a href={`${import.meta.env.BASE_URL}dados/setores.json`}>JSON</a> ou{' '}

@@ -498,6 +498,25 @@ describe('Arquivo público de preços', () => {
     expect(datasetCsv(dataset).split('\n')[0]).toBe(Object.keys(dataset.campos).join(','));
   });
 
+  it('traz os indicadores de 12 meses da página, no fim das colunas', () => {
+    const dataset = priceDataset(market, trailingWithWeg(), readBase());
+    const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
+    const weg = row('WEG S.A.');
+    expect(weg?.contas_ate).toBe('2026-09-30');
+    expect(weg?.roic_12m).toBeCloseTo(
+      (7_884_487_000 * 0.66) / ((20_850_837_000 + 19_637_572_000) / 2),
+      12,
+    );
+    expect(weg?.roe_12m).toBeNull();
+    expect(weg?.margem_ebit_12m).toBeCloseTo(7_884_487 / 40_719_467, 12);
+    expect(weg?.divida_liquida_ebitda_12m).toBeCloseTo(-1_729_571 / 8_952_604, 12);
+    const bank = row('ITAU UNIBANCO HOLDING S.A.');
+    expect(bank?.roe_12m).toBe(company('ITAU UNIBANCO HOLDING S.A.').returnRate);
+    expect(bank?.lacunas.margem_ebit_12m).toBe('Sem uso em bancos e seguradoras.');
+    const [header = ''] = datasetCsv(dataset).split('\n');
+    expect(header).toMatch(/,lacunas,roic_12m,roe_12m,margem_ebit_12m,divida_liquida_ebitda_12m$/);
+  });
+
   it('recusa preços de outra seleção', () => {
     const other = { ...market, manifest: { ...market.manifest, selectionAsOf: '2025-11-18' } };
     expect(() => priceDataset(other, trailingFrom2025(), readBase())).toThrow(

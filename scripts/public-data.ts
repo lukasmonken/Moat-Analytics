@@ -7,6 +7,7 @@ import {
   parseTrailingAccounts,
   type TrailingCompany,
 } from '../packages/data-contracts/src/trailing-accounts.ts';
+import { currentMeasures } from '../apps/web/src/features/multiples/currentMeasures.ts';
 import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
 import {
   accountingMeasures,
@@ -154,6 +155,11 @@ const priceFields = {
   setor: 'Setor na CVM sem a marca de holding, o mesmo de dados/setores.json',
   documento_cvm: 'Endereço do balanço mais recente usado',
   lacunas: 'Motivo de cada campo ausente',
+  // Campos novos entram no fim para não mudar a posição das colunas no CSV.
+  roic_12m: 'ROIC estimado de 12 meses, em fração (0,15 = 15%). Vazio em bancos e seguradoras',
+  roe_12m: 'ROE de 12 meses, em fração. Só em bancos e seguradoras',
+  margem_ebit_12m: 'EBIT de 12 meses dividido pela receita, em fração',
+  divida_liquida_ebitda_12m: 'Dívida líquida dividida pelo EBITDA de 12 meses',
 } as const;
 
 const trailingGapNames = {
@@ -190,6 +196,9 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
   const { manifest, companies } = parseTrailingAccounts(trailingInput);
   if (market.selectionAsOf !== manifest.asOf)
     throw new Error('Os preços e as contas têm seleções diferentes.');
+  const annual = new Map(
+    parseSectorMultiples(annualInput).companies.map((company) => [company.name, company]),
+  );
   const quotes = new Map(market.companies.map((company) => [company.name, company]));
   return {
     titulo: 'Moat Analytics: preços e múltiplos por empresa',
@@ -219,6 +228,16 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
         const reason = company.gaps[field as keyof typeof trailingGapNames];
         if (reason) lacunas[name] = reason;
       }
+      const base = annual.get(company.name);
+      if (!base) throw new Error(`Contas anuais ausentes: ${company.name}.`);
+      const { returnRate, operatingMargin, leverage } = currentMeasures(base, company);
+      const isRoic = company.metric === 'ROIC';
+      for (const [name, { reason }] of [
+        [isRoic ? 'roic_12m' : 'roe_12m', returnRate],
+        ['margem_ebit_12m', operatingMargin],
+        ['divida_liquida_ebitda_12m', leverage],
+      ] as const)
+        if (reason) lacunas[name] = reason;
       return {
         empresa: company.name,
         codigo: quote?.ticker ?? null,
@@ -243,6 +262,10 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
         setor: sectorOf(company.name),
         documento_cvm: company.filing?.filingUrl ?? null,
         lacunas,
+        roic_12m: isRoic ? returnRate.value : null,
+        roe_12m: isRoic ? null : returnRate.value,
+        margem_ebit_12m: operatingMargin.value,
+        divida_liquida_ebitda_12m: leverage.value,
       };
     }),
   };

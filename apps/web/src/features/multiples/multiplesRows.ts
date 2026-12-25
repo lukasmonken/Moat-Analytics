@@ -1,17 +1,14 @@
-import {
-  roicTaxRate,
-  type MarketYieldsSnapshot,
-  type SectorMultiplesCompany,
-  type SectorMultiplesSnapshot,
-  type TrailingAccountsSnapshot,
-  type TrailingCompany,
+import type {
+  MarketYieldsSnapshot,
+  SectorMultiplesCompany,
+  SectorMultiplesSnapshot,
+  TrailingAccountsSnapshot,
+  TrailingCompany,
 } from '@moat/data-contracts';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import {
-  accountingMeasures,
   outstandingShares,
   priceMultiples,
-  unavailable,
   withoutCap,
   type AccountingKey,
   type Measure,
@@ -22,9 +19,9 @@ import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat } from '../../shared/export/report';
 import { formatCurrency } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
-import { trailingFactors } from '../ranking/trailingFactors';
 import { compareNames, formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
+import { currentMeasures } from './currentMeasures';
 
 export type MeasureKey = MultipleKey | AccountingKey;
 type MeasureKind = 'ratio' | 'rate' | 'currency';
@@ -145,22 +142,6 @@ export function hasMarketCaps(batch: MarketYieldsSnapshot | null, asOf: string) 
   );
 }
 
-/** ROIC ou ROE, margem e dívida de 12 meses, com a mesma rentabilidade do ranking. */
-function recentMeasures(accounts: TrailingCompany) {
-  const profitability = trailingFactors(accounts, roicTaxRate, null)?.profitability;
-  // Sem ITR posterior ao balanço anual, vale o exercício.
-  if (!profitability) return {};
-  const { operatingMargin, leverage } = accountingMeasures({
-    ...accounts,
-    returnRate: null,
-    shares: null,
-  });
-  const { value, gap } = profitability;
-  const returnRate: Measure =
-    value === null ? unavailable(gap?.reason) : { status: 'ok', value, reason: null };
-  return { returnRate, operatingMargin, leverage };
-}
-
 export function buildMultiplesRows(
   { annual, trailing }: AccountsBatch,
   source: MarketSource,
@@ -221,7 +202,7 @@ export function buildMultiplesRows(
       invalidEntry,
       notice: debtNotice(name),
       alerts,
-      measures: { ...multiples, ...accountingMeasures(company), ...recentMeasures(accounts) },
+      measures: { ...multiples, ...currentMeasures(company, accounts) },
     };
   });
 }
