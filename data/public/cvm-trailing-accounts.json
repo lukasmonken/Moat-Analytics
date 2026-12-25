@@ -5,7 +5,7 @@
     "asOf": "2026-11-18",
     "baseYear": 2025,
     "cutoffDate": "2026-12-23",
-    "generatedAt": "2026-12-24T22:25:27+00:00",
+    "generatedAt": "2026-12-25T03:20:42+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -18,21 +18,21 @@
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
         "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-        "retrievedAt": "2026-12-24T21:30:32+00:00"
+        "retrievedAt": "2026-12-22T17:35:35+00:00"
       },
       {
         "kind": "itr",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
         "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
-        "retrievedAt": "2026-12-24T21:30:31+00:00"
+        "retrievedAt": "2026-12-25T03:20:24+00:00"
       },
       {
         "kind": "itr",
         "year": 2026,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
         "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-        "retrievedAt": "2026-12-24T21:30:33+00:00"
+        "retrievedAt": "2026-12-25T03:20:25+00:00"
       }
     ]
   },

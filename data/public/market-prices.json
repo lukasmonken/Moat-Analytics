@@ -2,7 +2,7 @@
   "manifest": {
     "schemaVersion": "1.0.0",
     "methodologyVersion": "market-cap.yahoo-close-cvm-shares.v1",
-    "generatedAt": "2026-12-24T21:31:43+00:00",
+    "generatedAt": "2026-12-25T03:21:07+00:00",
     "tradeDate": "2026-12-23",
     "selectionAsOf": "2026-11-18",
     "currency": "BRL",
