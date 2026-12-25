@@ -7,6 +7,7 @@
 }
 
 .multiples-table > p,
+.multiples-results > p,
 .multiples-manual p,
 .multiples-notes ul {
   margin: 0;
@@ -54,6 +55,10 @@
   width: 1%;
 }
 
+.multiples-sectors .ui-table :is(th, td):first-child {
+  width: 27%;
+}
+
 .multiples-results small,
 .multiples-comparison__table small {
   display: block;
@@ -65,6 +70,10 @@
 
 .multiples-results tbody th {
   min-width: 13rem;
+}
+
+.multiples-results td {
+  white-space: nowrap;
 }
 
 .multiples-gap {
@@ -112,6 +121,7 @@
 }
 
 .multiples-notes a,
+.multiples-results tbody a,
 .multiples-comparison__table a {
   color: var(--accent);
   text-decoration: underline;

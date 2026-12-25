@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import {
+  sectorGroup,
+  sectorMedians,
+  type SectorSummary,
+} from '../../shared/analytics/sectorMedians';
 import { readStoredMarketYields } from '../../shared/data-client/marketYields';
 import { loadSectorMultiples } from '../../shared/data-client/sectorMultiples';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
@@ -27,6 +32,7 @@ import { ScreenerPages } from '../screener/ScreenerPages';
 import { MarketValue } from './MarketValue';
 import './multiples.css';
 import { maxCompared, MultiplesComparison } from './MultiplesComparison';
+import { SectorMedians } from './SectorMedians';
 import { multiplesReport } from './multiplesReport';
 import {
   accountingColumns,
@@ -36,6 +42,7 @@ import {
   formatMeasure,
   hasMarketCaps,
   multipleColumns,
+  peerMedian,
   readEntries,
   sortMultiplesRows,
   storeEntries,
@@ -57,13 +64,27 @@ const marketGaps: Record<string, string> = {
   ready: 'O lote atual não traz valores de mercado para esta seleção.',
 };
 
-function MeasureCell({ row, column }: { row: MultiplesRow; column: MeasureColumn }) {
+function MeasureCell({
+  row,
+  column,
+  medians,
+}: {
+  row: MultiplesRow;
+  column: MeasureColumn;
+  medians: Map<string, SectorSummary> | null;
+}) {
   const measure = row.measures[column.key];
   if (awaitsEntry(row, measure)) return <span title="Aguarda o preço">—</span>;
+  const peers = peerMedian(medians, row, column);
   return (
-    <span title={measure.reason ?? undefined} className={measure.reason ? 'multiples-gap' : ''}>
-      {formatMeasure(measure, column.kind)}
-    </span>
+    <>
+      <span title={measure.reason ?? undefined} className={measure.reason ? 'multiples-gap' : ''}>
+        {formatMeasure(measure, column.kind)}
+      </span>
+      {peers?.solid && (
+        <small title={`Mediana de ${peers.count} empresas do setor`}>Setor {peers.text}</small>
+      )}
+    </>
   );
 }
 
@@ -71,7 +92,9 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
   const { manifest, companies } = accounts.annual;
   const accountsDate = commonAccountsDate(accounts.trailing);
   const [searchParams] = useSearchParams();
-  const accounting = searchParams.get('visao') === 'contabil';
+  const view = searchParams.get('visao');
+  const accounting = view === 'contabil';
+  const bySector = view === 'setores';
   const { batch: automaticBatch, status: marketStatus } = useMarketYields();
   const [storedBatch] = useState(() => (privateHostEnabled ? null : readStoredMarketYields()));
   const [entries, setEntries] = useState<Entries>(readEntries);
@@ -96,6 +119,15 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
     [accounts, source, entries],
   );
 
+  // Com preço digitado, a mediana sairia só das empresas que o visitante preencheu.
+  const medians = useMemo(
+    () =>
+      batch
+        ? sectorMedians(rows.map(({ company, measures }) => ({ sector: company.sector, measures })))
+        : null,
+    [batch, rows],
+  );
+
   const columns = accounting ? accountingColumns : multipleColumns;
   const sortVisible =
     sort.column === 'name' ||
@@ -107,11 +139,13 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
       ({ name, company }) =>
         normalizeSearch(name).includes(query) &&
         (!group || company.metric === group) &&
-        (!sector || company.sector === sector),
+        (!sector || sectorGroup(company.sector) === sector),
     ),
     activeSort,
   );
-  const sectors = [...new Set(companies.map((company) => company.sector))].sort(compareNames);
+  const sectors = [...new Set(companies.map((company) => sectorGroup(company.sector)))].sort(
+    compareNames,
+  );
   const size = Number(pageSize);
   const totalPages = Math.max(1, Math.ceil(matches.length / size));
   const currentPage = Math.min(page, totalPages);
@@ -127,6 +161,13 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
   function clearEntries() {
     setEntries({});
     storeEntries({});
+  }
+
+  function selectSector(name: string) {
+    setSector(name);
+    setGroup('');
+    setSearch('');
+    setPage(1);
   }
 
   function toggle(name: string) {
@@ -179,6 +220,7 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
     <>
       <MultiplesComparison
         rows={rows}
+        medians={medians}
         selected={selected}
         year={manifest.year}
         manual={!batch}
@@ -188,17 +230,28 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
       />
 
       <Panel className="multiples-table" aria-labelledby="multiples-table-title">
-        <h2 id="multiples-table-title">Todas as empresas</h2>
+        <h2 id="multiples-table-title">{bySector ? 'Setores' : 'Todas as empresas'}</h2>
         <nav className="screener-views" aria-label="Colunas da tabela">
-          <Link to="/multiplos" aria-current={accounting ? undefined : 'page'}>
+          <Link to="/multiplos" aria-current={accounting || bySector ? undefined : 'page'}>
             Múltiplos de preço
+          </Link>
+          <Link to="/multiplos?visao=setores" aria-current={bySector ? 'page' : undefined}>
+            Medianas por setor
           </Link>
           <Link to="/multiplos?visao=contabil" aria-current={accounting ? 'page' : undefined}>
             Indicadores sem preço
           </Link>
         </nav>
 
-        {accounting ? (
+        {bySector ? (
+          <p>
+            {batch
+              ? `Mediana das empresas de cada setor no pregão de ${formatDate(batch.tradeDate)}. Escolha um setor para ver as empresas.`
+              : marketStatus === 'loading'
+                ? 'Carregando valores de mercado…'
+                : 'As medianas usam o preço do último pregão, que não está disponível agora.'}
+          </p>
+        ) : accounting ? (
           <p>Contas do balanço anual de {manifest.year}.</p>
         ) : batch ? (
           <p>
@@ -232,153 +285,171 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
           </div>
         )}
 
-        <div className="multiples-filters">
-          <Input
-            id="multiples-search"
-            label="Buscar empresa"
-            type="search"
-            value={search}
-            onChange={(event) => {
-              setSearch(event.currentTarget.value);
-              setPage(1);
-            }}
-          />
-          <FilterGroup active={[group, sector].filter(Boolean).length}>
-            <Select
-              id="multiples-group"
-              label="Grupo"
-              value={group}
-              onChange={(event) => {
-                setGroup(event.currentTarget.value);
-                setPage(1);
-              }}
-            >
-              <option value="">Todos os grupos</option>
-              <option value="ROIC">Empresas</option>
-              <option value="ROE">Bancos e seguradoras</option>
-            </Select>
-            <Select
-              id="multiples-sector"
-              label="Setor"
-              value={sector}
-              onChange={(event) => {
-                setSector(event.currentTarget.value);
-                setPage(1);
-              }}
-            >
-              <option value="">Todos os setores</option>
-              {sectors.map((candidate) => (
-                <option key={candidate} value={candidate}>
-                  {candidate}
-                </option>
-              ))}
-            </Select>
-            <Select
-              id="multiples-page-size"
-              label="Linhas por página"
-              value={pageSize}
-              onChange={(event) => {
-                setPageSize(event.currentTarget.value);
-                setPage(1);
-              }}
-            >
-              {pageSizes.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </Select>
-          </FilterGroup>
-        </div>
-        <ScreenerExport
-          filename="moat-multiplos.xlsx"
-          filteredCount={matches.length}
-          build={(scope) =>
-            multiplesReport(scope === 'filtered' ? matches : rows, accounts, marketNote, [
-              ['Linhas', scope === 'filtered' ? 'Companhias filtradas' : 'Todas as companhias'],
-              ...(scope === 'filtered' && search.trim()
-                ? [['Busca aplicada', search.trim()] as const]
-                : []),
-              ...(scope === 'filtered' && group ? [['Grupo filtrado', group] as const] : []),
-              ...(scope === 'filtered' && sector ? [['Setor filtrado', sector] as const] : []),
-            ])
-          }
-        />
-
-        {matches.length === 0 ? (
-          <EmptyState
-            icon="search"
-            title="Nenhuma empresa encontrada"
-            description="Ajuste a busca ou os filtros."
-          />
+        {bySector ? (
+          medians && <SectorMedians medians={medians} onSelect={selectSector} />
         ) : (
-          <div className="multiples-results">
-            <ScreenerPages
-              count={formatCompanyCount(matches.length, rows.length)}
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={setPage}
-              paginationLabel="Paginação dos múltiplos"
-            >
-              <div
-                className="screener-results__scroll"
-                role="region"
-                aria-label="Tabela de múltiplos"
-                tabIndex={0}
-              >
-                <Table
-                  aria-label={
-                    accounting ? 'Indicadores sem preço por empresa' : 'Múltiplos por empresa'
-                  }
+          <>
+            <div className="multiples-filters">
+              <Input
+                id="multiples-search"
+                label="Buscar empresa"
+                type="search"
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.currentTarget.value);
+                  setPage(1);
+                }}
+              />
+              <FilterGroup active={[group, sector].filter(Boolean).length}>
+                <Select
+                  id="multiples-group"
+                  label="Grupo"
+                  value={group}
+                  onChange={(event) => {
+                    setGroup(event.currentTarget.value);
+                    setPage(1);
+                  }}
                 >
-                  <thead>
-                    <tr>
-                      <th scope="col">Comparar</th>
-                      {header('name', 'Companhia')}
-                      {!accounting && header('marketCap', batch ? 'Valor de mercado' : 'Preço')}
-                      {columns.map(({ key, label, hint }) => header(key, label, hint))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {matches.slice((currentPage - 1) * size, currentPage * size).map((row) => {
-                      const checked = selected.includes(row.name);
-                      return (
-                        <tr key={row.name}>
-                          <td>
-                            <input
-                              type="checkbox"
-                              aria-label={`Comparar ${row.name}`}
-                              checked={checked}
-                              disabled={full && !checked}
-                              onChange={() => toggle(row.name)}
-                            />
-                          </td>
-                          <th scope="row">
-                            {row.name}
-                            <small>
-                              {row.company.sector}
-                              {row.notice && ' · Há dívida fora das contas'}
-                              {!accounting && row.alerts.map(({ short }) => short && ` · ${short}`)}
-                            </small>
-                          </th>
-                          {!accounting && (
-                            <td>
-                              <MarketValue row={row} onEntry={onEntry} />
-                            </td>
-                          )}
-                          {columns.map((column) => (
-                            <td key={column.key}>
-                              <MeasureCell row={row} column={column} />
-                            </td>
-                          ))}
+                  <option value="">Todos os grupos</option>
+                  <option value="ROIC">Empresas</option>
+                  <option value="ROE">Bancos e seguradoras</option>
+                </Select>
+                <Select
+                  id="multiples-sector"
+                  label="Setor"
+                  value={sector}
+                  onChange={(event) => {
+                    setSector(event.currentTarget.value);
+                    setPage(1);
+                  }}
+                >
+                  <option value="">Todos os setores</option>
+                  {sectors.map((candidate) => (
+                    <option key={candidate} value={candidate}>
+                      {candidate}
+                    </option>
+                  ))}
+                </Select>
+                <Select
+                  id="multiples-page-size"
+                  label="Linhas por página"
+                  value={pageSize}
+                  onChange={(event) => {
+                    setPageSize(event.currentTarget.value);
+                    setPage(1);
+                  }}
+                >
+                  {pageSizes.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </Select>
+              </FilterGroup>
+            </div>
+            <ScreenerExport
+              filename="moat-multiplos.xlsx"
+              filteredCount={matches.length}
+              build={(scope) =>
+                multiplesReport(
+                  scope === 'filtered' ? matches : rows,
+                  accounts,
+                  medians,
+                  marketNote,
+                  [
+                    [
+                      'Linhas',
+                      scope === 'filtered' ? 'Companhias filtradas' : 'Todas as companhias',
+                    ],
+                    ...(scope === 'filtered' && search.trim()
+                      ? [['Busca aplicada', search.trim()] as const]
+                      : []),
+                    ...(scope === 'filtered' && group ? [['Grupo filtrado', group] as const] : []),
+                    ...(scope === 'filtered' && sector
+                      ? [['Setor filtrado', sector] as const]
+                      : []),
+                  ],
+                )
+              }
+            />
+
+            {matches.length === 0 ? (
+              <EmptyState
+                icon="search"
+                title="Nenhuma empresa encontrada"
+                description="Ajuste a busca ou os filtros."
+              />
+            ) : (
+              <div className="multiples-results">
+                <ScreenerPages
+                  count={formatCompanyCount(matches.length, rows.length)}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={setPage}
+                  paginationLabel="Paginação dos múltiplos"
+                >
+                  <div
+                    className="screener-results__scroll"
+                    role="region"
+                    aria-label="Tabela de múltiplos"
+                    tabIndex={0}
+                  >
+                    <Table
+                      aria-label={
+                        accounting ? 'Indicadores sem preço por empresa' : 'Múltiplos por empresa'
+                      }
+                    >
+                      <thead>
+                        <tr>
+                          <th scope="col">Comparar</th>
+                          {header('name', 'Companhia')}
+                          {!accounting && header('marketCap', batch ? 'Valor de mercado' : 'Preço')}
+                          {columns.map(({ key, label, hint }) => header(key, label, hint))}
                         </tr>
-                      );
-                    })}
-                  </tbody>
-                </Table>
+                      </thead>
+                      <tbody>
+                        {matches.slice((currentPage - 1) * size, currentPage * size).map((row) => {
+                          const checked = selected.includes(row.name);
+                          return (
+                            <tr key={row.name}>
+                              <td>
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Comparar ${row.name}`}
+                                  checked={checked}
+                                  disabled={full && !checked}
+                                  onChange={() => toggle(row.name)}
+                                />
+                              </td>
+                              <th scope="row">
+                                {row.name}
+                                <small>
+                                  {row.company.sector}
+                                  {row.notice && ' · Há dívida fora das contas'}
+                                  {!accounting &&
+                                    row.alerts.map(({ short }) => short && ` · ${short}`)}
+                                </small>
+                              </th>
+                              {!accounting && (
+                                <td>
+                                  <MarketValue row={row} onEntry={onEntry} />
+                                </td>
+                              )}
+                              {columns.map((column) => (
+                                <td key={column.key}>
+                                  <MeasureCell row={row} column={column} medians={medians} />
+                                </td>
+                              ))}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </Table>
+                  </div>
+                </ScreenerPages>
               </div>
-            </ScreenerPages>
-          </div>
+            )}
+          </>
         )}
       </Panel>
 
@@ -398,6 +469,14 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
             Com lucro, EBITDA ou patrimônio negativo, o múltiplo não se aplica. Bancos e seguradoras
             têm só P/L, P/VP e dividend yield. Marque a empresa em Comparar para ver os motivos.
           </li>
+          {batch && (
+            <li>
+              A linha Setor é a mediana das empresas do mesmo setor na CVM em que o múltiplo se
+              aplica, com a própria empresa. Quem tem prejuízo fica fora da mediana de P/L. Na
+              tabela, ela pede 5 empresas; no comparativo e nas medianas por setor, 3. O setor da
+              CVM é amplo: shoppings e varejistas, por exemplo, aparecem juntos em Comércio.
+            </li>
+          )}
           <li>
             O valor da firma soma a dívida líquida ao valor de mercado, sem descontar a participação
             dos minoritários.
@@ -426,7 +505,9 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
             <li>
               Preços do Yahoo Finance, atualizados após o fechamento. Preços e múltiplos em arquivo:{' '}
               <a href={`${import.meta.env.BASE_URL}dados/multiplos.json`}>JSON</a> ou{' '}
-              <a href={`${import.meta.env.BASE_URL}dados/multiplos.csv`}>CSV</a>.
+              <a href={`${import.meta.env.BASE_URL}dados/multiplos.csv`}>CSV</a>. Medianas por
+              setor: <a href={`${import.meta.env.BASE_URL}dados/setores.json`}>JSON</a> ou{' '}
+              <a href={`${import.meta.env.BASE_URL}dados/setores.csv`}>CSV</a>.
             </li>
           )}
         </ul>

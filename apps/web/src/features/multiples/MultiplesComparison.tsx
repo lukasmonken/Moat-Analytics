@@ -1,4 +1,5 @@
 import { Button, Panel, Select, Table } from '../../shared/ui';
+import type { SectorSummary } from '../../shared/analytics/sectorMedians';
 import { formatCompactCurrency } from '../company/financialPresentation';
 import { compareNames } from '../screener/presentation';
 import { MarketValue } from './MarketValue';
@@ -8,6 +9,7 @@ import {
   awaitsEntry,
   formatMeasure,
   multipleColumns,
+  peerMedian,
   type MeasureColumn,
   type MultiplesRow,
 } from './multiplesRows';
@@ -24,19 +26,35 @@ const accounts = [
 ] as const;
 const balances = new Set<string>(['equityBrl', 'netDebtBrl']);
 
-function MeasureCell({ row, column: { key, kind } }: { row: MultiplesRow; column: MeasureColumn }) {
-  const measure = row.measures[key];
+function MeasureCell({
+  row,
+  column,
+  medians,
+}: {
+  row: MultiplesRow;
+  column: MeasureColumn;
+  medians: Map<string, SectorSummary> | null;
+}) {
+  const measure = row.measures[column.key];
+  const peers = peerMedian(medians, row, column);
   if (awaitsEntry(row, measure)) return <span title="Aguarda o preço">—</span>;
   return (
     <>
-      {formatMeasure(measure, kind)}
+      {formatMeasure(measure, column.kind)}
       {measure.reason && <small>{measure.reason}</small>}
+      {peers && (
+        <small>
+          Setor {peers.text} ({peers.solid ? '' : 'só '}
+          {peers.count} empresas)
+        </small>
+      )}
     </>
   );
 }
 
 export function MultiplesComparison({
   rows,
+  medians,
   selected,
   year,
   manual,
@@ -45,6 +63,7 @@ export function MultiplesComparison({
   onEntry,
 }: {
   rows: MultiplesRow[];
+  medians: Map<string, SectorSummary> | null;
   selected: string[];
   year: number;
   manual: boolean;
@@ -132,7 +151,7 @@ export function MultiplesComparison({
                   </th>
                   {compared.map((row) => (
                     <td key={row.name}>
-                      <MeasureCell row={row} column={column} />
+                      <MeasureCell row={row} column={column} medians={medians} />
                     </td>
                   ))}
                 </tr>

@@ -14,11 +14,18 @@ import {
   commonAccountsDate,
   formatMeasure,
   hasMarketCaps,
+  multipleColumns,
+  peerMedian,
   sortMultiplesRows,
 } from '../apps/web/src/features/multiples/multiplesRows';
 import { multiplesReport } from '../apps/web/src/features/multiples/multiplesReport';
 import { accountingMeasures, priceMultiples } from '../apps/web/src/shared/analytics/multiples';
-import { companyDataset, datasetCsv, priceDataset } from '../scripts/public-data';
+import {
+  multipleKeys,
+  sectorGroup,
+  sectorMedians,
+} from '../apps/web/src/shared/analytics/sectorMedians';
+import { companyDataset, datasetCsv, priceDataset, sectorDataset } from '../scripts/public-data';
 import { readCvm2025, trailingFrom2025 } from './fixtures/annual-cvm-2025';
 
 interface SharedCase {
@@ -41,8 +48,8 @@ function company(name: string) {
   return found;
 }
 
-function marketBatch(caps: Record<string, number | null>, tradeDate = '2026-12-11') {
-  return parseMarketYieldsSnapshot({
+function marketFile(caps: Record<string, number | null>, tradeDate = '2026-12-11') {
+  return {
     manifest: {
       schemaVersion: '1.0.0',
       valuationMethodologyVersion: 'market-yields-dfp.v1',
@@ -54,8 +61,11 @@ function marketBatch(caps: Record<string, number | null>, tradeDate = '2026-12-1
       marketCapBrl,
       valuation: { metric: null, value: null, accounting: null, reason: 'Teste.' },
     })),
-  });
+  };
 }
+
+const marketBatch = (...input: Parameters<typeof marketFile>) =>
+  parseMarketYieldsSnapshot(marketFile(...input));
 
 describe('Múltiplos de preço', () => {
   it.each(cases)('calcula como o pipeline: $name', ({ base: accounts, marketCapBrl, expected }) => {
@@ -181,7 +191,7 @@ describe('Linhas da página de múltiplos', () => {
       { mode: 'manual', unit: 'price' },
       { 'WEG S.A.': { price: '40' } },
     ).filter(({ name }) => name === 'WEG S.A.');
-    const report = multiplesReport(rows, accounts, 'Informado', []);
+    const report = multiplesReport(rows, accounts, null, 'Informado', []);
     const [sheet] = report.sheets;
     expect(sheet?.rows[0]).toHaveLength(sheet?.columns.length ?? 0);
     const cell = (label: string) =>
@@ -266,6 +276,84 @@ describe('Contas dos últimos 12 meses', () => {
   });
 });
 
+describe('Mediana por setor', () => {
+  const machines = 'Máquinas, Equipamentos, Veículos e Peças';
+  const peers = base.companies.filter(({ sector }) => sectorGroup(sector) === machines);
+  const rowsWith = (caps: Record<string, number>) =>
+    buildMultiplesRows(accounts, { mode: 'automatic', batch: marketBatch(caps) }, {});
+  const medians = (rows: ReturnType<typeof rowsWith>) =>
+    sectorMedians(rows.map(({ company: { sector }, measures }) => ({ sector, measures })));
+
+  it('junta a holding ao setor dela, com os nomes abreviados da CVM', () => {
+    expect(sectorGroup('Emp. Adm. Part. - Energia Elétrica')).toBe('Energia Elétrica');
+    expect(sectorGroup('Bancos')).toBe('Bancos');
+    expect(peers.map(({ name }) => name)).toContain('WEG S.A.');
+    // Uma abreviação nova da CVM criaria um setor isolado. Aqui ela aparece.
+    const official = new Set(
+      base.companies.map(({ sector }) => sector).filter((name) => !name.startsWith('Emp. Adm.')),
+    );
+    const alone = base.companies
+      .map(({ sector }) => sectorGroup(sector))
+      .filter((name) => !official.has(name));
+    expect([...new Set(alone)].sort()).toEqual(['Intermediação Financeira', 'Sem Setor Principal']);
+  });
+
+  it('calcula a mediana só com os valores que existem e pede três empresas', () => {
+    const measure = (value: number | null) =>
+      value === null
+        ? ({ status: 'notApplicable', value, reason: 'Lucro negativo ou zero.' } as const)
+        : ({ status: 'ok', value, reason: null } as const);
+    const summary = (values: (number | null)[]) =>
+      sectorMedians(
+        values.map((value) => ({
+          sector: 'Bancos',
+          measures: Object.fromEntries(
+            multipleKeys.map((key) => [key, measure(value)]),
+          ) as Parameters<typeof sectorMedians>[0][number]['measures'],
+        })),
+      ).get('Bancos')?.medians.priceEarnings;
+    expect(summary([30, 5, null, 10])).toEqual({ value: 10, count: 3 });
+    expect(summary([30, 5, 8, 10])).toEqual({ value: 9, count: 4 });
+    expect(summary([30, 5, null])).toEqual({ value: null, count: 2 });
+  });
+
+  it('mostra a mediana ao lado da empresa e avisa quando há poucas', () => {
+    const [priceEarnings] = multipleColumns;
+    if (!priceEarnings) throw new Error('P/L ausente.');
+    const positive = peers.filter(({ netIncomeBrl }) => (netIncomeBrl ?? 0) > 0);
+    const caps = (count: number) =>
+      Object.fromEntries(
+        positive
+          .slice(0, count)
+          .map(({ name, netIncomeBrl }, index) => [name, (netIncomeBrl ?? 0) * (index + 1)]),
+      );
+    const check = (count: number) => {
+      const rows = rowsWith(caps(count));
+      const row = rows.find(({ name }) => name === positive[0]?.name);
+      return row && peerMedian(medians(rows), row, priceEarnings);
+    };
+    expect(check(5)).toMatchObject({ text: '3,00×', count: 5, solid: true });
+    expect(check(4)).toMatchObject({ text: '2,50×', count: 4, solid: false });
+    expect(check(2)).toBeNull();
+  });
+
+  it('publica o arquivo por setor com a contagem de empresas', () => {
+    const caps = Object.fromEntries(base.companies.map(({ name }) => [name, 50e9]));
+    const dataset = sectorDataset(marketFile(caps), trailingFrom2025(), readBase());
+    const banks = dataset.setores.find(({ setor }) => setor === 'Bancos');
+    expect(banks?.p_l).toBeGreaterThan(0);
+    expect(banks).toMatchObject({ ev_ebitda: null, ev_ebitda_empresas: 0 });
+    expect(dataset.setores.reduce((sum, { empresas }) => sum + Number(empresas), 0)).toBe(
+      base.companies.length,
+    );
+    for (const row of dataset.setores)
+      expect(Object.keys(row)).toEqual(Object.keys(dataset.campos));
+    const prices = priceDataset(marketFile(caps), trailingFrom2025(), readBase());
+    const sectors = new Set(dataset.setores.map(({ setor }) => setor));
+    expect(prices.empresas.every(({ setor }) => sectors.has(setor))).toBe(true);
+  });
+});
+
 describe('Arquivo público por empresa', () => {
   const dataset = companyDataset(readBase(), readCvm2025('cvm-sector-margins'));
 
@@ -327,7 +415,7 @@ describe('Arquivo público de preços', () => {
   };
 
   it('traz preço, múltiplos e o motivo de cada lacuna', () => {
-    const dataset = priceDataset(market, trailingFrom2025());
+    const dataset = priceDataset(market, trailingFrom2025(), readBase());
     expect(dataset.pregao).toBe('2026-12-23');
     const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
     expect(row('WEG S.A.')).toMatchObject({
@@ -350,6 +438,8 @@ describe('Arquivo público de preços', () => {
 
   it('recusa preços de outra seleção', () => {
     const other = { ...market, manifest: { ...market.manifest, selectionAsOf: '2025-11-18' } };
-    expect(() => priceDataset(other, trailingFrom2025())).toThrow('seleções diferentes');
+    expect(() => priceDataset(other, trailingFrom2025(), readBase())).toThrow(
+      'seleções diferentes',
+    );
   });
 });

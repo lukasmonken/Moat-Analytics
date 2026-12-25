@@ -3,13 +3,24 @@ import type { Plugin } from 'vite';
 import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
-import { parseTrailingAccounts } from '../packages/data-contracts/src/trailing-accounts.ts';
+import {
+  parseTrailingAccounts,
+  type TrailingCompany,
+} from '../packages/data-contracts/src/trailing-accounts.ts';
 import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
 import {
   accountingMeasures,
   outstandingShares,
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
+
+import {
+  minimumPeers,
+  multipleKeys,
+  sectorGroup,
+  sectorMedians,
+  solidPeers,
+} from '../apps/web/src/shared/analytics/sectorMedians.ts';
 
 const read = async (name: string): Promise<unknown> =>
   JSON.parse(await readFile(new URL(`../data/public/${name}.json`, import.meta.url), 'utf8'));
@@ -140,6 +151,7 @@ const priceFields = {
   dividendos_jcp_12m: 'Dividendos e JCP pagos em 12 meses pela controladora, em reais',
   patrimonio_controladores: 'Patrimônio líquido sem os não controladores, em reais',
   divida_liquida: 'Empréstimos e financiamentos menos caixa e equivalentes, em reais',
+  setor: 'Setor na CVM sem a marca de holding, o mesmo de dados/setores.json',
   documento_cvm: 'Endereço do balanço mais recente usado',
   lacunas: 'Motivo de cada campo ausente',
 } as const;
@@ -154,8 +166,26 @@ const trailingGapNames = {
   netDebtBrl: 'divida_liquida',
 } as const;
 
+function companySectors(annualInput: unknown) {
+  const { companies } = parseSectorMultiples(annualInput);
+  const sectors = new Map(companies.map(({ name, sector }) => [name, sectorGroup(sector)]));
+  return (name: string) => {
+    const sector = sectors.get(name);
+    if (!sector) throw new Error(`Setor ausente: ${name}.`);
+    return sector;
+  };
+}
+
+/** O balanço só vale depois de chegar à CVM. */
+const knownCap = (
+  { filing }: TrailingCompany,
+  marketCap: number | null | undefined,
+  tradeDate: string,
+) => (filing && filing.receivedAt <= tradeDate ? (marketCap ?? null) : null);
+
 /** Preço, valor de mercado e múltiplos do último pregão, uma linha por empresa. */
-export function priceDataset(marketInput: unknown, trailingInput: unknown) {
+export function priceDataset(marketInput: unknown, trailingInput: unknown, annualInput: unknown) {
+  const sectorOf = companySectors(annualInput);
   const market = parseMarketYieldsSnapshot(marketInput);
   const { manifest, companies } = parseTrailingAccounts(trailingInput);
   if (market.selectionAsOf !== manifest.asOf)
@@ -170,8 +200,7 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown) {
     campos: priceFields,
     empresas: companies.map((company) => {
       const quote = quotes.get(company.name);
-      const known = company.filing !== null && company.filing.receivedAt <= market.tradeDate;
-      const cap = known ? (quote?.marketCapBrl ?? null) : null;
+      const cap = knownCap(company, quote?.marketCapBrl, market.tradeDate);
       const measures = priceMultiples(company, cap);
       const values = {
         p_l: measures.priceEarnings,
@@ -211,10 +240,68 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown) {
         dividendos_jcp_12m: company.dividendsJcpBrl,
         patrimonio_controladores: company.equityBrl,
         divida_liquida: company.netDebtBrl,
+        setor: sectorOf(company.name),
         documento_cvm: company.filing?.filingUrl ?? null,
         lacunas,
       };
     }),
+  };
+}
+
+const medianNames = {
+  priceEarnings: 'p_l',
+  priceBook: 'p_vp',
+  priceSales: 'p_receita',
+  evEbitda: 'ev_ebitda',
+  evEbit: 'ev_ebit',
+  evSales: 'ev_receita',
+  dividendYield: 'dividend_yield',
+} as const;
+
+const sectorFields = {
+  setor: 'Setor na CVM sem a marca de holding',
+  empresas: 'Empresas do setor na seleção',
+  ...Object.fromEntries(
+    Object.values(medianNames).flatMap((name) => [
+      [name, `Mediana de ${name} no setor, vazia com menos de ${minimumPeers} empresas`],
+      [`${name}_empresas`, `Empresas com ${name}`],
+    ]),
+  ),
+};
+
+/** Mediana dos múltiplos por setor, com as mesmas regras da página. */
+export function sectorDataset(marketInput: unknown, trailingInput: unknown, annualInput: unknown) {
+  const market = parseMarketYieldsSnapshot(marketInput);
+  const { companies } = parseTrailingAccounts(trailingInput);
+  const sectorOf = companySectors(annualInput);
+  const caps = new Map(market.companies.map(({ name, marketCapBrl }) => [name, marketCapBrl]));
+  const medians = sectorMedians(
+    companies.map((company) => ({
+      sector: sectorOf(company.name),
+      measures: priceMultiples(
+        company,
+        knownCap(company, caps.get(company.name), market.tradeDate),
+      ),
+    })),
+  );
+  return {
+    titulo: 'Moat Analytics: mediana dos múltiplos por setor',
+    pregao: market.tradeDate,
+    fontes: 'Preços: Yahoo Finance. Contas, ações e setores: CVM.',
+    observacao: `Com menos de ${solidPeers} empresas, a mediana é uma comparação fraca. Empresa com prejuízo fica fora da mediana de P/L.`,
+    campos: sectorFields,
+    setores: [...medians.values()]
+      .sort((left, right) => left.sector.localeCompare(right.sector, 'pt-BR'))
+      .map((summary): Record<string, string | number | null> => ({
+        setor: summary.sector,
+        empresas: summary.companies,
+        ...Object.fromEntries(
+          multipleKeys.flatMap((key) => [
+            [medianNames[key], summary.medians[key].value],
+            [`${medianNames[key]}_empresas`, summary.medians[key].count],
+          ]),
+        ),
+      })),
   };
 }
 
@@ -248,14 +335,20 @@ async function publicFiles() {
   const dataset = companyDataset(
     ...(await Promise.all([read('cvm-sector-multiples'), read('cvm-sector-margins')])),
   );
-  const prices = priceDataset(
-    ...(await Promise.all([read('market-prices'), read('cvm-trailing-accounts')])),
-  );
+  const batches = await Promise.all([
+    read('market-prices'),
+    read('cvm-trailing-accounts'),
+    read('cvm-sector-multiples'),
+  ]);
+  const prices = priceDataset(...batches);
+  const sectors = sectorDataset(...batches);
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
     ['dados/empresas.csv', 'text/csv', datasetCsv(dataset)],
     ['dados/multiplos.json', 'application/json', JSON.stringify(prices, null, 1) + '\n'],
     ['dados/multiplos.csv', 'text/csv', datasetCsv(prices)],
+    ['dados/setores.json', 'application/json', JSON.stringify(sectors, null, 1) + '\n'],
+    ['dados/setores.csv', 'text/csv', datasetCsv({ ...sectors, empresas: sectors.setores })],
   ] as const;
 }
 

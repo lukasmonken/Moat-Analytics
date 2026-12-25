@@ -1,4 +1,5 @@
 import type { ReportValue, WorkbookReport } from '../../shared/export/report';
+import type { SectorSummary } from '../../shared/analytics/sectorMedians';
 import {
   accountingColumns,
   accountsPeriod,
@@ -21,6 +22,7 @@ const accounts = [
 export function multiplesReport(
   rows: MultiplesRow[],
   { annual }: AccountsBatch,
+  medians: Map<string, SectorSummary> | null,
   marketNote: string,
   filters: readonly (readonly [string, string])[],
 ): WorkbookReport {
@@ -82,11 +84,39 @@ export function multiplesReport(
           ],
         ),
       },
+      ...(medians
+        ? [
+            {
+              name: 'Medianas por setor',
+              columns: [
+                { label: 'Setor', width: 48 },
+                { label: 'Empresas', format: 'number' as const, width: 12 },
+                ...multipleColumns.flatMap(({ label, kind }) => [
+                  { label, format: reportFormats[kind], width: 16 },
+                  { label: `Empresas com ${label}`, format: 'number' as const, width: 26 },
+                ]),
+              ],
+              rows: [...medians.values()].map(
+                ({ sector, companies, medians: values }): ReportValue[] => [
+                  sector,
+                  companies,
+                  ...multipleColumns.flatMap(({ key }) => {
+                    const { value, count } = values[key];
+                    return [value, count];
+                  }),
+                ],
+              ),
+            },
+          ]
+        : []),
     ],
     notes: [
       ['Contas dos múltiplos', 'Últimos 12 meses e balanço mais recente, de ITR e DFP'],
       ['Indicadores sem preço', `DFP de ${year}`],
       ['Valor de mercado', marketNote],
+      ...(medians
+        ? ([['Mediana do setor', 'Só com pelo menos 3 empresas com o múltiplo']] as const)
+        : []),
       ['Valor da firma', 'Valor de mercado mais dívida líquida'],
       ...filters,
       ['Fonte das contas', source.name],

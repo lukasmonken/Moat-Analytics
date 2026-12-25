@@ -15,6 +15,7 @@ import {
   type Measure,
   type MultipleKey,
 } from '../../shared/analytics/multiples';
+import { sectorGroup, solidPeers, type SectorSummary } from '../../shared/analytics/sectorMedians';
 import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat } from '../../shared/export/report';
 import { formatCurrency } from '../company/financialPresentation';
@@ -26,7 +27,7 @@ export type MeasureKey = MultipleKey | AccountingKey;
 type MeasureKind = 'ratio' | 'rate' | 'currency';
 export type MeasureColumn = { key: MeasureKey; label: string; hint: string; kind: MeasureKind };
 
-export const multipleColumns: readonly MeasureColumn[] = [
+export const multipleColumns: readonly (MeasureColumn & { key: MultipleKey })[] = [
   {
     key: 'priceEarnings',
     label: 'P/L',
@@ -211,8 +212,26 @@ export function commonAccountsDate({ companies }: TrailingAccountsSnapshot) {
 export function formatMeasure(measure: Measure, kind: MeasureKind) {
   if (measure.value === null)
     return measure.status === 'notApplicable' ? 'Não se aplica' : 'Indisponível';
-  if (kind === 'ratio') return formatRatio(measure.value);
-  return kind === 'rate' ? formatRate(measure.value) : formatCurrency(measure.value);
+  return formatValue(measure.value, kind);
+}
+
+export function formatValue(value: number, kind: MeasureKind) {
+  if (kind === 'ratio') return formatRatio(value);
+  return kind === 'rate' ? formatRate(value) : formatCurrency(value);
+}
+
+/** Mediana do setor da empresa. Null nos indicadores sem preço ou com poucas empresas. */
+export function peerMedian(
+  medians: Map<string, SectorSummary> | null,
+  { company, measures }: MultiplesRow,
+  { key, kind }: MeasureColumn,
+) {
+  const peers = medians?.get(sectorGroup(company.sector))?.medians;
+  if (!peers || !(key in peers) || measures[key].status === 'unavailable') return null;
+  const { value, count } = peers[key as MultipleKey];
+  return value === null
+    ? null
+    : { text: formatValue(value, kind), count, solid: count >= solidPeers };
 }
 
 /** Falta só o visitante informar o preço. A lacuna contábil continua com nome e motivo. */

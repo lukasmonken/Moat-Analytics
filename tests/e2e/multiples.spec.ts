@@ -117,6 +117,14 @@ test('mostra o preço do dia sem digitação e usa o fator Preço no ranking', a
   await expect(weg).toContainText('10,00×');
   await expect(page.getByText(/^Preços do Yahoo Finance/)).toBeVisible();
 
+  await expect(weg).toContainText(/Setor \d+,\d\d×/);
+  await page.getByRole('link', { name: 'Medianas por setor' }).click();
+  const sectors = page.getByRole('table', { name: 'Mediana dos múltiplos por setor' });
+  await expect(sectors.getByRole('row', { name: /^Bancos/ })).toContainText('nenhuma');
+  await sectors.getByRole('link', { name: /^Máquinas/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Setor' })).toHaveValue(/^Máquinas/);
+  await expect(weg).toBeVisible();
+
   await page.goto('./#/screener');
   const ranking = page.getByRole('region', { name: 'Rankings de fundamentos' });
   await ranking.getByLabel('Ranking', { exact: true }).selectOption('price');
