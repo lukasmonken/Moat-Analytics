@@ -1,5 +1,10 @@
 # Changelog
 
+## Múltiplos com 12 meses nos indicadores sem preço
+
+- ROIC, ROE, margem EBIT e dívida líquida/EBITDA da página Múltiplos usam os últimos 12 meses, na tabela, no comparativo e no Excel. São os números do ranking, da ficha e de Empresas.
+- Lucro e patrimônio por ação continuam no balanço anual, com o ano no nome da coluna.
+
 ## Empresas com 12 meses e cópia da ficha
 
 - A página Empresas abre com os últimos 12 meses, os mesmos ROIC, ROE e dívida do ranking e da ficha. O seletor **Período** mantém os cinco exercícios. NOPAT/reinvestimento e margens continuam no exercício fechado.

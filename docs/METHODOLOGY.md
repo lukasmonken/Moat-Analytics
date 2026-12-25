@@ -100,7 +100,7 @@ Para as empresas com ROIC, a margem bruta divide o resultado bruto (`3.03`) pela
 
 ### Múltiplos de preço
 
-Os múltiplos usam as contas dos últimos 12 meses, `multiples-base-ltm.v1`, e o valor de mercado do último pregão ou o preço informado por quem usa a página. Os indicadores sem preço dessa página, o ROIC, o ROE e o Valuation continuam no exercício anual.
+Os múltiplos usam as contas dos últimos 12 meses, `multiples-base-ltm.v1`, e o valor de mercado do último pregão ou o preço informado por quem usa a página. ROIC, ROE, margem EBIT e dívida líquida/EBITDA dessa página usam os mesmos 12 meses. Lucro e patrimônio por ação e o Valuation continuam no exercício anual.
 
 `12 meses = ano da DFP + período do ano corrente no ITR − mesmo período do ano da DFP`
 
