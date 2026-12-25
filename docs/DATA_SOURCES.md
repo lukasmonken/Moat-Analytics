@@ -44,6 +44,8 @@ Uma falha na coleta, nos testes ou na publicação agendada abre uma issue no re
 
 O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado, múltiplos e os indicadores de 12 meses ficam em `dados/multiplos.json` e `.csv`.
 
+Para agentes de IA, o build gera também `llms.txt`, `ia/empresas.csv`, `ia/resumo.csv` e um `ia/empresa/CODIGO.md` por companhia. Os valores são os mesmos, arredondados para duas casas ou em R$ milhões.
+
 ## CDI atual
 
 O navegador consulta a última observação do CDI anualizado em base de 252 dias úteis no serviço público do Banco Central do Brasil (SGS 4389). A interface exibe o valor em percentual ao ano, a data-base da observação e a fonte. Os termos dos serviços digitais do Banco Central permitem reproduzir o conteúdo com atribuição e integridade. Em caso de falha ou ausência de observação válida, a taxa fica indisponível e a consulta pode ser refeita. [Última observação](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json) · [Metadados da série](https://www3.bcb.gov.br/sgspub/consultarmetadados/consultarMetadadosSeries.do?hdOidSerieSelecionada=4389&method=consultarMetadadosSeriesInternet) · [Termos do Banco Central](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade)

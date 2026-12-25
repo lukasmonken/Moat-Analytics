@@ -1,5 +1,10 @@
 # Changelog
 
+## Dados para IA
+
+- `llms.txt` orienta agentes de IA. `ia/empresa/CODIGO.md` traz cada empresa em até 3 KB, `ia/resumo.csv` traz uma linha por empresa e `ia/empresas.csv` traz os códigos. Todos são refeitos a cada publicação.
+- O HTML aponta para `llms.txt` antes do JavaScript, e o rodapé tem o link **Dados para IA**.
+
 ## Indicadores de 12 meses em arquivo
 
 - `dados/multiplos.json` e `.csv` ganharam ROIC, ROE, margem EBIT e dívida líquida/EBITDA de 12 meses, com o motivo de cada lacuna. As colunas novas ficam no fim e as anteriores não mudam.
