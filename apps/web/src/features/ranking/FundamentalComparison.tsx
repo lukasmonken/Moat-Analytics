@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
 import { companyValuationPath } from '../../shared/navigation/valuation';
+import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { ButtonLink, Select, Table } from '../../shared/ui';
 import { compareNames } from '../screener/presentation';
 import type { FundamentalRow } from './fundamentalRanks';
@@ -115,7 +116,7 @@ export function FundamentalComparison({
                             ? worksOutsideCapexNotice
                             : null) ??
                           (factor === 'moat' && company.lowCapex ? lowCapexNotice : null) ??
-                          (factor === 'leverage' ? company.debtNotice : null);
+                          (factor === 'leverage' && company.debtNotice ? adjustedDebtLabel : null);
                         const score = showScore ? company.zScores[factor] : undefined;
                         return (
                           <td key={company.name}>

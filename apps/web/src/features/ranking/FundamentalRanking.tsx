@@ -3,6 +3,7 @@ import type {
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
 } from '@moat/data-contracts';
+import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
@@ -26,6 +27,7 @@ import {
   Button,
   EmptyState,
   FilterGroup,
+  InfoNote,
   Input,
   Panel,
   RatioRangeSelect,
@@ -66,7 +68,6 @@ import {
   formatRankingValue,
   isAggregate,
   lowCapexNotice,
-  outsideDebtNotice,
   priceYearNotice,
   rankingFactorLabels as labels,
   rankingGapReason,
@@ -578,7 +579,11 @@ function RankingResults({ data }: { data: RankingData }) {
                           </button>
                           <small>{row.sector}</small>
                           {usesDebt && row.debtNotice && (
-                            <small className="ranking-flag">{outsideDebtNotice}</small>
+                            <InfoNote
+                              label={adjustedDebtLabel}
+                              text={row.debtNotice}
+                              subject={row.name}
+                            />
                           )}
                           {usesCapex && row.worksOutsideCapex && (
                             <small className="ranking-flag">{worksOutsideCapexNotice}</small>

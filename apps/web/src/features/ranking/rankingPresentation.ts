@@ -35,8 +35,6 @@ export function investmentsNote({ amountBrl, ratio }: NonNullable<FundamentalRow
   );
 }
 
-export const outsideDebtNotice = 'Há dívida com juros fora desta conta. Abra os fatores.';
-
 export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';
 
 export const capexCoverageNotes = [

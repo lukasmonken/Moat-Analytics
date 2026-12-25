@@ -263,7 +263,7 @@ export function buildFundamentalRanks(
           ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
           : false,
       worksOutsideCapex: Boolean(moatRow?.inputs?.infrastructureRevenue),
-      debtNotice: debtNotice(leverageRow?.filing?.filingUrl),
+      debtNotice: debtNotice(name),
       investments: investmentsBesideDebt(leverageRow),
       score: null,
       accountingScore: null,

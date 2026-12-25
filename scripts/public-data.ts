@@ -122,7 +122,7 @@ export function companyDataset(multiplesInput: unknown, marginsInput: unknown) {
         margem_ebit: measures.operatingMargin.value,
         margem_liquida: margin?.netMargin ?? null,
         divida_liquida_ebitda: measures.leverage.value,
-        aviso: debtNotice(company.filing?.filingUrl),
+        aviso: debtNotice(company.name),
         documento_cvm: company.filing?.filingUrl ?? null,
         lacunas,
       };

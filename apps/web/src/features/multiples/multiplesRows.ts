@@ -187,7 +187,7 @@ export function buildMultiplesRows(
       entryUnit,
       entry,
       invalidEntry,
-      notice: debtNotice(company.filing?.filingUrl),
+      notice: debtNotice(name),
       alerts,
       measures: { ...multiples, ...accountingMeasures(company) },
     };

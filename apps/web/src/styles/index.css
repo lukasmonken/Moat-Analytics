@@ -378,3 +378,48 @@ body {
     padding: 0;
   }
 }
+
+.ui-info-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ui-info-note span {
+  font-style: italic;
+}
+
+.ui-info-note__card {
+  width: min(92vw, 27rem);
+  margin: auto;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text-strong);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
+}
+
+.ui-info-note__card p {
+  margin: 0.5rem 0;
+}
+
+.ui-info-note__card::backdrop {
+  background: #0b1f3f40;
+}

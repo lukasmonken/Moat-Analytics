@@ -3,7 +3,6 @@ import {
   isLowCapexCoverage,
   worksOutsideCapexNotice,
 } from '../../shared/analytics/capexCoverage';
-import { debtNotice } from '../../shared/analytics/debtNotes';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
 import type { AutomaticValuationBase, AutomaticValuationResult } from './automaticValuation';
 
@@ -97,11 +96,8 @@ export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuat
     };
   }
 
-  const debt = debtNotice(base.filingUrl);
-  const alerts: string[] = debt
-    ? [result.equityValue === null ? debt : `${debt} O patrimônio estimado seria menor.`]
-    : [];
-  const notes: string[] = [];
+  const alerts: string[] = [];
+  const notes: string[] = base.debtNote ? [`Dívida ajustada. ${base.debtNote}`] : [];
   const { nopatBrl, depreciationBrl, capexBrl, workingCapitalChangeBrl, netDebtBrl } = base;
   if (result.equityValue !== null && result.equityValue < 0) {
     alerts.push(

@@ -6,6 +6,7 @@ import type {
   SectorRoicSnapshot,
 } from '@moat/data-contracts';
 import { discountValuationFlows, valuePerpetuity } from '../../shared/analytics/valuation';
+import { debtNotice } from '../../shared/analytics/debtNotes';
 import { separateCapex } from '../../shared/analytics/capexCoverage';
 import type { Company } from '../company/companyQualityData';
 
@@ -30,6 +31,8 @@ interface DcfBase extends ValuationReference {
   workingCapitalYears?: { year: number; changeBrl: number; filingUrl: string }[];
   netDebtBrl: number | null;
   investmentsBrl?: number;
+  /** Explica a dívida que soma contas fora dos empréstimos. */
+  debtNote?: string;
 }
 
 export type AutomaticValuationBase =
@@ -126,6 +129,7 @@ export function buildAutomaticDcfBase(
     }),
   );
   const separate = separateCapex(accounts);
+  const debtNote = debtNotice(company.name);
   const depreciationAdjustment = depreciationImpairmentReconciliation
     ? 'impairment'
     : depreciationDvaAccount
@@ -135,6 +139,7 @@ export function buildAutomaticDcfBase(
     status: 'ready',
     base: {
       model: 'dcf',
+      ...(debtNote && { debtNote }),
       referenceDate: filing.referenceDate,
       filingUrl: filing.filingUrl,
       nopatBrl: inputs.nopatBrl,

@@ -1,4 +1,5 @@
-import { Button, Panel, Select, Table } from '../../shared/ui';
+import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
+import { Button, InfoNote, Panel, Select, Table } from '../../shared/ui';
 import type { SectorSummary } from '../../shared/analytics/sectorMedians';
 import { formatCompactCurrency } from '../company/financialPresentation';
 import { compareNames } from '../screener/presentation';
@@ -116,10 +117,11 @@ export function MultiplesComparison({
             <thead>
               <tr>
                 <th scope="col">Indicador</th>
-                {compared.map(({ name, company }) => (
+                {compared.map(({ name, company, notice }) => (
                   <th scope="col" key={name}>
                     {name}
                     <small>{company.sector}</small>
+                    {notice && <InfoNote label={adjustedDebtLabel} text={notice} subject={name} />}
                     <Button
                       variant="quiet"
                       aria-label={`Remover ${name}`}
@@ -219,11 +221,10 @@ export function MultiplesComparison({
         </div>
       )}
       {compared.map(
-        ({ name, notice, alerts }) =>
-          (notice || alerts.length > 0) && (
+        ({ name, alerts }) =>
+          alerts.length > 0 && (
             <p className="ui-notice" key={name}>
-              <strong>{name}:</strong>{' '}
-              {[notice, ...alerts.map(({ text }) => text)].filter(Boolean).join(' ')}
+              <strong>{name}:</strong> {alerts.map(({ text }) => text).join(' ')}
             </p>
           ),
       )}

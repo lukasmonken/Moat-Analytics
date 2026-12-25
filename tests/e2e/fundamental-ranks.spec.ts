@@ -435,7 +435,7 @@ test('mantém a posição do ranking ao buscar por nome', async ({ page }) => {
   await expect(rows.first().locator('td, th').first()).toHaveText(position);
 });
 
-test('avisa sobre as cotas do FIDC na dívida da Quero-Quero', async ({ page }) => {
+test('explica as cotas do FIDC na dívida da Quero-Quero', async ({ page }) => {
   await serveCvm2025(page);
   await page.goto('./#/screener');
   const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
@@ -443,9 +443,13 @@ test('avisa sobre as cotas do FIDC na dívida da Quero-Quero', async ({ page }) 
   await region.getByLabel('Buscar companhia', { exact: true }).fill('Quero');
   const row = region.getByRole('row', { name: /QUERO QUERO/ });
   await expect(row).toContainText('0,95×');
-  await expect(row).toContainText('Há dívida com juros fora desta conta.');
+  await row.getByRole('button', { name: /^Dívida ajustada/ }).click();
+  await expect(row.getByText(/cotas seniores do FIDC Verdecard/)).toBeVisible();
+  await page.keyboard.press('Escape');
   await row.getByRole('button', { name: /Ver fatores/ }).click();
-  await expect(region.getByText(/R\$ 1,00 bi em cotas seniores do FIDC Verdecard/)).toBeVisible();
+  await expect(
+    region.locator('.growth-detail__flag').getByText(/cotas seniores do FIDC Verdecard/),
+  ).toBeVisible();
 });
 
 test('aponta o resultado da busca no outro grupo', async ({ page }) => {

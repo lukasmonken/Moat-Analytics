@@ -5,7 +5,11 @@ import type {
   SectorReinvestmentSnapshot,
 } from '@moat/data-contracts';
 import { useEffect, useMemo, useState } from 'react';
-import { debtNotice, investmentsBesideDebt } from '../../shared/analytics/debtNotes';
+import {
+  adjustedDebtLabel,
+  debtNotice,
+  investmentsBesideDebt,
+} from '../../shared/analytics/debtNotes';
 import { formatRatio, matchesRatioRange, type RatioRange } from '../../shared/analytics/ratios';
 import { spreadToRiskFreeRate } from '../../shared/analytics/riskFreeRate';
 import { cdiRateUrl } from '../../shared/data-client/riskFreeRate';
@@ -21,6 +25,7 @@ import {
   EmptyState,
   Icon,
   FilterGroup,
+  InfoNote,
   Input,
   Panel,
   RatioRangeSelect,
@@ -267,7 +272,7 @@ function ComparisonResults({
         label: 'Dívida líquida/EBITDA',
         value: formatRatio(leverageRow.value, leverageRow.inputs),
         reason: leverageRow.reason,
-        notice: debtNotice(leverageRow.filing?.filingUrl),
+        notice: debtNotice(name),
       });
       const investments = investmentsBesideDebt(leverageRow);
       if (investments) {
@@ -510,6 +515,7 @@ function ComparisonResults({
                     const observation = annualObservation(company, year);
                     const value = annualRate(observation);
                     const expanded = selectedName === company.name;
+                    const debtText = debtNotice(company.name);
                     const marketYield = yieldsByName.get(company.name);
                     const leverageRow =
                       company.metric === 'ROIC' ? leverageByName.get(company.name) : undefined;
@@ -552,6 +558,13 @@ function ComparisonResults({
                             {company.metric === 'ROIC'
                               ? formatRatio(leverageRow?.value ?? null, leverageRow?.inputs)
                               : '—'}
+                            {debtText && (
+                              <InfoNote
+                                label={adjustedDebtLabel}
+                                text={debtText}
+                                subject={company.name}
+                              />
+                            )}
                           </td>
                         )}
                         {showReinvestment && (

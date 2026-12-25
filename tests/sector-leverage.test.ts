@@ -1,4 +1,6 @@
-import { parseSectorLeverage } from '@moat/data-contracts';
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { parseSectorLeverage, parseSectorRoicComparison } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import { debtNotice, investmentsBesideDebt } from '../apps/web/src/shared/analytics/debtNotes';
 import {
@@ -79,20 +81,34 @@ describe('Dívida líquida/EBITDA da CVM', () => {
     }
   });
 
-  it('avisa sobre o FIDC só no documento conferido da Quero-Quero', () => {
-    const noted = snapshot().companies.filter(({ filing }) => debtNotice(filing?.filingUrl));
-    expect(noted.map(({ name }) => name)).toEqual(['LOJAS QUERO QUERO S.A.']);
-    expect(noted[0]?.value).toBeCloseTo(0.9498, 4);
-    expect(debtNotice(null)).toBeNull();
-    if (!noted[0]?.inputs) throw new Error('Insumos ausentes.');
-    noted[0].inputs.shortTermInvestments = {
-      statement: 'BPA',
-      code: '1.01.02',
-      label: 'Aplicações Financeiras',
-      referenceDate: '2025-12-31',
-      amountBrl: 161_586_000,
-    };
-    expect(investmentsBesideDebt(noted[0])).toEqual({ amountBrl: 161_586_000, ratio: null });
+  it('explica a dívida ajustada só na Quero-Quero e na Axia', () => {
+    const names = snapshot().companies.map(({ name }) => name);
+    expect(names.filter((name) => debtNotice(name))).toEqual([
+      'AXIA ENERGIA S.A.',
+      'LOJAS QUERO QUERO S.A.',
+    ]);
+    expect(debtNotice('LOJAS QUERO QUERO S.A.')).toContain('FIDC Verdecard');
+    expect(debtNotice('AXIA ENERGIA S.A.')).toContain('empréstimo compulsório');
+  });
+
+  it('publica as duas dívidas com as contas de fora dos empréstimos', () => {
+    const read = (name: string): unknown =>
+      JSON.parse(readFileSync(`data/public/${name}.json`, 'utf8'));
+    const leverage = parseSectorLeverage(read('cvm-sector-leverage'));
+    const roic = parseSectorRoicComparison(read('cvm-sector-roic'));
+    for (const { name, inputs } of leverage.companies) {
+      const observation = roic.companies
+        .find((company) => company.name === name)
+        ?.observations.find(({ year }) => year === leverage.manifest.year);
+      const others = observation?.inputs?.accounts.filter(({ key }) => key.includes('OtherDebt'));
+      if (!observation?.inputs || !inputs) continue;
+      expect(Boolean(others?.length), name).toBe(debtNotice(name) !== null);
+      const total = observation.inputs.accounts
+        .filter(({ key }) => /^closing(Short|Long|Other)/.test(key))
+        .reduce((sum, { amountBrl }) => sum + amountBrl, 0);
+      const cash = observation.inputs.accounts.find(({ key }) => key === 'closingCash');
+      expect(inputs.netDebtBrl, name).toBe(total - (cash?.amountBrl ?? 0));
+    }
   });
 
   it('valida duas contas irmãs e preserva os insumos quando EBITDA não é positivo', () => {

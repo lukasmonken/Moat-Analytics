@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import {
   sectorGroup,
   sectorMedians,
@@ -13,6 +14,7 @@ import {
   Button,
   EmptyState,
   FilterGroup,
+  InfoNote,
   Input,
   PageHeader,
   Panel,
@@ -425,10 +427,16 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                                 {row.name}
                                 <small>
                                   {row.company.sector}
-                                  {row.notice && ' · Há dívida fora das contas'}
                                   {!accounting &&
                                     row.alerts.map(({ short }) => short && ` · ${short}`)}
                                 </small>
+                                {row.notice && (
+                                  <InfoNote
+                                    label={adjustedDebtLabel}
+                                    text={row.notice}
+                                    subject={row.name}
+                                  />
+                                )}
                               </th>
                               {!accounting && (
                                 <td>

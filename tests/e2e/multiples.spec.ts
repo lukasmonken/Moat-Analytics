@@ -35,7 +35,12 @@ test('calcula os múltiplos com o preço digitado e compara até quatro empresas
   );
   await expect(comparison.getByRole('row', { name: /^P\/L/ })).toContainText('Odontoprev');
   await expect(comparison.getByRole('row', { name: /^P\/L/ })).toContainText('Lucro negativo');
-  await expect(page.getByText(/cotas seniores do FIDC Verdecard/)).toBeVisible();
+  const note = page.getByText(/cotas seniores do FIDC Verdecard/).first();
+  await expect(note).toBeHidden();
+  await comparison.getByRole('button', { name: 'Dívida ajustada: LOJAS QUERO QUERO S.A.' }).click();
+  await expect(note).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(note).toBeHidden();
 
   await page.reload();
   await expect(page.getByRole('textbox', { name: 'Preço da ação de WEG S.A.' })).toHaveCount(0);
