@@ -39,6 +39,14 @@ export interface TrailingCompany extends MultiplesAccounts {
   parts: Partial<Record<string, TrailingPart>>;
   /** A companhia mudou depois os números do mesmo período do ano anterior. */
   restated: boolean;
+  /** Capital investido ou patrimônio no balanço e no mesmo trimestre do ano anterior. Só com ITR. */
+  capital: {
+    openingDate: string;
+    openingBrl: number;
+    closingBrl: number;
+    openingFilingUrl: string;
+  } | null;
+  capitalGap: string | null;
 }
 
 export interface TrailingAccountsSnapshot {
@@ -69,6 +77,22 @@ function isFiling(input: unknown, cutoff: string) {
   );
 }
 
+function isCapital({ capital, capitalGap, filing }: Record<string, unknown>) {
+  if (!isObject(filing) || filing.form !== 'ITR') return capital === null && capitalGap === null;
+  if (capital === null) return isText(capitalGap);
+  return (
+    capitalGap === null &&
+    isObject(capital) &&
+    isDate(capital.openingDate) &&
+    isDate(filing.referenceDate) &&
+    capital.openingDate ===
+      `${Number(filing.referenceDate.slice(0, 4)) - 1}${filing.referenceDate.slice(4)}` &&
+    isAmount(capital.openingBrl) &&
+    isAmount(capital.closingBrl) &&
+    isCvmUrl(capital.openingFilingUrl)
+  );
+}
+
 function isCompany(input: unknown, cutoff: string): input is TrailingCompany {
   if (
     !isObject(input) ||
@@ -79,7 +103,8 @@ function isCompany(input: unknown, cutoff: string): input is TrailingCompany {
     !isObject(input.gaps) ||
     (input.filing === null
       ? input.startDate !== null
-      : !isFiling(input.filing, cutoff) || !isDate(input.startDate))
+      : !isFiling(input.filing, cutoff) || !isDate(input.startDate)) ||
+    !isCapital(input)
   )
     return false;
   const { gaps, parts, filing, metric } = input;

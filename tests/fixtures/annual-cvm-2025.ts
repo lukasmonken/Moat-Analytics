@@ -40,6 +40,8 @@ export function trailingFrom2025() {
       },
       parts: {},
       restated: false,
+      capital: null,
+      capitalGap: null,
       gaps: Object.fromEntries(
         Object.entries(gaps).filter(([field]) => field !== 'returnRate' && field !== 'shares'),
       ),

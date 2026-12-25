@@ -5,7 +5,7 @@
     "asOf": "2026-11-18",
     "baseYear": 2025,
     "cutoffDate": "2026-12-23",
-    "generatedAt": "2026-12-25T12:43:46+00:00",
+    "generatedAt": "2026-12-25T12:58:08+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -68,7 +68,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4592164000,
+        "closingBrl": 5142122000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153172"
+      },
+      "capitalGap": null
     },
     {
       "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
@@ -101,7 +108,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 11099341000,
+        "closingBrl": 11903716000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153271"
+      },
+      "capitalGap": null
     },
     {
       "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
@@ -134,7 +148,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 12869841000,
+        "closingBrl": 13478585000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152618"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO ABC BRASIL S.A.",
@@ -167,7 +188,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 6700376000,
+        "closingBrl": 7520365000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152733"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO BRADESCO S.A.",
@@ -200,7 +228,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 175635225000,
+        "closingBrl": 195045587000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152524"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO BRASIL S.A.",
@@ -233,7 +268,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 182119883000,
+        "closingBrl": 186146636000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153047"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO BTG PACTUAL S.A.",
@@ -266,7 +308,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 68821665000,
+        "closingBrl": 85158757000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153422"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO PINE S.A",
@@ -299,7 +348,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1248701000,
+        "closingBrl": 1864105000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152996"
+      },
+      "capitalGap": null
     },
     {
       "name": "BCO SANTANDER (BRASIL) S.A.",
@@ -329,7 +385,14 @@
       "restated": false,
       "gaps": {
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 123852072000,
+        "closingBrl": 128314351000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152515"
+      },
+      "capitalGap": null
     },
     {
       "name": "BRADSAÚDE S.A.",
@@ -355,7 +418,9 @@
         "netIncomeBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
         "dividendsJcpBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026.",
         "equityBrl": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
-      }
+      },
+      "capital": null,
+      "capitalGap": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
     },
     {
       "name": "BRBI BR PARTNERS S.A",
@@ -388,7 +453,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 809605000,
+        "closingBrl": 831340000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152749"
+      },
+      "capitalGap": null
     },
     {
       "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
@@ -421,7 +493,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 13505669000,
+        "closingBrl": 14010008000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152787"
+      },
+      "capitalGap": null
     },
     {
       "name": "IRB - BRASIL RESSEGUROS S.A.",
@@ -454,7 +533,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5327120000,
+        "closingBrl": 4833257000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153235"
+      },
+      "capitalGap": null
     },
     {
       "name": "ITAU UNIBANCO HOLDING S.A.",
@@ -487,7 +573,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 214918000000,
+        "closingBrl": 229270000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152641"
+      },
+      "capitalGap": null
     },
     {
       "name": "PORTO SEGURO S.A.",
@@ -520,7 +613,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 14914977000,
+        "closingBrl": 16710470000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152902"
+      },
+      "capitalGap": null
     },
     {
       "name": "ALLOS S.A.",
@@ -568,7 +668,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 20043499000,
+        "closingBrl": 19602620000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153086"
+      },
+      "capitalGap": null
     },
     {
       "name": "ALPARGATAS S.A.",
@@ -613,7 +720,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3916991000,
+        "closingBrl": 4183367000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152778"
+      },
+      "capitalGap": null
     },
     {
       "name": "ALUPAR INVESTIMENTO S/A",
@@ -661,7 +775,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 24268779000,
+        "closingBrl": 27747853000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152758"
+      },
+      "capitalGap": null
     },
     {
       "name": "AMBEV S.A.",
@@ -709,7 +830,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 77313681000,
+        "closingBrl": 74968457000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152543"
+      },
+      "capitalGap": null
     },
     {
       "name": "ANIMA HOLDING S.A.",
@@ -757,7 +885,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 8305011000,
+        "closingBrl": 9050631000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152766"
+      },
+      "capitalGap": null
     },
     {
       "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
@@ -805,7 +940,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3305679000,
+        "closingBrl": 4998349000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152991"
+      },
+      "capitalGap": null
     },
     {
       "name": "AUREN ENERGIA S.A.",
@@ -850,7 +992,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 34079803000,
+        "closingBrl": 33170288000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153055"
+      },
+      "capitalGap": null
     },
     {
       "name": "AXIA ENERGIA S.A.",
@@ -895,7 +1044,14 @@
       "restated": false,
       "gaps": {
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 163817836000,
+        "closingBrl": 188902457000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152697"
+      },
+      "capitalGap": null
     },
     {
       "name": "AZZAS 2154 S.A.",
@@ -943,7 +1099,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 11235340000,
+        "closingBrl": 11096416000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152889"
+      },
+      "capitalGap": null
     },
     {
       "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
@@ -991,7 +1154,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 32738032000,
+        "closingBrl": 32844802000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152968"
+      },
+      "capitalGap": null
     },
     {
       "name": "BEMOBI MOBILE TECH S.A.",
@@ -1036,7 +1206,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 861252000,
+        "closingBrl": 750686000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153202"
+      },
+      "capitalGap": null
     },
     {
       "name": "BOA SAFRA SEMENTES S.A.",
@@ -1084,7 +1261,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3075884000,
+        "closingBrl": 3189208000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152998"
+      },
+      "capitalGap": null
     },
     {
       "name": "BRADESPAR S.A.",
@@ -1119,7 +1303,14 @@
         "netIncomeBrl": "Lucro do exercício ausente na DRE.",
         "equityBrl": "Patrimônio dos controladores ausente no balanço.",
         "netDebtBrl": "Conta ausente ou com classificação divergente em BPP 2.03."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 8591761000,
+        "closingBrl": 7719736000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153107"
+      },
+      "capitalGap": null
     },
     {
       "name": "BRAVA ENERGIA S.A.",
@@ -1167,7 +1358,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 27094145000,
+        "closingBrl": 25967800000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152704"
+      },
+      "capitalGap": null
     },
     {
       "name": "C&A MODAS S.A.",
@@ -1215,7 +1413,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3878588000,
+        "closingBrl": 4362549000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152650"
+      },
+      "capitalGap": null
     },
     {
       "name": "CAMIL ALIMENTOS S.A.",
@@ -1239,7 +1444,9 @@
         "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
         "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
         "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM."
-      }
+      },
+      "capital": null,
+      "capitalGap": null
     },
     {
       "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
@@ -1287,7 +1494,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 42694364000,
+        "closingBrl": 52417034000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153221"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
@@ -1332,7 +1546,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3201853000,
+        "closingBrl": 3363395000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152854"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA PARANAENSE DE ENERGIA - COPEL",
@@ -1380,7 +1601,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 43060747000,
+        "closingBrl": 45190633000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153073"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
@@ -1428,7 +1656,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 72667700000,
+        "closingBrl": 89048408000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152894"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
@@ -1476,7 +1711,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 14678737000,
+        "closingBrl": 17332444000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152615"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
@@ -1524,7 +1766,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 13406403000,
+        "closingBrl": 14828588000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152767"
+      },
+      "capitalGap": null
     },
     {
       "name": "CIA SIDERURGICA NACIONAL",
@@ -1572,7 +1821,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 52976218000,
+        "closingBrl": 55868060000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152664"
+      },
+      "capitalGap": null
     },
     {
       "name": "COGNA EDUCAÇÃO S.A.",
@@ -1617,7 +1873,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 20246019000,
+        "closingBrl": 20194272000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152745"
+      },
+      "capitalGap": null
     },
     {
       "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
@@ -1665,7 +1928,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 8003163000,
+        "closingBrl": 9034436000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152706"
+      },
+      "capitalGap": null
     },
     {
       "name": "CONSTRUTORA TENDA S.A.",
@@ -1713,7 +1983,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2301878000,
+        "closingBrl": 2661603000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152793"
+      },
+      "capitalGap": null
     },
     {
       "name": "COSAN S.A.",
@@ -1761,7 +2038,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 86426699000,
+        "closingBrl": 81678964000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153383"
+      },
+      "capitalGap": null
     },
     {
       "name": "CPFL ENERGIA S.A.",
@@ -1809,7 +2093,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 50350744000,
+        "closingBrl": 54385552000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153176"
+      },
+      "capitalGap": null
     },
     {
       "name": "CSN MINERAÇÃO S.A.",
@@ -1857,7 +2148,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5749149000,
+        "closingBrl": 9194754000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152663"
+      },
+      "capitalGap": null
     },
     {
       "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
@@ -1902,7 +2200,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1677981000,
+        "closingBrl": 2498846000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152937"
+      },
+      "capitalGap": null
     },
     {
       "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
@@ -1950,7 +2255,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 708299000,
+        "closingBrl": 532889000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152959"
+      },
+      "capitalGap": null
     },
     {
       "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
@@ -1995,7 +2307,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 18812453000,
+        "closingBrl": 21873682000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153167"
+      },
+      "capitalGap": null
     },
     {
       "name": "DESKTOP S.A.",
@@ -2040,7 +2359,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2557766000,
+        "closingBrl": 2739092000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152719"
+      },
+      "capitalGap": null
     },
     {
       "name": "DEXCO S.A.",
@@ -2088,7 +2414,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 12393477000,
+        "closingBrl": 11827579000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152713"
+      },
+      "capitalGap": null
     },
     {
       "name": "DIAGNOSTICOS DA AMERICA S.A.",
@@ -2136,7 +2469,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 13698626000,
+        "closingBrl": 12095697000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153220"
+      },
+      "capitalGap": null
     },
     {
       "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
@@ -2184,7 +2524,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2620570000,
+        "closingBrl": 2656375000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152790"
+      },
+      "capitalGap": null
     },
     {
       "name": "DIRECIONAL ENGENHARIA S.A.",
@@ -2232,7 +2579,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3811734000,
+        "closingBrl": 4623441000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153033"
+      },
+      "capitalGap": null
     },
     {
       "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
@@ -2280,7 +2634,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 27885533000,
+        "closingBrl": 32644404000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152939"
+      },
+      "capitalGap": null
     },
     {
       "name": "EMBRAER S.A.",
@@ -2328,7 +2689,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 27485403000,
+        "closingBrl": 24226890000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152626"
+      },
+      "capitalGap": null
     },
     {
       "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
@@ -2376,7 +2744,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4501794000,
+        "closingBrl": 4990626000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152672"
+      },
+      "capitalGap": null
     },
     {
       "name": "ENERGISA S.A.",
@@ -2424,7 +2799,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 62528526000,
+        "closingBrl": 62824334000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152753"
+      },
+      "capitalGap": null
     },
     {
       "name": "ENEVA S.A",
@@ -2469,7 +2851,14 @@
       "restated": true,
       "gaps": {
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 38266724000,
+        "closingBrl": 41982375000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152933"
+      },
+      "capitalGap": null
     },
     {
       "name": "ENGIE BRASIL ENERGIA S.A.",
@@ -2517,7 +2906,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 37798055000,
+        "closingBrl": 47952231000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152739"
+      },
+      "capitalGap": null
     },
     {
       "name": "EQUATORIAL S.A.",
@@ -2562,7 +2958,14 @@
       "restated": true,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 90330067000,
+        "closingBrl": 88990213000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153065"
+      },
+      "capitalGap": null
     },
     {
       "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
@@ -2610,7 +3013,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3375522000,
+        "closingBrl": 3790856000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152857"
+      },
+      "capitalGap": null
     },
     {
       "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
@@ -2655,7 +3065,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 6546537000,
+        "closingBrl": 7196477000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153188"
+      },
+      "capitalGap": null
     },
     {
       "name": "FLEURY S.A.",
@@ -2703,7 +3120,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 10976842000,
+        "closingBrl": 11980367000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152746"
+      },
+      "capitalGap": null
     },
     {
       "name": "FRASLE MOBILITY S.A.",
@@ -2748,7 +3172,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4097084000,
+        "closingBrl": 3796686000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152999"
+      },
+      "capitalGap": null
     },
     {
       "name": "GERDAU S.A.",
@@ -2796,7 +3227,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 63992371000,
+        "closingBrl": 62881578000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152551"
+      },
+      "capitalGap": null
     },
     {
       "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
@@ -2841,7 +3279,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5997878000,
+        "closingBrl": 6566170000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153080"
+      },
+      "capitalGap": null
     },
     {
       "name": "GRENDENE S.A.",
@@ -2889,7 +3334,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4042423000,
+        "closingBrl": 3476086000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152765"
+      },
+      "capitalGap": null
     },
     {
       "name": "GRUPO MATEUS S.A.",
@@ -2937,7 +3389,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 12689906000,
+        "closingBrl": 13795051000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153261"
+      },
+      "capitalGap": null
     },
     {
       "name": "GRUPO SBF S.A.",
@@ -2982,7 +3441,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5235784000,
+        "closingBrl": 6087588000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152877"
+      },
+      "capitalGap": null
     },
     {
       "name": "GUARARAPES CONFECCOES S.A.",
@@ -3023,7 +3489,14 @@
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 6904675000,
+        "closingBrl": 6956005000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152716"
+      },
+      "capitalGap": null
     },
     {
       "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
@@ -3068,7 +3541,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 61345517000,
+        "closingBrl": 60640635000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153063"
+      },
+      "capitalGap": null
     },
     {
       "name": "HIDROVIAS DO BRASIL S.A.",
@@ -3109,7 +3589,14 @@
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4844825000,
+        "closingBrl": 4595115000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152871"
+      },
+      "capitalGap": null
     },
     {
       "name": "HYPERA S.A.",
@@ -3157,7 +3644,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 19530121000,
+        "closingBrl": 20360495000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152512"
+      },
+      "capitalGap": null
     },
     {
       "name": "IGUATEMI S.A.",
@@ -3205,7 +3699,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 8617077000,
+        "closingBrl": 9344330000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152651"
+      },
+      "capitalGap": null
     },
     {
       "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
@@ -3253,7 +3754,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2985856000,
+        "closingBrl": 2722681000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152506"
+      },
+      "capitalGap": null
     },
     {
       "name": "IOCHPE MAXION S.A.",
@@ -3301,7 +3809,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 8674975000,
+        "closingBrl": 8370266000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152692"
+      },
+      "capitalGap": null
     },
     {
       "name": "IRANI PAPEL E EMBALAGEM S.A.",
@@ -3349,7 +3864,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2512722000,
+        "closingBrl": 2481479000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152568"
+      },
+      "capitalGap": null
     },
     {
       "name": "ISA ENERGIA BRASIL",
@@ -3397,7 +3919,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 35495185000,
+        "closingBrl": 43397233000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152535"
+      },
+      "capitalGap": null
     },
     {
       "name": "ITAÚSA S.A.",
@@ -3445,7 +3974,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 102932000000,
+        "closingBrl": 108093000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152876"
+      },
+      "capitalGap": null
     },
     {
       "name": "JHSF PARTICIPACOES S.A.",
@@ -3493,7 +4029,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 10915690000,
+        "closingBrl": 12896415000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153258"
+      },
+      "capitalGap": null
     },
     {
       "name": "JSL S.A.",
@@ -3541,7 +4084,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 9774475000,
+        "closingBrl": 8968055000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152885"
+      },
+      "capitalGap": null
     },
     {
       "name": "KEPLER WEBER S.A.",
@@ -3589,7 +4139,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 743892000,
+        "closingBrl": 799097000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152527"
+      },
+      "capitalGap": null
     },
     {
       "name": "KLABIN S.A.",
@@ -3634,7 +4191,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 41538193000,
+        "closingBrl": 42769437000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152627"
+      },
+      "capitalGap": null
     },
     {
       "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
@@ -3682,7 +4246,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2589875000,
+        "closingBrl": 3142437000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152689"
+      },
+      "capitalGap": null
     },
     {
       "name": "LOCALIZA RENT A CAR S.A.",
@@ -3730,7 +4301,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 65947968000,
+        "closingBrl": 71458246000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153247"
+      },
+      "capitalGap": null
     },
     {
       "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
@@ -3778,7 +4356,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5784495000,
+        "closingBrl": 5779271000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152532"
+      },
+      "capitalGap": null
     },
     {
       "name": "LOJAS QUERO QUERO S.A.",
@@ -3826,7 +4411,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1720380000,
+        "closingBrl": 1766082000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152684"
+      },
+      "capitalGap": null
     },
     {
       "name": "LOJAS RENNER S.A.",
@@ -3874,7 +4466,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 9650081000,
+        "closingBrl": 9749611000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152754"
+      },
+      "capitalGap": null
     },
     {
       "name": "LWSA S/A",
@@ -3922,7 +4521,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2208408000,
+        "closingBrl": 2129403000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153191"
+      },
+      "capitalGap": null
     },
     {
       "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
@@ -3970,7 +4576,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 7655257000,
+        "closingBrl": 7626712000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152817"
+      },
+      "capitalGap": null
     },
     {
       "name": "MAGAZINE LUIZA S.A.",
@@ -4018,7 +4631,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 15683500000,
+        "closingBrl": 14748586000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152782"
+      },
+      "capitalGap": null
     },
     {
       "name": "MAHLE METAL LEVE S.A.",
@@ -4066,7 +4686,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1831286000,
+        "closingBrl": 2004802000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153039"
+      },
+      "capitalGap": null
     },
     {
       "name": "MARCOPOLO S.A.",
@@ -4114,7 +4741,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5655964000,
+        "closingBrl": 6115447000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152550"
+      },
+      "capitalGap": null
     },
     {
       "name": "MARFRIG GLOBAL FOODS S.A.",
@@ -4159,7 +4793,14 @@
       "restated": false,
       "gaps": {
         "dividendsJcpBrl": "A DFC individual soma dividendos pagos e recebidos na mesma conta."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 78855817000,
+        "closingBrl": 81860257000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152867"
+      },
+      "capitalGap": null
     },
     {
       "name": "METALURGICA GERDAU S.A.",
@@ -4207,7 +4848,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 64023750000,
+        "closingBrl": 62887971000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152553"
+      },
+      "capitalGap": null
     },
     {
       "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
@@ -4255,7 +4903,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3330370000,
+        "closingBrl": 3362861000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152978"
+      },
+      "capitalGap": null
     },
     {
       "name": "MINERVA S.A.",
@@ -4303,7 +4958,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 19286692000,
+        "closingBrl": 18917140000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152682"
+      },
+      "capitalGap": null
     },
     {
       "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
@@ -4348,7 +5010,14 @@
       "restated": true,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 50986241000,
+        "closingBrl": 54787000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152529"
+      },
+      "capitalGap": null
     },
     {
       "name": "MOURA DUBEUX ENGENHARIA S/A",
@@ -4396,7 +5065,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2270757000,
+        "closingBrl": 3125598000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153026"
+      },
+      "capitalGap": null
     },
     {
       "name": "MOVIDA PARTICIPACOES SA",
@@ -4441,7 +5117,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 19788739000,
+        "closingBrl": 27179609000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152859"
+      },
+      "capitalGap": null
     },
     {
       "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
@@ -4489,7 +5172,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 14135340000,
+        "closingBrl": 13426098000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153084"
+      },
+      "capitalGap": null
     },
     {
       "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
@@ -4537,7 +5227,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 11422249000,
+        "closingBrl": 11971077000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152552"
+      },
+      "capitalGap": null
     },
     {
       "name": "MÉLIUZ S.A.",
@@ -4585,7 +5282,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 483073000,
+        "closingBrl": 447430000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152714"
+      },
+      "capitalGap": null
     },
     {
       "name": "NATURA COSMÉTICOS S.A.",
@@ -4633,7 +5337,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 18059503000,
+        "closingBrl": 16747819000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152883"
+      },
+      "capitalGap": null
     },
     {
       "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
@@ -4681,7 +5392,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2148415000,
+        "closingBrl": 9272734000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153034"
+      },
+      "capitalGap": null
     },
     {
       "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
@@ -4726,7 +5444,14 @@
       "restated": false,
       "gaps": {
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2601163000,
+        "closingBrl": 7957225000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153253"
+      },
+      "capitalGap": null
     },
     {
       "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
@@ -4774,7 +5499,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 753369000000,
+        "closingBrl": 832567000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152792"
+      },
+      "capitalGap": null
     },
     {
       "name": "PETRORECÔNCAVO S.A.",
@@ -4822,7 +5554,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 6686479000,
+        "closingBrl": 7250925000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152784"
+      },
+      "capitalGap": null
     },
     {
       "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
@@ -4870,7 +5609,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1187186000,
+        "closingBrl": 1669152000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153094"
+      },
+      "capitalGap": null
     },
     {
       "name": "POSITIVO TECNOLOGIA S.A.",
@@ -4918,7 +5664,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2147496000,
+        "closingBrl": 2320079000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153041"
+      },
+      "capitalGap": null
     },
     {
       "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
@@ -4966,7 +5719,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 729972000,
+        "closingBrl": 1194096000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152785"
+      },
+      "capitalGap": null
     },
     {
       "name": "PRIO S.A.",
@@ -5011,7 +5771,14 @@
       "restated": false,
       "gaps": {
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 43842605000,
+        "closingBrl": 49386236000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152656"
+      },
+      "capitalGap": null
     },
     {
       "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
@@ -5059,7 +5826,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2463202000,
+        "closingBrl": 2214304000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153214"
+      },
+      "capitalGap": null
     },
     {
       "name": "RAIA DROGASIL S.A.",
@@ -5107,7 +5881,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 9855650000,
+        "closingBrl": 10553387000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152662"
+      },
+      "capitalGap": null
     },
     {
       "name": "RANDONCORP S.A.",
@@ -5152,7 +5933,14 @@
       "restated": true,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 11429045000,
+        "closingBrl": 10210354000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153043"
+      },
+      "capitalGap": null
     },
     {
       "name": "REDE D'OR SÃO LUIZ S.A.",
@@ -5200,7 +5988,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 66146398000,
+        "closingBrl": 70117547000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152693"
+      },
+      "capitalGap": null
     },
     {
       "name": "RUMO S.A.",
@@ -5248,7 +6043,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 30335708000,
+        "closingBrl": 33821288000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153357"
+      },
+      "capitalGap": null
     },
     {
       "name": "SAO MARTINHO S.A.",
@@ -5272,7 +6074,9 @@
         "equityBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
         "netDebtBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM.",
         "dividendsJcpBrl": "Encerramento fiscal diferente de 31/12 no lote da CVM."
-      }
+      },
+      "capital": null,
+      "capitalGap": null
     },
     {
       "name": "SENDAS DISTRIBUIDORA S.A.",
@@ -5307,7 +6111,14 @@
         "netIncomeBrl": "Lucro do exercício ausente na DRE.",
         "equityBrl": "Patrimônio dos controladores ausente no balanço.",
         "netDebtBrl": "Conta ausente ou com classificação divergente em BPP 2.03."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 17562000000,
+        "closingBrl": 18042000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152775"
+      },
+      "capitalGap": null
     },
     {
       "name": "SER EDUCACIONAL S.A.",
@@ -5355,7 +6166,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1836255000,
+        "closingBrl": 1844689000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153427"
+      },
+      "capitalGap": null
     },
     {
       "name": "SIMPAR S.A.",
@@ -5400,7 +6218,14 @@
       "restated": true,
       "gaps": {
         "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 60392863000,
+        "closingBrl": 65841512000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153050"
+      },
+      "capitalGap": null
     },
     {
       "name": "SLC AGRICOLA S.A.",
@@ -5448,7 +6273,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 11297330000,
+        "closingBrl": 13171828000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153535"
+      },
+      "capitalGap": null
     },
     {
       "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
@@ -5496,7 +6328,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 10823101000,
+        "closingBrl": 12676413000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152734"
+      },
+      "capitalGap": null
     },
     {
       "name": "SUZANO S.A.",
@@ -5544,7 +6383,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 122381764000,
+        "closingBrl": 141882154000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152783"
+      },
+      "capitalGap": null
     },
     {
       "name": "TEGMA GESTAO LOGISTICA S.A.",
@@ -5592,7 +6438,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 905378000,
+        "closingBrl": 1040094000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152622"
+      },
+      "capitalGap": null
     },
     {
       "name": "TELEFÔNICA BRASIL S.A",
@@ -5640,7 +6493,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 79780410000,
+        "closingBrl": 80797507000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152563"
+      },
+      "capitalGap": null
     },
     {
       "name": "TIM S.A.",
@@ -5688,7 +6548,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 24394675000,
+        "closingBrl": 24002509000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152619"
+      },
+      "capitalGap": null
     },
     {
       "name": "TOTVS S.A.",
@@ -5736,7 +6603,14 @@
         }
       },
       "restated": true,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5081088000,
+        "closingBrl": 8630401000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152679"
+      },
+      "capitalGap": null
     },
     {
       "name": "TRACK & FIELD CO S.A.",
@@ -5784,7 +6658,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 680377000,
+        "closingBrl": 771759000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153229"
+      },
+      "capitalGap": null
     },
     {
       "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
@@ -5832,7 +6713,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 17363539000,
+        "closingBrl": 21549031000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152982"
+      },
+      "capitalGap": null
     },
     {
       "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
@@ -5877,7 +6765,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 6675727000,
+        "closingBrl": 8112489000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153189"
+      },
+      "capitalGap": null
     },
     {
       "name": "TUPY S.A.",
@@ -5925,7 +6820,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5381788000,
+        "closingBrl": 4083555000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152772"
+      },
+      "capitalGap": null
     },
     {
       "name": "ULTRAPAR PARTICIPACOES S.A.",
@@ -5970,7 +6872,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 34625852000,
+        "closingBrl": 38400329000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153062"
+      },
+      "capitalGap": null
     },
     {
       "name": "UNIPAR CARBOCLORO S.A.",
@@ -6015,7 +6924,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 4725025000,
+        "closingBrl": 5063806000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153193"
+      },
+      "capitalGap": null
     },
     {
       "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
@@ -6060,7 +6976,14 @@
       "restated": false,
       "gaps": {
         "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      },
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 785662000,
+        "closingBrl": 3238577000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153701"
+      },
+      "capitalGap": null
     },
     {
       "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
@@ -6108,7 +7031,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 24805682000,
+        "closingBrl": 26080278000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152464"
+      },
+      "capitalGap": null
     },
     {
       "name": "VALE S.A.",
@@ -6156,7 +7086,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 291964000000,
+        "closingBrl": 268580000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152560"
+      },
+      "capitalGap": null
     },
     {
       "name": "VALID SOLUÇÕES S.A.",
@@ -6204,7 +7141,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 1843434000,
+        "closingBrl": 1937788000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152759"
+      },
+      "capitalGap": null
     },
     {
       "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
@@ -6252,7 +7196,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 18990462000,
+        "closingBrl": 18954612000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152976"
+      },
+      "capitalGap": null
     },
     {
       "name": "VIBRA ENERGIA S/A",
@@ -6300,7 +7251,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 40397000000,
+        "closingBrl": 40177000000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152702"
+      },
+      "capitalGap": null
     },
     {
       "name": "VITRU EDUCAÇÃO S.A.",
@@ -6348,7 +7306,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 5250243000,
+        "closingBrl": 6256079000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153226"
+      },
+      "capitalGap": null
     },
     {
       "name": "VIVARA PARTICIPAÇÕES S.A.",
@@ -6396,7 +7361,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 3253023276,
+        "closingBrl": 3393366024,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152715"
+      },
+      "capitalGap": null
     },
     {
       "name": "VULCABRAS S.A.",
@@ -6444,7 +7416,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 2942506000,
+        "closingBrl": 3241947000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152566"
+      },
+      "capitalGap": null
     },
     {
       "name": "WEG S.A.",
@@ -6492,7 +7471,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 20850837000,
+        "closingBrl": 19637572000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152433"
+      },
+      "capitalGap": null
     },
     {
       "name": "YDUQS PARTICIPACOES S.A.",
@@ -6540,7 +7526,14 @@
         }
       },
       "restated": false,
-      "gaps": {}
+      "gaps": {},
+      "capital": {
+        "openingDate": "2025-09-30",
+        "openingBrl": 7845980000,
+        "closingBrl": 7786647000,
+        "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153178"
+      },
+      "capitalGap": null
     }
   ]
 }

@@ -196,6 +196,37 @@ class TrailingAccountsTest(unittest.TestCase):
         self.assertIsNone(renamed["netDebtBrl"])
         self.assertIn("dívida revisada", renamed["gaps"]["netDebtBrl"])
 
+    def test_capital_uses_the_same_quarter_of_last_year(self):
+        now = {**results(900, 210, 120, 33, -60), **BALANCE}
+        old = results(700, 150, 80, 30, -20)
+        lower = [("2.03", "Patrimônio Líquido Consolidado", 300) if row[0] == "2.03" else row
+                 for row in BALANCE["BPP", "con"]]
+        lower = [("2", "Passivo Total", 800) if row[0] == "2" else row for row in lower]
+        assets = [
+            ("1", "Ativo Total", 800), ("1.01", "Ativo Circulante", 800),
+            ("1.01.01", "Caixa e Equivalentes de Caixa", 100), ("1.01.02", "Aplicações Financeiras", 700),
+        ]
+        opening = {**old, ("BPP", "con"): lower, ("BPA", "con"): assets}
+        row = self.build(now=now, original=opening)
+        # Patrimônio com não controladores, mais empréstimos, menos caixa.
+        self.assertEqual(
+            (row["capital"]["openingDate"], row["capital"]["openingBrl"], row["capital"]["closingBrl"]),
+            ("2025-09-30", 700_000, 900_000),
+        )
+        self.assertIsNone(row["capitalGap"])
+
+        for current, original, text in (
+            (now, None, "mesmo trimestre do ano anterior"),
+            (now, old, "2.03"),
+            ({key: rows for key, rows in now.items() if key != ("BPP", "con")}, opening, "bases diferentes"),
+        ):
+            gap = self.build(now=current, original=original, before=old)
+            self.assertIsNone(gap["capital"])
+            self.assertIn(text, gap["capitalGap"])
+
+        annual_only = self.build()
+        self.assertEqual((annual_only["capital"], annual_only["capitalGap"]), (None, None))
+
     def test_zero_dividends_need_a_financing_group_that_adds_up(self):
         def without_payment(total, other=("6.03.01", "Captação de empréstimos", 70)):
             period = {**results(900, 210, 120, 33, 0), **BALANCE}

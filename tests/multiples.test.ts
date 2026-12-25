@@ -219,6 +219,7 @@ describe('Contas dos últimos 12 meses', () => {
       netIncomeBrl: 1_000_000_000,
       parts: { netIncomeBrl: { annual: 6e9, current: 1e9, prior: 6e9 } },
       restated: true,
+      capitalGap: 'Balanço do ano anterior indisponível.',
     };
     return { input, weg: Object.assign(weg as object, change) as Record<string, unknown> };
   };

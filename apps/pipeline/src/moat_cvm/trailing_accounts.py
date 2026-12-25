@@ -2,6 +2,7 @@
 
 Resultado de 12 meses = ano da DFP + período do ano corrente no ITR − mesmo período do ano da DFP.
 Patrimônio e dívida líquida vêm do balanço mais recente.
+O capital para o ROIC e o ROE usa esse balanço e o do mesmo trimestre do ano anterior.
 """
 
 import csv
@@ -259,6 +260,7 @@ def trailing_company(
     result = {
         "name": company["name"], "metric": company["metric"], "startDate": None, "filing": None,
         **{field: company[field] for field in FIELDS}, "parts": {}, "restated": False, "gaps": gaps,
+        "capital": None, "capitalGap": None,
     }
     if filing is None:
         return result
@@ -289,6 +291,7 @@ def trailing_company(
 
     readers: dict[str, Callable[[Statements], Decimal]] = {}
     balances: dict[str, Reader] = {}
+    capital: Callable[[Statements], Decimal]
     if company["metric"] == "ROIC":
         def account(code_: str, label: str) -> Callable[[Statements], Decimal]:
             return lambda period: single(period["DRE"][statement_basis(period, individual)], code_, (label,))
@@ -310,16 +313,25 @@ def trailing_company(
             "equityBrl": lambda: _parent_equity(by_account(now["BPP"][basis]), basis == "ind"),
             "netDebtBrl": lambda: net_debt(now, basis, code, reviewed),
         }
+
+        def capital(period: Statements) -> Decimal:
+            scope = "con" if period["BPP"]["con"] else "ind"
+            # Mesma base do ROIC anual, com a parcela dos não controladores.
+            equity = single(period["BPP"][scope], "2.03", ("Patrimônio Líquido Consolidado", "Patrimônio Líquido"))
+            return equity + net_debt(period, scope, code, reviewed)
     else:
         alone = False
         if year and not year["DRE"]["con"] and not now["DRE"]["con"]:
             published, _ = attempt(lambda: individual_income(year))
             alone = published is not None and published == company["netIncomeBrl"]
         readers = {"netIncomeBrl": individual_income if alone else bank_income}
-        balances = {
-            "equityBrl": (lambda: first_label(now["BPP"]["ind"], banks.EQUITY_LAYOUTS, ("Patrimônio Líquido",))) if alone
-            else (lambda: banks.parent_equity(by_account(now["BPP"]["con"]))[0]),
-        }
+
+        def capital(period: Statements) -> Decimal:
+            if alone:
+                return first_label(period["BPP"]["ind"], banks.EQUITY_LAYOUTS, ("Patrimônio Líquido",))
+            return banks.parent_equity(by_account(period["BPP"]["con"]))[0]
+
+        balances = {"equityBrl": lambda: capital(now)}
     readers["dividendsJcpBrl"] = paid_dividends
 
     parts: dict[str, tuple[Decimal, Decimal, Decimal]] = {}
@@ -389,6 +401,25 @@ def trailing_company(
         values[field], reason = attempt(read_balance)
         if values[field] is None:
             failures[field] = reason
+    opening = previous.latest(code, cutoff, prior_end) if previous else None
+    if withheld:
+        result["capitalGap"] = company["gaps"]["equityBrl"]
+    elif previous is None or opening is None:
+        result["capitalGap"] = "Balanço do mesmo trimestre do ano anterior indisponível."
+    else:
+        before = previous.period(opening, NEWEST, prior_end)
+        # Sem controladas não há consolidado. Vale passar a consolidar, mas não deixar de consolidar.
+        same_scope = bool(now["BPP"]["con"]) or not before["BPP"]["con"]
+        ends = [attempt(lambda: capital(period)) for period in (before, now)]
+        reason = "" if same_scope else "Os dois balanços têm bases diferentes, consolidada e individual."
+        reason = reason or next((why for value, why in ends if value is None), "")
+        if reason:
+            result["capitalGap"] = reason
+        else:
+            result["capital"] = {
+                "openingDate": prior_end, "openingBrl": amount(ends[0][0]), "closingBrl": amount(ends[1][0]),
+                "openingFilingUrl": opening["LINK_DOC"].replace("http://", "https://", 1),
+            }
     new_gaps = {}
     for field in fields:
         value = values.get(field)
@@ -433,9 +464,7 @@ def create_trailing_accounts(
         if path is None:
             continue
         with read_archive(path) as (archive, checksum, collected):
-            # Do ITR do ano da DFP só interessam os resultados.
-            statements = FLOWS if key == ("itr", year) else (*FLOWS, *BALANCES)
-            read[key] = Archive(archive, *key, set(codes.values()), statements)
+            read[key] = Archive(archive, *key, set(codes.values()), (*FLOWS, *BALANCES))
             sources.append({
                 "kind": key[0], "year": key[1], "url": f"{DATASET}/{key[0].upper()}/DADOS/{path.name}",
                 "sha256": checksum, "retrievedAt": collected.isoformat(timespec="seconds"),
