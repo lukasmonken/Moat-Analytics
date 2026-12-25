@@ -2,6 +2,7 @@ import type {
   MarketYieldsSnapshot,
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
+  TrailingAccountsSnapshot,
 } from '@moat/data-contracts';
 import { isLowCapexCoverage } from '../../shared/analytics/capexCoverage';
 import { debtNotice, investmentsBesideDebt } from '../../shared/analytics/debtNotes';
@@ -16,6 +17,7 @@ import {
 import { compareNames } from '../screener/presentation';
 import { buildGrowthHistory, type GrowthHistory } from './growthHistory';
 import { describeHistoryGap, rankRoicDrawdown, type HistoryGap } from './roicDrawdown';
+import { trailingFactors } from './trailingFactors';
 
 export const accountingFactors = ['profitability', 'moat', 'leverage', 'risk', 'growth'] as const;
 const corporateFactors = [...accountingFactors, 'price'] as const;
@@ -41,10 +43,12 @@ export interface FundamentalRow extends Record<FundamentalFactor, number | null>
   gaps: Partial<Record<ScoreFactor, FactorGap>>;
   historyGap: HistoryGap | null;
   priceReferenceDate: string | null;
+  /** Fim dos 12 meses usados em rentabilidade, dívida e preço. Nulo quando vale o exercício. */
+  accountsDate: string | null;
   lowCapex: boolean;
   worksOutsideCapex: boolean;
   debtNotice: string | null;
-  investments: ReturnType<typeof investmentsBesideDebt>;
+  investments: (NonNullable<ReturnType<typeof investmentsBesideDebt>> & { year?: number }) | null;
 }
 
 function isNumber(value: unknown): value is number {
@@ -165,6 +169,7 @@ export function buildFundamentalRanks(
   leverage: SectorLeverageSnapshot | null,
   reinvestment: SectorReinvestmentSnapshot | null,
   marketYields: MarketYieldsSnapshot | null = null,
+  trailingAccounts: TrailingAccountsSnapshot | null = null,
 ) {
   const comparison = rankRoicDrawdown({
     manifest: data.roic,
@@ -178,6 +183,9 @@ export function buildFundamentalRanks(
   const moatByName = matchingCompanies(reinvestment, data.roic.asOf, latest);
   const market = marketYields?.selectionAsOf === data.roic.asOf ? marketYields : null;
   const yieldByName = new Map(market?.companies.map(({ name, valuation }) => [name, valuation]));
+  const trailing =
+    trailingAccounts?.manifest.asOf === data.roic.asOf ? trailingAccounts.companies : [];
+  const trailingByName = new Map(trailing.map((company) => [company.name, company]));
   const contextOf = (company: Company) =>
     latest === undefined ? undefined : annualComparisonContext(company, latest);
   // O balanço de outro perímetro não entra no ranking nem na média do grupo.
@@ -199,7 +207,10 @@ export function buildFundamentalRanks(
     const growth = growthIn(company, years, sourceYears);
     const marketYield = yieldByName.get(name);
     const expectedYield = metric === 'ROIC' ? 'operatingYield' : 'earningsYield';
-    const price = marketYield?.metric === expectedYield ? marketYield.value : null;
+    const annualPrice = marketYield?.metric === expectedYield ? marketYield.value : null;
+    const recent = trailingFactors(trailingByName.get(name), data.roic.taxRate, market);
+    const price = recent?.price ? recent.price.value : annualPrice;
+    const investments = investmentsBesideDebt(leverageRow);
     const historyGap = describeHistoryGap(
       years.map((year) => {
         const observation = sourceYears.includes(year)
@@ -212,13 +223,19 @@ export function buildFundamentalRanks(
       isNumber(annualRate(annualObservation(company, year))),
     ).length;
     const gaps: FundamentalRow['gaps'] = {};
-    if (!isNumber(latestRate)) {
+    if (recent) {
+      if (recent.profitability.gap) gaps.profitability = recent.profitability.gap;
+    } else if (!isNumber(latestRate)) {
       gaps.profitability = {
         status: 'unavailable',
         reason: latestObservation?.reason ?? 'Exercício ausente na base.',
       };
     }
-    const leverageGap = isRoic ? ratioGap(leverageRow) : roicOnly;
+    const leverageGap = !isRoic
+      ? roicOnly
+      : recent?.leverage
+        ? recent.leverage.gap
+        : ratioGap(leverageRow);
     if (leverageGap) gaps.leverage = leverageGap;
     const moatGap = isRoic ? ratioGap(moatRow) : roicOnly;
     if (moatGap) gaps.moat = moatGap;
@@ -237,7 +254,7 @@ export function buildFundamentalRanks(
       };
     }
     if (price === null) {
-      gaps.price = {
+      gaps.price = recent?.price?.gap ?? {
         status: 'unavailable',
         reason: market
           ? (marketYield?.reason ?? 'Rendimento ausente no lote de mercado.')
@@ -248,23 +265,33 @@ export function buildFundamentalRanks(
       name,
       sector: comparisonSector(company),
       metric,
-      profitability: isNumber(latestRate) ? latestRate : null,
+      profitability: recent ? recent.profitability.value : isNumber(latestRate) ? latestRate : null,
       moat: moatRow?.value ?? null,
-      leverage: leverageRow?.value ?? null,
+      leverage: recent?.leverage ? recent.leverage.value : (leverageRow?.value ?? null),
       risk,
       price,
       validYears,
       ...growth,
       gaps,
       historyGap,
-      priceReferenceDate: price === null ? null : (marketYield?.accounting?.referenceDate ?? null),
+      priceReferenceDate:
+        price === null
+          ? null
+          : recent?.price
+            ? recent.referenceDate
+            : (marketYield?.accounting?.referenceDate ?? null),
+      accountsDate: recent?.referenceDate ?? null,
       lowCapex:
         moatRow?.inputs && leverageRow?.inputs
           ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
           : false,
       worksOutsideCapex: Boolean(moatRow?.inputs?.infrastructureRevenue),
       debtNotice: debtNotice(name),
-      investments: investmentsBesideDebt(leverageRow),
+      // O saldo de aplicações vem da DFP e não combina com a dívida do trimestre.
+      investments:
+        investments && recent && latest !== undefined
+          ? { ...investments, ratio: null, year: latest }
+          : investments,
       score: null,
       accountingScore: null,
       zScores: {},
@@ -286,6 +313,7 @@ export function buildFundamentalRanks(
     years,
     rows,
     excluded,
+    trailing: rows.some(({ accountsDate }) => accountsDate !== null),
     selectionAsOf: data.roic.asOf,
     marketTradeDate: market?.tradeDate ?? null,
     source: data.roic.source,

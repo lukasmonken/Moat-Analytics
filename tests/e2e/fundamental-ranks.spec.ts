@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
 import { parseCompanyDirectory } from '../../packages/data-contracts/src/company-directory';
-import { readCvm2025 } from '../fixtures/annual-cvm-2025';
+import { readCvm2025, trailingFrom2025 } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test.beforeEach(async ({ page }) => {
@@ -181,6 +181,63 @@ test('carrega um lote privado e calcula a pontuação final no site', async ({ p
   await company.fill('WEG S.A.');
   await expect(region.getByRole('row', { name: /WEG S\.A\./ })).toContainText('6/6');
   await expect(region.locator('time[datetime="2026-12-02"]').first()).toHaveText('02/12/2026');
+});
+
+test('usa as contas de 12 meses e avisa quando elas não carregam', async ({ page }) => {
+  await serveCvm2025(page);
+  const trailing = trailingFrom2025();
+  await page.route('**/cvm-trailing-accounts-*.json', (route) =>
+    route.fulfill({
+      json: {
+        ...trailing,
+        companies: trailing.companies.map((company) =>
+          company.name === 'WEG S.A.' && company.filing
+            ? {
+                ...company,
+                startDate: '2025-10-01',
+                filing: {
+                  ...company.filing,
+                  form: 'ITR',
+                  referenceDate: '2026-09-30',
+                  receivedAt: '2026-10-21',
+                },
+                ebitBrl: 200,
+                ebitdaBrl: 250,
+                netDebtBrl: 500,
+                capital: {
+                  openingDate: '2025-09-30',
+                  openingBrl: 900,
+                  closingBrl: 1100,
+                  openingFilingUrl: company.filing.filingUrl,
+                },
+              }
+            : company,
+        ),
+      },
+    }),
+  );
+  await page.goto('./#/screener?ranking=fundamentos');
+  const region = page.getByRole('region', { name: 'Rankings de fundamentos' });
+  const ranking = region.getByLabel('Ranking', { exact: true });
+  const company = region.getByLabel('Buscar companhia', { exact: true });
+  await expect(region.getByText(/usam os últimos 12 meses de cada empresa/)).toBeVisible();
+  await ranking.selectOption('profitability');
+  await expect(region.getByRole('columnheader', { name: 'ROIC de 12 meses' })).toBeVisible();
+  await company.fill('WEG');
+  const weg = region.getByRole('row', { name: /WEG/ });
+  await expect(weg).toContainText('13,20%');
+  await expect(weg).toContainText('12 meses até 30/09/2026');
+  await company.fill('TOTVS');
+  await expect(region.getByRole('row', { name: /TOTVS/ })).toContainText('Exercício de 2025');
+  await ranking.selectOption('leverage');
+  await company.fill('WEG');
+  await expect(weg).toContainText('2,00×');
+
+  await page.route('**/cvm-trailing-accounts-*.json', (route) => route.fulfill({ status: 500 }));
+  await page.reload();
+  await expect(region.getByText(/Todos os fatores usam o exercício de 2025/)).toBeVisible();
+  await ranking.selectOption('profitability');
+  await expect(region.getByRole('columnheader', { name: 'ROIC em 2025' })).toBeVisible();
 });
 
 test('abre pelos atalhos, combina faixas e inspeciona a evolução anual', async ({ page }) => {

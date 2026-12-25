@@ -6,6 +6,7 @@ import { ButtonLink, Select, Table } from '../../shared/ui';
 import { compareNames } from '../screener/presentation';
 import type { FundamentalRow } from './fundamentalRanks';
 import {
+  accountsNote,
   formatRankingScore,
   formatRankingValue,
   isAggregate,
@@ -34,7 +35,8 @@ export function FundamentalComparison({
   const selected = first && second ? ([first, second] as const) : null;
   const annualSources = selected?.map((company) => company.growthHistory.points.at(-1)?.filingUrl);
   const latest = years.at(-1);
-  const factors = rankingFactors(first?.metric ?? 'ROIC', years, marketTradeDate);
+  const trailing = Boolean(first?.accountsDate ?? second?.accountsDate);
+  const factors = rankingFactors(first?.metric ?? 'ROIC', years, marketTradeDate, trailing);
 
   if (names.length < 2) return null;
 
@@ -117,10 +119,12 @@ export function FundamentalComparison({
                             : null) ??
                           (factor === 'moat' && company.lowCapex ? lowCapexNotice : null) ??
                           (factor === 'leverage' && company.debtNotice ? adjustedDebtLabel : null);
+                        const accounts = trailing ? accountsNote(company, factor, years) : null;
                         const score = showScore ? company.zScores[factor] : undefined;
                         return (
                           <td key={company.name}>
                             <span>{formatRankingValue(company, factor)}</span>
+                            {accounts && <small>{accounts}</small>}
                             {notice && <small>{notice}</small>}
                             {showScore && (
                               <small>

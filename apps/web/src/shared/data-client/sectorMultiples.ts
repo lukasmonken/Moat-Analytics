@@ -2,6 +2,12 @@ import { parseSectorMultiples, parseTrailingAccounts } from '@moat/data-contract
 import sectorMultiplesUrl from '../../../../../data/public/cvm-sector-multiples.json?url&no-inline';
 import trailingAccountsUrl from '../../../../../data/public/cvm-trailing-accounts.json?url&no-inline';
 
+export async function loadTrailingAccounts(signal: AbortSignal) {
+  const response = await fetch(trailingAccountsUrl, { signal });
+  if (!response.ok) throw new Error('Falha ao carregar as contas de 12 meses.');
+  return parseTrailingAccounts(await response.json());
+}
+
 export async function loadSectorMultiples(signal: AbortSignal) {
   const [annual, trailing] = await Promise.all(
     [sectorMultiplesUrl, trailingAccountsUrl].map(async (url): Promise<unknown> => {

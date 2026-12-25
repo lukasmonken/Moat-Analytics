@@ -2,6 +2,7 @@ import type {
   MarketYieldsSnapshot,
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
+  TrailingAccountsSnapshot,
 } from '@moat/data-contracts';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
@@ -18,6 +19,7 @@ import {
   storeMarketYields,
 } from '../../shared/data-client/marketYields';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
+import { loadTrailingAccounts } from '../../shared/data-client/sectorMultiples';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
@@ -63,6 +65,7 @@ import {
   type FundamentalRow,
 } from './fundamentalRanks';
 import {
+  accountsNote,
   capexCoverageNotes,
   formatRankingScore,
   formatRankingValue,
@@ -71,6 +74,7 @@ import {
   priceYearNotice,
   rankingFactorLabels as labels,
   rankingGapReason,
+  trailingNote,
 } from './rankingPresentation';
 import { fundamentalRankingReport } from './rankingReport';
 import './ranking.css';
@@ -89,6 +93,7 @@ type RankingSource = {
   comparison: ComparisonData;
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
+  trailing: TrailingAccountsSnapshot | null;
 };
 type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: RankingSource };
 
@@ -453,6 +458,11 @@ function RankingResults({ data }: { data: RankingData }) {
         years={years}
         marketTradeDate={marketTradeDate}
       />
+      <p>
+        {data.trailing
+          ? trailingNote
+          : `Todos os fatores usam o exercício de ${years.at(-1)} ou os cinco últimos, sem os trimestres seguintes.`}
+      </p>
       {aggregate && (
         <p>
           {scoreSampleSize === 0
@@ -534,7 +544,7 @@ function RankingResults({ data }: { data: RankingData }) {
                       aria-sort={signedDirection(factor) === 1 ? 'descending' : 'ascending'}
                     >
                       {factor === 'profitability'
-                        ? `${group} em ${years.at(-1)}`
+                        ? `${group} ${data.trailing ? 'de 12 meses' : `em ${years.at(-1)}`}`
                         : factor === 'price'
                           ? priceLabel
                           : criterion}
@@ -558,6 +568,7 @@ function RankingResults({ data }: { data: RankingData }) {
                     const gapReason = rankingGapReason(row, factor);
                     const priceYear =
                       factor === 'price' || factor === 'score' ? priceYearNotice(row, years) : null;
+                    const accounts = data.trailing ? accountsNote(row, factor, years) : null;
                     return (
                       <tr key={row.name}>
                         <td className="ranking-position">
@@ -594,6 +605,7 @@ function RankingResults({ data }: { data: RankingData }) {
                         </th>
                         <td>
                           {formatRankingValue(row, factor)}
+                          {accounts && <small>{accounts}</small>}
                           {gapReason && <small>{gapReason}</small>}
                           {priceYear && <small className="ranking-flag">{priceYear}</small>}
                         </td>
@@ -681,7 +693,13 @@ export function FundamentalRanking() {
   const data = useMemo(
     () =>
       source
-        ? buildFundamentalRanks(source.comparison, source.leverage, source.reinvestment, market)
+        ? buildFundamentalRanks(
+            source.comparison,
+            source.leverage,
+            source.reinvestment,
+            market,
+            source.trailing,
+          )
         : null,
     [source, market],
   );
@@ -694,8 +712,9 @@ export function FundamentalRanking() {
       loadSectorRoicComparison(signal),
       loadSectorLeverage(signal).catch(() => null),
       loadSectorReinvestment(signal).catch(() => null),
+      loadTrailingAccounts(signal).catch(() => null),
     ])
-      .then(([roe, roic, leverage, reinvestment]) => {
+      .then(([roe, roic, leverage, reinvestment, trailing]) => {
         if (!signal.aborted) {
           setState({
             status: 'ready',
@@ -703,6 +722,7 @@ export function FundamentalRanking() {
               comparison: combineSnapshots(roe, roic),
               leverage,
               reinvestment,
+              trailing,
             },
           });
         }

@@ -3,6 +3,7 @@ import {
   parseSectorLeverage,
   parseSectorReinvestment,
   parseSectorRoicComparison,
+  parseTrailingAccounts,
   type MarketYieldsSnapshot,
 } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
@@ -14,6 +15,7 @@ import {
   rankPositions,
 } from '../apps/web/src/features/ranking/fundamentalRanks';
 import {
+  accountsNote,
   formatRankingValue,
   priceYearNotice,
   rankingGapReason,
@@ -23,7 +25,7 @@ import {
   fundamentalRankingReport,
 } from '../apps/web/src/features/ranking/rankingReport';
 import { rankRoicDrawdown } from '../apps/web/src/features/ranking/roicDrawdown';
-import { readCvm2025 } from './fixtures/annual-cvm-2025';
+import { readCvm2025, trailingFrom2025 } from './fixtures/annual-cvm-2025';
 
 function sources() {
   const roe = parseSectorComparison(readCvm2025('cvm-sector-comparison'));
@@ -257,6 +259,103 @@ describe('Rankings de fundamentos', () => {
       },
     );
     expect(withoutPrice.sheets[0]?.columns.map(({ label }) => label)).not.toContain('NOPAT/EV');
+  });
+
+  it('usa os últimos 12 meses em rentabilidade, dívida e preço e mantém o ano nos demais fatores', () => {
+    const { data, leverage, reinvestment } = sources();
+    const quarter = {
+      startDate: '2025-10-01',
+      filing: {
+        form: 'ITR' as const,
+        referenceDate: '2026-09-30',
+        receivedAt: '2026-11-10',
+        version: 1,
+        filingUrl: 'https://www.rad.cvm.gov.br/a?NumeroSequencialDocumento=1',
+      },
+      capital: {
+        openingDate: '2025-09-30',
+        openingBrl: 900,
+        closingBrl: 1100,
+        openingFilingUrl: 'https://www.rad.cvm.gov.br/a?NumeroSequencialDocumento=2',
+      },
+    };
+    const build = (change: object, tradeDate = '2026-12-23', name = 'WEG S.A.', cap = 1000) => {
+      const input = trailingFrom2025();
+      const trailing = parseTrailingAccounts({
+        ...input,
+        companies: input.companies.map((company) =>
+          company.name === name ? { ...company, ...quarter, ...change } : company,
+        ),
+      });
+      const market: MarketYieldsSnapshot = {
+        tradeDate,
+        selectionAsOf: data.roic.asOf,
+        companies: [
+          {
+            name,
+            marketCapBrl: cap,
+            valuation: {
+              metric: name === 'WEG S.A.' ? 'operatingYield' : 'earningsYield',
+              value: 0.01,
+              accounting: { referenceDate: '2025-12-31' },
+              reason: null,
+            },
+          },
+        ],
+      };
+      const ranks = buildFundamentalRanks(data, leverage, reinvestment, market, trailing);
+      const row = ranks.rows.find((candidate) => candidate.name === name);
+      if (!row) throw new Error('Companhia ausente.');
+      return { ranks, row };
+    };
+    const annual = buildFundamentalRanks(data, leverage, reinvestment);
+    const before = annual.rows.find(({ name }) => name === 'WEG S.A.');
+    expect(annual.trailing).toBe(false);
+
+    const accounts = { ebitBrl: 200, ebitdaBrl: 250, netDebtBrl: 500 };
+    const { ranks, row } = build(accounts);
+    expect(ranks.trailing).toBe(true);
+    expect(row.profitability).toBeCloseTo(0.132, 12);
+    expect(row.leverage).toBe(2);
+    expect(row.price).toBeCloseTo(0.088, 12);
+    expect([row.moat, row.risk, row.growth]).toEqual([before?.moat, before?.risk, before?.growth]);
+    expect(accountsNote(row, 'price', ranks.years)).toBe('12 meses até 30/09/2026');
+    expect(accountsNote(row, 'growth', ranks.years)).toBeNull();
+    expect(priceYearNotice(row, ranks.years)).toBeNull();
+    // Quem não tem ITR posterior à DFP continua com o exercício.
+    const other = ranks.rows.find(({ name }) => name === 'TOTVS S.A.');
+    expect(other?.profitability).toBe(
+      annual.rows.find(({ name }) => name === 'TOTVS S.A.')?.profitability,
+    );
+    expect(other && accountsNote(other, 'profitability', ranks.years)).toBe('Exercício de 2025');
+
+    const bank = build({ netIncomeBrl: 150 }, '2026-12-23', 'ITAU UNIBANCO HOLDING S.A.').row;
+    expect([bank.profitability, bank.price]).toEqual([0.15, 0.15]);
+
+    // A conta que falta vira lacuna, sem voltar ao ano em silêncio.
+    const gap = build({
+      ...accounts,
+      ebitdaBrl: null,
+      capital: null,
+      capitalGap: 'Sem balanço comparável.',
+      gaps: {
+        ...trailingFrom2025().companies.find(({ name }) => name === 'WEG S.A.')?.gaps,
+        ebitdaBrl: 'Sem depreciação.',
+      },
+    }).row;
+    expect([gap.profitability, gap.leverage, gap.score]).toEqual([null, null, null]);
+    expect(gap.gaps.profitability?.reason).toBe('Sem balanço comparável.');
+    expect(gap.gaps.leverage?.reason).toBe('Sem depreciação.');
+    expect(build({ ...accounts, ebitdaBrl: -1 }).row.gaps.leverage?.status).toBe('not-applicable');
+    expect(build({ ...accounts, netDebtBrl: -2000 }).row.gaps.price?.status).toBe('not-applicable');
+    // Um pregão anterior ao recebimento do ITR não usa as contas dele.
+    const early = build(accounts, '2026-11-09').row;
+    expect([early.price, early.priceReferenceDate]).toEqual([0.01, '2025-12-31']);
+
+    expect(() => build({ capitalGap: 'Sobra.' })).toThrow('12 meses inválido');
+    expect(() => build({ capital: { ...quarter.capital, openingDate: '2025-06-30' } })).toThrow(
+      '12 meses inválido',
+    );
   });
 
   it('exporta o drawdown com lacunas vazias e motivo', () => {

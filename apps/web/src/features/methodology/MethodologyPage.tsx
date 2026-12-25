@@ -5,7 +5,7 @@ const factors = [
   {
     name: 'Rentabilidade',
     scope: 'ROIC e ROE',
-    text: 'ROIC estimado ou ROE do último exercício. Maior é melhor.',
+    text: 'ROIC estimado ou ROE dos últimos 12 meses, sobre a média do balanço mais recente e do mesmo trimestre do ano anterior. Maior é melhor.',
   },
   {
     name: (
@@ -16,7 +16,7 @@ const factors = [
       </>
     ),
     scope: 'Só ROIC',
-    text: 'NOPAT dividido pelo reinvestimento, que soma o CAPEX (imobilizado, intangível, ativos de contrato, propriedades para investimento, ativos biológicos e frota) à variação do capital de giro (contas a receber mais estoques, menos fornecedores). Exige reinvestimento positivo. Maior é melhor.',
+    text: 'NOPAT dividido pelo reinvestimento do último exercício, que soma o CAPEX (imobilizado, intangível, ativos de contrato, propriedades para investimento, ativos biológicos e frota) à variação do capital de giro (contas a receber mais estoques, menos fornecedores). Exige reinvestimento positivo. Maior é melhor.',
   },
   {
     name: (
@@ -27,7 +27,7 @@ const factors = [
       </>
     ),
     scope: 'Só ROIC',
-    text: 'Empréstimos e financiamentos menos caixa e equivalentes, divididos pelo EBITDA estimado. O EBITDA soma o EBIT à depreciação e amortização. Exige EBITDA positivo. Menor é melhor.',
+    text: 'Empréstimos e financiamentos menos caixa e equivalentes, no balanço mais recente, divididos pelo EBITDA estimado dos últimos 12 meses. O EBITDA soma o EBIT à depreciação e amortização. Exige EBITDA positivo. Menor é melhor.',
   },
   {
     name: 'Drawdown do ROIC',
@@ -42,7 +42,7 @@ const factors = [
   {
     name: 'Preço',
     scope: 'ROIC e ROE',
-    text: 'NOPAT dividido pelo valor da firma (valor de mercado mais dívida líquida). No grupo de ROE, lucro da controladora dividido pelo valor de mercado. Maior é melhor.',
+    text: 'NOPAT dos últimos 12 meses dividido pelo valor da firma (valor de mercado mais dívida líquida). No grupo de ROE, lucro da controladora dividido pelo valor de mercado. Maior é melhor.',
   },
 ] as const;
 

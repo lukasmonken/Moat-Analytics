@@ -28,12 +28,19 @@ export const gapLabels: Record<FactorGap['status'], string> = {
   incomplete: 'Histórico incompleto',
 };
 
-export function investmentsNote({ amountBrl, ratio }: NonNullable<FundamentalRow['investments']>) {
+export function investmentsNote({
+  amountBrl,
+  ratio,
+  year,
+}: NonNullable<FundamentalRow['investments']>) {
   return (
-    `Aplicações financeiras de curto prazo de ${formatCompactCurrency(amountBrl)} fora da conta.` +
+    `Aplicações financeiras de curto prazo de ${formatCompactCurrency(amountBrl)}${year ? ` no balanço de ${year}` : ''} fora da conta.` +
     (ratio === null ? '' : ` Com o desconto, seria ${formatRatio(ratio)}.`)
   );
 }
+
+export const trailingNote =
+  'Rentabilidade, dívida e preço usam os últimos 12 meses de cada empresa. Os demais fatores usam os exercícios fechados.';
 
 export const lowCapexNotice = 'CAPEX abaixo de 35% da depreciação e amortização.';
 
@@ -84,6 +91,7 @@ export function rankingGapReason(row: FundamentalRow, factor: FundamentalFactor)
 }
 
 export function priceYearNotice(row: FundamentalRow, years: number[]): string | null {
+  if (row.accountsDate && row.priceReferenceDate === row.accountsDate) return null;
   const latest = years.at(-1);
   const year = row.priceReferenceDate?.slice(0, 4);
   return year && latest && year !== latest.toString()
@@ -91,16 +99,31 @@ export function priceYearNotice(row: FundamentalRow, years: number[]): string | 
     : null;
 }
 
+const trailingFactorNames: readonly FundamentalFactor[] = ['profitability', 'leverage', 'price'];
+
+/** Data das contas de cada empresa nos fatores que usam os últimos 12 meses. */
+export function accountsNote(row: FundamentalRow, factor: FundamentalFactor, years: number[]) {
+  if (!trailingFactorNames.includes(factor) || row[factor] === null) return null;
+  if (row.accountsDate) {
+    return factor === 'price' && row.priceReferenceDate !== row.accountsDate
+      ? null
+      : `12 meses até ${formatDate(row.accountsDate)}`;
+  }
+  return factor === 'price' ? null : `Exercício de ${years.at(-1)}`;
+}
+
 export function rankingFactors(
   metric: FundamentalRow['metric'],
   years: number[],
   marketTradeDate: string | null,
+  trailing: boolean,
 ) {
   const isRoic = metric === 'ROIC';
   const latest = years.at(-1)?.toString();
+  const recent = trailing ? 'Últimos 12 meses' : latest;
   const period = years.length > 1 ? `${years[0]} a ${latest}` : latest;
   const factors: { factor: FundamentalFactor; label: string; period?: string | undefined }[] = [
-    { factor: 'profitability', label: metric, period: latest },
+    { factor: 'profitability', label: metric, period: recent },
     {
       factor: 'growth',
       label: `Crescimento anualizado ${isRoic ? 'do NOPAT' : 'do lucro atribuível'}`,
@@ -110,7 +133,7 @@ export function rankingFactors(
   if (isRoic) {
     factors.push(
       { factor: 'moat', label: rankingFactorLabels.moat, period: latest },
-      { factor: 'leverage', label: rankingFactorLabels.leverage, period: latest },
+      { factor: 'leverage', label: rankingFactorLabels.leverage, period: recent },
       { factor: 'risk', label: rankingFactorLabels.risk, period },
     );
   }

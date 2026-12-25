@@ -16,6 +16,7 @@ import {
   priceYearNotice,
   rankingFactors,
   rankingGapReason,
+  trailingNote,
 } from './rankingPresentation';
 import { historyGapLabel, type RoicDrawdownRow } from './roicDrawdown';
 
@@ -69,7 +70,7 @@ export function fundamentalRankingReport(
   const { years, marketTradeDate, selectionAsOf, source, excluded } = data;
   const isRoic = metric === 'ROIC';
   const earnings = isRoic ? 'NOPAT' : 'Lucro atribuível';
-  const factors = rankingFactors(metric, years, marketTradeDate).filter(
+  const factors = rankingFactors(metric, years, marketTradeDate, data.trailing).filter(
     (entry) => marketTradeDate !== null || (entry.factor !== 'price' && entry.factor !== 'score'),
   );
   const columns: Column[] = [
@@ -87,6 +88,9 @@ export function fundamentalRankingReport(
     }),
     { label: `${earnings} em ${years[0]}`, format: 'currency', width: 24 },
     { label: `${earnings} em ${years.at(-1)}`, format: 'currency', width: 24 },
+    ...(data.trailing
+      ? [{ label: 'Contas de 12 meses até', format: 'date' as const, width: 24 }]
+      : []),
     ...(marketTradeDate
       ? [{ label: 'Balanço usado no preço', format: 'date' as const, width: 24 }]
       : []),
@@ -122,6 +126,7 @@ export function fundamentalRankingReport(
             ),
             row.growthBaseBrl,
             row.growthFinalBrl,
+            ...(data.trailing ? [row.accountsDate ? new Date(row.accountsDate) : null] : []),
             ...(marketTradeDate
               ? [row.priceReferenceDate ? new Date(row.priceReferenceDate) : null]
               : []),
@@ -143,6 +148,7 @@ export function fundamentalRankingReport(
       ...excluded
         .filter((company) => company.metric === metric)
         .map(({ name, note }): [string, string] => ['Fora do ranking', `${name}. ${note}`]),
+      ...(data.trailing ? [['Contas', trailingNote] as const] : []),
       [
         'Z-score',
         `Calculado no grupo completo de ${metric}. Acima de zero é melhor que a média do grupo.`,

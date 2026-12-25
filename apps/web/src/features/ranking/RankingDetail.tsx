@@ -4,6 +4,7 @@ import { companyValuationPath } from '../../shared/navigation/valuation';
 import { Button, ButtonLink, Table } from '../../shared/ui';
 import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
 import {
+  accountsNote,
   formatRankingScore,
   formatRankingValue,
   investmentsNote,
@@ -35,7 +36,7 @@ export function RankingDetail({
   const headingId = `${id}-heading`;
   const standalone = onClose !== undefined;
   const factors: { factor: FundamentalFactor; label: string; period?: string | undefined }[] =
-    rankingFactors(row.metric, years, marketTradeDate).filter(
+    rankingFactors(row.metric, years, marketTradeDate, row.accountsDate !== null).filter(
       ({ factor }) => marketTradeDate !== null || (factor !== 'price' && factor !== 'score'),
     );
   if (row.metric === 'ROE') {
@@ -104,6 +105,7 @@ export function RankingDetail({
               const reason = rankingGapReason(row, factor);
               const priceYear = factor === 'price' ? priceYearNotice(row, years) : null;
               const investments = factor === 'leverage' ? row.investments : null;
+              const accounts = row.accountsDate ? accountsNote(row, factor, years) : null;
               const zScore = isAggregate(factor) ? undefined : row.zScores[factor];
               return (
                 <tr key={factor}>
@@ -113,6 +115,7 @@ export function RankingDetail({
                   </th>
                   <td>
                     {formatRankingValue(row, factor)}
+                    {accounts && <small>{accounts}</small>}
                     {reason && <small>{reason}</small>}
                     {priceYear && <small>{priceYear}</small>}
                     {investments && <small>{investmentsNote(investments)}</small>}
