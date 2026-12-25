@@ -4,15 +4,58 @@ import type { ReportSheet, WorkbookReport } from '../../shared/export/report';
 import {
   annualComparisonContext,
   annualObservation,
-  annualRate,
   comparisonSector,
   type Company,
   type ComparisonData,
 } from './companyQualityData';
 import { formatRate } from './QualityHistory';
+import { formatDate } from './financialPresentation';
+import { companyRate, resultParts, type RecentAccounts, type RecentByName } from './recentAccounts';
 
-function calculationReportRows(companies: Company[], year: number): ReportSheet['rows'] {
+function recentReportRows(recent: RecentAccounts, taxRate: number): ReportSheet['rows'] {
+  const { name, metric, filing, capital } = recent.accounts;
+  const closing = new Date(filing.referenceDate);
+  const { label, total, parts } = resultParts(recent);
+  const row = (text: string, date: Date, amount: number, source: string | null = null) => [
+    name,
+    metric,
+    text,
+    source,
+    date,
+    amount,
+  ];
+  const base = metric === 'ROIC' ? 'Capital investido' : 'Patrimônio';
+  return [
+    ...(total === null
+      ? []
+      : [
+          row(`${label} de 12 meses`, closing, total),
+          ...parts.map((part) => row(`${label} · ${part.label}`, closing, part.amount)),
+          ...(metric === 'ROIC' ? [row('NOPAT estimado', closing, total * (1 - taxRate))] : []),
+        ]),
+    ...(capital
+      ? [
+          row(
+            `${base} na abertura`,
+            new Date(capital.openingDate),
+            capital.openingBrl,
+            capital.openingFilingUrl,
+          ),
+          row(`${base} no fechamento`, closing, capital.closingBrl, filing.filingUrl),
+        ]
+      : []),
+  ];
+}
+
+function calculationReportRows(
+  companies: Company[],
+  year: number,
+  recentByName: RecentByName | null,
+  taxRate: number,
+): ReportSheet['rows'] {
   return companies.flatMap((company) => {
+    const recent = recentByName?.get(company.name);
+    if (recent) return recentReportRows(recent, taxRate);
     const observation = annualObservation(company, year);
     if (!observation?.inputs || !observation.filing) return [];
     const { filing } = observation;
@@ -72,8 +115,11 @@ export function comparisonReport(
   latestYear: number,
   rate: RiskFreeRate | null,
   { metric, order }: { metric: Company['metric'] | ''; order: 'name' | 'return' },
+  /** Contas de 12 meses quando esse é o período da página. */
+  recentByName: RecentByName | null = null,
 ): WorkbookReport {
   const showCdi = year === latestYear;
+  const statement = recentByName ? 'do balanço' : 'da DFP';
   return {
     sheets: [
       {
@@ -82,15 +128,17 @@ export function comparisonReport(
           { label: 'Companhia', width: 52 },
           { label: 'Setor CVM', width: 43 },
           { label: 'Indicador', width: 13 },
-          { label: 'Exercício', format: 'integer', width: 12 },
+          recentByName
+            ? { label: 'Período', width: 26 }
+            : { label: 'Exercício', format: 'integer', width: 12 },
           { label: 'Retorno', format: 'percent', width: 16 },
           ...(showCdi
             ? [{ label: 'Diferença para o CDI atual (p.p.)', format: 'number' as const, width: 33 }]
             : []),
           { label: 'Motivo da lacuna', width: 55 },
-          { label: 'Data-base da DFP', format: 'date', width: 20 },
-          { label: 'Recebimento da DFP', format: 'date', width: 24 },
-          { label: 'Versão da DFP', format: 'integer', width: 18 },
+          { label: `Data-base ${statement}`, format: 'date', width: 20 },
+          { label: `Recebimento ${statement}`, format: 'date', width: 24 },
+          { label: `Versão ${statement}`, format: 'integer', width: 18 },
           { label: 'Formulário da CVM', width: 64 },
           { label: 'Demonstrações de apoio', width: 64 },
           { label: 'Base contábil', width: 19 },
@@ -99,24 +147,33 @@ export function comparisonReport(
           { label: 'Fonte do contexto', width: 64 },
         ],
         rows: companies.map((company) => {
-          const observation = annualObservation(company, year);
-          const value = annualRate(observation);
-          const filing = observation?.filing;
+          const recent = recentByName?.get(company.name);
+          const annualFiling = annualObservation(company, year)?.filing;
+          const { value, reason } = companyRate(company, year, recent);
+          const filing = recent?.accounts.filing ?? annualFiling;
           const context = annualComparisonContext(company, year);
           return [
             company.name,
             company.sector,
             company.metric,
-            year,
+            !recentByName
+              ? year
+              : recent
+                ? `12 meses até ${formatDate(recent.accounts.filing.referenceDate)}`
+                : `Exercício de ${year}`,
             value,
             ...(showCdi ? [spreadToRiskFreeRate(value, rate)] : []),
-            observation?.reason ?? null,
+            reason,
             filing ? new Date(filing.referenceDate) : null,
             filing ? new Date(filing.receivedAt) : null,
             filing?.version ?? null,
             filing?.filingUrl ?? null,
-            filing?.supportingDocumentUrl ?? null,
-            filing ? (filing.basis === 'individual' ? 'Individual' : 'Consolidada') : null,
+            recent ? null : (annualFiling?.supportingDocumentUrl ?? null),
+            !recent && annualFiling
+              ? annualFiling.basis === 'individual'
+                ? 'Individual'
+                : 'Consolidada'
+              : null,
             comparisonSector(company),
             context?.note ?? null,
             context?.sourceUrl ?? null,
@@ -133,14 +190,24 @@ export function comparisonReport(
           { label: 'Data-base', format: 'date', width: 19 },
           { label: 'Valor em reais', format: 'currency', width: 24 },
         ],
-        rows: calculationReportRows(companies, year),
+        rows: calculationReportRows(companies, year, recentByName, data.roic.taxRate),
       },
     ],
     notes: [
       ['Data-base da seleção', new Date(data.roe.asOf)],
-      ['Exercício', year],
+      recentByName
+        ? [
+            'Período',
+            `Últimos 12 meses de cada empresa. Sem balanço trimestral compatível, vale o exercício de ${year}.`,
+          ]
+        : ['Exercício', year],
       ['Filtro de indicador', metric || 'ROE e ROIC'],
-      ['Ordenação', order === 'return' ? 'Maior retorno do exercício' : 'Nome (A–Z)'],
+      [
+        'Ordenação',
+        order === 'return'
+          ? `Maior retorno do ${recentByName ? 'período' : 'exercício'}`
+          : 'Nome (A–Z)',
+      ],
       ['ROE', 'Lucro atribuível à controladora dividido pelo patrimônio médio da controladora.'],
       ['ROIC', 'NOPAT estimado dividido pelo capital investido médio.'],
       [

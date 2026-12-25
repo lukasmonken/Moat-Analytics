@@ -59,15 +59,19 @@ export function annualRate(
 }
 
 export function orderByAnnualReturn(companies: Company[], year: number): Company[] {
-  const annualReturns = companies.map((company) => ({
-    company,
-    value: annualRate(annualObservation(company, year)),
-  }));
-  annualReturns.sort((left, right) => {
+  return orderByReturn(companies, (company) => annualRate(annualObservation(company, year)));
+}
+
+export function orderByReturn(
+  companies: Company[],
+  rateOf: (company: Company) => number | null,
+): Company[] {
+  const returns = companies.map((company) => ({ company, value: rateOf(company) }));
+  returns.sort((left, right) => {
     if (left.value === right.value) return compareNames(left.company.name, right.company.name);
     if (left.value === null) return 1;
     if (right.value === null) return -1;
     return right.value - left.value;
   });
-  return annualReturns.map(({ company }) => company);
+  return returns.map(({ company }) => company);
 }

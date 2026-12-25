@@ -114,16 +114,16 @@ export function MethodologyPage() {
               <tr>
                 <th scope="row">Diferença para o CDI atual</th>
                 <td>
-                  ROIC ou ROE do último exercício menos o CDI anualizado mais recente, em pontos
-                  percentuais.
+                  ROIC ou ROE de 12 meses, ou do último exercício, menos o CDI anualizado mais
+                  recente, em pontos percentuais.
                 </td>
               </tr>
             </tbody>
           </Table>
           <p>
-            O CDI atual é a taxa livre de risco provisória. A comparação aparece só no último
-            exercício, com a data da taxa. Anos anteriores ficam sem essa diferença, pois ainda não
-            há uma série histórica de juros compatível.
+            O CDI atual é a taxa livre de risco provisória. A comparação aparece nos últimos 12
+            meses e no último exercício, com a data da taxa. Anos anteriores ficam sem essa
+            diferença, pois ainda não há uma série histórica de juros compatível.
           </p>
           <p>
             Em Empresas, <strong>Comparar histórico</strong> mostra os cinco exercícios de uma

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import type { SectorMultiplesSnapshot } from '@moat/data-contracts';
+import type { SectorMultiplesSnapshot, TrailingCompany } from '@moat/data-contracts';
 
 const assets = JSON.parse(
   gunzipSync(readFileSync('tests/fixtures/annual-cvm-2025.json.gz')).toString('utf8'),
@@ -46,6 +46,18 @@ export function trailingFrom2025() {
         Object.entries(gaps).filter(([field]) => field !== 'returnRate' && field !== 'shares'),
       ),
     })),
+  };
+}
+
+/** Contas de 2025 com o ITR de 30/09/2026 da WEG, copiado do lote público. */
+export function trailingWithWeg() {
+  const batch = trailingFrom2025();
+  const weg = JSON.parse(
+    readFileSync('tests/fixtures/weg-trailing-2026-09.json', 'utf8'),
+  ) as TrailingCompany;
+  return {
+    ...batch,
+    companies: batch.companies.map((company) => (company.name === weg.name ? weg : company)),
   };
 }
 

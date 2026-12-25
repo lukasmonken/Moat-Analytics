@@ -1,0 +1,55 @@
+{
+  "name": "WEG S.A.",
+  "metric": "ROIC",
+  "startDate": "2025-10-01",
+  "filing": {
+    "form": "ITR",
+    "referenceDate": "2026-09-30",
+    "receivedAt": "2026-10-21",
+    "version": 1,
+    "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161774"
+  },
+  "revenueBrl": 40719467000,
+  "ebitBrl": 7884487000,
+  "ebitdaBrl": 8952604000,
+  "netIncomeBrl": 6268804000,
+  "dividendsJcpBrl": 3955319000,
+  "equityBrl": 19956834000,
+  "netDebtBrl": -1729571000,
+  "parts": {
+    "revenueBrl": {
+      "annual": 40804110000,
+      "current": 30472677000,
+      "prior": 30557320000
+    },
+    "ebitBrl": {
+      "annual": 7998741000,
+      "current": 5887920000,
+      "prior": 6002174000
+    },
+    "ebitdaBrl": {
+      "annual": 9000037000,
+      "current": 6660599000,
+      "prior": 6708032000
+    },
+    "netIncomeBrl": {
+      "annual": 6376219000,
+      "current": 4681042000,
+      "prior": 4788457000
+    },
+    "dividendsJcpBrl": {
+      "annual": 5376507000,
+      "current": 1730223000,
+      "prior": 3151411000
+    }
+  },
+  "restated": false,
+  "gaps": {},
+  "capital": {
+    "openingDate": "2025-09-30",
+    "openingBrl": 20850837000,
+    "closingBrl": 19637572000,
+    "openingFilingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152433"
+  },
+  "capitalGap": null
+}

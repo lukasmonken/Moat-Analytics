@@ -128,7 +128,7 @@ test('compara ROE e ROIC na mesma lista e exporta toda a seleção', async ({ pa
   expect(exportedAccounts).toContainEqual(['BPP 2.02.01', 2_176_337_000]);
   expect(getCell(ambevAccounts, 14, 1)?.value).toBeUndefined();
 
-  await region.getByLabel('Exercício').selectOption('2024');
+  await region.getByLabel('Período').selectOption('2024');
   await expect(table.getByRole('columnheader', { name: 'Diferença para o CDI atual' })).toHaveCount(
     0,
   );
@@ -169,7 +169,7 @@ test('mantém empresas sem ROIC na lista e pagina o setor inteiro', async ({ pag
   await region.getByLabel('Setor', { exact: true }).selectOption({ label: 'Papel e Celulose' });
   await expect(rows.nth(1)).toContainText(/KLABIN S\.A\..*7,16\s*%/s);
   await expect(rows.nth(2)).toContainText(/SUZANO S\.A\..*5,66\s*%/s);
-  await region.getByLabel('Exercício').selectOption('2024');
+  await region.getByLabel('Período').selectOption('2024');
   await expect(rows.nth(1)).toContainText(/KLABIN S\.A\..*7,70\s*%/s);
 
   await region.getByLabel('Setor', { exact: true }).selectOption({ label: 'Alimentos' });
@@ -231,7 +231,7 @@ test('ordena os retornos de um indicador e exporta todo o recorte em ordem', asy
   expect(getAutoFilter(all)?.ref?.split(':')[1]).toMatch(/^[A-Z]+145$/);
   expect(getCell(all, 2, 1)?.value).toBe('ALLOS S.A.');
 
-  await region.getByRole('combobox', { name: 'Exercício', exact: true }).selectOption('2024');
+  await region.getByRole('combobox', { name: 'Período', exact: true }).selectOption('2024');
   await expect(pagination).toContainText('Página 1 de 2');
   await expect(
     region.getByRole('columnheader', { name: 'ROE em 2024', exact: true }),

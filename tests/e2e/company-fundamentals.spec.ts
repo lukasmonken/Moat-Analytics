@@ -31,12 +31,12 @@ test('filtra endividamento e reinvestimento e exibe margens só para empresas de
   await expect(margins).toContainText('Margem operacional19,60%');
   await expect(margins).toContainText('Margem líquida16,61%');
 
-  await region.getByLabel('Exercício', { exact: true }).selectOption('2024');
+  await region.getByLabel('Período', { exact: true }).selectOption('2024');
   await expect(leverage).toHaveCount(0);
   await expect(moat).toHaveCount(0);
   await expect(weg).toBeVisible();
 
-  await region.getByLabel('Exercício', { exact: true }).selectOption('2025');
+  await region.getByLabel('Período', { exact: true }).selectOption('2025');
   await expect(leverage).toHaveValue('negative');
   await expect(moat).toHaveValue('1-2');
   await search.fill('Camil');

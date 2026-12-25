@@ -16,6 +16,7 @@ import {
 import { formatCurrency, formatDate } from './financialPresentation';
 import { AnnualReturns, ComparisonNote } from './AnnualReturns';
 import { formatRate } from './QualityHistory';
+import { resultParts, type RecentAccounts } from './recentAccounts';
 
 function RoeCalculation({
   inputs,
@@ -156,6 +157,50 @@ function RoicCalculation({
   );
 }
 
+function RecentCalculation({ recent, taxRate }: { recent: RecentAccounts; taxRate: number }) {
+  const { accounts, factors } = recent;
+  const { capital, filing } = accounts;
+  const isRoic = accounts.metric === 'ROIC';
+  const { label, total, parts } = resultParts(recent);
+  const base = isRoic ? 'Capital investido' : 'Patrimônio da controladora';
+  const amounts: [string, number][] = [];
+  if (total !== null) {
+    amounts.push([`${label} de 12 meses`, total]);
+    for (const part of parts) amounts.push([part.label, part.amount]);
+    if (isRoic) amounts.push(['NOPAT estimado', total * (1 - taxRate)]);
+  }
+  if (capital)
+    amounts.push(
+      [`${base} em ${formatDate(capital.openingDate)}`, capital.openingBrl],
+      [`${base} em ${formatDate(filing.referenceDate)}`, capital.closingBrl],
+      [`${base} médio`, (capital.openingBrl + capital.closingBrl) / 2],
+    );
+  return (
+    <>
+      <p>
+        <strong>
+          {accounts.metric} de 12 meses: {formatRate(factors.profitability.value)}
+        </strong>
+        {factors.profitability.gap && ` · ${factors.profitability.gap.reason}`}
+      </p>
+      {isRoic && (
+        <p>
+          Capital investido = patrimônio líquido + empréstimos e financiamentos − caixa e
+          equivalentes. Alíquota padronizada de {formatRate(taxRate)}.
+        </p>
+      )}
+      <dl className="company-metadata">
+        {amounts.map(([name, amount]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{formatCurrency(amount)}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export interface CompanyIndicator {
   label: string;
   value: string;
@@ -169,6 +214,7 @@ const calculationHeadingId = 'company-quality-calculation-heading';
 export function CompanyCalculation({
   company,
   year,
+  recent,
   years,
   taxRate,
   margins,
@@ -179,6 +225,8 @@ export function CompanyCalculation({
   indicators: CompanyIndicator[];
   margins?: SectorMarginCompany | undefined;
   year: number;
+  /** Contas de 12 meses, quando são elas que a página mostra. */
+  recent?: RecentAccounts | undefined;
   taxRate: number;
 }) {
   const focus = useRef<HTMLElement>(null);
@@ -198,7 +246,8 @@ export function CompanyCalculation({
       ref={focus}
     >
       <h3 id={calculationHeadingId}>
-        {company.name} · {year}
+        {company.name} ·{' '}
+        {recent ? `12 meses até ${formatDate(recent.accounts.filing.referenceDate)}` : year}
       </h3>
       <div>
         <ButtonLink to={companySheetPath(company.name)} variant="quiet">
@@ -212,9 +261,11 @@ export function CompanyCalculation({
         <p>Setor cadastral na CVM · {company.sector}</p>
       )}
       {context && <ComparisonNote context={context} />}
-      {observation?.reason && <p>{observation.reason}</p>}
-      {!observation && <p>Demonstrativo indisponível para este exercício.</p>}
-      {observation?.inputs &&
+      {recent && <RecentCalculation recent={recent} taxRate={taxRate} />}
+      {!recent && observation?.reason && <p>{observation.reason}</p>}
+      {!recent && !observation && <p>Demonstrativo indisponível para este exercício.</p>}
+      {!recent &&
+        observation?.inputs &&
         ('roe' in observation ? (
           <RoeCalculation inputs={observation.inputs} />
         ) : (
@@ -231,8 +282,8 @@ export function CompanyCalculation({
         />
       </section>
       {indicators.length > 0 && (
-        <section aria-label={`Outros indicadores de ${year}`}>
-          <h4>Outros indicadores de {year}</h4>
+        <section aria-label={recent ? 'Outros indicadores' : `Outros indicadores de ${year}`}>
+          <h4>Outros indicadores{!recent && ` de ${year}`}</h4>
           <dl className="company-metadata">
             {indicators.map(({ label, value, reason, notice }) => (
               <div key={label}>
@@ -271,6 +322,29 @@ export function CompanyCalculation({
             </dl>
           )}
         </section>
+      )}
+      {recent && (
+        <p className="company-source-links">
+          <a href={recent.accounts.filing.filingUrl} target="_blank" rel="noreferrer">
+            Formulário ITR na CVM
+          </a>
+          <span>
+            Data-base{' '}
+            <time dateTime={recent.accounts.filing.referenceDate}>
+              {formatDate(recent.accounts.filing.referenceDate)}
+            </time>
+            {' · '}Recebimento{' '}
+            <time dateTime={recent.accounts.filing.receivedAt}>
+              {formatDate(recent.accounts.filing.receivedAt)}
+            </time>
+            {' · '}Versão {recent.accounts.filing.version}
+          </span>
+          {recent.accounts.capital && (
+            <a href={recent.accounts.capital.openingFilingUrl} target="_blank" rel="noreferrer">
+              ITR de {formatDate(recent.accounts.capital.openingDate)}
+            </a>
+          )}
+        </p>
       )}
       {filing && (
         <p className="company-source-links">

@@ -3,6 +3,7 @@ import type {
   SectorLeverageSnapshot,
   SectorMarginsSnapshot,
   SectorReinvestmentSnapshot,
+  TrailingAccountsSnapshot,
 } from '@moat/data-contracts';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -16,6 +17,7 @@ import { cdiRateUrl } from '../../shared/data-client/riskFreeRate';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorMargins } from '../../shared/data-client/sectorMargins';
+import { loadTrailingAccounts } from '../../shared/data-client/sectorMultiples';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
@@ -49,20 +51,21 @@ import {
 } from './CompanyQualityCalculation';
 import {
   annualComparisonContext,
-  annualObservation,
-  annualRate,
   combineSnapshots,
   comparisonSector,
-  orderByAnnualReturn,
+  orderByReturn,
   type Company,
   type ComparisonData,
 } from './companyQualityData';
 import { comparisonReport } from './companyQualityReport';
+import { companyRate, recentAccounts } from './recentAccounts';
 import { formatPoints, formatRate } from './QualityHistory';
 import { formatCompactCurrency, formatCurrency, formatDate } from './financialPresentation';
 import './sector-comparison.css';
 
-type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; data: ComparisonData };
+type LoadState =
+  | { status: 'loading' | 'error' }
+  | { status: 'ready'; data: ComparisonData; trailing: TrailingAccountsSnapshot | null };
 
 function CdiReference({ state, reload }: { state: RiskFreeRateState; reload: () => void }) {
   return (
@@ -158,8 +161,11 @@ function CompareHistory({ companies, years }: { companies: Company[]; years: num
   );
 }
 
+const recentPeriod = 'recent';
+
 function ComparisonResults({
   data,
+  trailing,
   rateState,
   reloadRate,
   marketYields,
@@ -168,6 +174,7 @@ function ComparisonResults({
   margins,
 }: {
   data: ComparisonData;
+  trailing: TrailingAccountsSnapshot | null;
   marketYields: MarketYieldsSnapshot | null;
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
@@ -177,7 +184,7 @@ function ComparisonResults({
 }) {
   const { companies, roe, roic } = data;
   const latestYear = roe.years.at(-1) ?? 0;
-  const [year, setYear] = useState(latestYear);
+  const [period, setPeriod] = useState<number | typeof recentPeriod>(recentPeriod);
   const [search, setSearch] = useState('');
   const [sector, setSector] = useState('');
   const [metric, setMetric] = useState<Company['metric'] | ''>('');
@@ -192,12 +199,22 @@ function ComparisonResults({
     [companies],
   );
   const rate = rateState.status === 'ready' ? rateState.rate : null;
+  const marketOfSelection = marketYields?.selectionAsOf === roe.asOf ? marketYields : null;
+  const recentByName = useMemo(
+    () => recentAccounts(data, trailing, marketOfSelection),
+    [data, trailing, marketOfSelection],
+  );
+  // Sem balanço posterior ao anual, a página abre no último exercício.
+  const isRecent = period === recentPeriod && recentByName.size > 0;
+  const year = period === recentPeriod ? latestYear : period;
+  const recentOf = (name: string) => (isRecent ? recentByName.get(name) : undefined);
+  const rateOf = (company: Company) => companyRate(company, year, recentOf(company.name));
   const showCdi = year === latestYear;
   const outdatedSelection =
     showCdi && marketYields !== null && marketYields.selectionAsOf !== roe.asOf
       ? marketYields.selectionAsOf
       : null;
-  const yieldSnapshot = showCdi && marketYields?.selectionAsOf === roe.asOf ? marketYields : null;
+  const yieldSnapshot = showCdi ? marketOfSelection : null;
   const yieldsByName = useMemo(
     () => new Map(yieldSnapshot?.companies.map(({ name, valuation }) => [name, valuation])),
     [yieldSnapshot],
@@ -222,7 +239,7 @@ function ComparisonResults({
   const showReinvestmentFilter = reinvestmentSnapshot !== null && metric !== 'ROE';
   const activeLeverageRange = showLeverageFilter ? leverageRange : 'all';
   const activeReinvestmentRange = showReinvestmentFilter ? reinvestmentRange : 'all';
-  const orderByReturn = metric !== '' && order === 'return';
+  const byReturn = metric !== '' && order === 'return';
   const searchKey = normalizeSearch(search);
   const filtered = companies.filter((company) => {
     if (
@@ -234,7 +251,7 @@ function ComparisonResults({
     }
     if (activeLeverageRange === 'all' && activeReinvestmentRange === 'all') return true;
     if (company.metric !== 'ROIC') return false;
-    const leverageValue = leverageByName.get(company.name)?.value;
+    const leverageValue = leverageOf(company.name).value;
     const reinvestmentValue = reinvestmentByName.get(company.name)?.value;
     return (
       matchesRatioRange(leverageValue, activeLeverageRange) &&
@@ -249,7 +266,7 @@ function ComparisonResults({
     firstMetric && filtered.every((company) => company.metric === firstMetric)
       ? firstMetric
       : 'ROIC ou ROE';
-  const matches = orderByReturn ? orderByAnnualReturn(filtered, year) : filtered;
+  const matches = byReturn ? orderByReturn(filtered, (company) => rateOf(company).value) : filtered;
   const rowsPerPage = Number(pageSize);
   const offset = (page - 1) * rowsPerPage;
   const visible = matches.slice(offset, offset + rowsPerPage);
@@ -262,27 +279,66 @@ function ComparisonResults({
       : undefined;
   const indicators = audited ? companyIndicators(audited) : [];
 
+  /** Dívida de 12 meses quando o período escolhido e as contas da empresa permitem. */
+  function leverageOf(name: string) {
+    const leverageRow = leverageByName.get(name);
+    const factor = recentOf(name)?.factors.leverage;
+    if (!factor)
+      return {
+        value: leverageRow?.value ?? null,
+        text: formatRatio(leverageRow?.value ?? null, leverageRow?.inputs),
+        reason: leverageRow?.reason ?? null,
+      };
+    return {
+      value: factor.value,
+      text: formatRatio(factor.value, factor.gap?.status === 'not-applicable'),
+      reason: factor.gap?.reason ?? null,
+    };
+  }
+
+  function yieldOf(name: string) {
+    const marketYield = yieldsByName.get(name);
+    const recent = recentOf(name);
+    if (recent?.factors.price)
+      return {
+        value: recent.factors.price.value,
+        reason: recent.factors.price.gap?.reason ?? null,
+        label: recent.accounts.metric === 'ROIC' ? 'NOPAT/EV' : 'Earnings yield',
+        period: '12 meses',
+      };
+    if (!marketYield) return null;
+    return {
+      value: marketYield.accounting ? marketYield.value : null,
+      reason: marketYield.reason,
+      label: marketYield.metric === 'operatingYield' ? 'NOPAT/EV' : 'Earnings yield',
+      period: marketYield.accounting?.referenceDate.slice(0, 4) ?? '',
+    };
+  }
+
   function companyIndicators({ name, metric: companyMetric }: Company): CompanyIndicator[] {
     const rows: CompanyIndicator[] = [];
     const leverageRow = leverageByName.get(name);
     const reinvestmentRow = reinvestmentByName.get(name);
-    const marketYield = yieldsByName.get(name);
+    const marketYield = yieldOf(name);
+    const recent = recentOf(name);
+    const ofYear = recent ? ` em ${year}` : '';
     if (companyMetric === 'ROIC' && leverageRow) {
+      const leverageValue = leverageOf(name);
       rows.push({
-        label: 'Dívida líquida/EBITDA',
-        value: formatRatio(leverageRow.value, leverageRow.inputs),
-        reason: leverageRow.reason,
+        label: `Dívida líquida/EBITDA${recent ? ' de 12 meses' : ''}`,
+        value: leverageValue.text,
+        reason: leverageValue.reason,
         notice: debtNotice(name),
       });
       const investments = investmentsBesideDebt(leverageRow);
       if (investments) {
         rows.push({
-          label: 'Aplicações financeiras de curto prazo',
+          label: `Aplicações financeiras de curto prazo${ofYear}`,
           value: formatCompactCurrency(investments.amountBrl),
           reason: null,
           notice:
             'Fora da dívida líquida.' +
-            (investments.ratio === null
+            (investments.ratio === null || recent
               ? ''
               : ` Com o desconto, a dívida líquida/EBITDA seria ${formatRatio(investments.ratio)}.`),
         });
@@ -290,7 +346,7 @@ function ComparisonResults({
     }
     if (companyMetric === 'ROIC' && reinvestmentRow) {
       rows.push({
-        label: 'NOPAT/reinvestimento',
+        label: `NOPAT/reinvestimento${ofYear}`,
         value: formatRatio(reinvestmentRow.value, reinvestmentRow.inputs),
         reason: reinvestmentRow.reason,
       });
@@ -346,7 +402,7 @@ function ComparisonResults({
             [
               sector,
               metric,
-              year !== latestYear,
+              isRecent ? false : recentByName.size > 0 || year !== latestYear,
               leverageRange !== 'all',
               reinvestmentRange !== 'all',
             ].filter(Boolean).length
@@ -386,13 +442,15 @@ function ComparisonResults({
           </Select>
           <Select
             id="company-quality-year"
-            label="Exercício"
-            value={year}
+            label="Período"
+            value={isRecent ? recentPeriod : year}
             onChange={(event) => {
-              setYear(Number(event.currentTarget.value));
+              const { value } = event.currentTarget;
+              setPeriod(value === recentPeriod ? recentPeriod : Number(value));
               showPage(1);
             }}
           >
+            {recentByName.size > 0 && <option value={recentPeriod}>Últimos 12 meses</option>}
             {[...roe.years].reverse().map((entry) => (
               <option key={entry} value={entry}>
                 {entry}
@@ -463,8 +521,9 @@ function ComparisonResults({
               rate,
               {
                 metric: scope === 'filtered' ? metric : '',
-                order: scope === 'filtered' && orderByReturn ? 'return' : 'name',
+                order: scope === 'filtered' && byReturn ? 'return' : 'name',
               },
+              isRecent ? recentByName : null,
             )
           }
         />
@@ -497,28 +556,28 @@ function ComparisonResults({
               >
                 <thead>
                   <tr>
-                    <th scope="col" aria-sort={orderByReturn ? undefined : 'ascending'}>
+                    <th scope="col" aria-sort={byReturn ? undefined : 'ascending'}>
                       Empresa
                     </th>
                     <th scope="col">Indicador</th>
-                    <th scope="col" aria-sort={orderByReturn ? 'descending' : undefined}>
-                      {metricLabel} em {year}
+                    <th scope="col" aria-sort={byReturn ? 'descending' : undefined}>
+                      {metricLabel} {isRecent ? 'de 12 meses' : `em ${year}`}
                     </th>
                     {showCdi && <th scope="col">Diferença para o CDI atual</th>}
                     {showLeverage && <th scope="col">Dívida líquida/EBITDA</th>}
-                    {showReinvestment && <th scope="col">NOPAT/reinvestimento</th>}
+                    {showReinvestment && (
+                      <th scope="col">NOPAT/reinvestimento{isRecent && ` em ${year}`}</th>
+                    )}
                     {yieldSnapshot && <th scope="col">Rendimento implícito</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {visible.map((company) => {
-                    const observation = annualObservation(company, year);
-                    const value = annualRate(observation);
+                    const { value, reason } = rateOf(company);
+                    const recent = recentOf(company.name);
                     const expanded = selectedName === company.name;
                     const debtText = debtNotice(company.name);
-                    const marketYield = yieldsByName.get(company.name);
-                    const leverageRow =
-                      company.metric === 'ROIC' ? leverageByName.get(company.name) : undefined;
+                    const marketYield = yieldOf(company.name);
                     const reinvestmentRow =
                       company.metric === 'ROIC' ? reinvestmentByName.get(company.name) : undefined;
                     return (
@@ -543,10 +602,12 @@ function ComparisonResults({
                         <td>{company.metric}</td>
                         <td>
                           {formatRate(value)}
-                          {value === null && (
-                            <small className="company-reason">
-                              {observation?.reason ??
-                                'Demonstrativo indisponível para este exercício.'}
+                          {value === null && <small className="company-reason">{reason}</small>}
+                          {value !== null && isRecent && (
+                            <small>
+                              {recent
+                                ? `Até ${formatDate(recent.accounts.filing.referenceDate)}`
+                                : `Exercício de ${year}`}
                             </small>
                           )}
                         </td>
@@ -555,9 +616,7 @@ function ComparisonResults({
                         )}
                         {showLeverage && (
                           <td>
-                            {company.metric === 'ROIC'
-                              ? formatRatio(leverageRow?.value ?? null, leverageRow?.inputs)
-                              : '—'}
+                            {company.metric === 'ROIC' ? leverageOf(company.name).text : '—'}
                             {debtText && (
                               <InfoNote
                                 label={adjustedDebtLabel}
@@ -587,15 +646,11 @@ function ComparisonResults({
                         )}
                         {yieldSnapshot && (
                           <td>
-                            {marketYield?.value != null && marketYield.accounting ? (
+                            {marketYield?.value != null ? (
                               <>
                                 {formatRate(marketYield.value)}
                                 <small>
-                                  {marketYield.metric === 'operatingYield'
-                                    ? 'NOPAT/EV'
-                                    : 'Earnings yield'}
-                                  {' · '}
-                                  {marketYield.accounting.referenceDate.slice(0, 4)}
+                                  {marketYield.label} · {marketYield.period}
                                 </small>
                               </>
                             ) : (
@@ -616,6 +671,7 @@ function ComparisonResults({
         <CompanyCalculation
           company={audited}
           year={year}
+          recent={recentOf(audited.name)}
           years={roe.years}
           indicators={indicators}
           taxRate={roic.taxRate}
@@ -668,9 +724,14 @@ export function CompanyQualityComparison({
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    void Promise.all([loadSectorComparison(signal), loadSectorRoicComparison(signal)])
-      .then(([roe, roic]) => {
-        if (!signal.aborted) setState({ status: 'ready', data: combineSnapshots(roe, roic) });
+    void Promise.all([
+      loadSectorComparison(signal),
+      loadSectorRoicComparison(signal),
+      loadTrailingAccounts(signal).catch(() => null),
+    ])
+      .then(([roe, roic, trailing]) => {
+        if (!signal.aborted)
+          setState({ status: 'ready', data: combineSnapshots(roe, roic), trailing });
       })
       .catch(() => {
         if (!signal.aborted) setState({ status: 'error' });
@@ -740,6 +801,7 @@ export function CompanyQualityComparison({
       {state.status === 'ready' && (
         <ComparisonResults
           data={state.data}
+          trailing={state.trailing}
           rateState={rateState}
           reloadRate={reloadRate}
           marketYields={marketYields}
