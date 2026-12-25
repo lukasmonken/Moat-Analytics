@@ -40,6 +40,29 @@
   overflow-wrap: anywhere;
 }
 
+.company-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.5rem 1rem;
+}
+
+.company-sheet__manual {
+  flex-basis: 100%;
+}
+
+.company-sheet__manual textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+
 .company-sheet__columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));

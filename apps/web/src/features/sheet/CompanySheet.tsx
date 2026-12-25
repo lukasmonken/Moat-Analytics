@@ -1,10 +1,17 @@
 import type { ReactNode } from 'react';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
+import { privateHostEnabled } from '../../shared/privateHost';
 import { withoutCap } from '../../shared/analytics/multiples';
 import { sectorGroup, type SectorSummary } from '../../shared/analytics/sectorMedians';
 import { InfoNote, Panel, Table } from '../../shared/ui';
 import { AnnualReturns, ComparisonNote } from '../company/AnnualReturns';
-import { annualComparisonContext, type Company } from '../company/companyQualityData';
+import {
+  annualComparisonContext,
+  annualObservation,
+  annualRate,
+  type Company,
+} from '../company/companyQualityData';
+import { formatRate } from '../company/QualityHistory';
 import { formatCompactCurrency, formatCurrency } from '../company/financialPresentation';
 import {
   formatMeasure,
@@ -23,6 +30,8 @@ import {
 } from '../ranking/fundamentalRanks';
 import { accountsNote, formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
+import { CopySheet } from './CopySheet';
+import { sheetText, type SheetFigure } from './sheetText';
 
 const accountRows = [
   ['Receita líquida', 'revenueBrl'],
@@ -49,7 +58,7 @@ function position(rows: FundamentalRow[], row: FundamentalRow, factor: Fundament
   return { place: rankPositions(group, factor).get(value), total: group.length };
 }
 
-function Figure({ label, value, note }: { label: string; value: string; note: ReactNode }) {
+function Figure({ label, value, note }: SheetFigure) {
   return (
     <div>
       <dt>{label}</dt>
@@ -61,6 +70,16 @@ function Figure({ label, value, note }: { label: string; value: string; note: Re
   );
 }
 
+function accountText(
+  accounts: MultiplesRow['accounts' | 'company'],
+  field: (typeof accountRows)[number][1],
+) {
+  const value = accounts[field];
+  const reason = accounts.gaps[field] ?? null;
+  if (value !== null) return { text: formatCompactCurrency(value), reason: null };
+  return { text: reason ? 'Indisponível' : 'Não se aplica', reason };
+}
+
 function AccountCell({
   accounts,
   field,
@@ -68,12 +87,10 @@ function AccountCell({
   accounts: MultiplesRow['accounts' | 'company'];
   field: (typeof accountRows)[number][1];
 }) {
-  const value = accounts[field];
-  const reason = accounts.gaps[field];
-  if (value !== null) return formatCompactCurrency(value);
+  const { text, reason } = accountText(accounts, field);
   return (
     <>
-      {reason ? 'Indisponível' : 'Não se aplica'}
+      {text}
       {reason && <small>{reason}</small>}
     </>
   );
@@ -113,14 +130,50 @@ export function CompanySheet({
   const withoutPrice = loadingPrice ? 'Carregando o preço…' : 'Sem preço do último pregão.';
   const capGap = marketGap ?? withoutPrice;
 
-  const figure = (factor: FundamentalFactor, label: string) =>
-    ranked && year !== undefined ? (
-      <Figure
-        label={label}
-        value={formatRankingValue(ranked, factor)}
-        note={accountsNote(ranked, factor, years) ?? rankingGapReason(ranked, factor)}
-      />
-    ) : null;
+  const figure = (factor: FundamentalFactor, label: string): SheetFigure[] =>
+    ranked && year !== undefined
+      ? [
+          {
+            label,
+            value: formatRankingValue(ranked, factor),
+            note: accountsNote(ranked, factor, years) ?? rankingGapReason(ranked, factor),
+          },
+        ]
+      : [];
+  const figures: SheetFigure[] = [
+    {
+      label: 'Preço da ação',
+      value: quote ? formatCurrency(quote.closePriceBrl) : 'Indisponível',
+      note: quote && tradeDate ? `Pregão de ${formatDate(tradeDate)}` : withoutPrice,
+    },
+    {
+      label: 'Valor de mercado',
+      value: marketCap === null ? 'Indisponível' : formatCompactCurrency(marketCap),
+      note: marketCap === null ? capGap : null,
+    },
+    ...figure('profitability', company.metric),
+    ...(isRoic ? figure('leverage', 'Dívida líquida/EBITDA') : []),
+  ];
+  if (ranked)
+    figures.push({
+      label: scoreKey === 'score' ? 'Posição no ranking' : 'Posição na pontuação contábil',
+      value: place ? `${place.place}ª` : 'Sem nota',
+      note: place
+        ? `de ${place.total} ${isRoic ? 'empresas' : 'bancos e seguradoras'} com nota`
+        : rankingGapReason(ranked, scoreKey),
+    });
+  const multiples = multipleColumns
+    .filter(({ key }) => isRoic || financialMultiples.has(key))
+    .map((column) => {
+      const measure = measures[column.key];
+      return {
+        ...column,
+        value: formatMeasure(measure, column.kind),
+        reason: measure.reason === withoutCap ? capGap : measure.reason,
+        peers: peerMedian(medians, row, column),
+      };
+    });
+  const visibleAccounts = accountRows.filter(([, field]) => isRoic || financialAccounts.has(field));
 
   return (
     <>
@@ -135,33 +188,62 @@ export function CompanySheet({
               )}
             </p>
           </div>
-          {actions}
+          <div className="company-sheet__actions">
+            <CopySheet
+              disabled={loadingPrice}
+              text={() =>
+                sheetText({
+                  title: `${name}${quote ? ` (${quote.ticker})` : ''}`,
+                  sector: sectorGroup(annual.sector),
+                  figures,
+                  notices: [
+                    ...(row.notice ? [`${adjustedDebtLabel}: ${row.notice}`] : []),
+                    ...(context ? [context.note] : []),
+                    ...row.alerts.map(({ text }) => text),
+                  ],
+                  multiples,
+                  accounts: visibleAccounts.map(([label, field]) => ({
+                    label,
+                    recent: quarterly ? accountText(accounts, field) : null,
+                    annual: accountText(annual, field),
+                  })),
+                  recentDate:
+                    quarterly && accounts.filing ? formatDate(accounts.filing.referenceDate) : null,
+                  metric: company.metric,
+                  returns: years.map((entry) => {
+                    const observation = annualObservation(company, entry);
+                    return {
+                      year: entry,
+                      value: formatRate(annualRate(observation)),
+                      reason: observation?.reason ?? null,
+                    };
+                  }),
+                  growth: ranked
+                    ? {
+                        label: `Crescimento anualizado ${isRoic ? 'do NOPAT' : 'do lucro atribuível'}, ${years[0]} a ${year}`,
+                        value: formatRankingValue(ranked, 'growth'),
+                        note: rankingGapReason(ranked, 'growth'),
+                      }
+                    : null,
+                  sources: [
+                    ...(quarterly && accounts.filing
+                      ? [`ITR na CVM: ${accounts.filing.filingUrl}`]
+                      : []),
+                    ...(annual.filing ? [`DFP na CVM: ${annual.filing.filingUrl}`] : []),
+                    ...(quote && !privateHostEnabled ? ['Preço: Yahoo Finance'] : []),
+                    `Ficha: ${window.location.href}`,
+                  ],
+                })
+              }
+            />
+            {actions}
+          </div>
         </div>
         {context && <ComparisonNote context={context} />}
         <dl className="ui-measures">
-          <Figure
-            label="Preço da ação"
-            value={quote ? formatCurrency(quote.closePriceBrl) : 'Indisponível'}
-            note={quote && tradeDate ? `Pregão de ${formatDate(tradeDate)}` : withoutPrice}
-          />
-          <Figure
-            label="Valor de mercado"
-            value={marketCap === null ? 'Indisponível' : formatCompactCurrency(marketCap)}
-            note={marketCap === null ? capGap : null}
-          />
-          {figure('profitability', company.metric)}
-          {isRoic && figure('leverage', 'Dívida líquida/EBITDA')}
-          {ranked && (
-            <Figure
-              label={scoreKey === 'score' ? 'Posição no ranking' : 'Posição na pontuação contábil'}
-              value={place ? `${place.place}ª` : 'Sem nota'}
-              note={
-                place
-                  ? `de ${place.total} ${isRoic ? 'empresas' : 'bancos e seguradoras'} com nota`
-                  : rankingGapReason(ranked, scoreKey)
-              }
-            />
-          )}
+          {figures.map((entry) => (
+            <Figure key={entry.label} {...entry} />
+          ))}
         </dl>
         {row.alerts.length > 0 && (
           <p className="ui-notice">{row.alerts.map(({ text }) => text).join(' ')}</p>
@@ -180,39 +262,31 @@ export function CompanySheet({
               </tr>
             </thead>
             <tbody>
-              {multipleColumns
-                .filter(({ key }) => isRoic || financialMultiples.has(key))
-                .map((column) => {
-                  const measure = measures[column.key];
-                  const peers = peerMedian(medians, row, column);
-                  return (
-                    <tr key={column.key}>
-                      <th scope="row">
-                        {column.label}
-                        <small>{column.hint}</small>
-                      </th>
-                      <td>
-                        {formatMeasure(measure, column.kind)}
-                        {measure.reason && (
-                          <small>{measure.reason === withoutCap ? capGap : measure.reason}</small>
-                        )}
-                      </td>
-                      <td>
-                        {peers ? (
-                          <>
-                            {peers.text}
-                            <small>
-                              {peers.solid ? '' : 'só '}
-                              {peers.count} empresas
-                            </small>
-                          </>
-                        ) : (
-                          '—'
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
+              {multiples.map(({ key, label, hint, value, reason, peers }) => (
+                <tr key={key}>
+                  <th scope="row">
+                    {label}
+                    <small>{hint}</small>
+                  </th>
+                  <td>
+                    {value}
+                    {reason && <small>{reason}</small>}
+                  </td>
+                  <td>
+                    {peers ? (
+                      <>
+                        {peers.text}
+                        <small>
+                          {peers.solid ? '' : 'só '}
+                          {peers.count} empresas
+                        </small>
+                      </>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </Table>
         </Panel>
@@ -230,26 +304,24 @@ export function CompanySheet({
               </tr>
             </thead>
             <tbody>
-              {accountRows
-                .filter(([, field]) => isRoic || financialAccounts.has(field))
-                .map(([label, field]) => (
-                  <tr key={field}>
-                    <th scope="row">
-                      {label}
-                      {(field === 'equityBrl' || field === 'netDebtBrl') && (
-                        <small>Saldo no fim do período</small>
-                      )}
-                    </th>
-                    {quarterly && (
-                      <td>
-                        <AccountCell accounts={accounts} field={field} />
-                      </td>
+              {visibleAccounts.map(([label, field]) => (
+                <tr key={field}>
+                  <th scope="row">
+                    {label}
+                    {(field === 'equityBrl' || field === 'netDebtBrl') && (
+                      <small>Saldo no fim do período</small>
                     )}
+                  </th>
+                  {quarterly && (
                     <td>
-                      <AccountCell accounts={annual} field={field} />
+                      <AccountCell accounts={accounts} field={field} />
                     </td>
-                  </tr>
-                ))}
+                  )}
+                  <td>
+                    <AccountCell accounts={annual} field={field} />
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </Table>
           <p className="company-source-links">

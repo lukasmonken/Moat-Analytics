@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { trailingWithWeg } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test('reúne os números da empresa com o preço do pregão e abre pela busca', async ({ page }) => {
@@ -67,4 +68,53 @@ test('mostra as lacunas com motivo sem preço, em bancos e fora da seleção', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+});
+
+test('repete em Empresas o ROIC de 12 meses da ficha e copia os números', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await serveCvm2025(page);
+  await page.route('**/cvm-trailing-accounts-*.json', (route) =>
+    route.fulfill({ json: trailingWithWeg() }),
+  );
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  const sheet = page.getByRole('region', { name: 'WEG S.A.', exact: true });
+  await sheet.getByRole('button', { name: 'Copiar números' }).click();
+  await expect(sheet.getByText('Números copiados.')).toBeVisible();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toMatch(/^WEG S\.A\.\n/);
+  expect(text).toContain('Preço da ação: Indisponível (Sem preço do último pregão.)');
+  expect(text).not.toContain('Yahoo');
+  const [, rate = '', date = ''] = /^ROIC: ([-\d,]+%) \(12 meses até ([\d/]+)\)$/m.exec(text) ?? [];
+  expect(rate).not.toBe('');
+  await expect(sheet).toContainText(rate);
+
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  await expect(region.getByLabel('Período', { exact: true })).toHaveValue('recent');
+  await region.getByLabel('Buscar empresa', { exact: true }).fill('WEG');
+  const weg = region.getByRole('row', { name: /WEG S\.A\./ });
+  await expect(weg).toContainText(rate);
+  await expect(weg).toContainText(`Até ${date}`);
+  await weg.getByRole('button', { name: /Ver cálculo/ }).click();
+  const detail = region.getByRole('region', { name: `WEG S.A. · 12 meses até ${date}` });
+  await expect(detail).toContainText(`ROIC de 12 meses: ${rate}`);
+  await expect(detail.getByRole('link', { name: 'Formulário ITR na CVM' })).toBeVisible();
+  await region.getByLabel('Período', { exact: true }).selectOption('2025');
+  await expect(weg).toContainText('29,15%');
+  await weg.getByRole('button', { name: /Ver cálculo/ }).click();
+  await expect(region.getByRole('region', { name: 'WEG S.A. · 2025' })).toBeVisible();
+});
+
+test('oferece o texto quando o navegador recusa a cópia', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => Promise.reject(new Error('recusado')) },
+    });
+  });
+  await page.goto('./#/ficha?empresa=BRADSA%C3%9ADE+S.A.');
+  await page.getByRole('button', { name: 'Copiar números' }).click();
+  await expect(page.getByLabel(/O navegador não deixou copiar/)).toHaveValue(/^BRADSAÚDE S\.A\./);
 });
