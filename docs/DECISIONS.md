@@ -44,7 +44,7 @@
 - **Comparação de fundamentos.** Os seletores consultam o grupo inteiro de ROIC ou ROE e a tabela reutiliza os valores e Z-scores já calculados no ranking. Isso mantém as duas companhias e as respectivas pontuações ao alterar os filtros. A troca de grupo reinicia a seleção.
 - **Drawdown do ROIC.** O ranking mede a maior queda entre um ROIC anual e um ano posterior, em pontos percentuais, dentro dos últimos cinco exercícios consecutivos. As lacunas aparecem com quantidade de exercícios disponíveis.
 - **Insumos faltantes de 2025.** Revisões por documento e versão usam só os dados necessários ao ROE ou ao ROIC. A DMPL auditada fornece os três insumos do Banco ABC. Quando a companhia declara ausência de subsidiárias, a base individual pode cobrir todo o perímetro. O lote explicita essa base na Sanepar. [Metodologia](METHODOLOGY.md#comparativos-setoriais-da-seleção-anual)
-- **Aplicações financeiras e FIDC.** A dívida líquida desconta só caixa e equivalentes. As aplicações financeiras de curto prazo (`1.01.02`) aparecem ao lado, com o indicador que resultaria do desconto, sem alterar o cálculo. Na Quero-Quero, um aviso ligado à DFP de 2025 informa as cotas seniores do FIDC Verdecard, também sem alterar o cálculo. Tratar cotas de FIDC como dívida depende de decisão própria.
+- **Aplicações financeiras e FIDC.** A dívida líquida desconta só caixa e equivalentes. As aplicações financeiras de curto prazo (`1.01.02`) aparecem ao lado, com o indicador que resultaria do desconto, sem alterar o cálculo. As cotas do FIDC da Quero-Quero passaram a somar na dívida em 25/12/2026, veja Dívida ajustada.
 
 - **Atualização anual da CVM.** O GitHub Actions reconstitui a entrada pelos nomes oficiais da seleção e consulta os ZIPs de FCA e DFP. O exercício novo entra na janela móvel quando tem, em ROE e também em ROIC, 80% das empresas com valor no último exercício publicado. Antes disso, a janela anterior continua e o log informa a contagem. A regra evita trocar o ranking por poucas empresas no início da temporada de DFPs. Os cinco lotes são validados em conjunto e o mesmo workflow grava e publica os dados. A data da conferência é registrada separadamente da data-base contábil.
 
@@ -135,7 +135,8 @@
 - **CAPEX mais amplo.** Decisão do Lukas em 24/12/2026, com a simulação por empresa. A v1 somava só imobilizado e intangível e favorecia concessionárias, shoppings, empresas de base florestal e locadoras. Com a frota pelo valor líquido, a renovação de veículos não conta como expansão.
 - **Média de cinco anos no DCF.** Decisão do Lukas na mesma data. A variação de um único exercício superava o NOPAT em 16 de 87 empresas.
 - **Exercício ausente.** A média usa os anos disponíveis com aviso. Exigir os cinco retiraria o DCF de empresas como a TIM, sem balanço consolidado de 2021 no lote.
-- **Dívida sem mudança.** Cotas de FIDC, empréstimo compulsório da Axia, debêntures participativas da Vale e cessão de recebíveis continuam fora da dívida líquida.
+- **Dívida ajustada.** Decisão do Lukas em 25/12/2026. As cotas seniores do FIDC da Quero-Quero e o empréstimo compulsório da Axia somam na dívida. Em 2025, a dívida líquida/EBITDA vai de 0,95× para 7,57× na Quero-Quero e de 6,79× para 7,08× na Axia. O capital investido usa a mesma dívida, e o ROIC de 2025 vai de 1,53% para 0,56% e de 1,50% para 1,48%. Um botão ao lado do nome explica a diferença de critério.
+- **Dívida sem mudança.** Debêntures participativas da Vale, cessão de recebíveis, risco sacado e cotas de FIDC de outras companhias continuam fora. A extensão às demais será avaliada depois.
 
 ## Preços diários no site público
 

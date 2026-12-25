@@ -58,9 +58,14 @@ O drawdown do ROIC é a maior queda entre um pico e um exercício posterior na j
 
 Dívida líquida/EBITDA estimado usa os empréstimos e financiamentos de fechamento menos caixa e equivalentes. O EBITDA soma o EBIT à depreciação e amortização identificadas na DFC do mesmo exercício. A DFC pode informar o total em uma conta ou apresentar depreciação e amortização em contas separadas do mesmo grupo. Os códigos usados acompanham o cálculo. O múltiplo pode ser negativo em empresas com caixa líquido. Um EBITDA ausente ou não positivo deixa o múltiplo indisponível.
 
-As aplicações financeiras de curto prazo do fechamento (conta `1.01.02` do BPA) aparecem ao lado do múltiplo e ficam fora da dívida líquida. O detalhe mostra quanto seria o múltiplo com o desconto, exceto quando há aviso de dívida fora das contas. Sem a conta na DFP, o campo não aparece.
+As aplicações financeiras de curto prazo do fechamento (conta `1.01.02` do BPA) aparecem ao lado do múltiplo e ficam fora da dívida líquida. O detalhe mostra quanto seria o múltiplo com o desconto. Sem a conta na DFP, o campo não aparece.
 
-Na DFP de 2025 da Lojas Quero-Quero, a nota 9 informa R$ 1.002,720 milhões em cotas seniores do FIDC Verdecard, remuneradas por CDI mais 1,50% a 2,35% ao ano. Elas estão nas contas `2.01.05.02.04` e `2.02.02.02.03`, fora dos empréstimos e financiamentos. A nota limita a exposição da companhia às cotas subordinadas, de R$ 290,736 milhões. O site avisa e mantém o múltiplo de 0,95×. [DFP de 2025](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155058)
+Duas companhias têm dívida ajustada. A soma entra no ROIC de todos os exercícios, na dívida líquida, no EV, no ranking e no Valuation.
+
+- **Lojas Quero-Quero.** Soma as cotas seniores do FIDC Verdecard. A nota 9 da DFP de 2025 informa R$ 1.002,720 milhões, remunerados por CDI mais 1,50% a 2,35% ao ano, e limita a exposição da companhia às cotas subordinadas, de R$ 290,736 milhões. [DFP de 2025](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155058)
+- **Axia.** Soma o empréstimo compulsório e os acordos sobre ele, R$ 2.479,912 milhões em 2025. As obrigações da Lei 14.182/2021 e as provisões para processos ficam fora. [DFP de 2025](https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154939)
+
+A leitura usa o nome da conta, porque o código muda entre os anos. Se a conta sumir ou mudar de nome, a dívida fica indisponível até nova conferência. As demais companhias usam só os empréstimos e financiamentos.
 
 ### Qualidade do reinvestimento e crescimento
 

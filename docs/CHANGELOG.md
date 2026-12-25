@@ -1,5 +1,10 @@
 # Changelog
 
+## Dívida ajustada na Quero-Quero e na Axia
+
+- A dívida da Quero-Quero soma as cotas seniores do FIDC Verdecard, e a da Axia soma o empréstimo compulsório. ROIC, alavancagem, múltiplos, ranking e Valuation usam a mesma dívida.
+- O botão Dívida ajustada, ao lado do nome, abre a explicação.
+
 ## Comparação com o setor
 
 - Cada múltiplo mostra a mediana do setor, na tabela e no comparativo.
