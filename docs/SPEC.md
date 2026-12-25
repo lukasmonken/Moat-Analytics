@@ -41,7 +41,7 @@ Pesquisa por empresa/ticker; filtros por índice (IBOV/SMLL/IDIV), setor e categ
 
 ## 3. Métricas contábeis e de qualidade
 
-A página Empresas reúne todas as companhias da seleção anual em uma lista com setor, exercício, indicador e valor. Os detalhes de cada companhia mostram as principais contas usadas no cálculo, a fonte ou o motivo da indisponibilidade do indicador. A comparação de históricos reúne duas companhias com o mesmo indicador.
+A página Empresas reúne todas as companhias da seleção anual em uma lista com setor, período, indicador e valor. O período inicial são os últimos 12 meses, com os cinco exercícios à escolha. Os detalhes de cada companhia mostram as principais contas usadas no cálculo, a fonte ou o motivo da indisponibilidade do indicador. A comparação de históricos reúne duas companhias com o mesmo indicador.
 
 A página **Ficha** reúne os números de uma única companhia: preço, múltiplos com a mediana do setor, contas, histórico e posição no ranking. Os valores são os mesmos das outras páginas.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Empresas com 12 meses e cópia da ficha
+
+- A página Empresas abre com os últimos 12 meses, os mesmos ROIC, ROE e dívida do ranking e da ficha. O seletor **Período** mantém os cinco exercícios. NOPAT/reinvestimento e margens continuam no exercício fechado.
+- O detalhe da empresa e o Excel mostram as parcelas do resultado, a base de abertura e de fechamento e os ITRs usados.
+- A ficha ganhou o botão **Copiar números**, que copia o resumo em texto com datas, fontes e motivos das lacunas.
+
 ## Ficha da empresa
 
 - A página **Ficha** reúne preço, valor de mercado, múltiplos com a mediana do setor, contas de 12 meses e do exercício, histórico, crescimento e posição no ranking de uma empresa. A busca aceita nome ou código da ação.
