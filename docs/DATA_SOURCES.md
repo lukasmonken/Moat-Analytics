@@ -42,7 +42,7 @@ Uma falha na coleta, nos testes ou na publicação agendada abre uma issue no re
 
 [O lote de 12 meses](../data/public/cvm-trailing-accounts.json) soma a DFP de 2025 e os ITRs de 2025 e 2026, com as três parcelas de cada conta. `run_trailing_accounts.py` confere os arquivos da CVM em cada coleta diária e só usa balanços recebidos até o último pregão. Em 23/12/2026, 142 empresas têm contas até 30/09/2026. O dividendo do Santander fica ausente porque o ITR não abre a linha. O EBITDA da Cyrela fica ausente porque a depreciação do trimestre mistura contas. [Catálogo ITR](https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr)
 
-O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado e múltiplos ficam em `dados/multiplos.json` e `.csv`.
+O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado, múltiplos e os indicadores de 12 meses ficam em `dados/multiplos.json` e `.csv`.
 
 ## CDI atual
 

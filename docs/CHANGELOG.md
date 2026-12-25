@@ -1,5 +1,9 @@
 # Changelog
 
+## Indicadores de 12 meses em arquivo
+
+- `dados/multiplos.json` e `.csv` ganharam ROIC, ROE, margem EBIT e dívida líquida/EBITDA de 12 meses, com o motivo de cada lacuna. As colunas novas ficam no fim e as anteriores não mudam.
+
 ## Múltiplos com 12 meses nos indicadores sem preço
 
 - ROIC, ROE, margem EBIT e dívida líquida/EBITDA da página Múltiplos usam os últimos 12 meses, na tabela, no comparativo e no Excel. São os números do ranking, da ficha e de Empresas.
