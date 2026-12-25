@@ -27,3 +27,14 @@ AUDITED_DEBT_REVIEWS = {
     ("022357", "2024-12-31", "145461", "1"): AuditedDebtReview(5_678_931_000, 6_645_024_000, 112),
     ("022357", "2025-12-31", "155236", "1"): AuditedDebtReview(6_645_024_000, 5_879_310_000, 94),
 }
+
+# Obrigações com juros que a companhia publica em "Outras Obrigações" e que somam na dívida.
+# Os códigos mudam entre os anos, por isso a leitura usa o nome da conta. Inclusão decidida pelo
+# Lukas em 25/12/2026, companhia por companhia.
+OTHER_DEBT_LABELS = {
+    # Lojas Quero-Quero: cotas do fundo que financia o cartão, vendidas a investidores.
+    "025038": ("cotas seniores fidc verdecard", "quotas seniores fidc verdecard"),
+    # Axia (Eletrobras): devolução do empréstimo compulsório e acordos sobre ele.
+    "002437": ("empréstimo compulsório", "empréstimo compulsório - acordos"),
+}
+OTHER_DEBT_GROUPS = ("2.01.05.02.", "2.02.02.02.")

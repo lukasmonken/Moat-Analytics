@@ -2,7 +2,7 @@
   "manifest": {
     "schemaVersion": "1.0.0",
     "methodologyVersion": "market-cap.yahoo-close-cvm-shares.v1",
-    "generatedAt": "2026-12-25T03:21:07+00:00",
+    "generatedAt": "2026-12-25T12:46:17+00:00",
     "tradeDate": "2026-12-23",
     "selectionAsOf": "2026-11-18",
     "currency": "BRL",
@@ -1438,9 +1438,9 @@
       "reason": null,
       "valuation": {
         "metric": "operatingYield",
-        "value": 0.013101745284157154,
-        "enterpriseValueBrl": 198808942130,
-        "netDebtBrl": 57877905000,
+        "value": 0.012940329613669305,
+        "enterpriseValueBrl": 201288854130,
+        "netDebtBrl": 60357817000,
         "numeratorBrl": 2604744120,
         "accounting": {
           "referenceDate": "2025-12-31",
@@ -1470,17 +1470,17 @@
           "reason": null
         },
         "evEbitda": {
-          "value": 9.716892851297146,
+          "value": 9.78723740607552,
           "status": "ok",
           "reason": null
         },
         "evEbit": {
-          "value": 12.620850584704142,
+          "value": 12.712218075206712,
           "status": "ok",
           "reason": null
         },
         "evSales": {
-          "value": 4.707672579810697,
+          "value": 4.7417533437685835,
           "status": "ok",
           "reason": null
         },
@@ -5465,9 +5465,9 @@
       "reason": null,
       "valuation": {
         "metric": "operatingYield",
-        "value": 0.023796566052745632,
-        "enterpriseValueBrl": 365271190,
-        "netDebtBrl": 143870000,
+        "value": 0.006353988288477209,
+        "enterpriseValueBrl": 1367991190,
+        "netDebtBrl": 1146590000,
         "numeratorBrl": 8692200,
         "accounting": {
           "referenceDate": "2025-12-31",
@@ -5497,7 +5497,7 @@
           "reason": null
         },
         "evEbitda": {
-          "value": 4.007626867299095,
+          "value": 12.66437822120452,
           "status": "ok",
           "reason": null
         },
@@ -5507,7 +5507,7 @@
           "reason": "EBIT negativo ou zero."
         },
         "evSales": {
-          "value": 0.18833857265450132,
+          "value": 0.5951629222772156,
           "status": "ok",
           "reason": null
         },

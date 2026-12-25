@@ -21,7 +21,7 @@ from .sector_dividends import FINANCING_ACCOUNT, plain_label
 from .sector_leverage import DVA_CODE, DVA_IMPAIRMENT_CODE, DVA_LABEL, GROUPS, _depreciation, _dva_row, _label, _total
 from .sector_multiples import METHOD as BASE_METHOD
 from .sector_multiples import OTHER_HOLDERS, PAYOUT, _paid_dividends, _parent_equity, _parent_income
-from .sector_roic import DEBT_UNDER_REVIEW, NEWEST, PRIOR, balance_capital
+from .sector_roic import DEBT_UNDER_REVIEW, NEWEST, PRIOR, balance_capital, other_debt
 
 METHOD = "multiples-base-ltm.v1"
 DATASET = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC"
@@ -217,7 +217,8 @@ def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decim
         "BPA": {account: entries[0] for account, entries in assets.items()},
         "BPP": {account: entries[0] for account, entries in liabilities.items()},
     }
-    balance_capital("closing", balance, basis == "ind")
+    balance_capital("closing", balance, basis == "ind", issuer=code)
+    others = sum((value for _, value, _ in other_debt("closing", code, balance["BPP"])), Decimal(0))
     borrowings = [normalize(balance["BPP"][account])[0] for account in ("2.01.04", "2.02.01")]
     if not any(borrowings) and reviewed:
         # As mesmas contas que a nota auditada da DFP confirmou.
@@ -227,7 +228,7 @@ def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decim
         borrowings = [normalize(row)[0] for row in rows if row is not None]
     if not any(borrowings) and code in DEBT_UNDER_REVIEW:
         raise ValueError(DEBT_UNDER_REVIEW[code])
-    return sum(borrowings) - normalize(balance["BPA"]["1.01.01"])[0]
+    return sum(borrowings) + others - normalize(balance["BPA"]["1.01.01"])[0]
 
 
 def attempt(read: Reader) -> tuple[Decimal | None, str]:

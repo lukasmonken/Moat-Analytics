@@ -237,6 +237,31 @@ class SectorRoicTest(unittest.TestCase):
             self.assertIn("nota explicativa auditada", result["reason"])
         self.assertIn("BPP 2.01.05.02.05", observed(label="Outras Obrigações")["reason"])
 
+    def test_adds_debt_published_outside_borrowings_only_for_mapped_companies(self):
+        def rows(document, label="Cotas seniores FIDC Verdecard", value=20):
+            statements = annual_statements(document)
+            for stage in ("opening", "closing"):
+                entry = dict(statements[stage]["BPP"]["2.02.01"])
+                statements[stage]["BPP"]["2.02.02.02.03"] = {
+                    **entry, "CD_CONTA": "2.02.02.02.03", "DS_CONTA": label, "VL_CONTA": value,
+                }
+            return statements
+
+        document = filing("025038")
+        plain = observe_roic("000111", 2025, document, rows(document))
+        self.assertFalse([item for item in plain["inputs"]["accounts"] if "OtherDebt" in item["key"]])
+        adjusted = observe_roic("025038", 2025, document, rows(document))
+        inputs = adjusted["inputs"]
+        self.assertEqual(inputs["closingCapitalBrl"], plain["inputs"]["closingCapitalBrl"] + 20_000)
+        self.assertEqual(inputs["openingCapitalBrl"], plain["inputs"]["openingCapitalBrl"] + 20_000)
+        self.assertEqual(
+            closing_net_debt(inputs, "2025-12-31"), closing_net_debt(plain["inputs"], "2025-12-31") + 20_000,
+        )
+        for change in ({"label": "Outra conta"}, {"value": -1}):
+            withheld = observe_roic("025038", 2025, document, rows(document, **change))
+            self.assertIsNone(withheld["roic"])
+            self.assertIn("dívida revisada", withheld["reason"])
+
     def test_audited_debt_notes_are_continuous_and_point_to_a_page(self):
         reviews = sorted(AUDITED_DEBT_REVIEWS.items(), key=lambda item: item[0][1])
         for (_, previous), (_, current) in zip(reviews, reviews[1:]):

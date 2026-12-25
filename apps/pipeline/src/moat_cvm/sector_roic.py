@@ -15,6 +15,8 @@ from .dfp import ORIGIN, SOURCE, CsvRow, amount, normalize
 from .fca import SOURCE as SECTOR_SOURCE
 from .quality import ROIC_TAX
 from .sector_debt_notes import (
+    OTHER_DEBT_GROUPS,
+    OTHER_DEBT_LABELS,
     AUDITED_DEBT_REVIEWS, REVIEWED_DEBT_CODES, REVIEWED_DEBT_LABELS, AuditedDebtReview,
 )
 from .sector_comparison import comparison_years, selected_filings
@@ -131,9 +133,29 @@ def reviewed_borrowings(stage: str, liabilities: Accounts, review: AuditedDebtRe
     return borrowings
 
 
+def other_debt(stage: str, issuer: str, liabilities: Accounts) -> list[Record]:
+    """Dívida que a companhia publica fora dos empréstimos, nas contas mapeadas pelo nome."""
+    labels = OTHER_DEBT_LABELS.get(issuer)
+    if labels is None:
+        return []
+    codes = sorted(
+        code for code, row in liabilities.items()
+        if code.startswith(OTHER_DEBT_GROUPS) and row["DS_CONTA"].strip().casefold() in labels
+    )
+    if not codes:
+        # Um nome novo na conta não pode reduzir a dívida em silêncio.
+        raise ValueError("Conta de dívida revisada da companhia ausente no balanço.")
+    records = [
+        record(f"{stage}OtherDebt{index}", "BPP", liabilities[code]) for index, code in enumerate(codes, 1)
+    ]
+    if any(value < 0 for _, value, _ in records):
+        raise ValueError("Saldo negativo na conta de dívida revisada da companhia.")
+    return records
+
+
 def balance_capital(
     stage: str, balance: dict[str, Accounts], individual: bool = False,
-    review: AuditedDebtReview | None = None,
+    review: AuditedDebtReview | None = None, issuer: str = "",
 ) -> tuple[Decimal, list[dict]]:
     assets, liabilities = balance["BPA"], balance["BPP"]
     equity = labeled_record(
@@ -157,6 +179,7 @@ def balance_capital(
 
     if review is not None and not any(debt for _, debt, _ in borrowings):
         borrowings = reviewed_borrowings(stage, liabilities, review)
+    borrowings += other_debt(stage, issuer, liabilities)
 
     check_rollups(assets, "BPA", {"1", "1.01"})
     check_rollups(liabilities, "BPP", {"2", "2.01", "2.02"})
@@ -206,8 +229,19 @@ def closing_net_debt(inputs: dict, reference: str) -> Decimal | None:
     if not isinstance(accounts, list):
         return None
     balances: dict[str, Decimal] = {}
+    others: dict[str, Decimal] = {}
     for account in accounts:
         key = account["key"]
+        if key.startswith("closingOtherDebt"):
+            value = account.get("amountBrl")
+            if (
+                key in others or type(value) not in (int, float) or not 0 <= value < 2**53
+                or account.get("statement") != "BPP" or account.get("referenceDate") != reference
+                or not str(account.get("code")).startswith(OTHER_DEBT_GROUPS)
+            ):
+                return None
+            others[key] = Decimal(str(value))
+            continue
         if key not in CLOSING_ACCOUNTS:
             continue
         value = account.get("amountBrl")
@@ -223,7 +257,10 @@ def closing_net_debt(inputs: dict, reference: str) -> Decimal | None:
         balances[key] = Decimal(str(value))
     if balances.keys() != CLOSING_ACCOUNTS.keys():
         return None
-    net_debt = balances["closingShortBorrowings"] + balances["closingLongBorrowings"] - balances["closingCash"]
+    net_debt = (
+        balances["closingShortBorrowings"] + balances["closingLongBorrowings"]
+        + sum(others.values(), Decimal(0)) - balances["closingCash"]
+    )
     return net_debt if abs(net_debt) < 2**53 else None
 
 
@@ -276,8 +313,8 @@ def observe_roic(issuer: str, year: int, filing: CsvRow, rows: Roles, duplicate:
         )
         if not reconciled(ebit, gross_income, operating):
             raise ValueError("O resultado antes do financeiro e dos tributos diverge dos subtotais da DRE.")
-        opening, opening_accounts = balance_capital("opening", rows["opening"], individual_source is not None, review)
-        closing, closing_accounts = balance_capital("closing", rows["closing"], individual_source is not None, review)
+        opening, opening_accounts = balance_capital("opening", rows["opening"], individual_source is not None, review, issuer)
+        closing, closing_accounts = balance_capital("closing", rows["closing"], individual_source is not None, review, issuer)
         result = calculate_roic(
             ebit=ebit[1], tax_rate=ROIC_TAX, capital_open=opening, capital_close=closing, estimated=True,
         )

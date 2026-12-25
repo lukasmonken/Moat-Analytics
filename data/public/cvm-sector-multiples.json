@@ -4,7 +4,7 @@
     "methodologyVersion": "multiples-base-dfp.v1",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-25T03:20:23+00:00",
+    "generatedAt": "2026-12-25T12:43:32+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -604,13 +604,13 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154939"
       },
-      "returnRate": 0.01499446615305719,
+      "returnRate": 0.014785411175890535,
       "revenueBrl": 41281596000,
       "ebitBrl": 3946582000,
       "ebitdaBrl": 8523501000,
       "netIncomeBrl": 6558475000,
       "equityBrl": 118430137000,
-      "netDebtBrl": 57877905000,
+      "netDebtBrl": 60357817000,
       "dividendsJcpBrl": null,
       "shares": {
         "common": 1975745000,
@@ -2271,13 +2271,13 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155058"
       },
-      "returnRate": 0.015257236137684085,
+      "returnRate": 0.005632413756458789,
       "revenueBrl": 2788412000,
       "ebitBrl": 13170000,
       "ebitdaBrl": 151473000,
       "netIncomeBrl": -161941000,
       "equityBrl": 404936000,
-      "netDebtBrl": 143870000,
+      "netDebtBrl": 1146590000,
       "dividendsJcpBrl": 21580000,
       "shares": {
         "common": 206917000,

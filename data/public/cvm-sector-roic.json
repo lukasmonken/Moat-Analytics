@@ -3,7 +3,7 @@
     "schemaVersion": "1.0.0",
     "methodologyVersion": "roic-dfp-comparisons.v2",
     "asOf": "2026-11-18",
-    "generatedAt": "2026-12-25T03:20:11+00:00",
+    "generatedAt": "2026-12-25T12:43:22+00:00",
     "years": [
       2021,
       2022,
@@ -3181,7 +3181,7 @@
       "observations": [
         {
           "year": 2021,
-          "roic": 0.07282717206951304,
+          "roic": 0.07213691133012459,
           "reason": null,
           "filing": {
             "referenceDate": "2021-12-31",
@@ -3193,8 +3193,8 @@
           "inputs": {
             "ebitBrl": 13050695000,
             "nopatBrl": 8613458700,
-            "openingCapitalBrl": 117946552000,
-            "closingCapitalBrl": 118598640000,
+            "openingCapitalBrl": 118993661000,
+            "closingCapitalBrl": 119814975000,
             "accounts": [
               {
                 "key": "ebit",
@@ -3229,6 +3229,22 @@
                 "amountBrl": 36427155000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 1047109000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 0
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3261,6 +3277,22 @@
                 "amountBrl": 36474602000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 1216335000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 0
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3273,7 +3305,7 @@
         },
         {
           "year": 2022,
-          "roic": 0.03699477096059941,
+          "roic": 0.03666128187686595,
           "reason": null,
           "filing": {
             "referenceDate": "2022-12-31",
@@ -3285,8 +3317,8 @@
           "inputs": {
             "ebitBrl": 7720805000,
             "nopatBrl": 5095731300,
-            "openingCapitalBrl": 118433069000,
-            "closingCapitalBrl": 157050799000,
+            "openingCapitalBrl": 119649404000,
+            "closingCapitalBrl": 158340401000,
             "accounts": [
               {
                 "key": "ebit",
@@ -3321,6 +3353,22 @@
                 "amountBrl": 36474602000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 1216335000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 0
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3353,6 +3401,22 @@
                 "amountBrl": 52110601000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 1289602000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 0
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3365,7 +3429,7 @@
         },
         {
           "year": 2023,
-          "roic": 0.05717099120874115,
+          "roic": 0.05655663999663486,
           "reason": null,
           "filing": {
             "referenceDate": "2023-12-31",
@@ -3377,8 +3441,8 @@
           "inputs": {
             "ebitBrl": 13730498000,
             "nopatBrl": 9062128680,
-            "openingCapitalBrl": 157050799000,
-            "closingCapitalBrl": 159967622000,
+            "openingCapitalBrl": 158340401000,
+            "closingCapitalBrl": 162121659000,
             "accounts": [
               {
                 "key": "ebit",
@@ -3413,6 +3477,22 @@
                 "amountBrl": 52110601000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 1289602000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 0
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3445,6 +3525,22 @@
                 "amountBrl": 49622170000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 1257291000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 896746000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3457,7 +3553,7 @@
         },
         {
           "year": 2024,
-          "roic": 0.08919991163883748,
+          "roic": 0.0879743950925447,
           "reason": null,
           "filing": {
             "referenceDate": "2024-12-31",
@@ -3469,8 +3565,8 @@
           "inputs": {
             "ebitBrl": 22248904000,
             "nopatBrl": 14684276640,
-            "openingCapitalBrl": 158522520000,
-            "closingCapitalBrl": 170721677000,
+            "openingCapitalBrl": 160676557000,
+            "closingCapitalBrl": 173154136000,
             "accounts": [
               {
                 "key": "ebit",
@@ -3505,6 +3601,22 @@
                 "amountBrl": 48742223000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 1257291000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 896746000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3537,6 +3649,22 @@
                 "amountBrl": 62966424000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1326925000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1105534000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3549,7 +3677,7 @@
         },
         {
           "year": 2025,
-          "roic": 0.01499446615305719,
+          "roic": 0.014785411175890535,
           "reason": null,
           "filing": {
             "referenceDate": "2025-12-31",
@@ -3561,8 +3689,8 @@
           "inputs": {
             "ebitBrl": 3946582000,
             "nopatBrl": 2604744120,
-            "openingCapitalBrl": 171047828000,
-            "closingCapitalBrl": 176379562000,
+            "openingCapitalBrl": 173480287000,
+            "closingCapitalBrl": 178859474000,
             "accounts": [
               {
                 "key": "ebit",
@@ -3597,6 +3725,22 @@
                 "amountBrl": 62810702000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1326925000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 1105534000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -3627,6 +3771,22 @@
                 "code": "2.02.01",
                 "referenceDate": "2025-12-31",
                 "amountBrl": 61091597000
+              },
+              {
+                "key": "closingOtherDebt1",
+                "label": "Empréstimo compulsório",
+                "statement": "BPP",
+                "code": "2.01.05.02.05",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 1406460000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Empréstimo compulsório - Acordos",
+                "statement": "BPP",
+                "code": "2.01.05.02.06",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 1073452000
               },
               {
                 "key": "closingCash",
@@ -30931,7 +31091,7 @@
       "observations": [
         {
           "year": 2021,
-          "roic": 0.2320476431992743,
+          "roic": 0.12442148002453848,
           "reason": null,
           "filing": {
             "referenceDate": "2021-12-31",
@@ -30943,8 +31103,8 @@
           "inputs": {
             "ebitBrl": 163945000,
             "nopatBrl": 108203700,
-            "openingCapitalBrl": 379633000,
-            "closingCapitalBrl": 552966000,
+            "openingCapitalBrl": 675901000,
+            "closingCapitalBrl": 1063408000,
             "accounts": [
               {
                 "key": "ebit",
@@ -30979,6 +31139,22 @@
                 "amountBrl": 207835000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 81406000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2020-12-31",
+                "amountBrl": 214862000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31011,6 +31187,22 @@
                 "amountBrl": 158314000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 132122000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 378320000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31023,7 +31215,7 @@
         },
         {
           "year": 2022,
-          "roic": 0.10641197561123827,
+          "roic": 0.05084054229897709,
           "reason": null,
           "filing": {
             "referenceDate": "2022-12-31",
@@ -31035,8 +31227,8 @@
           "inputs": {
             "ebitBrl": 87554000,
             "nopatBrl": 57785640,
-            "openingCapitalBrl": 552966000,
-            "closingCapitalBrl": 533108000,
+            "openingCapitalBrl": 1063408000,
+            "closingCapitalBrl": 1209803000,
             "accounts": [
               {
                 "key": "ebit",
@@ -31071,6 +31263,22 @@
                 "amountBrl": 158314000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 132122000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2021-12-31",
+                "amountBrl": 378320000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31103,6 +31311,22 @@
                 "amountBrl": 348944000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 181834000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 494861000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31115,7 +31339,7 @@
         },
         {
           "year": 2023,
-          "roic": 0.11855844261158677,
+          "roic": 0.0523887064912207,
           "reason": null,
           "filing": {
             "referenceDate": "2023-12-31",
@@ -31127,8 +31351,8 @@
           "inputs": {
             "ebitBrl": 103006000,
             "nopatBrl": 67983960,
-            "openingCapitalBrl": 533108000,
-            "closingCapitalBrl": 613735000,
+            "openingCapitalBrl": 1209803000,
+            "closingCapitalBrl": 1385564000,
             "accounts": [
               {
                 "key": "ebit",
@@ -31163,6 +31387,22 @@
                 "amountBrl": 348944000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 181834000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2022-12-31",
+                "amountBrl": 494861000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31195,6 +31435,22 @@
                 "amountBrl": 390008000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 236894000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 534935000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31207,7 +31463,7 @@
         },
         {
           "year": 2024,
-          "roic": 0.11580081853349818,
+          "roic": 0.04775318178549784,
           "reason": null,
           "filing": {
             "referenceDate": "2024-12-31",
@@ -31219,8 +31475,8 @@
           "inputs": {
             "ebitBrl": 105655000,
             "nopatBrl": 69732300,
-            "openingCapitalBrl": 613735000,
-            "closingCapitalBrl": 590614000,
+            "openingCapitalBrl": 1385564000,
+            "closingCapitalBrl": 1534966000,
             "accounts": [
               {
                 "key": "ebit",
@@ -31255,6 +31511,22 @@
                 "amountBrl": 390008000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 236894000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2023-12-31",
+                "amountBrl": 534935000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31287,6 +31559,22 @@
                 "amountBrl": 338390000
               },
               {
+                "key": "closingOtherDebt1",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 353426000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Quotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 590926000
+              },
+              {
                 "key": "closingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31299,7 +31587,7 @@
         },
         {
           "year": 2025,
-          "roic": 0.015257236137684085,
+          "roic": 0.005632413756458789,
           "reason": null,
           "filing": {
             "referenceDate": "2025-12-31",
@@ -31311,8 +31599,8 @@
           "inputs": {
             "ebitBrl": 13170000,
             "nopatBrl": 8692200,
-            "openingCapitalBrl": 590614000,
-            "closingCapitalBrl": 548806000,
+            "openingCapitalBrl": 1534966000,
+            "closingCapitalBrl": 1551526000,
             "accounts": [
               {
                 "key": "ebit",
@@ -31347,6 +31635,22 @@
                 "amountBrl": 338390000
               },
               {
+                "key": "openingOtherDebt1",
+                "label": "Cotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 353426000
+              },
+              {
+                "key": "openingOtherDebt2",
+                "label": "Cotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2024-12-31",
+                "amountBrl": 590926000
+              },
+              {
                 "key": "openingCash",
                 "label": "Caixa e Equivalentes de Caixa",
                 "statement": "BPA",
@@ -31377,6 +31681,22 @@
                 "code": "2.02.01",
                 "referenceDate": "2025-12-31",
                 "amountBrl": 486858000
+              },
+              {
+                "key": "closingOtherDebt1",
+                "label": "Cotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.01.05.02.04",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 314760000
+              },
+              {
+                "key": "closingOtherDebt2",
+                "label": "Cotas seniores FIDC Verdecard",
+                "statement": "BPP",
+                "code": "2.02.02.02.03",
+                "referenceDate": "2025-12-31",
+                "amountBrl": 687960000
               },
               {
                 "key": "closingCash",

@@ -4,7 +4,7 @@
     "methodologyVersion": "net-debt-ebitda-dfp.v2",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-25T03:20:12+00:00",
+    "generatedAt": "2026-12-25T12:43:23+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -220,7 +220,7 @@
     },
     {
       "name": "AXIA ENERGIA S.A.",
-      "value": 6.790391061137906,
+      "value": 7.0813409888729995,
       "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
@@ -233,7 +233,7 @@
         "ebitBrl": 3946582000,
         "depreciationBrl": 4576919000,
         "ebitdaBrl": 8523501000,
-        "netDebtBrl": 57877905000,
+        "netDebtBrl": 60357817000,
         "depreciationAccount": {
           "statement": "DFC_MI",
           "code": "6.01.01.05",
@@ -1903,7 +1903,7 @@
     },
     {
       "name": "LOJAS QUERO QUERO S.A.",
-      "value": 0.9498062360948816,
+      "value": 7.569599862681798,
       "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
@@ -1916,7 +1916,7 @@
         "ebitBrl": 13170000,
         "depreciationBrl": 138303000,
         "ebitdaBrl": 151473000,
-        "netDebtBrl": 143870000,
+        "netDebtBrl": 1146590000,
         "depreciationAccount": {
           "statement": "DFC_MI",
           "code": "6.01.01.02",

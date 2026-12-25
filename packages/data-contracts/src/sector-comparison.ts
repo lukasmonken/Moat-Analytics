@@ -267,7 +267,7 @@ function isRoicInputs(value: unknown): value is RoicInputs {
     isMoney(value.closingCapitalBrl) &&
     value.closingCapitalBrl > 0 &&
     isListOf(value.accounts, isQualityInput) &&
-    value.accounts.length === 9 &&
+    value.accounts.filter(({ key }) => !/^(opening|closing)OtherDebt\d$/.test(key)).length === 9 &&
     unique(value.accounts, ({ key }) => key)
   );
 }
@@ -292,6 +292,28 @@ const reviewedDebtCodes = new Map([
   ['2.01.04', '2.01.05.02.05'],
   ['2.02.01', '2.02.02.02.07'],
 ]);
+
+/** Contas fora dos empréstimos que somam na dívida da Quero-Quero e da Axia. */
+const otherDebtLabel =
+  /^((cotas|quotas) seniores fidc verdecard|empréstimo compulsório( - acordos)?)$/i;
+const otherDebtCode = /^(2\.01\.05\.02|2\.02\.02\.02)\.\d+$/;
+
+function otherDebtOn(accounts: QualityInput[], period: 'opening' | 'closing', date: string) {
+  let total = 0;
+  for (const account of accounts.filter(({ key }) => key.startsWith(`${period}OtherDebt`))) {
+    if (
+      account.statement !== 'BPP' ||
+      !otherDebtCode.test(account.code) ||
+      !otherDebtLabel.test(account.label) ||
+      account.referenceDate !== date ||
+      !isMoney(account.amountBrl) ||
+      account.amountBrl < 0
+    )
+      return null;
+    total += account.amountBrl;
+  }
+  return total;
+}
 
 function capitalOn(
   accounts: QualityInput[],
@@ -318,7 +340,9 @@ function capitalOn(
     }
     return undefined;
   });
+  const otherDebt = otherDebtOn(accounts, period, date);
   if (
+    otherDebt === null ||
     equity === undefined ||
     shortDebt === undefined ||
     longDebt === undefined ||
@@ -329,7 +353,7 @@ function capitalOn(
   ) {
     return null;
   }
-  return equity + shortDebt + longDebt - cash;
+  return equity + shortDebt + longDebt + otherDebt - cash;
 }
 
 /** DFP de um banco ou seguradora, com o demonstrativo auditado do Banco ABC quando usado. */

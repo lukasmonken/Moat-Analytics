@@ -184,6 +184,18 @@ class TrailingAccountsTest(unittest.TestCase):
         self.assertIsNone(row["ebitdaBrl"])
         self.assertTrue(row["gaps"]["ebitdaBrl"])
 
+    def test_quarterly_debt_includes_accounts_mapped_outside_borrowings(self):
+        def quarter(label):
+            liabilities = [*BALANCE["BPP", "con"], ("2.01.05.02.05", label, 70)]
+            return {**results(900, 210, 120, 33, -60), **BALANCE, ("BPP", "con"): liabilities}
+
+        original = results(700, 150, 80, 30, -20)
+        axia = self.build(code="002437", now=quarter("Empréstimo compulsório"), original=original)
+        self.assertEqual(axia["netDebtBrl"], 470_000)
+        renamed = self.build(code="002437", now=quarter("Outras contas"), original=original)
+        self.assertIsNone(renamed["netDebtBrl"])
+        self.assertIn("dívida revisada", renamed["gaps"]["netDebtBrl"])
+
     def test_zero_dividends_need_a_financing_group_that_adds_up(self):
         def without_payment(total, other=("6.03.01", "Captação de empréstimos", 70)):
             period = {**results(900, 210, 120, 33, 0), **BALANCE}
