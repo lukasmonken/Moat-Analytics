@@ -78,9 +78,9 @@ export function AppShell() {
           aria-label="Navegação principal"
           data-open={menuOpen}
         >
-          {appRoutes.map(({ path, title }) => (
+          {appRoutes.map(({ path, title, ...route }) => (
             <NavLink key={path} to={path} end onClick={closeMenu}>
-              {title}
+              {'menu' in route ? route.menu : title}
             </NavLink>
           ))}
         </nav>

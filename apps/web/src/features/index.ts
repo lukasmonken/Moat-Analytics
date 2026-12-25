@@ -1,5 +1,6 @@
 export { BacktestPage } from './backtest/BacktestPage';
 export { CompaniesPage } from './company/CompaniesPage';
+export { CompanySheetPage } from './sheet/CompanySheetPage';
 export { MultiplesPage } from './multiples/MultiplesPage';
 export { OverviewPage } from './dashboard/OverviewPage';
 export { MethodologyPage } from './methodology/MethodologyPage';

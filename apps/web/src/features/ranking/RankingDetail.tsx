@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { worksOutsideCapexNotice } from '../../shared/analytics/capexCoverage';
+import { companySheetPath } from '../../shared/navigation/companySheet';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { Button, ButtonLink, Table } from '../../shared/ui';
 import type { FundamentalFactor, FundamentalRow } from './fundamentalRanks';
@@ -61,6 +62,9 @@ export function RankingDetail({
         <h3 id={headingId}>Fatores de {row.name}</h3>
         {onClose && (
           <div className="growth-detail__actions">
+            <ButtonLink to={companySheetPath(row.name)} variant="quiet">
+              Abrir ficha
+            </ButtonLink>
             <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
               Abrir Valuation
             </ButtonLink>

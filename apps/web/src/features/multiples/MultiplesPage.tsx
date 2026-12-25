@@ -8,6 +8,7 @@ import {
 } from '../../shared/analytics/sectorMedians';
 import { readStoredMarketYields } from '../../shared/data-client/marketYields';
 import { loadSectorMultiples } from '../../shared/data-client/sectorMultiples';
+import { companySheetPath } from '../../shared/navigation/companySheet';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { privateHostEnabled } from '../../shared/privateHost';
 import {
@@ -424,7 +425,7 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                                 />
                               </td>
                               <th scope="row">
-                                {row.name}
+                                <Link to={companySheetPath(row.name)}>{row.name}</Link>
                                 <small>
                                   {row.company.sector}
                                   {!accounting &&

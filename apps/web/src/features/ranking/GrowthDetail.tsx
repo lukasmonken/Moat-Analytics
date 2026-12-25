@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { companySheetPath } from '../../shared/navigation/companySheet';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { Button, ButtonLink, Table } from '../../shared/ui';
 import { formatRate } from '../company/QualityHistory';
@@ -18,9 +19,10 @@ export function GrowthDetail({
 }: {
   id: string;
   row: FundamentalRow;
-  onClose: () => void;
+  onClose?: () => void;
 }) {
   const focus = useRef<HTMLElement>(null);
+  const standalone = onClose !== undefined;
   const headingId = `${id}-heading`;
   const { points, lowBase, upYears, comparableYears } = row.growthHistory;
   const metric = row.metric === 'ROIC' ? 'NOPAT' : 'Lucro líquido atribuível';
@@ -29,8 +31,8 @@ export function GrowthDetail({
   const span = Math.max(0, ...values) - minimum || 1;
 
   useEffect(() => {
-    focus.current?.focus();
-  }, [row.name]);
+    if (standalone) focus.current?.focus();
+  }, [row.name, standalone]);
 
   return (
     <section
@@ -42,14 +44,19 @@ export function GrowthDetail({
     >
       <div className="growth-detail__header">
         <h3 id={headingId}>Crescimento de {row.name}</h3>
-        <div className="growth-detail__actions">
-          <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
-            Abrir Valuation
-          </ButtonLink>
-          <Button variant="quiet" onClick={onClose}>
-            Fechar diagnóstico
-          </Button>
-        </div>
+        {onClose && (
+          <div className="growth-detail__actions">
+            <ButtonLink to={companySheetPath(row.name)} variant="quiet">
+              Abrir ficha
+            </ButtonLink>
+            <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
+              Abrir Valuation
+            </ButtonLink>
+            <Button variant="quiet" onClick={onClose}>
+              Fechar diagnóstico
+            </Button>
+          </div>
+        )}
       </div>
       <dl className="growth-detail__summary">
         <div>

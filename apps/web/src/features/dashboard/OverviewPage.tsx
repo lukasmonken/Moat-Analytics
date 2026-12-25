@@ -18,6 +18,11 @@ const modules = [
     to: '/empresas',
   },
   {
+    title: 'Ficha da empresa',
+    description: 'Veja preço, múltiplos, contas, histórico e posição no ranking de uma empresa.',
+    to: '/ficha',
+  },
+  {
     title: 'Screener e Rankings',
     description:
       'Compare as companhias da B3 por rentabilidade, dívida, crescimento e outros fatores.',

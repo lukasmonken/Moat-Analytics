@@ -4,6 +4,7 @@ import type {
   SectorRoicObservation,
 } from '@moat/data-contracts';
 import { useEffect, useRef } from 'react';
+import { companySheetPath } from '../../shared/navigation/companySheet';
 import { companyValuationPath } from '../../shared/navigation/valuation';
 import { ButtonLink, Table } from '../../shared/ui';
 import {
@@ -200,6 +201,9 @@ export function CompanyCalculation({
         {company.name} · {year}
       </h3>
       <div>
+        <ButtonLink to={companySheetPath(company.name)} variant="quiet">
+          Abrir ficha
+        </ButtonLink>
         <ButtonLink to={companyValuationPath(company.name)} variant="quiet">
           Abrir Valuation
         </ButtonLink>

@@ -1,6 +1,7 @@
 import {
   BacktestPage,
   CompaniesPage,
+  CompanySheetPage,
   MethodologyPage,
   MultiplesPage,
   OverviewPage,
@@ -14,6 +15,7 @@ export const appRoutes = [
   { path: '/screener', title: 'Screener e Rankings', Component: ScreenerPage },
   { path: '/multiplos', title: 'Múltiplos', Component: MultiplesPage },
   { path: '/empresas', title: 'Empresas', Component: CompaniesPage },
+  { path: '/ficha', title: 'Ficha da empresa', menu: 'Ficha', Component: CompanySheetPage },
   {
     path: '/valuation',
     title: 'Valuation e Premissas',
