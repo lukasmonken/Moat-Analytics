@@ -43,6 +43,8 @@ Pesquisa por empresa/ticker; filtros por índice (IBOV/SMLL/IDIV), setor e categ
 
 A página Empresas reúne todas as companhias da seleção anual em uma lista com setor, exercício, indicador e valor. Os detalhes de cada companhia mostram as principais contas usadas no cálculo, a fonte ou o motivo da indisponibilidade do indicador. A comparação de históricos reúne duas companhias com o mesmo indicador.
 
+A página **Ficha** reúne os números de uma única companhia: preço, múltiplos com a mediana do setor, contas, histórico e posição no ranking. Os valores são os mesmos das outras páginas.
+
 ### 3.1 ROIC para as demais companhias
 
 - Usar os demonstrativos consolidados do exercício. Uma demonstração individual auditada pode cobrir o mesmo perímetro quando o emissor declara ausência de subsidiárias. A base usada deve aparecer nos detalhes e na exportação.
@@ -172,7 +174,7 @@ Exportar `.xlsx` a partir de screener/rankings, empresa e séries de ROIC/ROE/sp
 
 ## 10. Design e navegação
 
-**Direção:** mesma família visual do Observatório Econômico do Brasil: sóbria, tipográfica, com muito branco e quase nenhuma caixa. O Moat mantém nome, logo, páginas e funções próprias. **Páginas separadas**: `Visão geral`, `Screener/Rankings`, `Empresa`, `Valuation/Premissas`, `Carteiras`, `Simulador/Backtest`, `Metodologia`. Homepage com resumo e atalhos; **nunca um único dashboard abarrotado**. Menus claros, navegação acessível, estados vazios e dados ausentes honestos.
+**Direção:** mesma família visual do Observatório Econômico do Brasil: sóbria, tipográfica, com muito branco e quase nenhuma caixa. O Moat mantém nome, logo, páginas e funções próprias. **Páginas separadas**: `Visão geral`, `Screener/Rankings`, `Empresa`, `Ficha da empresa`, `Valuation/Premissas`, `Carteiras`, `Simulador/Backtest`, `Metodologia`. Homepage com resumo e atalhos; **nunca um único dashboard abarrotado**. Menus claros, navegação acessível, estados vazios e dados ausentes honestos.
 
 - **Cabeçalho e rodapé:** azul-marinho `#0b1f3f`, no topo e no fim da página. Navegação horizontal com fio branco sob a página ativa. Em telas médias ela ocupa uma segunda linha e no celular abre por um botão de menu.
 - **Cores:** fundo branco, texto `#10233f`, destaque `#1f4e96` e apoio `#f3f6fa`. O tema escuro tem paleta própria. Verde e vermelho só para favorável e desfavorável, sempre com texto ou sinal junto.

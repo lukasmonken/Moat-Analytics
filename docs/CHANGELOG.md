@@ -1,5 +1,10 @@
 # Changelog
 
+## Ficha da empresa
+
+- A página **Ficha** reúne preço, valor de mercado, múltiplos com a mediana do setor, contas de 12 meses e do exercício, histórico, crescimento e posição no ranking de uma empresa. A busca aceita nome ou código da ação.
+- Cada empresa tem endereço próprio. Múltiplos, os detalhes do ranking e Empresas têm atalho para a ficha.
+
 ## Ranking com os últimos 12 meses
 
 - Rentabilidade, dívida e preço do ranking usam os últimos 12 meses, com a data das contas em cada linha e no Excel. Os demais fatores seguem nos exercícios fechados.
