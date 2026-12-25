@@ -80,6 +80,14 @@ O ranking destaca empresas com CAPEX abaixo de 35% da depreciação e amortizaç
 
 O crescimento é o CAGR do NOPAT para o grupo de ROIC e do lucro líquido atribuível à controladora para o grupo de ROE. Usa cinco observações anuais consecutivas e quatro intervalos entre as datas. A fórmula é `(valor final / valor inicial)^(1/4) − 1`, com os dois extremos positivos. O ranking mostra os valores inicial e final junto da taxa. Ao selecionar uma companhia, os detalhes mostram os valores de cada exercício, as DFPs de origem e as variações em reais entre anos consecutivos com dados. A variação percentual exige saldo anterior positivo. A contagem de altas usa a variação em reais. O diagnóstico sinaliza base inicial baixa quando o primeiro valor é positivo e menor que metade da mediana dos saldos seguintes da janela, com ao menos três saldos posteriores disponíveis.
 
+O ranking usa os últimos 12 meses em três fatores, com as contas de `cvm-trailing-accounts.json`:
+
+- **Rentabilidade.** NOPAT ou lucro de 12 meses sobre a média do capital no balanço mais recente e no mesmo trimestre do ano anterior. A definição do capital investido e do patrimônio é a mesma do indicador anual.
+- **Dívida líquida/EBITDA.** Dívida do balanço mais recente sobre o EBITDA de 12 meses.
+- **Preço.** NOPAT ou lucro de 12 meses sobre o valor da firma ou de mercado do pregão. Um balanço recebido depois do pregão não entra.
+
+NOPAT/reinvestimento usa o último exercício. Crescimento e drawdown usam cinco exercícios fechados. Quem não tem ITR posterior à DFP continua com o exercício, identificado na linha. Uma conta de 12 meses ausente deixa o fator sem valor, com o motivo, e não volta ao ano. Empresas, Valuation, modelos de carteira e o ranking de maior drawdown continuam no exercício anual.
+
 Cada indicador recebe um Z-score no grupo de ROIC ou de ROE, calculado com a média e o desvio-padrão populacional dos valores disponíveis para aquele fator. Um fator constante contribui com zero. São necessárias duas empresas com dados para padronizar o fator. Rentabilidade, NOPAT/reinvestimento, crescimento e rendimento implícito favorecem valores maiores. Dívida líquida/EBITDA e drawdown favorecem valores menores. Os filtros alteram o recorte exibido e a padronização usa o grupo inteiro.
 
 A pontuação final é a média com pesos iguais dos seis Z-scores para empresas com ROIC. Para empresas com ROE, a pontuação final usa três Z-scores, ROE, crescimento do lucro e earnings yield. O cálculo exige todos os fatores aplicáveis. A pontuação contábil disponível no site usa os cinco fatores de ROIC que vêm da CVM. O fator preço e as pontuações finais ficam disponíveis na consulta local quando há um lote privado com valores de mercado.
@@ -92,7 +100,7 @@ Para as empresas com ROIC, a margem bruta divide o resultado bruto (`3.03`) pela
 
 ### Múltiplos de preço
 
-Os múltiplos usam as contas dos últimos 12 meses, `multiples-base-ltm.v1`, e o valor de mercado do último pregão ou o preço informado por quem usa a página. Os indicadores sem preço, o ROIC, o ROE, o ranking e o Valuation continuam no exercício anual.
+Os múltiplos usam as contas dos últimos 12 meses, `multiples-base-ltm.v1`, e o valor de mercado do último pregão ou o preço informado por quem usa a página. Os indicadores sem preço dessa página, o ROIC, o ROE e o Valuation continuam no exercício anual.
 
 `12 meses = ano da DFP + período do ano corrente no ITR − mesmo período do ano da DFP`
 
@@ -145,7 +153,7 @@ Os spreads históricos e o ranking composto dependem de uma série nominal de pr
 
 O lote privado associa um valor de mercado em reais a cada companhia da seleção. Para as empresas de ROIC, usa `NOPAT / (valor de mercado + dívida líquida)`. O NOPAT já vem calculado da série de ROIC. A dívida líquida usa os empréstimos e financiamentos de curto e longo prazo menos caixa e equivalentes no fechamento da mesma DFP. O indicador exige EV positivo.
 
-Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador. O ranking informa o exercício do balanço usado no preço quando ele difere do último ano comum.
+Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador. O ranking troca esse rendimento pelo de 12 meses quando o lote traz o valor de mercado. Sem ele, informa o exercício do balanço usado no preço quando difere do último ano comum.
 
 ## Resultados dos últimos 12 meses e preço
 

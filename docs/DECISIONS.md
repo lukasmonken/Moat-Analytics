@@ -120,7 +120,7 @@
 
 ## Múltiplos
 
-- **Contas de 12 meses.** Decisão do Lukas em 24/12/2026, com a simulação por empresa. O P/L mudava mais de 20% em 60 de 112 empresas. Os múltiplos usam os últimos 12 meses; ranking, ROIC, ROE e Valuation seguem no ano fechado. Em `dados/multiplos.json`, `contas` substitui `exercicio_das_contas`, e cada empresa ganha o período e as contas usadas.
+- **Contas de 12 meses.** Decisão do Lukas em 24/12/2026, com a simulação por empresa. O P/L mudava mais de 20% em 60 de 112 empresas. Os múltiplos usam os últimos 12 meses; ROIC, ROE e Valuation seguem no ano fechado. O ranking mudou no dia seguinte, veja Ranking com 12 meses. Em `dados/multiplos.json`, `contas` substitui `exercicio_das_contas`, e cada empresa ganha o período e as contas usadas.
 - **Mediana do setor.** Holdings entram no setor em que atuam. Sem isso, a WEG ficaria sozinha. O mínimo de cinco repete o dos percentis; três e quatro aparecem marcados. A classificação da CVM é ampla e junta, por exemplo, shoppings e varejistas em Comércio. A troca por grupos próprios depende da revisão da classificação setorial. `dados/multiplos.json` ganhou `setor`, e `dados/setores.json` e `.csv` trazem as medianas.
 - **Preço fora do site público.** Substituída em 24/12/2026 por [Preços diários no site público](#preços-diários-no-site-público). Os termos da brapi restringem a redistribuição. O visitante digita o preço, que fica no `localStorage`. A versão privada usa o valor de mercado do lote semanal. Uma fonte licenciada entra na mesma página.
 - **Lote próprio.** `cvm-sector-multiples.json` repete receita, EBIT, EBITDA e dívida líquida dos outros lotes, para que página, arquivo público e pipeline privado leiam um arquivo só. Um teste compara os valores com os lotes de origem.
@@ -136,6 +136,7 @@
 - **Média de cinco anos no DCF.** Decisão do Lukas na mesma data. A variação de um único exercício superava o NOPAT em 16 de 87 empresas.
 - **Exercício ausente.** A média usa os anos disponíveis com aviso. Exigir os cinco retiraria o DCF de empresas como a TIM, sem balanço consolidado de 2021 no lote.
 - **Dívida ajustada.** Decisão do Lukas em 25/12/2026. As cotas seniores do FIDC da Quero-Quero e o empréstimo compulsório da Axia somam na dívida. Em 2025, a dívida líquida/EBITDA vai de 0,95× para 7,57× na Quero-Quero e de 6,79× para 7,08× na Axia. O capital investido usa a mesma dívida, e o ROIC de 2025 vai de 1,53% para 0,56% e de 1,50% para 1,48%. Um botão ao lado do nome explica a diferença de critério.
+- **Ranking com 12 meses.** Decisão do Lukas em 25/12/2026, com a simulação das posições. Rentabilidade, dívida e preço usam os últimos 12 meses; reinvestimento, crescimento e drawdown seguem nos exercícios fechados. Metade das empresas com nota muda quatro posições ou mais, e sete das dez primeiras continuam no topo. A Cyrela fica sem nota, por falta do EBITDA de 12 meses.
 - **Dívida sem mudança.** Debêntures participativas da Vale, cessão de recebíveis, risco sacado e cotas de FIDC de outras companhias continuam fora. A extensão às demais será avaliada depois.
 
 ## Preços diários no site público

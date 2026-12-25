@@ -1,5 +1,11 @@
 # Changelog
 
+## Ranking com os últimos 12 meses
+
+- Rentabilidade, dívida e preço do ranking usam os últimos 12 meses, com a data das contas em cada linha e no Excel. Os demais fatores seguem nos exercícios fechados.
+- `cvm-trailing-accounts.json` ganha o capital do balanço mais recente e o do mesmo trimestre do ano anterior.
+- Se as contas de 12 meses não carregarem, a página avisa que o ranking usa o exercício.
+
 ## Dívida ajustada na Quero-Quero e na Axia
 
 - A dívida da Quero-Quero soma as cotas seniores do FIDC Verdecard, e a da Axia soma o empréstimo compulsório. ROIC, alavancagem, múltiplos, ranking e Valuation usam a mesma dívida.
