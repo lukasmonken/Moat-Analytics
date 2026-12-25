@@ -1,15 +1,17 @@
-import type {
-  MarketYieldsSnapshot,
-  SectorMultiplesCompany,
-  SectorMultiplesSnapshot,
-  TrailingAccountsSnapshot,
-  TrailingCompany,
+import {
+  roicTaxRate,
+  type MarketYieldsSnapshot,
+  type SectorMultiplesCompany,
+  type SectorMultiplesSnapshot,
+  type TrailingAccountsSnapshot,
+  type TrailingCompany,
 } from '@moat/data-contracts';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import {
   accountingMeasures,
   outstandingShares,
   priceMultiples,
+  unavailable,
   withoutCap,
   type AccountingKey,
   type Measure,
@@ -20,6 +22,7 @@ import { formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat } from '../../shared/export/report';
 import { formatCurrency } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
+import { trailingFactors } from '../ranking/trailingFactors';
 import { compareNames, formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
 
@@ -80,6 +83,19 @@ export const accountingColumns: readonly MeasureColumn[] = [
   },
 ];
 
+/** Usam as ações confirmadas de 31/12 e por isso ficam no exercício. */
+const perShare = new Set<MeasureKey>(['earningsPerShare', 'bookPerShare']);
+
+/** Nome do indicador sem preço com o período das contas. */
+export function accountingPeriod({ key }: MeasureColumn, year: number, trailing: boolean) {
+  return trailing && !perShare.has(key) ? '12 meses' : `${year}`;
+}
+
+/** Há balanço trimestral posterior ao anual em pelo menos uma empresa. */
+export function hasTrailing({ companies }: TrailingAccountsSnapshot) {
+  return companies.some(({ filing }) => filing?.form === 'ITR');
+}
+
 export const reportFormats: Record<MeasureKind, ReportFormat> = {
   ratio: 'number',
   rate: 'percent',
@@ -100,9 +116,9 @@ export interface AccountsBatch {
 const highPriceEarnings = 50;
 
 export interface MultiplesRow {
-  /** Exercício anual, usado nos indicadores sem preço. */
+  /** Exercício anual, usado no lucro e no patrimônio por ação. */
   company: SectorMultiplesCompany;
-  /** Últimos 12 meses, usados nos múltiplos de preço. */
+  /** Últimos 12 meses, usados nos demais indicadores. */
   accounts: TrailingCompany;
   name: string;
   marketCap: number | null;
@@ -127,6 +143,22 @@ export function hasMarketCaps(batch: MarketYieldsSnapshot | null, asOf: string) 
     batch?.selectionAsOf === asOf &&
     batch.companies.some(({ marketCapBrl }) => marketCapBrl != null)
   );
+}
+
+/** ROIC ou ROE, margem e dívida de 12 meses, com a mesma rentabilidade do ranking. */
+function recentMeasures(accounts: TrailingCompany) {
+  const profitability = trailingFactors(accounts, roicTaxRate, null)?.profitability;
+  // Sem ITR posterior ao balanço anual, vale o exercício.
+  if (!profitability) return {};
+  const { operatingMargin, leverage } = accountingMeasures({
+    ...accounts,
+    returnRate: null,
+    shares: null,
+  });
+  const { value, gap } = profitability;
+  const returnRate: Measure =
+    value === null ? unavailable(gap?.reason) : { status: 'ok', value, reason: null };
+  return { returnRate, operatingMargin, leverage };
 }
 
 export function buildMultiplesRows(
@@ -189,7 +221,7 @@ export function buildMultiplesRows(
       invalidEntry,
       notice: debtNotice(name),
       alerts,
-      measures: { ...multiples, ...accountingMeasures(company) },
+      measures: { ...multiples, ...accountingMeasures(company), ...recentMeasures(accounts) },
     };
   });
 }

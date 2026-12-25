@@ -5,7 +5,10 @@ import {
   parseSectorMultiples,
   parseTrailingAccounts,
   type MultiplesAccounts,
+  type SectorComparisonSnapshot,
+  type SectorLeverageSnapshot,
   type SectorMultiplesSnapshot,
+  type SectorRoicSnapshot,
 } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import {
@@ -18,6 +21,8 @@ import {
   peerMedian,
   sortMultiplesRows,
 } from '../apps/web/src/features/multiples/multiplesRows';
+import { combineSnapshots } from '../apps/web/src/features/company/companyQualityData';
+import { buildFundamentalRanks } from '../apps/web/src/features/ranking/fundamentalRanks';
 import { multiplesReport } from '../apps/web/src/features/multiples/multiplesReport';
 import { accountingMeasures, priceMultiples } from '../apps/web/src/shared/analytics/multiples';
 import {
@@ -26,7 +31,7 @@ import {
   sectorMedians,
 } from '../apps/web/src/shared/analytics/sectorMedians';
 import { companyDataset, datasetCsv, priceDataset, sectorDataset } from '../scripts/public-data';
-import { readCvm2025, trailingFrom2025 } from './fixtures/annual-cvm-2025';
+import { readCvm2025, trailingFrom2025, trailingWithWeg } from './fixtures/annual-cvm-2025';
 
 interface SharedCase {
   name: string;
@@ -224,7 +229,7 @@ describe('Contas dos últimos 12 meses', () => {
     return { input, weg: Object.assign(weg as object, change) as Record<string, unknown> };
   };
 
-  it('usa 12 meses nos múltiplos e o exercício nos indicadores sem preço', () => {
+  it('usa 12 meses nos múltiplos e o exercício nos valores por ação', () => {
     const trailing = parseTrailingAccounts(quarterly().input);
     const batch = marketBatch({ 'WEG S.A.': 160e9 }, '2026-12-23');
     const [weg] = buildMultiplesRows(
@@ -244,6 +249,62 @@ describe('Contas dos últimos 12 meses', () => {
       )?.marketCap,
     ).toBeNull();
     expect(commonAccountsDate(trailing)).toBe('2025-12-31');
+  });
+
+  it('usa 12 meses em rentabilidade, margem e dívida, com a rentabilidade do ranking', () => {
+    const trailing = parseTrailingAccounts(trailingWithWeg());
+    const accounts = { annual: base, trailing };
+    const rows = buildMultiplesRows(accounts, { mode: 'manual', unit: 'price' }, {});
+    const weg = rows.find(({ name }) => name === 'WEG S.A.');
+    if (!weg) throw new Error('WEG ausente.');
+    // Refeito à mão com o ITR de 30/09/2026.
+    expect(weg.measures.returnRate.value).toBeCloseTo(
+      (7_884_487_000 * 0.66) / ((20_850_837_000 + 19_637_572_000) / 2),
+      12,
+    );
+    expect(weg.measures.operatingMargin.value).toBeCloseTo(7_884_487 / 40_719_467, 12);
+    expect(weg.measures.leverage.value).toBeCloseTo(-1_729_571 / 8_952_604, 12);
+    expect(weg.measures.earningsPerShare.value).toBeCloseTo(1.5197, 4);
+    // Sem ITR, o exercício continua valendo.
+    const vale = rows.find(({ name }) => name === 'VALE S.A.');
+    expect(vale?.measures.returnRate.value).toBe(company('VALE S.A.').returnRate);
+    const columns = multiplesReport(rows, accounts, null, 'Informado', []).sheets[0]?.columns;
+    expect(columns?.map(({ label }) => label)).toEqual(
+      expect.arrayContaining(['ROIC ou ROE (12 meses)', 'Lucro por ação (2025)']),
+    );
+  });
+
+  it('repete a rentabilidade e a dívida do ranking em todo o lote público', () => {
+    const read = (name: string): unknown =>
+      JSON.parse(readFileSync(`data/public/${name}.json`, 'utf8'));
+    const trailing = parseTrailingAccounts(read('cvm-trailing-accounts'));
+    const { rows: ranked } = buildFundamentalRanks(
+      combineSnapshots(
+        read('cvm-sector-comparison') as SectorComparisonSnapshot,
+        read('cvm-sector-roic') as SectorRoicSnapshot,
+      ),
+      read('cvm-sector-leverage') as SectorLeverageSnapshot,
+      null,
+      null,
+      trailing,
+    );
+    const rows = new Map(
+      buildMultiplesRows(
+        { annual: parseSectorMultiples(read('cvm-sector-multiples')), trailing },
+        { mode: 'manual', unit: 'price' },
+        {},
+      ).map((entry) => [entry.name, entry.measures]),
+    );
+    expect(ranked.length).toBeGreaterThan(100);
+    for (const { name, metric, profitability, leverage } of ranked) {
+      const measures = rows.get(name);
+      const compare = (value: number | null | undefined, expected: number | null) => {
+        if (expected === null) expect(value, name).toBeNull();
+        else expect(value, name).toBeCloseTo(expected, 9);
+      };
+      compare(measures?.returnRate.value, profitability);
+      if (metric === 'ROIC') compare(measures?.leverage.value, leverage);
+    }
   });
 
   it('recusa parcelas que não somam o valor, lacuna sem motivo e balanço futuro', () => {

@@ -2,7 +2,9 @@ import type { ReportValue, WorkbookReport } from '../../shared/export/report';
 import type { SectorSummary } from '../../shared/analytics/sectorMedians';
 import {
   accountingColumns,
+  accountingPeriod,
   accountsPeriod,
+  hasTrailing,
   multipleColumns,
   reportFormats,
   type AccountsBatch,
@@ -21,13 +23,20 @@ const accounts = [
 
 export function multiplesReport(
   rows: MultiplesRow[],
-  { annual }: AccountsBatch,
+  { annual, trailing: recent }: AccountsBatch,
   medians: Map<string, SectorSummary> | null,
   marketNote: string,
   filters: readonly (readonly [string, string])[],
 ): WorkbookReport {
   const { source, asOf, year } = annual.manifest;
-  const measures = [...multipleColumns, ...accountingColumns];
+  const trailing = hasTrailing(recent);
+  const measures = [
+    ...multipleColumns,
+    ...accountingColumns.map((column) => ({
+      ...column,
+      label: `${column.label} (${accountingPeriod(column, year, trailing)})`,
+    })),
+  ];
   return {
     sheets: [
       {
@@ -39,10 +48,8 @@ export function multiplesReport(
           { label: 'Código', width: 12 },
           { label: 'Preço de fechamento', format: 'currency', width: 22 },
           { label: 'Valor de mercado', format: 'currency', width: 24 },
-          ...measures.map(({ key, label, kind }) => ({
-            label: accountingColumns.some((column) => column.key === key)
-              ? `${label} (${year})`
-              : label,
+          ...measures.map(({ label, kind }) => ({
+            label,
             format: reportFormats[kind],
             width: 22,
           })),
@@ -50,13 +57,13 @@ export function multiplesReport(
           { label: 'Período das contas', width: 28 },
           { label: 'Motivos das lacunas', width: 70 },
           { label: 'Avisos', width: 70 },
-          { label: 'Balanço dos múltiplos na CVM', width: 60 },
+          { label: 'Balanço de 12 meses na CVM', width: 60 },
           { label: 'DFP na CVM', width: 60 },
         ],
         rows: rows.map(
           ({
             company,
-            accounts: trailing,
+            accounts: used,
             name,
             marketCap,
             quote,
@@ -71,15 +78,15 @@ export function multiplesReport(
             quote?.closePriceBrl ?? null,
             marketCap,
             ...measures.map(({ key }) => values[key].value),
-            ...accounts.map(([, field]) => trailing[field]),
-            accountsPeriod(trailing),
+            ...accounts.map(([, field]) => used[field]),
+            accountsPeriod(used),
             measures
               .flatMap(({ key, label }) =>
                 values[key].reason === null ? [] : [`${label}: ${values[key].reason}`],
               )
               .join(' ') || null,
             [notice, ...alerts.map(({ text }) => text)].filter(Boolean).join(' ') || null,
-            trailing.filing?.filingUrl ?? null,
+            used.filing?.filingUrl ?? null,
             company.filing?.filingUrl ?? null,
           ],
         ),
@@ -111,8 +118,8 @@ export function multiplesReport(
         : []),
     ],
     notes: [
-      ['Contas dos múltiplos', 'Últimos 12 meses e balanço mais recente, de ITR e DFP'],
-      ['Indicadores sem preço', `DFP de ${year}`],
+      ['Contas de 12 meses', 'Últimos 12 meses e balanço mais recente, de ITR e DFP'],
+      ['Lucro e patrimônio por ação', `DFP de ${year}, com as ações de 31/12/${year}`],
       ['Valor de mercado', marketNote],
       ...(medians
         ? ([['Mediana do setor', 'Só com pelo menos 3 empresas com o múltiplo']] as const)

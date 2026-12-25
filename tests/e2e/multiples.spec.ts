@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readCvm2025 } from '../fixtures/annual-cvm-2025';
+import { readCvm2025, trailingWithWeg } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test.beforeEach(async ({ page }) => {
@@ -66,6 +66,27 @@ test('mostra os indicadores sem preço, filtra e ordena', async ({ page }) => {
   );
   await expect(table.getByRole('row').nth(1)).toContainText('BB SEGURIDADE');
   await expect(table.getByRole('row').last()).toContainText('BRADSAÚDE');
+});
+
+test('usa 12 meses nos indicadores sem preço quando há ITR', async ({ page }) => {
+  await page.route('**/cvm-trailing-accounts-*.json', (route) =>
+    route.fulfill({ json: trailingWithWeg() }),
+  );
+  await page.goto('./#/multiplos?visao=contabil');
+  const table = page.getByRole('table', { name: 'Indicadores sem preço por empresa' });
+  await expect(table.getByRole('columnheader', { name: /ROIC ou ROE \(12 meses\)/ })).toBeVisible();
+  await expect(table.getByRole('columnheader', { name: /Lucro por ação \(2025\)/ })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  const weg = table.getByRole('row', { name: /WEG S\.A\./ });
+  await expect(weg).toContainText('25,70%');
+  await expect(weg).toContainText('19,36%');
+  await expect(weg).toContainText('-0,19×');
+  await expect(weg).toContainText(/1,52/);
+  await expect(weg).not.toContainText('Contas de 2025');
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('vale s.a.');
+  await expect(table.getByRole('row', { name: /VALE S\.A\./ }).first()).toContainText(
+    'Contas de 2025',
+  );
 });
 
 test('publica os dados por empresa em endereço fixo, sem preço', async ({ page }) => {

@@ -75,7 +75,7 @@ export type AccountingKey =
 
 /** Indicadores que dispensam preço. */
 export function accountingMeasures(
-  company: SectorMultiplesCompany,
+  company: MultiplesAccounts & Pick<SectorMultiplesCompany, 'returnRate' | 'shares'>,
 ): Record<AccountingKey, Measure> {
   const { gaps, metric, revenueBrl, ebitBrl, ebitdaBrl, netDebtBrl } = company;
   const shares = outstandingShares(company);

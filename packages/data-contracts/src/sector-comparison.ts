@@ -37,6 +37,9 @@ interface RoeInputs {
   openingEquityDate?: string;
 }
 
+/** Alíquota padronizada do NOPAT, a mesma do lote de ROIC. */
+export const roicTaxRate = 0.34;
+
 export interface SectorComparisonObservation {
   year: number;
   roe: number | null;
@@ -106,7 +109,7 @@ export interface SectorRoicCompany {
 export interface SectorRoicSnapshot {
   manifest: ComparisonManifest & {
     methodologyVersion: 'roic-dfp-comparisons.v2';
-    taxRate: 0.34;
+    taxRate: typeof roicTaxRate;
     sectorSource: CvmSource;
   };
   companies: SectorRoicCompany[];
@@ -437,7 +440,7 @@ function isRoicManifest(value: unknown): value is SectorRoicSnapshot['manifest']
   return (
     isComparisonManifest(value) &&
     value.methodologyVersion === 'roic-dfp-comparisons.v2' &&
-    value.taxRate === 0.34 &&
+    value.taxRate === roicTaxRate &&
     isCvmSource(value.sectorSource) &&
     value.archives.some(({ kind }) => kind === 'fca')
   );

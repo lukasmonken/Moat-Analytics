@@ -39,11 +39,13 @@ import { SectorMedians } from './SectorMedians';
 import { multiplesReport } from './multiplesReport';
 import {
   accountingColumns,
+  accountingPeriod,
   awaitsEntry,
   buildMultiplesRows,
   commonAccountsDate,
   formatMeasure,
   hasMarketCaps,
+  hasTrailing,
   multipleColumns,
   peerMedian,
   readEntries,
@@ -94,6 +96,7 @@ function MeasureCell({
 function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
   const { manifest, companies } = accounts.annual;
   const accountsDate = commonAccountsDate(accounts.trailing);
+  const trailing = hasTrailing(accounts.trailing);
   const [searchParams] = useSearchParams();
   const view = searchParams.get('visao');
   const accounting = view === 'contabil';
@@ -226,6 +229,7 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
         medians={medians}
         selected={selected}
         year={manifest.year}
+        trailing={trailing}
         manual={!batch}
         onToggle={toggle}
         onClear={() => setSelected([])}
@@ -255,7 +259,11 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                 : 'As medianas usam o preço do último pregão, que não está disponível agora.'}
           </p>
         ) : accounting ? (
-          <p>Contas do balanço anual de {manifest.year}.</p>
+          <p>
+            {trailing && accountsDate
+              ? `Contas de 12 meses até ${formatDate(accountsDate)}. Lucro e patrimônio por ação usam o balanço anual de ${manifest.year}.`
+              : `Contas do balanço anual de ${manifest.year}.`}
+          </p>
         ) : batch ? (
           <p>
             Valor de mercado do pregão de{' '}
@@ -407,7 +415,15 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                           <th scope="col">Comparar</th>
                           {header('name', 'Companhia')}
                           {!accounting && header('marketCap', batch ? 'Valor de mercado' : 'Preço')}
-                          {columns.map(({ key, label, hint }) => header(key, label, hint))}
+                          {columns.map((column) =>
+                            header(
+                              column.key,
+                              accounting && trailing
+                                ? `${column.label} (${accountingPeriod(column, manifest.year, trailing)})`
+                                : column.label,
+                              column.hint,
+                            ),
+                          )}
                         </tr>
                       </thead>
                       <tbody>
@@ -428,6 +444,10 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                                 <Link to={companySheetPath(row.name)}>{row.name}</Link>
                                 <small>
                                   {row.company.sector}
+                                  {accounting &&
+                                    trailing &&
+                                    row.accounts.filing?.form === 'DFP' &&
+                                    ` · Contas de ${manifest.year}`}
                                   {!accounting &&
                                     row.alerts.map(({ short }) => short && ` · ${short}`)}
                                 </small>
@@ -467,8 +487,9 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
         <ul>
           <li>
             Os múltiplos usam lucro, receita, EBITDA e dividendos dos últimos 12 meses, e patrimônio
-            e dívida do balanço mais recente. Os indicadores sem preço são do balanço anual de{' '}
-            {manifest.year}.
+            e dívida do balanço mais recente. ROIC, ROE, margem e dívida líquida/EBITDA seguem o
+            mesmo período. Lucro e patrimônio por ação são do balanço anual de {manifest.year}, o
+            último com a quantidade de ações confirmada.
           </li>
           <li>
             Uma compra ou venda de empresa recente ainda não aparece inteira nos 12 meses. Ganhos e
