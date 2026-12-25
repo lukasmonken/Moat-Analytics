@@ -157,6 +157,9 @@ export function AppShell() {
                 Código no GitHub
               </a>
             </li>
+            <li>
+              <a href={`${import.meta.env.BASE_URL}llms.txt`}>Dados para IA</a>
+            </li>
           </ul>
         </div>
       </footer>

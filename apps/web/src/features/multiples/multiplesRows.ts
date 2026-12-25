@@ -21,6 +21,7 @@ import { formatCurrency } from '../company/financialPresentation';
 import { formatRate } from '../company/QualityHistory';
 import { compareNames, formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
+import { accountsAlerts } from './accountsAlerts';
 import { currentMeasures } from './currentMeasures';
 
 export type MeasureKey = MultipleKey | AccountingKey;
@@ -109,9 +110,6 @@ export interface AccountsBatch {
   trailing: TrailingAccountsSnapshot;
 }
 
-/** Acima disso, o lucro do período é tão baixo que o P/L deixa de comparar preços. */
-const highPriceEarnings = 50;
-
 export interface MultiplesRow {
   /** Exercício anual, usado no lucro e no patrimônio por ação. */
   company: SectorMultiplesCompany;
@@ -180,17 +178,6 @@ export function buildMultiplesRows(
       else invalidEntry = entry.trim() !== '';
     }
     const multiples = priceMultiples(accounts, marketCap);
-    const alerts: MultiplesRow['alerts'] = [];
-    if ((multiples.priceEarnings.value ?? 0) > highPriceEarnings)
-      alerts.push({
-        short: 'Lucro muito baixo em 12 meses',
-        text: 'O lucro dos últimos 12 meses foi muito baixo para o tamanho da empresa. O P/L fica alto por isso e diz pouco sobre o preço.',
-      });
-    if (accounts.restated)
-      alerts.push({
-        short: null,
-        text: 'A empresa mudou depois os números do ano anterior. A soma de 12 meses usa a versão original, que combina com o balanço anual.',
-      });
     return {
       company,
       accounts,
@@ -201,7 +188,7 @@ export function buildMultiplesRows(
       entry,
       invalidEntry,
       notice: debtNotice(name),
-      alerts,
+      alerts: accountsAlerts(multiples.priceEarnings.value, accounts.restated),
       measures: { ...multiples, ...currentMeasures(company, accounts) },
     };
   });

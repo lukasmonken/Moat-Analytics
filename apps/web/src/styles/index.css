@@ -1,5 +1,6 @@
 @import 'tailwindcss' source(none);
 @source '../';
+@source '../../index.html';
 
 /* Tokens da família visual do Observatório Econômico do Brasil. */
 :root {

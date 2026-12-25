@@ -21,7 +21,7 @@ export type Measure =
   | { status: 'ok'; value: number; reason: null }
   | { status: 'notApplicable' | 'unavailable'; value: null; reason: string };
 
-const financial = 'Sem uso em bancos e seguradoras.';
+export const financialGap = 'Sem uso em bancos e seguradoras.';
 export const withoutCap = 'Valor de mercado indisponível.';
 
 const ok = (value: number): Measure => ({ status: 'ok', value, reason: null });
@@ -46,7 +46,7 @@ export function priceMultiples(
     const denominator = base[field];
     const debt = usesFirmValue ? base.netDebtBrl : 0;
     if (base.metric === 'ROE' && (usesFirmValue || field === 'revenueBrl'))
-      results[key] = notApplicable(financial);
+      results[key] = notApplicable(financialGap);
     else if (denominator === null) results[key] = unavailable(base.gaps[field]);
     else if (denominator <= 0) results[key] = notApplicable(negative);
     else if (debt === null) results[key] = unavailable(base.gaps.netDebtBrl);
@@ -85,7 +85,7 @@ export function accountingMeasures(
     return shares === null ? unavailable(gaps.shares) : ok(value / shares);
   };
   const operating = (measure: () => Measure) =>
-    metric === 'ROE' ? notApplicable(financial) : measure();
+    metric === 'ROE' ? notApplicable(financialGap) : measure();
   return {
     returnRate: company.returnRate === null ? unavailable(gaps.returnRate) : ok(company.returnRate),
     operatingMargin: operating(() => {

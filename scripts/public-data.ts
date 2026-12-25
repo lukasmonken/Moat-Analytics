@@ -15,6 +15,7 @@ import {
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
 
+import { aiFiles } from './ai-data.ts';
 import {
   minimumPeers,
   multipleKeys,
@@ -355,16 +356,22 @@ export function datasetCsv({
 }
 
 async function publicFiles() {
-  const dataset = companyDataset(
-    ...(await Promise.all([read('cvm-sector-multiples'), read('cvm-sector-margins')])),
+  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment] = await Promise.all(
+    [
+      'cvm-sector-multiples',
+      'cvm-sector-margins',
+      'market-prices',
+      'cvm-trailing-accounts',
+      'cvm-sector-comparison',
+      'cvm-sector-roic',
+      'cvm-sector-leverage',
+      'cvm-sector-reinvestment',
+    ].map(read),
   );
-  const batches = await Promise.all([
-    read('market-prices'),
-    read('cvm-trailing-accounts'),
-    read('cvm-sector-multiples'),
-  ]);
-  const prices = priceDataset(...batches);
-  const sectors = sectorDataset(...batches);
+  const dataset = companyDataset(annual, margins);
+  const prices = priceDataset(market, trailing, annual);
+  const sectors = sectorDataset(market, trailing, annual);
+  const ranking = { roe, roic, leverage, reinvestment, market, trailing };
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
     ['dados/empresas.csv', 'text/csv', datasetCsv(dataset)],
@@ -372,6 +379,7 @@ async function publicFiles() {
     ['dados/multiplos.csv', 'text/csv', datasetCsv(prices)],
     ['dados/setores.json', 'application/json', JSON.stringify(sectors, null, 1) + '\n'],
     ['dados/setores.csv', 'text/csv', datasetCsv({ ...sectors, empresas: sectors.setores })],
+    ...aiFiles({ annual: dataset, prices, sectors, ranking }),
   ] as const;
 }
 
@@ -384,9 +392,14 @@ export function publicCompanyData(): Plugin {
         this.emitFile({ type: 'asset', fileName, source });
     },
     configureServer(server) {
-      server.middlewares.use('/dados', (request, response, next) => {
+      server.middlewares.use((request, response, next) => {
+        const path = request.url?.split('?')[0]?.slice(1) ?? '';
+        if (!/^(dados\/|ia\/|llms\.txt$)/.test(path)) {
+          next();
+          return;
+        }
         void publicFiles().then((files) => {
-          const file = files.find(([name]) => request.url?.split('?')[0] === name.slice(5));
+          const file = files.find(([name]) => path === name);
           if (!file) {
             next();
             return;

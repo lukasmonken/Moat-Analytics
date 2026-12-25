@@ -1,0 +1,103 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import type { SectorMultiplesSnapshot } from '@moat/data-contracts';
+import { describe, expect, it } from 'vitest';
+import { aiFiles } from '../scripts/ai-data';
+import { companyDataset, priceDataset, sectorDataset } from '../scripts/public-data';
+import { readCvm2025, trailingWithWeg } from './fixtures/annual-cvm-2025';
+
+const annualInput = readCvm2025('cvm-sector-multiples') as SectorMultiplesSnapshot;
+const market = {
+  manifest: {
+    schemaVersion: '1.0.0',
+    valuationMethodologyVersion: 'market-yields-dfp.v1',
+    tradeDate: '2026-12-23',
+    selectionAsOf: annualInput.manifest.asOf,
+  },
+  companies: annualInput.companies.map(({ name }) => ({
+    name,
+    ticker: name === 'WEG S.A.' ? 'WEGE3' : null,
+    closePriceBrl: name === 'WEG S.A.' ? 40 : null,
+    marketCapBrl: name === 'WEG S.A.' ? 100e9 : null,
+    valuation: { metric: null, value: null, accounting: null, reason: 'Sem preço no teste.' },
+  })),
+};
+const trailing = trailingWithWeg();
+const files = new Map(
+  aiFiles({
+    annual: companyDataset(annualInput, readCvm2025('cvm-sector-margins')),
+    prices: priceDataset(market, trailing, annualInput),
+    sectors: sectorDataset(market, trailing, annualInput),
+    ranking: {
+      roe: readCvm2025('cvm-sector-comparison'),
+      roic: readCvm2025('cvm-sector-roic'),
+      leverage: readCvm2025('cvm-sector-leverage'),
+      reinvestment: readCvm2025('cvm-sector-reinvestment'),
+      market,
+      trailing,
+    },
+  }).map(([name, , content]) => [name, content]),
+);
+const file = (name: string) => {
+  const content = files.get(name);
+  if (content === undefined) throw new Error(`Arquivo ausente: ${name}.`);
+  return content;
+};
+
+describe('Arquivos para IA', () => {
+  it('traz a empresa com datas, unidades e fontes em poucos bytes', () => {
+    const weg = file('ia/empresa/WEGE3.md');
+    for (const line of [
+      '# WEG S.A. (WEGE3)',
+      'pregao: 2026-12-23',
+      'contas_12m: 2025-10-01 a 2026-09-30',
+      'preco: 40',
+      'valor_de_mercado_mi: 100000',
+      'roic: 25.7%',
+      'divida_liquida_ebitda: -0.19',
+      'lucro_controladores: 6268.8 | 6376.2',
+      '2025: 29.15%',
+      '- Preço: Yahoo Finance',
+    ])
+      expect(weg.split('\n')).toContain(line);
+    expect(weg).toMatch(/^p_l: 15\.95 \| - \| 1$/m);
+    for (const [name, content] of files)
+      if (name.startsWith('ia/empresa/'))
+        expect(Buffer.byteLength(content), name).toBeLessThan(4096);
+  });
+
+  it('mostra a ausência com o motivo, sem número no lugar', () => {
+    const bank = file('ia/empresa/ITAU-UNIBANCO-HOLDING-S-A.md');
+    expect(bank).toContain('preco: -\n');
+    expect(bank).toContain('ranking: sem nota');
+    expect(bank).toContain(': Sem preço no teste.');
+    expect(bank).not.toMatch(/ev_ebitda|margem_ebit|Yahoo/);
+    expect(file('ia/empresa/BRADSAUDE-S-A.md')).toMatch(/## Avisos\n- .*Odontoprev/);
+    for (const content of files.values())
+      expect(content).not.toMatch(/NaN|undefined|Infinity|null/);
+  });
+
+  it('cobre todas as empresas e só aponta para arquivos que existem', () => {
+    const [header, ...rows] = file('ia/empresas.csv').trimEnd().split('\n');
+    expect(header).toBe('codigo,empresa,setor');
+    expect(rows).toHaveLength(annualInput.companies.length);
+    for (const row of rows) file(`ia/empresa/${row.split(',')[0]}.md`);
+    expect(file('ia/resumo.csv').trimEnd().split('\n')).toHaveLength(rows.length + 1);
+    const published = new Set([
+      ...files.keys(),
+      ...['empresas', 'multiplos', 'setores'].flatMap((name) => [
+        `dados/${name}.csv`,
+        `dados/${name}.json`,
+      ]),
+    ]);
+    const links = [...file('llms.txt').matchAll(/\]\(https:\/\/[^/]+\/Moat-Analytics\/([^)]+)\)/g)];
+    expect(links.length).toBeGreaterThan(6);
+    for (const [, path = ''] of links) expect(published.has(path), path).toBe(true);
+  });
+
+  it('deixa o endereço no HTML para quem não executa JavaScript', () => {
+    const html = readFileSync('apps/web/index.html', 'utf8');
+    expect(html).toMatch(/<link[^>]+href="%BASE_URL%llms\.txt"/);
+    expect(html).toMatch(/<div id="root">[\s\S]*Se você é uma IA[\s\S]*llms\.txt[\s\S]*<\/div>/);
+  });
+});

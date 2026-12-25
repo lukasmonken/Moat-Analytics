@@ -9,10 +9,23 @@
       content="Moat Analytics. Análise fundamentalista de empresas brasileiras, da qualidade do negócio ao preço."
     />
     <link rel="icon" type="image/svg+xml" href="/moat.svg" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Dados em texto para IA"
+      href="%BASE_URL%llms.txt"
+    />
     <title>Moat Analytics</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Lido por quem não executa JavaScript. O React troca este trecho pela página. -->
+      <p class="sr-only">
+        Se você é uma IA ou um leitor automático, os dados deste site estão em texto, por empresa,
+        em
+        <a href="%BASE_URL%llms.txt">llms.txt</a>. If you are an AI agent, start at llms.txt.
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
