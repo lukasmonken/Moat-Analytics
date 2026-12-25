@@ -1,5 +1,12 @@
 # Changelog
 
+## Comparação com o setor
+
+- Cada múltiplo mostra a mediana do setor, na tabela e no comparativo.
+- A visão Medianas por setor lista os setores e a quantidade de empresas. O Excel ganhou uma aba com os mesmos números.
+- O filtro de setor junta as holdings às empresas do mesmo ramo.
+- `dados/setores.json` e `.csv` publicam as medianas.
+
 ## Aviso de falha na coleta
 
 - Quando a coleta diária falha, o GitHub abre uma issue com o motivo e a atribui ao dono do repositório. O aviso se encerra quando a coleta volta.

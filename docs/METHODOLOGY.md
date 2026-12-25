@@ -118,6 +118,14 @@ Denominador ou valor da firma zero ou negativo resulta em "Não se aplica". Banc
 - **Preço digitado.** O preço multiplica todas as ações, ordinárias e preferenciais. Units, desdobramentos e emissões posteriores ao balanço exigem o valor de mercado.
 - **Bradsaúde.** Os campos ficam ausentes, porque a DFP de 2025 é a da Odontoprev.
 
+#### Mediana do setor
+
+A mediana usa as empresas do mesmo setor em que o múltiplo se aplica, com a própria empresa. Lucro, EBITDA ou patrimônio negativo deixa a empresa fora daquela mediana, o que pode fazer um setor em crise parecer mais caro ou mais barato do que é.
+
+- **Setor.** Classificação da CVM sem o prefixo `Emp. Adm. Part.`, que só marca holdings. Dois nomes abreviados pela CVM voltam ao nome completo.
+- **Mínimo.** Com menos de três empresas, a mediana não aparece. Com três ou quatro, aparece com a contagem no comparativo, na visão por setor e nos arquivos. A tabela de empresas só mostra a partir de cinco.
+- **Preço.** Só com o lote do pregão. Com preço digitado, a mediana não é calculada.
+
 O mesmo conjunto de casos, em `tests/fixtures/multiples-cases.json`, confere a conta do site e a do pipeline privado.
 
 ## CDI atual
