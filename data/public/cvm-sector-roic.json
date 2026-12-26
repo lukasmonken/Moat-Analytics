@@ -3,7 +3,7 @@
     "schemaVersion": "1.0.0",
     "methodologyVersion": "roic-dfp-comparisons.v2",
     "asOf": "2026-11-18",
-    "generatedAt": "2026-12-25T12:43:22+00:00",
+    "generatedAt": "2026-12-26T03:17:47+00:00",
     "years": [
       2021,
       2022,
@@ -68,7 +68,7 @@
       }
     ],
     "taxRate": 0.34,
-    "verifiedOn": "2026-12-25"
+    "verifiedOn": "2026-12-26"
   },
   "companies": [
     {
