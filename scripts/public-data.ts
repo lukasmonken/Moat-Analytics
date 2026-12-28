@@ -7,6 +7,7 @@ import {
 } from '../packages/data-contracts/src/cost-of-capital.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
+import { parseCompanyHistory } from '../packages/data-contracts/src/company-history.ts';
 import { parseLatestResults } from '../packages/data-contracts/src/latest-results.ts';
 import { parseQuarterlyResults } from '../packages/data-contracts/src/quarterly-results.ts';
 import {
@@ -23,7 +24,11 @@ import {
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
 import { latestRows } from '../apps/web/src/shared/analytics/latestRows.ts';
-import { quarterlyRows } from '../apps/web/src/shared/analytics/quarterlyRows.ts';
+import {
+  evolutionRows,
+  type EvolutionMeasure,
+  type EvolutionRow,
+} from '../apps/web/src/shared/analytics/evolutionRows.ts';
 import { aiFiles } from './ai-data.ts';
 import {
   minimumPeers,
@@ -334,6 +339,47 @@ export function priceDataset(
   };
 }
 
+const periodAccounts = {
+  receita_liquida: 'revenueBrl',
+  ebit: 'ebitBrl',
+  margem_ebit: 'operatingMargin',
+  lucro_controladores: 'netIncomeBrl',
+  margem_bruta: 'grossMargin',
+  margem_liquida: 'netMargin',
+  divida_bruta: 'grossDebtBrl',
+  divida_liquida: 'netDebtBrl',
+  caixa_operacional: 'operatingCashBrl',
+} as const satisfies Record<string, EvolutionMeasure>;
+type PeriodAccount = keyof typeof periodAccounts;
+const periodAccountNames = Object.keys(periodAccounts) as PeriodAccount[];
+
+/** Contas de um trimestre ou de um ano, com o motivo de cada ausência. */
+function periodValues({ measures }: EvolutionRow, metric: 'ROIC' | 'ROE') {
+  const values = Object.fromEntries(
+    periodAccountNames.map((name) => [name, measures[periodAccounts[name]].value]),
+  ) as Record<PeriodAccount, number | null>;
+  return {
+    values,
+    lacunas: Object.fromEntries(
+      periodAccountNames.flatMap((name) => {
+        const { reason } = measures[periodAccounts[name]];
+        return reason && (metric === 'ROIC' || name === 'lucro_controladores')
+          ? [[name, reason]]
+          : [];
+      }),
+    ),
+  };
+}
+
+const extraFields = {
+  margem_bruta: 'Resultado bruto dividido pela receita, em fração',
+  margem_liquida: 'Lucro com a parte dos não controladores dividido pela receita, em fração',
+  divida_bruta: 'Empréstimos e financiamentos no fim do período, em reais',
+  divida_liquida:
+    'Dívida bruta menos caixa e equivalentes, em reais. Negativa indica mais caixa do que dívida',
+  caixa_operacional: 'Caixa das operações no período, antes dos investimentos, em reais',
+} as const;
+
 const quarterFields = {
   empresa: 'Nome oficial na CVM',
   codigo: 'Código da ação ou unit mais negociada na B3',
@@ -343,13 +389,21 @@ const quarterFields = {
   ebit: 'EBIT do trimestre, em reais. Vazio em bancos e seguradoras',
   margem_ebit: 'EBIT dividido pela receita, em fração (0,15 = 15%)',
   lucro_controladores: 'Lucro do trimestre atribuído aos sócios da controladora, em reais',
+  ...extraFields,
   documento_cvm: 'Endereço do formulário usado. No 4º trimestre, a DFP',
   lacunas: 'Motivo de cada campo ausente',
 } as const;
 
 /** Uma linha por empresa e trimestre. */
-export function quarterDataset(quarterlyInput: unknown, marketInput: unknown) {
+export function quarterDataset(
+  quarterlyInput: unknown,
+  marketInput: unknown,
+  historyInput: unknown,
+) {
   const { manifest, companies } = parseQuarterlyResults(quarterlyInput);
+  const histories = new Map(
+    parseCompanyHistory(historyInput).companies.map((company) => [company.name, company]),
+  );
   const codes = new Map(
     parseMarketYieldsSnapshot(marketInput).companies.map(({ name, ticker }) => [name, ticker]),
   );
@@ -364,30 +418,62 @@ export function quarterDataset(quarterlyInput: unknown, marketInput: unknown) {
       companies.flatMap(({ name, gap }) => (gap === null ? [] : [[name, gap]])),
     ),
     empresas: companies.flatMap((company) =>
-      quarterlyRows(company, null).map(({ label, endDate, filingUrl, measures }) => {
-        const values = {
-          receita_liquida: measures.revenueBrl,
-          ebit: measures.ebitBrl,
-          margem_ebit: measures.operatingMargin,
-          lucro_controladores: measures.netIncomeBrl,
-        };
+      evolutionRows(company, histories.get(company.name) ?? null, 'quarter', null).map((row) => {
+        const { values, lacunas } = periodValues(row, company.metric);
         return {
           empresa: company.name,
           codigo: codes.get(company.name) ?? null,
-          trimestre: label,
-          data_final: endDate,
-          receita_liquida: values.receita_liquida.value,
-          ebit: values.ebit.value,
-          margem_ebit: values.margem_ebit.value,
-          lucro_controladores: values.lucro_controladores.value,
-          documento_cvm: filingUrl,
-          lacunas: Object.fromEntries(
-            Object.entries(values).flatMap(([name, { reason }]) =>
-              reason && (company.metric === 'ROIC' || name === 'lucro_controladores')
-                ? [[name, reason]]
-                : [],
-            ),
-          ),
+          trimestre: row.label,
+          data_final: row.endDate,
+          ...values,
+          documento_cvm: row.filingUrl,
+          lacunas,
+        };
+      }),
+    ),
+  };
+}
+
+const yearFields = {
+  empresa: 'Nome oficial na CVM',
+  codigo: 'Código da ação ou unit mais negociada na B3',
+  ano: 'Exercício',
+  receita_liquida: 'Receita líquida do ano, em reais. Vazia em bancos e seguradoras',
+  ebit: 'EBIT do ano, em reais. Vazio em bancos e seguradoras',
+  margem_ebit: 'EBIT dividido pela receita, em fração (0,15 = 15%)',
+  lucro_controladores: 'Lucro do ano atribuído aos sócios da controladora, em reais',
+  ...extraFields,
+  documento_cvm: 'Endereço da DFP usada',
+  lacunas: 'Motivo de cada campo ausente',
+} as const;
+
+/** Uma linha por empresa e ano, cada um como foi entregue na época. */
+export function yearDataset(historyInput: unknown, marketInput: unknown) {
+  const { manifest, companies } = parseCompanyHistory(historyInput);
+  const codes = new Map(
+    parseMarketYieldsSnapshot(marketInput).companies.map(({ name, ticker }) => [name, ticker]),
+  );
+  return {
+    titulo: 'Moat Analytics: contas de cinco exercícios',
+    exercicio: manifest.baseYear,
+    gerado_em: manifest.generatedAt,
+    fontes: 'CVM: DFP de cada exercício.',
+    observacao:
+      'Cada ano aparece como foi entregue na época. Compra, venda ou fusão de negócios também muda os números. Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas. Empresa sem nenhum ano fica em sem_anos.',
+    campos: yearFields,
+    sem_anos: Object.fromEntries(
+      companies.flatMap(({ name, gap }) => (gap === null ? [] : [[name, gap]])),
+    ),
+    empresas: companies.flatMap((company) =>
+      evolutionRows(null, company, 'year', null).map((row) => {
+        const { values, lacunas } = periodValues(row, company.metric);
+        return {
+          empresa: company.name,
+          codigo: codes.get(company.name) ?? null,
+          ano: Number(row.label),
+          ...values,
+          documento_cvm: row.filingUrl,
+          lacunas,
         };
       }),
     ),
@@ -564,6 +650,7 @@ async function publicFiles() {
     quarterly,
     latest,
     costs,
+    history,
   ] = await Promise.all(
     [
       'cvm-sector-multiples',
@@ -577,12 +664,14 @@ async function publicFiles() {
       'cvm-quarterly-results',
       'cvm-latest-results',
       'cost-of-capital',
+      'cvm-company-history',
     ].map(read),
   );
   const dataset = companyDataset(annual, margins);
   const prices = priceDataset(market, trailing, annual, costs);
   const sectors = sectorDataset(market, trailing, annual);
-  const quarters = quarterDataset(quarterly, market);
+  const quarters = quarterDataset(quarterly, market, history);
+  const years = yearDataset(history, market);
   const filings = latestDataset(latest, quarterly, market);
   const ranking = { roe, roic, leverage, reinvestment, market, trailing };
   return [
@@ -594,9 +683,11 @@ async function publicFiles() {
     ['dados/setores.csv', 'text/csv', datasetCsv({ ...sectors, empresas: sectors.setores })],
     ['dados/trimestres.json', 'application/json', JSON.stringify(quarters, null, 1) + '\n'],
     ['dados/trimestres.csv', 'text/csv', datasetCsv(quarters)],
+    ['dados/anos.json', 'application/json', JSON.stringify(years, null, 1) + '\n'],
+    ['dados/anos.csv', 'text/csv', datasetCsv(years)],
     ['dados/balancos.json', 'application/json', JSON.stringify(filings, null, 1) + '\n'],
     ['dados/balancos.csv', 'text/csv', datasetCsv(filings)],
-    ...aiFiles({ annual: dataset, prices, sectors, quarters, ranking }),
+    ...aiFiles({ annual: dataset, prices, sectors, quarters, years, ranking }),
   ] as const;
 }
 

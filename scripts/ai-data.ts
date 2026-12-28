@@ -18,7 +18,13 @@ import {
   orderFundamentalRanks,
   rankPositions,
 } from '../apps/web/src/features/ranking/fundamentalRanks.ts';
-import type { companyDataset, priceDataset, quarterDataset, sectorDataset } from './public-data.ts';
+import type {
+  companyDataset,
+  priceDataset,
+  quarterDataset,
+  sectorDataset,
+  yearDataset,
+} from './public-data.ts';
 
 export const siteUrl = 'https://lukasmonken.github.io/Moat-Analytics/';
 
@@ -27,6 +33,7 @@ interface AiInput {
   prices: ReturnType<typeof priceDataset>;
   sectors: ReturnType<typeof sectorDataset>;
   quarters: ReturnType<typeof quarterDataset>;
+  years: ReturnType<typeof yearDataset>;
   /** Lotes brutos do ranking, na ordem dos parâmetros de `buildFundamentalRanks`. */
   ranking: {
     roe: unknown;
@@ -115,15 +122,59 @@ const accounts = [
   ['divida_liquida', 'divida_liquida', 'divida_liquida'],
 ] as const;
 
+const periodColumns =
+  'receita | EBIT | margem EBIT | lucro | margem bruta | margem líquida | dívida bruta | dívida líquida | caixa das operações';
+const periodFields = [
+  'receita_liquida',
+  'ebit',
+  'margem_ebit',
+  'lucro_controladores',
+  'margem_bruta',
+  'margem_liquida',
+  'divida_bruta',
+  'divida_liquida',
+  'caixa_operacional',
+] as const;
+const evolutionColumns = [
+  ['receita', 'receita_liquida'],
+  ['lucro', 'lucro_controladores'],
+  ['margem_bruta', 'margem_bruta'],
+  ['margem_ebit', 'margem_ebit'],
+  ['margem_liquida', 'margem_liquida'],
+  ['divida_bruta', 'divida_bruta'],
+  ['divida_liquida', 'divida_liquida'],
+  ['caixa_operacional', 'caixa_operacional'],
+] as const;
+
 /** Textos curtos para quem lê sem abrir a página. Os números são os dos arquivos e do ranking. */
-export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput): File[] {
+export function aiFiles({
+  annual,
+  prices,
+  sectors,
+  quarters,
+  years: history,
+  ranking,
+}: AiInput): File[] {
   const ranked = rankingOf(ranking);
   const annualByName = new Map(annual.empresas.map((row) => [row.empresa, row]));
   const sectorByName = new Map(sectors.setores.map((row) => [row.setor, row]));
   const years = ranked.comparison.roic.years;
   const accountsDates = prices.empresas.flatMap(({ contas_ate }) => contas_ate ?? []).sort();
   const accountsDate = accountsDates[Math.floor(accountsDates.length / 2)] ?? '';
+  const evolutionYears = [history.exercicio - 4, history.exercicio - 1, history.exercicio];
   const text = (value: number | null, suffix = '') => (value === null ? '-' : `${value}${suffix}`);
+
+  const periodLine = (
+    entry: (typeof history.empresas | typeof quarters.empresas)[number],
+    isRoic: boolean,
+  ) =>
+    (isRoic ? periodFields : (['lucro_controladores'] as const))
+      .map((field) =>
+        field.startsWith('margem')
+          ? text(percent(entry[field]), '%')
+          : text(millions(entry[field])),
+      )
+      .join(' | ');
 
   const companies = prices.empresas.map((price) => {
     const { empresa: name, lacunas, setor: sector } = price;
@@ -139,6 +190,7 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
     const profitability = isRoic ? price.roic_12m : price.roe_12m;
     const metric = company.metric.toLowerCase();
     const recent = quarters.empresas.filter((entry) => entry.empresa === name);
+    const yearlyAccounts = history.empresas.filter((entry) => entry.empresa === name);
     const recentAccounts = ranked.accounts.get(name);
     const notices = [
       ...(yearly.aviso ? [yearly.aviso] : []),
@@ -192,13 +244,14 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
         ),
       '',
       isRoic
-        ? '## Trimestres em R$ milhões: receita | EBIT | margem EBIT | lucro'
+        ? `## Trimestres em R$ milhões: ${periodColumns}`
         : '## Trimestres em R$ milhões: lucro',
       ...(quarters.sem_trimestres[name] ? [quarters.sem_trimestres[name]] : []),
-      ...recent.map((entry) => {
-        const income = text(millions(entry.lucro_controladores));
-        return `${entry.trimestre}: ${isRoic ? `${text(millions(entry.receita_liquida))} | ${text(millions(entry.ebit))} | ${text(percent(entry.margem_ebit), '%')} | ` : ''}${income}`;
-      }),
+      ...recent.map((entry) => `${entry.trimestre}: ${periodLine(entry, isRoic)}`),
+      '',
+      isRoic ? `## Anos em R$ milhões: ${periodColumns}` : '## Anos em R$ milhões: lucro',
+      ...(history.sem_anos[name] ? [history.sem_anos[name]] : []),
+      ...yearlyAccounts.map((entry) => `${entry.ano}: ${periodLine(entry, isRoic)}`),
       '',
       `## ${company.metric} por exercício`,
       ...years.map(
@@ -227,6 +280,22 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
     return {
       code,
       sheet,
+      evolution: {
+        codigo: code,
+        empresa: name,
+        setor: sector,
+        indicador: company.metric,
+        ...Object.fromEntries(
+          evolutionColumns.flatMap(([label, field]) =>
+            evolutionYears.map((year) => {
+              const value = yearlyAccounts.find(({ ano }) => ano === year)?.[field] ?? null;
+              return field.startsWith('margem')
+                ? [`${label}_${year}_pct`, percent(value)]
+                : [`${label}_${year}_mi`, millions(value)];
+            }),
+          ),
+        ),
+      },
       index: { codigo: code, empresa: name, setor: sector },
       summary: {
         codigo: code,
@@ -255,6 +324,7 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
 
   const index = csv(companies.map((entry) => entry.index));
   const summary = csv(companies.map((entry) => entry.summary));
+  const evolution = csv(companies.map((entry) => entry.evolution));
   const size = (content: string) => `${Math.ceil(Buffer.byteLength(content) / 1024)} KB`;
   const largest = companies.reduce(
     (current, { sheet }) => (sheet.length > current.length ? sheet : current),
@@ -262,7 +332,7 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
   );
   const guide = `# Moat Analytics
 
-> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, custo do capital, dívida, contas, trimestres e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
+> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, custo do capital, dívida, contas, trimestres, cinco anos e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
 
 Pregão: ${prices.pregao}. Contas: 12 meses até ${accountsDate} na maioria das empresas; cada arquivo traz a data exata.
 O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que a pergunta pede.
@@ -273,12 +343,14 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 
 ## Comparar ou filtrar empresas
 - [Resumo](${siteUrl}ia/resumo.csv) (${size(summary)}): uma linha por empresa com os principais indicadores.
+- [Evolução](${siteUrl}ia/evolucao.csv) (${size(evolution)}): receita, lucro, margens, dívida e caixa das operações em ${evolutionYears.join(', ')}, uma linha por empresa. Serve para perguntas como "quem reduziu a dívida e aumentou a margem desde ${evolutionYears[0]}?".
 - [Últimos balanços](${siteUrl}dados/balancos.csv): quem entregou resultado por último, com lucro, ROIC ou ROE e dívida antes e depois. Também em [JSON](${siteUrl}dados/balancos.json)
 - [Medianas por setor](${siteUrl}dados/setores.csv)
 
 ## Dados completos, sem arredondamento
 - [Preços, múltiplos e contas de 12 meses](${siteUrl}dados/multiplos.csv), também em [JSON](${siteUrl}dados/multiplos.json)
 - [Resultados por trimestre](${siteUrl}dados/trimestres.csv), também em [JSON](${siteUrl}dados/trimestres.json)
+- [Contas de ${history.exercicio - 4} a ${history.exercicio}](${siteUrl}dados/anos.csv), uma linha por empresa e ano, também em [JSON](${siteUrl}dados/anos.json)
 - [Balanço anual de ${annual.exercicio}](${siteUrl}dados/empresas.csv), também em [JSON](${siteUrl}dados/empresas.json)
 
 ## Como ler
@@ -287,6 +359,7 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 - ROIC é estimado: EBIT com alíquota de 34% sobre o capital investido médio. Bancos e seguradoras usam ROE.
 - Custo do capital é estimado: WACC nas empresas e custo do capital próprio em bancos e seguradoras. O sufixo _pp é ponto percentual. Diferença menor que 2 p.p. é empate.
 - A CVM não publica o 4º trimestre. Ele é o ano menos os nove meses.
+- Cada ano aparece como foi entregue na época. Compra, venda ou fusão de negócios também muda os números. O percentual sobre um valor inicial negativo ou muito pequeno engana: mostre os dois valores.
 - Dívida líquida negativa indica mais caixa do que empréstimos.
 - O ranking é uma pontuação do Moat Analytics, separada para empresas e para bancos e seguradoras. Não é recomendação de investimento.
 
@@ -299,6 +372,7 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
     ['llms.txt', 'text/plain', guide],
     ['ia/empresas.csv', 'text/csv', index],
     ['ia/resumo.csv', 'text/csv', summary],
+    ['ia/evolucao.csv', 'text/csv', evolution],
     ...companies.map(({ code, sheet }): File => [`ia/empresa/${code}.md`, 'text/markdown', sheet]),
   ];
 }

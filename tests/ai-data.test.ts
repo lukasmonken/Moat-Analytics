@@ -8,6 +8,7 @@ import {
   priceDataset,
   quarterDataset,
   sectorDataset,
+  yearDataset,
 } from '../scripts/public-data';
 import { readCvm2025, trailingWithWeg } from './fixtures/annual-cvm-2025';
 
@@ -34,12 +35,16 @@ const quarterly: unknown = JSON.parse(
 const costs: unknown = JSON.parse(
   readFileSync('tests/fixtures/cost-of-capital-2026-12.json', 'utf8'),
 );
+const history: unknown = JSON.parse(
+  readFileSync('tests/fixtures/company-history-2026-09.json', 'utf8'),
+);
 const files = new Map(
   aiFiles({
     annual: companyDataset(annualInput, readCvm2025('cvm-sector-margins')),
     prices: priceDataset(market, trailing, annualInput, costs),
     sectors: sectorDataset(market, trailing, annualInput),
-    quarters: quarterDataset(quarterly, market),
+    quarters: quarterDataset(quarterly, market, history),
+    years: yearDataset(history, market),
     ranking: {
       roe: readCvm2025('cvm-sector-comparison'),
       roic: readCvm2025('cvm-sector-roic'),
@@ -72,8 +77,9 @@ describe('Arquivos para IA', () => {
       'roic_menos_custo_pp: 9.41',
       'lucro_controladores: 6268.8 | 6376.2',
       '2025: 29.15%',
-      '4T25: 10246.8 | 1996.6 | 19.48% | 1587.8',
-      '3T26: 10860.8 | 2082.5 | 19.17% | 1665.2',
+      '4T25: 10246.8 | 1996.6 | 19.48% | 1587.8 | 33.98% | 16.6% | 4590.8 | -1705.7 | 2212.7',
+      '3T26: 10860.8 | 2082.5 | 19.17% | 1665.2 | 32.88% | 16.23% | 3754.4 | -1729.6 | 1421.4',
+      '2021: 23563.3 | 4158.3 | 17.65% | 3585.9 | 29.54% | 15.52% | 1789.1 | -925.3 | 939.4',
       '- Preço: Yahoo Finance',
     ])
       expect(weg.split('\n')).toContain(line);
@@ -99,6 +105,22 @@ describe('Arquivos para IA', () => {
       expect(content).not.toMatch(/NaN|undefined|Infinity|null/);
   });
 
+  it('põe a evolução de cada empresa em uma linha', () => {
+    const [header = '', ...rows] = file('ia/evolucao.csv').trimEnd().split('\n');
+    const columns = header.split(',');
+    const cells =
+      rows
+        .find((row) => row.startsWith('WEGE3,'))
+        ?.split('"')
+        .at(-1)
+        ?.split(',') ?? [];
+    const value = (name: string) => cells.at(columns.indexOf(name) - columns.length);
+    expect(value('margem_ebit_2021_pct')).toBe('17.65');
+    expect(value('margem_ebit_2025_pct')).toBe('19.6');
+    expect(value('divida_liquida_2025_mi')).toBe('-1705.7');
+    expect(rows).toHaveLength(annualInput.companies.length);
+  });
+
   it('cobre todas as empresas e só aponta para arquivos que existem', () => {
     const [header, ...rows] = file('ia/empresas.csv').trimEnd().split('\n');
     expect(header).toBe('codigo,empresa,setor');
@@ -107,7 +129,7 @@ describe('Arquivos para IA', () => {
     expect(file('ia/resumo.csv').trimEnd().split('\n')).toHaveLength(rows.length + 1);
     const published = new Set([
       ...files.keys(),
-      ...['empresas', 'multiplos', 'setores', 'trimestres', 'balancos'].flatMap((name) => [
+      ...['empresas', 'multiplos', 'setores', 'trimestres', 'anos', 'balancos'].flatMap((name) => [
         `dados/${name}.csv`,
         `dados/${name}.json`,
       ]),
