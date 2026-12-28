@@ -1,5 +1,9 @@
 # Changelog
 
+## Lista de dividendos
+
+- O **Screener** ganhou a aba **Dividendos**, com cinco exercícios somados: quem mais distribuiu o lucro e quem pagou mais do que gerou de caixa. Filtra quem pagou em todos os anos, por setor e por empresa, exporta em Excel e baixa a imagem deitada ou em pé.
+
 ## Caixa a partir do EBITDA e dividendos por ano
 
 - A **Ficha** ganhou **Quanto do EBITDA vira caixa**: EBITDA, imposto estimado, aumento do capital de giro e caixa de cada um dos cinco exercícios, com a soma, gráfico e imagem para vídeo.

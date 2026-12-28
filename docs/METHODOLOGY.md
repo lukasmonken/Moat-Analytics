@@ -187,6 +187,11 @@ Dividendos e JCP que saíram do caixa da controladora em cada exercício, pela m
 
 O zero só aparece quando a DFC individual sustenta que nada foi pago e o consolidado não mostra outro pagamento aos sócios. Se mostrar, o ano fica ausente.
 
+As listas somam cinco exercícios e exigem todos eles:
+
+- **Quem mais distribuiu o lucro.** Soma paga dividida pela soma do lucro. Anos de prejuízo diminuem o lucro somado e aumentam o percentual; a tabela mostra quantos foram. Sem lucro na soma, não há percentual.
+- **Quem pagou mais do que gerou de caixa.** Soma paga maior que o EBITDA menos o aumento do capital de giro. A ordem é pela parte do pagamento que esse caixa não cobriu; com caixa negativo, é o pagamento inteiro. O imposto fica fora da conta: a alíquota de 34% é maior que a paga por empresas com incentivo fiscal e incluiria na lista quem gerou o bastante. Bancos e seguradoras ficam fora.
+
 ## Melhoras e pioras
 
 A lista compara a mesma conta em duas datas, com os valores dos gráficos da Ficha.

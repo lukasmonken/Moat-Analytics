@@ -43,7 +43,7 @@ Pesquisa por empresa/ticker; filtros por índice (IBOV/SMLL/IDIV), setor e categ
 
 A página Empresas reúne todas as companhias da seleção anual em uma lista com setor, período, indicador e valor. O período inicial são os últimos 12 meses, com os cinco exercícios à escolha. Os detalhes de cada companhia mostram as principais contas usadas no cálculo, a fonte ou o motivo da indisponibilidade do indicador. A comparação de históricos reúne duas companhias com o mesmo indicador.
 
-A Ficha mostra, em cinco exercícios, quanto do EBITDA vira caixa e quanto do lucro foi pago em dividendos. A aba **Caixa do EBITDA** do Screener ordena as empresas pela primeira conta.
+A Ficha mostra, em cinco exercícios, quanto do EBITDA vira caixa e quanto do lucro foi pago em dividendos. A aba **Caixa do EBITDA** do Screener ordena as empresas pela primeira conta. A aba **Dividendos** mostra quem mais distribuiu o lucro e quem pagou mais do que gerou de caixa.
 
 A aba **Melhoras e pioras** do Screener ordena as empresas pela mudança de uma conta entre duas datas, com o valor inicial e o final sempre à vista.
 
