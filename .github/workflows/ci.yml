@@ -39,6 +39,7 @@ jobs:
     outputs:
       candidate: ${{ steps.candidate.outputs.artifact-id }}
       trailing: ${{ steps.trailing.outcome }}
+      quarterly: ${{ steps.quarterly.outcome }}
       prices: ${{ steps.prices.outcome }}
     steps:
       - name: Obter código
@@ -64,6 +65,15 @@ jobs:
           cp -- data/public/cvm-trailing-accounts.json "$candidate/"
           python3 apps/pipeline/run_trailing_accounts.py --accounts-dir "$candidate" --output "$candidate/cvm-trailing-accounts.json" ||
             { echo '::warning::As contas de 12 meses não foram atualizadas. O site continua com as últimas publicadas.'; exit 1; }
+      - name: Separar os resultados por trimestre
+        id: quarterly
+        continue-on-error: true
+        run: |
+          candidate="$RUNNER_TEMP/annual-cvm-candidate"
+          cp -- data/public/cvm-quarterly-results.json "$candidate/"
+          # Usa os arquivos da CVM que a etapa anterior acabou de baixar.
+          python3 apps/pipeline/run_quarterly_results.py --offline --accounts-dir "$candidate" --output "$candidate/cvm-quarterly-results.json" ||
+            { echo '::warning::Os resultados trimestrais não foram atualizados. O site continua com os últimos publicados.'; exit 1; }
       - name: Coletar os preços do último pregão
         id: prices
         continue-on-error: true
@@ -123,7 +133,7 @@ jobs:
             git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
-          for snapshot in cvm-trailing-accounts.json market-prices.json; do
+          for snapshot in cvm-trailing-accounts.json cvm-quarterly-results.json market-prices.json; do
             if [[ -s "$candidate/$snapshot" ]]; then
               cp -- "$candidate/$snapshot" data/public/
             fi
@@ -174,6 +184,7 @@ jobs:
             data/public/cvm-sector-reinvestment.json
             data/public/cvm-sector-multiples.json
             data/public/cvm-trailing-accounts.json
+            data/public/cvm-quarterly-results.json
             data/public/market-prices.json
           if-no-files-found: error
       - name: Enviar artefato do GitHub Pages
@@ -214,7 +225,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json market-prices.json; do
+          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json cvm-quarterly-results.json market-prices.json; do
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"
           done
@@ -267,6 +278,7 @@ jobs:
           TEST: ${{ github.event_name == 'workflow_dispatch' }}
           REFRESH: ${{ needs.refresh_annual.result }}
           TRAILING: ${{ needs.refresh_annual.outputs.trailing }}
+          QUARTERLY: ${{ needs.refresh_annual.outputs.quarterly }}
           PRICES: ${{ needs.refresh_annual.outputs.prices }}
           VALIDATE: ${{ needs.validate.result }}
           DEPLOY: ${{ needs.deploy.result }}
@@ -282,6 +294,7 @@ jobs:
               problems+=('Os balanços da CVM não foram atualizados.')
             else
               [[ "$TRAILING" == success ]] || problems+=('As contas de 12 meses não foram atualizadas.')
+              [[ "$QUARTERLY" == success ]] || problems+=('Os resultados trimestrais não foram atualizados.')
               [[ "$PRICES" == success ]] || problems+=('Os preços do último pregão não foram atualizados.')
             fi
             if [[ "$VALIDATE" != success ]]; then

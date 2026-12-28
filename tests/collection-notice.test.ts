@@ -33,6 +33,7 @@ function run(changes: Record<string, string> = {}) {
       TEST: 'false',
       REFRESH: 'success',
       TRAILING: 'success',
+      QUARTERLY: 'success',
       PRICES: 'success',
       VALIDATE: 'success',
       DEPLOY: 'success',
@@ -56,6 +57,7 @@ describe('Aviso da coleta diária', () => {
     expect(prices).toContain('assignees[]=dono');
     expect(prices).toContain('- Os preços do último pregão não foram atualizados.');
     expect(prices).not.toContain('12 meses');
+    expect(run({ QUARTERLY: 'failure' })).toContain('- Os resultados trimestrais');
     const again = run({ PRICES: 'failure', OPEN: '7' });
     expect(again).toContain('-X PATCH repos/dono/site/issues/7 -f body=');
     expect(again).not.toContain('title=');
