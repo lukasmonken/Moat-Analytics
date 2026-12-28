@@ -1,5 +1,13 @@
 # Changelog
 
+## Beta e custo do capital
+
+- A ficha da empresa ganha o painel **Custo do capital**, com beta, WACC e a diferença para o ROIC de 12 meses. **Ver a conta** abre todos os passos, com datas e fontes. Em bancos e seguradoras, o ROE é comparado com o custo do capital próprio.
+- O filtro combinado de **Múltiplos** aceita beta, custo do capital e a diferença entre os dois lados. Um atalho lista quem rende mais do que o custo do capital.
+- Excel, `dados/multiplos.json`, `.csv` e os arquivos para IA trazem as mesmas colunas. O JSON traz também as premissas do dia.
+- A coleta diária atualiza o cálculo e avisa se falhar.
+- O Valuation continua descontando os fluxos pelo CDI.
+
 ## Balanços novos
 
 - A página **Balanços** lista quem entregou resultado por último, com lucro do trimestre, lucro de 12 meses, ROIC ou ROE e dívida líquida/EBITDA antes e depois. Filtra por prazo de entrega e grupo, ordena pelas maiores altas e quedas e copia a lista em texto.

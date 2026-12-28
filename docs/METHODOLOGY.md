@@ -170,6 +170,20 @@ O trimestre fica ausente, com o motivo, nestes casos:
 - **Conta zerada.** Receita, EBIT ou lucro igual a zero é formulário sem preenchimento.
 - **Receita do ano menor que a dos nove meses.**
 
+## Beta e custo do capital
+
+`cost-of-capital.v1` estima quanto a empresa precisa render para compensar o risco de quem põe dinheiro nela.
+
+- **Beta.** Inclinação da regressão dos retornos semanais da ação mais negociada sobre os do Ibovespa, em 260 semanas encerradas. Oito empresas usam a unit, que negocia mais, conforme `data/reference/beta-units.json`. Os fechamentos do Yahoo Finance já vêm ajustados por proventos e desdobramentos. O beta usado é dois terços do medido mais um terço, o ajuste de Blume. Com menos de 104 semanas, fica ausente.
+- **Juro sem risco.** Taxa de compra do Tesouro Prefixado com Juros Semestrais de vencimento mais próximo de dez anos, menos o risco de crédito do país. Esse risco já está no prêmio e contaria duas vezes.
+- **Prêmio de risco do Brasil.** Prêmio total e risco do país publicados por Aswath Damodaran, em `data/reference/country-risk.json`. A atualização é manual, e a coleta avisa no registro da execução depois de 13 meses.
+- **Custo do capital próprio.** `juro sem risco + beta × prêmio`.
+- **Custo da dívida.** `(CDI + 2%) × (1 − 34%)`. Os 2% são uma premissa igual para todas as empresas.
+- **WACC.** Média dos dois custos, ponderada pelo valor de mercado e pela dívida bruta do último balanço. A dívida bruta segue as mesmas contas e revisões da dívida líquida, sem arrendamentos, e precisa fechar com ela e com o caixa.
+- **Bancos e seguradoras.** Só o custo do capital próprio, comparado com o ROE.
+
+A diferença é o ROIC ou ROE de 12 meses menos o custo do capital. Abaixo de 2 pontos percentuais, a ficha mostra empate, porque uma mudança pequena nas premissas inverte o sinal. A queda de 13,88% do Ibovespa em 26/10/2026 faz parte da amostra. Exportadoras que sobem com o dólar podem ter beta muito baixo, e isso reduz o custo estimado.
+
 ## Últimos balanços
 
 `latest-results.v1` guarda o balanço mais recente de cada empresa e o anterior. Lucro, ROIC ou ROE e dívida líquida/EBITDA usam as contas de 12 meses descritas acima, refeitas para cada data. O lucro do trimestre vem de `quarterly-results.v1` e é comparado com o mesmo trimestre do ano anterior.

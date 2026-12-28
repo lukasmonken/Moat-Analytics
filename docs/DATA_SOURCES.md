@@ -48,6 +48,8 @@ O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes pú
 
 [O lote dos últimos balanços](../data/public/cvm-latest-results.json) usa os mesmos arquivos e a DFP do ano corrente, quando a CVM já a publica. `run_latest_results.py` grava o balanço atual e o anterior de cada empresa. O build gera `dados/balancos.json` e `.csv`, com uma linha por empresa.
 
+[O lote do custo do capital](../data/public/cost-of-capital.json) vem de `run_cost_of_capital.py`, que roda depois dos preços. Ele guarda o beta, os pesos e os custos de cada empresa, sem a série de preços. Fontes: [Tesouro Direto](https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto), sob ODbL, CDI do Banco Central (SGS 4389), Yahoo Finance, balanços da CVM e [prêmio de risco do Damodaran](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html).
+
 Para agentes de IA, o build gera também `llms.txt`, `ia/empresas.csv`, `ia/resumo.csv` e um `ia/empresa/CODIGO.md` por companhia. Os valores são os mesmos, arredondados para duas casas ou em R$ milhões.
 
 ## CDI atual
