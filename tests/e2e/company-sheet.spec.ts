@@ -133,8 +133,8 @@ test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ 
   await expect(table.getByRole('link', { name: 'DFP do 4T25 na CVM' })).toBeVisible();
   const chart = panel.locator('.quarterly__chart');
   await expect(chart).toContainText(/10,86\sbi/);
-  await panel.getByRole('button', { name: 'Margem EBIT' }).click();
-  await expect(panel.getByRole('button', { name: 'Margem EBIT' })).toHaveAttribute(
+  await panel.getByRole('button', { name: 'Margem EBIT', exact: true }).click();
+  await expect(panel.getByRole('button', { name: 'Margem EBIT', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -167,4 +167,31 @@ test('abre a ficha sem o lote trimestral', async ({ page }) => {
   await page.goto('./#/ficha?empresa=WEG+S.A.');
   await expect(page.getByRole('table', { name: 'Contas de WEG S.A.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Evolução trimestral' })).toHaveCount(0);
+});
+
+test('baixa o gráfico em tamanho de vídeo e avisa se falhar', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  await page.getByRole('button', { name: 'Margem EBIT', exact: true }).click();
+  for (const [subject, filename] of [
+    ['Margem EBIT por trimestre', 'moat-weg-s-a-margem-ebit-3t26.png'],
+    ['ROIC por exercício', 'moat-weg-s-a-roic-2025.png'],
+  ]) {
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: `Baixar gráfico para vídeo: ${subject}` }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe(filename);
+    const png = readFileSync(await download.path());
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1920, 1080]);
+    // Uma imagem em branco nesse tamanho fica bem abaixo disso.
+    expect(png.length).toBeGreaterThan(20_000);
+  }
+
+  await page.evaluate(() => {
+    HTMLCanvasElement.prototype.toBlob = (done) => done(null);
+  });
+  await page.getByRole('button', { name: /Baixar gráfico para vídeo: ROIC/ }).click();
+  await expect(page.getByRole('alert')).toHaveText('Falha ao gerar a imagem. Tente de novo.');
 });

@@ -5,10 +5,18 @@ import {
   type QuarterlyMeasure,
   type QuarterlyRow,
 } from '../../shared/analytics/quarterlyRows';
+import { DownloadChartButton } from '../../shared/export/DownloadChartButton';
+import {
+  chartFilename,
+  currencyPoints,
+  missing,
+  type ChartImage,
+} from '../../shared/export/chartImage';
 import { Button, Panel, Table } from '../../shared/ui';
 import { ColumnChart } from '../company/ColumnChart';
 import { formatPoints, formatRate } from '../company/QualityHistory';
 import { formatCompactCurrency } from '../company/financialPresentation';
+import { formatDate } from '../screener/presentation';
 
 const measures: { key: QuarterlyMeasure; label: string }[] = [
   { key: 'revenueBrl', label: 'Receita' },
@@ -37,17 +45,61 @@ export function quarterlyText({ measures: values }: QuarterlyRow, key: Quarterly
   return { text, reason, change: difference };
 }
 
+/** Conteúdo da imagem para vídeo, com os mesmos valores da tabela. */
+export function quarterlyImage(
+  title: string,
+  rows: QuarterlyRow[],
+  { key, label }: (typeof measures)[number],
+  restatedYear: number | null,
+): ChartImage {
+  const series = rows.map((row) => ({ label: row.label, value: row.measures[key].value }));
+  const isMargin = key === 'operatingMargin';
+  const { unit, points } = isMargin
+    ? {
+        unit: 'sobre a receita',
+        points: series.map((point) => ({
+          ...point,
+          text: point.value === null ? missing : formatRate(point.value),
+        })),
+      }
+    : currencyPoints(series);
+  const last = rows.at(-1);
+  const latest = last && last.measures[key].value !== null ? quarterlyText(last, key) : null;
+  const yearAgo =
+    last &&
+    `${last.label.slice(0, 2)}${String(Number(last.endDate.slice(2, 4)) - 1).padStart(2, '0')}`;
+  const fourth = rows.some((row) => row.form === 'DFP' && row.measures[key].value !== null);
+  return {
+    title,
+    subtitle: `${label} por trimestre, ${unit}`,
+    highlight: latest
+      ? `${last?.label}: ${latest.text}${latest.change ? ` (${latest.change} sobre o ${yearAgo})` : ''}`
+      : '',
+    points,
+    notes: [
+      `Fonte: CVM. Dados até ${last ? formatDate(last.endDate) : ''}.`,
+      ...(key === 'netIncomeBrl' ? ['Lucro dos controladores.'] : []),
+      ...(fourth ? ['4º trimestre calculado: ano menos nove meses.'] : []),
+      ...(restatedYear === null ? [] : [`A empresa mudou depois os números de ${restatedYear}.`]),
+    ],
+  };
+}
+
 export function QuarterlyEvolution({
+  title,
   company,
   restatedYear,
 }: {
+  /** Nome com o código, para a imagem. */
+  title: string;
   company: QuarterlyCompany;
   restatedYear: number | null;
 }) {
   const shown = quarterlyMeasures(company.metric);
   const [selected, setSelected] = useState(shown[0]?.key ?? 'netIncomeBrl');
   const rows = quarterlyRows(company, restatedYear);
-  const label = shown.find(({ key }) => key === selected)?.label;
+  const measure = shown.find(({ key }) => key === selected);
+  const label = measure?.label;
 
   return (
     <Panel className="quarterly" aria-labelledby="company-sheet-quarters">
@@ -57,14 +109,14 @@ export function QuarterlyEvolution({
         </h2>
         {rows.length > 0 && shown.length > 1 && (
           <div className="quarterly__measures" role="group" aria-label="Conta do gráfico">
-            {shown.map((measure) => (
+            {shown.map((option) => (
               <Button
-                key={measure.key}
-                variant={measure.key === selected ? 'primary' : 'secondary'}
-                aria-pressed={measure.key === selected}
-                onClick={() => setSelected(measure.key)}
+                key={option.key}
+                variant={option.key === selected ? 'primary' : 'secondary'}
+                aria-pressed={option.key === selected}
+                onClick={() => setSelected(option.key)}
               >
-                {measure.label}
+                {option.label}
               </Button>
             ))}
           </div>
@@ -84,6 +136,13 @@ export function QuarterlyEvolution({
               }))}
             />
           </div>
+          {measure && (
+            <DownloadChartButton
+              subject={`${measure.label} por trimestre`}
+              image={quarterlyImage(title, rows, measure, restatedYear)}
+              filename={chartFilename(title, measure.label, rows.at(-1)?.label ?? '')}
+            />
+          )}
           <div
             className="company-table-scroll"
             role="region"
@@ -97,9 +156,9 @@ export function QuarterlyEvolution({
               <thead>
                 <tr>
                   <th scope="col">Trimestre</th>
-                  {shown.map((measure) => (
-                    <th key={measure.key} scope="col">
-                      {measure.label}
+                  {shown.map((column) => (
+                    <th key={column.key} scope="col">
+                      {column.label}
                     </th>
                   ))}
                   <th scope="col">Fonte</th>

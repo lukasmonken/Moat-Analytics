@@ -5,6 +5,8 @@ import { privateHostEnabled } from '../../shared/privateHost';
 import { quarterlyRows } from '../../shared/analytics/quarterlyRows';
 import { withoutCap } from '../../shared/analytics/multiples';
 import { sectorGroup, type SectorSummary } from '../../shared/analytics/sectorMedians';
+import { DownloadChartButton } from '../../shared/export/DownloadChartButton';
+import { chartFilename, missing } from '../../shared/export/chartImage';
 import { InfoNote, Panel, Table } from '../../shared/ui';
 import { AnnualReturns, ComparisonNote } from '../company/AnnualReturns';
 import {
@@ -133,6 +135,8 @@ export function CompanySheet({
     isRoic && marketTradeDate === null ? 'accountingScore' : 'score';
   const place = ranked && position(ranks.rows, ranked, scoreKey);
   const quarterly = accounts.filing?.form === 'ITR';
+  const title = `${name}${quote ? ` (${quote.ticker})` : ''}`;
+  const latestReturn = year === undefined ? null : annualRate(annualObservation(company, year));
   const restatedYear = (accounts.restated && year) || null;
   const withoutPrice = loadingPrice ? 'Carregando o preço…' : 'Sem preço do último pregão.';
   const capGap = marketGap ?? withoutPrice;
@@ -200,7 +204,7 @@ export function CompanySheet({
               disabled={loadingPrice}
               text={() =>
                 sheetText({
-                  title: `${name}${quote ? ` (${quote.ticker})` : ''}`,
+                  title,
                   sector: sectorGroup(annual.sector),
                   figures,
                   notices: [
@@ -356,7 +360,7 @@ export function CompanySheet({
       </div>
 
       {quarterlyResults && (
-        <QuarterlyEvolution company={quarterlyResults} restatedYear={restatedYear} />
+        <QuarterlyEvolution title={title} company={quarterlyResults} restatedYear={restatedYear} />
       )}
 
       <Panel className="company-sheet__history" aria-labelledby="company-sheet-history">
@@ -365,6 +369,31 @@ export function CompanySheet({
           companies={[company]}
           years={years}
           label={`${company.metric} anual de ${name}`}
+        />
+        <DownloadChartButton
+          subject={`${company.metric} por exercício`}
+          filename={chartFilename(title, company.metric, `${year}`)}
+          image={{
+            title,
+            subtitle: isRoic
+              ? 'ROIC por ano: retorno sobre o capital investido'
+              : 'ROE por ano: retorno sobre o patrimônio',
+            highlight: latestReturn === null ? '' : `${year}: ${formatRate(latestReturn)}`,
+            points: years.map((entry) => {
+              const value = annualRate(annualObservation(company, entry));
+              return {
+                label: `${entry}`,
+                value,
+                text: value === null ? missing : formatRate(value),
+              };
+            }),
+            notes: [
+              `Fonte: CVM, balanços anuais até ${year}.`,
+              ...(isRoic ? ['ROIC estimado pelo Moat Analytics, com imposto de 34%.'] : []),
+              ...(row.notice ? [`${adjustedDebtLabel} pelas notas do balanço.`] : []),
+              ...(context ? [context.note] : []),
+            ],
+          }}
         />
       </Panel>
 

@@ -1,3 +1,4 @@
+import { downloadBlob } from './download';
 import { saveWorkbook, toBlob, workbookToBytes } from '@office-kit/xlsx/io';
 import {
   ensureBuiltinStyle,
@@ -140,12 +141,5 @@ export function renderWorkbook(report: WorkbookReport, generatedAt = new Date())
 export async function downloadWorkbook(filename: string, report: WorkbookReport) {
   const sink = toBlob(workbookType);
   await saveWorkbook(workbookFor(report, new Date()), sink);
-  const url = URL.createObjectURL(sink.result());
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename.endsWith('.xlsx') ? filename : filename + '.xlsx';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 3000);
+  downloadBlob(sink.result(), filename.endsWith('.xlsx') ? filename : filename + '.xlsx');
 }
