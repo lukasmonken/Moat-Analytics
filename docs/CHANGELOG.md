@@ -1,5 +1,11 @@
 # Changelog
 
+## Valuation pelo WACC
+
+- O Valuation automático ganhou a escolha da **Taxa de desconto**: o CDI, que continua como padrão, ou o WACC da companhia. Em bancos e seguradoras, a segunda opção é o custo do capital próprio.
+- A tela mostra também o valor que a outra taxa daria. O endereço guarda a escolha, e o Excel traz a taxa usada com as fontes.
+- Companhia sem custo do capital mostra o motivo, sem trocar para o CDI.
+
 ## Beta e custo do capital
 
 - A ficha da empresa ganha o painel **Custo do capital**, com beta, WACC e a diferença para o ROIC de 12 meses. **Ver a conta** abre todos os passos, com datas e fontes. Em bancos e seguradoras, o ROE é comparado com o custo do capital próprio.
