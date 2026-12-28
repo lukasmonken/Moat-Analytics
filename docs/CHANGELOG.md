@@ -1,5 +1,10 @@
 # Changelog
 
+## Filtro combinado
+
+- A página Múltiplos ganhou o **Filtro combinado**: várias condições ao mesmo tempo, com mínimo ou máximo, sobre ROIC ou ROE, margem, dívida, múltiplos, dividend yield e valor de mercado. A lista pode ser copiada em texto ou baixada em Excel, e o endereço guarda a busca.
+- Empresa sem dado para uma condição aparece à parte, com o motivo.
+
 ## Gráfico para vídeo
 
 - A ficha ganhou o botão **Baixar gráfico para vídeo** na evolução trimestral e no ROIC ou ROE por exercício. A imagem é um PNG de 1920 × 1080, com fonte, data e as ressalvas da empresa, nas cores do tema em uso.

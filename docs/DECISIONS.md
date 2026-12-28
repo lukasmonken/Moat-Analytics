@@ -145,6 +145,7 @@
 - **Ficha da empresa.** A página não tem cálculo próprio. Usa `buildMultiplesRows`, `sectorMedians` e `buildFundamentalRanks`, com os mesmos lotes das outras páginas, e o endereço `#/ficha?empresa=` com o nome oficial. O valor estimado do Valuation fica fora, com atalho para a página dele. A ficha usa só o preço do lote automático, sem o preço digitado em Múltiplos.
 - **Ranking com 12 meses.** Decisão do Lukas em 25/12/2026, com a simulação das posições. Rentabilidade, dívida e preço usam os últimos 12 meses; reinvestimento, crescimento e drawdown seguem nos exercícios fechados. Metade das empresas com nota muda quatro posições ou mais, e sete das dez primeiras continuam no topo. A Cyrela fica sem nota, por falta do EBITDA de 12 meses.
 - **Dívida sem mudança.** Debêntures participativas da Vale, cessão de recebíveis, risco sacado e cotas de FIDC de outras companhias continuam fora. A extensão às demais será avaliada depois.
+- **Filtro combinado.** Usa as mesmas linhas da página Múltiplos, sem cálculo próprio. A comparação usa as casas mostradas na tabela, para 15,00% cumprir "no mínimo 15%". Múltiplo que não se aplica, como o P/L de quem tem prejuízo, não cumpre a condição. Dado ausente não reprova nem aprova: a empresa sai em lista à parte. Só funciona com o preço do lote automático.
 
 ## Preços diários no site público
 
