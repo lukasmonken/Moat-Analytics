@@ -1,0 +1,489 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "quarterly-results.v1",
+    "asOf": "2026-11-18",
+    "baseYear": 2025,
+    "cutoffDate": "2026-12-23",
+    "generatedAt": "2026-12-28T00:12:23+00:00",
+    "source": {
+      "name": "Comissão de Valores Mobiliários (CVM)",
+      "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "archives": [
+      {
+        "kind": "dfp",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
+        "retrievedAt": "2026-12-24T22:30:09+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+        "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
+        "retrievedAt": "2026-12-24T22:30:09+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2026,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
+        "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
+        "retrievedAt": "2026-12-24T22:30:11+00:00"
+      }
+    ]
+  },
+  "companies": [
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "quarters": [],
+      "gap": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=147122",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 9811000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150600",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 10073000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152641",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 10366000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154741",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 10835000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=147122",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 10507000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150600",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 11137000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152641",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 11306000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154741",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 11907000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156638",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 11636000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160139",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 11979000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161944",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 12227000000,
+          "gaps": {}
+        }
+      ],
+      "gap": null
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=147408",
+          "revenueBrl": null,
+          "ebitBrl": 498972000,
+          "netIncomeBrl": 65277000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2024-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151160",
+          "revenueBrl": null,
+          "ebitBrl": -313406000,
+          "netIncomeBrl": -381352000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2024-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153063",
+          "revenueBrl": 7733430000,
+          "ebitBrl": 253071000,
+          "netIncomeBrl": -81263000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155457",
+          "revenueBrl": 7411288000,
+          "ebitBrl": 302354000,
+          "netIncomeBrl": -251963000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=147408",
+          "revenueBrl": null,
+          "ebitBrl": 671024000,
+          "netIncomeBrl": 186122000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2025-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151160",
+          "revenueBrl": null,
+          "ebitBrl": 145252000,
+          "netIncomeBrl": -331491000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2025-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153063",
+          "revenueBrl": 7918125000,
+          "ebitBrl": 351145000,
+          "netIncomeBrl": 87134000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155457",
+          "revenueBrl": 7894046000,
+          "ebitBrl": 289205000,
+          "netIncomeBrl": -83512000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157076",
+          "revenueBrl": null,
+          "ebitBrl": 534304000,
+          "netIncomeBrl": -100976000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2026-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160544",
+          "revenueBrl": null,
+          "ebitBrl": 369542000,
+          "netIncomeBrl": -76268000,
+          "gaps": {
+            "revenueBrl": "Os trimestres publicados não somam os nove meses do mesmo ano."
+          }
+        },
+        {
+          "endDate": "2026-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162334",
+          "revenueBrl": 8317022000,
+          "ebitBrl": 484132000,
+          "netIncomeBrl": 101066000,
+          "gaps": {}
+        }
+      ],
+      "gap": null
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=146790",
+          "revenueBrl": 4694203000,
+          "ebitBrl": 1436179000,
+          "netIncomeBrl": 340912000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150225",
+          "revenueBrl": 5287030000,
+          "ebitBrl": 1305779000,
+          "netIncomeBrl": 267927000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152529",
+          "revenueBrl": 5589809000,
+          "ebitBrl": 1485406000,
+          "netIncomeBrl": 422004000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154655",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 217852000,
+          "gaps": {
+            "revenueBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre.",
+            "ebitBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre."
+          }
+        },
+        {
+          "endDate": "2025-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=146790",
+          "revenueBrl": 4595872000,
+          "ebitBrl": 1899754000,
+          "netIncomeBrl": 545056000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150225",
+          "revenueBrl": 4662280000,
+          "ebitBrl": 1649224000,
+          "netIncomeBrl": 897243000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152529",
+          "revenueBrl": 6347121000,
+          "ebitBrl": 3081306000,
+          "netIncomeBrl": 1231529000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154655",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 605757000,
+          "gaps": {
+            "revenueBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre.",
+            "ebitBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre."
+          }
+        },
+        {
+          "endDate": "2026-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156484",
+          "revenueBrl": 4376000000,
+          "ebitBrl": 1637000000,
+          "netIncomeBrl": 627000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159773",
+          "revenueBrl": 4827000000,
+          "ebitBrl": 2499000000,
+          "netIncomeBrl": 1413000000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161880",
+          "revenueBrl": 5559000000,
+          "ebitBrl": 1889000000,
+          "netIncomeBrl": 3424000000,
+          "gaps": {}
+        }
+      ],
+      "gap": null
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=146659",
+          "revenueBrl": 8033304000,
+          "ebitBrl": 1603347000,
+          "netIncomeBrl": 1327964000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150076",
+          "revenueBrl": 9274426000,
+          "ebitBrl": 1931290000,
+          "netIncomeBrl": 1441655000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152433",
+          "revenueBrl": 9856935000,
+          "ebitBrl": 2012841000,
+          "netIncomeBrl": 1578678000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154872",
+          "revenueBrl": 10822276000,
+          "ebitBrl": 2143050000,
+          "netIncomeBrl": 1694296000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=146659",
+          "revenueBrl": 10078571000,
+          "ebitBrl": 1943387000,
+          "netIncomeBrl": 1546036000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150076",
+          "revenueBrl": 10207227000,
+          "ebitBrl": 2021942000,
+          "netIncomeBrl": 1591952000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152433",
+          "revenueBrl": 10271522000,
+          "ebitBrl": 2036845000,
+          "netIncomeBrl": 1650469000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154872",
+          "revenueBrl": 10246790000,
+          "ebitBrl": 1996567000,
+          "netIncomeBrl": 1587762000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-03-31",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156459",
+          "revenueBrl": 9468313000,
+          "ebitBrl": 1848752000,
+          "netIncomeBrl": 1457187000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-06-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159608",
+          "revenueBrl": 10143555000,
+          "ebitBrl": 1956643000,
+          "netIncomeBrl": 1558633000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2026-09-30",
+          "form": "ITR",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161774",
+          "revenueBrl": 10860809000,
+          "ebitBrl": 2082525000,
+          "netIncomeBrl": 1665222000,
+          "gaps": {}
+        }
+      ],
+      "gap": null
+    }
+  ]
+}

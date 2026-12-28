@@ -12,9 +12,29 @@ from src.moat_market_calendar import completed_b3_trade_date
 REPO = Path(__file__).resolve().parents[2]
 
 
+def statement_archives(directory: Path, year: int, now: datetime, *, offline: bool) -> dict[tuple[str, int], Path]:
+    """DFP do ano-base e ITRs do ano-base e do ano corrente."""
+    from src.moat_cvm.archives import acquire_archive
+
+    archives = {}
+    for kind, archive_year in (("dfp", year), ("itr", year), ("itr", year + 1)):
+        filename = f"{kind}_cia_aberta_{archive_year}.zip"
+        try:
+            archives[kind, archive_year] = acquire_archive(
+                directory, filename, f"{CVM}/{kind.upper()}/DADOS/{filename}", offline=offline, refresh=not offline,
+            )
+        except OSError as error:
+            # Sem os trimestres do ano novo, valem as contas do exercício. Um lote já publicado
+            # com trimestres não pode voltar ao ano por falha de rede.
+            if (kind, archive_year) != ("itr", year + 1) or now.year > year + 1 or now.month > 4:
+                raise
+            print(f"{filename} indisponível. {error}", file=sys.stderr)
+    return archives
+
+
 def main() -> int:
     sys.path.insert(0, str(REPO / "packages/finance-core/src"))
-    from src.moat_cvm.archives import acquire_archive, write_snapshot
+    from src.moat_cvm.archives import write_snapshot
     from src.moat_cvm.trailing_accounts import create_trailing_accounts
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -36,20 +56,7 @@ def main() -> int:
         if reference["asOf"] != base["manifest"]["asOf"]:
             raise ValueError("Os códigos da CVM e a base anual têm seleções diferentes.")
         year = base["manifest"]["year"]
-        archives = {}
-        for kind, archive_year in (("dfp", year), ("itr", year), ("itr", year + 1)):
-            filename = f"{kind}_cia_aberta_{archive_year}.zip"
-            try:
-                archives[kind, archive_year] = acquire_archive(
-                    options.raw_dir, filename, f"{CVM}/{kind.upper()}/DADOS/{filename}",
-                    offline=options.offline, refresh=not options.offline,
-                )
-            except OSError as error:
-                # Sem os trimestres do ano novo, valem as contas do exercício. Um lote já publicado
-                # com trimestres não pode voltar ao ano por falha de rede.
-                if (kind, archive_year) != ("itr", year + 1) or now.year > year + 1 or now.month > 4:
-                    raise
-                print(f"{filename} indisponível. {error}", file=sys.stderr)
+        archives = statement_archives(options.raw_dir, year, now, offline=options.offline)
         snapshot = create_trailing_accounts(
             base, {company["name"]: f"{int(company['cvmCode']):06}" for company in reference["companies"]},
             archives, cutoff, read_json(options.output) if options.output.is_file() else None,

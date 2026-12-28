@@ -115,6 +115,10 @@ A saída padrão `data/processed/market-closes/market-closes.json` é ignorada p
 
 `python3 apps/pipeline/run_trailing_accounts.py` baixa a DFP do ano-base e os ITRs desse ano e do seguinte e grava `data/public/cvm-trailing-accounts.json`. Com `--offline`, usa os ZIPs já baixados. Execute antes de `run_market_prices.py`, que lê esse arquivo.
 
+## Separar os trimestres
+
+`python3 apps/pipeline/run_quarterly_results.py --offline` usa os arquivos baixados pela etapa anterior e grava `data/public/cvm-quarterly-results.json`. Sem `--offline`, baixa os três de novo.
+
 ## Atualizar valor de mercado e rendimento implícito
 
 Execute `python3 apps/pipeline/run_market_caps.py` depois das 20h20, em dia de pregão. O comando usa o Yahoo Finance e as ações do último balanço da CVM, sem chave. A saída é `data/processed/market-caps/latest.json`, ignorada pelo Git. O `npm run dev` lê esse lote no computador local.
