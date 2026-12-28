@@ -7,7 +7,7 @@ import { withoutCap } from '../../shared/analytics/multiples';
 import { sectorGroup, type SectorSummary } from '../../shared/analytics/sectorMedians';
 import { DownloadChartButton } from '../../shared/export/DownloadChartButton';
 import { chartFilename, missing } from '../../shared/export/chartImage';
-import { InfoNote, Panel, Table } from '../../shared/ui';
+import { CopyButton, InfoNote, Panel, Table } from '../../shared/ui';
 import { AnnualReturns, ComparisonNote } from '../company/AnnualReturns';
 import {
   annualComparisonContext,
@@ -34,7 +34,6 @@ import {
 } from '../ranking/fundamentalRanks';
 import { accountsNote, formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
-import { CopySheet } from './CopySheet';
 import { QuarterlyEvolution, quarterlyMeasures, quarterlyText } from './QuarterlyEvolution';
 import { sheetText, type SheetFigure } from './sheetText';
 
@@ -200,7 +199,9 @@ export function CompanySheet({
             </p>
           </div>
           <div className="company-sheet__actions">
-            <CopySheet
+            <CopyButton
+              label="Copiar números"
+              done="Números copiados."
               disabled={loadingPrice}
               text={() =>
                 sheetText({

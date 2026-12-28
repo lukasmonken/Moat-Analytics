@@ -1,8 +1,19 @@
 import { useState } from 'react';
-import { Button } from '../../shared/ui';
+import { Button } from './Button';
 
-/** Copia os números da ficha. Se o navegador recusar, mostra o texto para copiar à mão. */
-export function CopySheet({ text, disabled }: { text: () => string; disabled: boolean }) {
+/** Copia um texto. Se o navegador recusar, mostra o texto para copiar à mão. */
+export function CopyButton({
+  text,
+  label,
+  done,
+  disabled = false,
+}: {
+  text: () => string;
+  label: string;
+  /** Confirmação lida depois da cópia. */
+  done: string;
+  disabled?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState<string | null>(null);
 
@@ -20,12 +31,12 @@ export function CopySheet({ text, disabled }: { text: () => string; disabled: bo
 
   return (
     <>
-      <span role="status">{copied && 'Números copiados.'}</span>
+      <span role="status">{copied && done}</span>
       <Button disabled={disabled} onClick={() => void copy()}>
-        Copiar números
+        {label}
       </Button>
       {manual !== null && (
-        <label className="company-sheet__manual">
+        <label className="ui-copy__manual">
           O navegador não deixou copiar. Selecione o texto abaixo.
           <textarea readOnly rows={10} value={manual} onFocus={(event) => event.target.select()} />
         </label>

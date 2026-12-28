@@ -1,4 +1,5 @@
 export { Button, ButtonLink } from './Button';
+export { CopyButton } from './CopyButton';
 export { Input, Select } from './Fields';
 export { FilterGroup } from './FilterGroup';
 export { InfoNote } from './InfoNote';
