@@ -1,5 +1,10 @@
 # Changelog
 
+## Imagem do ranking para vídeo
+
+- **Rankings de fundamentos** e o **filtro de Múltiplos** baixam as 5 ou 10 primeiras empresas da lista em imagem, com posição, código, valor, datas, filtros, fontes e ressalvas.
+- São dois formatos: deitado, em 1920 × 1080, e em pé, em 1080 × 1920, para Shorts e Reels.
+
 ## Comparação de empresas
 
 - A **Ficha** compara duas ou três empresas lado a lado: preço, múltiplos, crescimento embutido, rentabilidade, custo do capital, dívida, crescimento, tamanho e posição no ranking. O endereço guarda a comparação.

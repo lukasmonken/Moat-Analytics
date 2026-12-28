@@ -122,6 +122,7 @@ Rotinas independentes para cotações, demonstrativos e seleção anual. O workf
 - Para empresas com ROIC, o comparativo pode filtrar por um limite de dívida líquida/EBITDA do último exercício. O EBITDA estimado soma EBIT a depreciação e amortização identificadas nas demonstrações do exercício.
 - A qualidade de reinvestimento usa `NOPAT / (variação do capital de giro operacional + CAPEX)`. O giro operacional soma clientes e estoques e deduz fornecedores. Reinvestimento não positivo não recebe uma posição no ranking do indicador.
 - O crescimento anualizado usa o NOPAT no grupo de ROIC e o lucro atribuível no grupo de ROE, em cinco exercícios consecutivos. A pontuação final das empresas de ROIC aplica pesos iguais aos Z-scores de rentabilidade, qualidade do reinvestimento, endividamento, risco, crescimento e preço. O grupo de ROE usa rentabilidade, crescimento e preço em uma pontuação própria.
+- O ranking de fundamentos e o filtro de Múltiplos geram imagem das 5 ou 10 primeiras empresas, deitada (1920 × 1080) ou em pé (1080 × 1920), com datas, fontes e ressalvas.
 - Os rankings permitem exigir cinco exercícios disponíveis e ocultar empresas com dados indisponíveis em controles independentes.
 - Screener e Rankings abre na análise por fundamentos, com atalhos de pontuação, crescimento e risco. O diretório consultável e exportável tem uma aba própria.
 - A comparação de fundamentos mostra duas companhias do mesmo grupo lado a lado, com valores, Z-scores e pontuações disponíveis. Os filtros do ranking preservam a comparação e a base de padronização.
