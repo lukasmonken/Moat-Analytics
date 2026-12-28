@@ -5,6 +5,7 @@ import { CompanySearchField } from '../../shared/search/CompanySearchField';
 import { matchCompanies, normalizeSearch } from '../../shared/search/companySearch';
 import { Button, EmptyState, PageHeader, Panel, Select } from '../../shared/ui';
 import { CashRanking } from '../ranking/CashRanking';
+import { DividendRanking } from '../ranking/DividendRanking';
 import { ChangesRanking } from '../ranking/ChangesRanking';
 import { FundamentalRanking } from '../ranking/FundamentalRanking';
 import { RoicDrawdownRanking } from '../ranking/RoicDrawdownRanking';
@@ -168,7 +169,9 @@ export function ScreenerPage() {
   const showDrawdown = !showCompanies && searchParams.get('ranking') === 'drawdown-roic';
   const showChanges = !showCompanies && searchParams.get('ranking') === 'melhoras';
   const showCash = !showCompanies && searchParams.get('ranking') === 'caixa';
-  const showFundamentals = !showCompanies && !showDrawdown && !showChanges && !showCash;
+  const showDividends = !showCompanies && searchParams.get('ranking') === 'dividendos';
+  const showFundamentals =
+    !showCompanies && !showDrawdown && !showChanges && !showCash && !showDividends;
 
   return (
     <div className="feature-page module-page">
@@ -186,6 +189,9 @@ export function ScreenerPage() {
         <Link to="/screener?ranking=caixa" aria-current={showCash ? 'page' : undefined}>
           Caixa do EBITDA
         </Link>
+        <Link to="/screener?ranking=dividendos" aria-current={showDividends ? 'page' : undefined}>
+          Dividendos
+        </Link>
         <Link to="/screener?ranking=drawdown-roic" aria-current={showDrawdown ? 'page' : undefined}>
           Drawdown do ROIC
         </Link>
@@ -196,6 +202,7 @@ export function ScreenerPage() {
       {showFundamentals && <FundamentalRanking />}
       {showChanges && <ChangesRanking />}
       {showCash && <CashRanking />}
+      {showDividends && <DividendRanking />}
       {showDrawdown && <RoicDrawdownRanking />}
       {showCompanies && <CompanyScreener />}
     </div>

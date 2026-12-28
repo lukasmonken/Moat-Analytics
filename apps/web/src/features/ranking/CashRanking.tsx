@@ -1,5 +1,4 @@
-import type { CompanyHistory } from '@moat/data-contracts';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   cashConversions,
@@ -7,29 +6,20 @@ import {
   type CashOrder,
   type CashSpan,
 } from '../../shared/analytics/cashConversion';
-import { loadCompanyHistory } from '../../shared/data-client/companyHistory';
-import { loadSectorMultiples } from '../../shared/data-client/sectorMultiples';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { DownloadListImage } from '../../shared/export/DownloadListImage';
 import { companySheetPath } from '../../shared/navigation/companySheet';
 import { CompanySearchField } from '../../shared/search/CompanySearchField';
 import { matchCompanies } from '../../shared/search/companySearch';
-import { Button, EmptyState, Panel, Select, Table } from '../../shared/ui';
+import { EmptyState, Select, Table } from '../../shared/ui';
 import { formatRate } from '../company/QualityHistory';
 import { formatCompactCurrency } from '../company/financialPresentation';
 import { compareNames, formatCompanyCount } from '../screener/presentation';
 import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerPages } from '../screener/ScreenerPages';
 import { cashDefinition, cashImage, cashReport, cashTitles } from './cashPresentation';
+import { HistoryPanel, MissingCompanies, type HistoryCompanies } from './HistoryPanel';
 import './ranking.css';
-
-type LoadState =
-  | { status: 'loading' | 'error' }
-  | {
-      status: 'ready';
-      companies: { name: string; sector: string; history: CompanyHistory | null }[];
-      baseYear: number;
-    };
 
 const pageSize = 20;
 const initial = {
@@ -39,7 +29,8 @@ const initial = {
   search: '',
 };
 
-function Conversions({ companies, baseYear }: Extract<LoadState, { status: 'ready' }>) {
+function Conversions({ companies: everyone, baseYear }: HistoryCompanies) {
+  const companies = useMemo(() => everyone.filter(({ metric }) => metric === 'ROIC'), [everyone]);
   const [filters, setFilters] = useState(initial);
   const [page, setPage] = useState(1);
   const { batch } = useMarketYields();
@@ -212,73 +203,15 @@ function Conversions({ companies, baseYear }: Extract<LoadState, { status: 'read
           </ScreenerPages>
         </div>
       )}
-      {missing.length > 0 && (
-        <details>
-          <summary>Sem a conta completa: {missing.length}</summary>
-          <ul className="changes-missing">
-            {missing.map(({ name, reason }) => (
-              <li key={name}>
-                <Link className="ranking-company-link" to={companySheetPath(name)}>
-                  {name}
-                </Link>
-                <br />
-                {reason}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <MissingCompanies label="Sem a conta completa" rows={missing} />
     </>
   );
 }
 
 export function CashRanking() {
-  const [state, setState] = useState<LoadState>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    void Promise.all([loadCompanyHistory(signal), loadSectorMultiples(signal)]).then(
-      ([history, { annual }]) => {
-        if (signal.aborted) return;
-        const histories = new Map(history.companies.map((company) => [company.name, company]));
-        setState({
-          status: 'ready',
-          baseYear: history.manifest.baseYear,
-          companies: annual.companies
-            .filter(({ metric }) => metric === 'ROIC')
-            .map(({ name, sector }) => ({ name, sector, history: histories.get(name) ?? null })),
-        });
-      },
-      () => {
-        if (!signal.aborted) setState({ status: 'error' });
-      },
-    );
-    return () => controller.abort();
-  }, [attempt]);
-
   return (
-    <Panel className="roic-ranking" aria-labelledby="cash-title">
-      <h2 id="cash-title">Quanto do EBITDA vira caixa</h2>
-      {state.status === 'loading' && <p role="status">Carregando os balanços…</p>}
-      {state.status === 'error' && (
-        <EmptyState
-          icon="database"
-          title="Lista indisponível"
-          description="Houve um problema ao carregar os balanços da CVM."
-        >
-          <Button
-            onClick={() => {
-              setState({ status: 'loading' });
-              setAttempt((current) => current + 1);
-            }}
-          >
-            Tentar novamente
-          </Button>
-        </EmptyState>
-      )}
-      {state.status === 'ready' && <Conversions {...state} />}
-    </Panel>
+    <HistoryPanel id="cash-title" title="Quanto do EBITDA vira caixa">
+      {(data) => <Conversions {...data} />}
+    </HistoryPanel>
   );
 }

@@ -4,7 +4,7 @@ import type { AnnualMeasure, EvolutionRow } from './evolutionRows';
 export function yearsTotal(
   rows: readonly EvolutionRow[],
   part: AnnualMeasure,
-  whole: 'ebitdaBrl' | 'netIncomeBrl',
+  whole: 'ebitdaBrl' | 'netIncomeBrl' | 'ebitdaCashBrl',
 ) {
   let [partTotal, wholeTotal] = [0, 0];
   for (const { label, measures } of rows)
