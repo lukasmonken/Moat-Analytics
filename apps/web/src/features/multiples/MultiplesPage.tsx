@@ -35,6 +35,7 @@ import { ScreenerPages } from '../screener/ScreenerPages';
 import { MarketValue } from './MarketValue';
 import './multiples.css';
 import { maxCompared, MultiplesComparison } from './MultiplesComparison';
+import { MultiplesFilter } from './MultiplesFilter';
 import { SectorMedians } from './SectorMedians';
 import { multiplesReport } from './multiplesReport';
 import {
@@ -101,6 +102,7 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
   const view = searchParams.get('visao');
   const accounting = view === 'contabil';
   const bySector = view === 'setores';
+  const filtering = view === 'filtro';
   const { batch: automaticBatch, status: marketStatus } = useMarketYields();
   const [storedBatch] = useState(() => (privateHostEnabled ? null : readStoredMarketYields()));
   const [entries, setEntries] = useState<Entries>(readEntries);
@@ -237,9 +239,14 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
       />
 
       <Panel className="multiples-table" aria-labelledby="multiples-table-title">
-        <h2 id="multiples-table-title">{bySector ? 'Setores' : 'Todas as empresas'}</h2>
+        <h2 id="multiples-table-title">
+          {bySector ? 'Setores' : filtering ? 'Filtro combinado' : 'Todas as empresas'}
+        </h2>
         <nav className="screener-views" aria-label="Colunas da tabela">
-          <Link to="/multiplos" aria-current={accounting || bySector ? undefined : 'page'}>
+          <Link
+            to="/multiplos"
+            aria-current={accounting || bySector || filtering ? undefined : 'page'}
+          >
             Múltiplos de preço
           </Link>
           <Link to="/multiplos?visao=setores" aria-current={bySector ? 'page' : undefined}>
@@ -248,9 +255,12 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
           <Link to="/multiplos?visao=contabil" aria-current={accounting ? 'page' : undefined}>
             Indicadores sem preço
           </Link>
+          <Link to="/multiplos?visao=filtro" aria-current={filtering ? 'page' : undefined}>
+            Filtro combinado
+          </Link>
         </nav>
 
-        {bySector ? (
+        {filtering ? null : bySector ? (
           <p>
             {batch
               ? `Mediana das empresas de cada setor no pregão de ${formatDate(batch.tradeDate)}. Escolha um setor para ver as empresas.`
@@ -296,7 +306,24 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
           </div>
         )}
 
-        {bySector ? (
+        {filtering ? (
+          <MultiplesFilter
+            rows={rows}
+            sectors={sectors}
+            accountsDate={accountsDate}
+            priced={batch !== undefined}
+            loadingPrice={marketStatus === 'loading'}
+            dates={[
+              ...(batch ? [`Pregão de ${formatDate(batch.tradeDate)}.`] : []),
+              trailing && accountsDate
+                ? `Contas de 12 meses até ${formatDate(accountsDate)} na maioria das empresas.`
+                : `Contas de ${manifest.year}.`,
+            ].join(' ')}
+            report={(filtered, filters) =>
+              multiplesReport(filtered, accounts, medians, marketNote, filters)
+            }
+          />
+        ) : bySector ? (
           medians && <SectorMedians medians={medians} onSelect={selectSector} />
         ) : (
           <>

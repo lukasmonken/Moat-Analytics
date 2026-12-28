@@ -158,3 +158,39 @@ test('mostra o preço do dia sem digitação e usa o fator Preço no ranking', a
   await expect(ranking.getByLabel('Carregar lote de mercado')).toHaveCount(0);
   await expect(ranking.getByRole('row', { name: /WEG S\.A\./ })).toContainText(/9,00\s*%/);
 });
+
+test('combina condições, guarda no endereço e copia a lista', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./#/multiplos');
+  await page.getByRole('link', { name: 'Filtro combinado' }).click();
+  await expect(page.getByText(/Os preços do último pregão não estão disponíveis/)).toBeVisible();
+  await page.getByRole('button', { name: 'Remover a condição P/L' }).click();
+
+  const table = page.getByRole('table', { name: 'Empresas que cumprem as condições' });
+  const weg = table.getByRole('row', { name: /WEG S\.A\./ });
+  await expect(weg).toBeVisible();
+  await expect(table.getByRole('columnheader', { name: /ROIC ou ROE/ })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  );
+  await expect(page.getByText(/^Bancos e seguradoras ficam fora/)).toBeVisible();
+  await expect(page.getByText(/^Sem dado para conferir/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Copiar lista' }).click();
+  await expect(page.getByText('Lista copiada.')).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('- Dívida líquida/EBITDA no máximo 2×');
+  expect(copied).toMatch(/WEG S\.A\.: ROIC ou ROE \d+,\d\d% \| Dívida líquida\/EBITDA -?\d+,\d\d×/);
+
+  const minimum = page.getByRole('textbox', { name: 'Valor (%)' });
+  await minimum.fill('abc');
+  await expect(page.getByRole('alert')).toContainText('Digite um número');
+  await minimum.fill('500');
+  await expect(page.getByText('Nenhuma empresa cumpre todas as condições')).toBeVisible();
+  await page.reload();
+  await expect(minimum).toHaveValue('500');
+
+  await page.goto(copied.trim().split('\n').at(-1) ?? '');
+  await expect(minimum).toHaveValue('15');
+  await expect(weg).toBeVisible();
+});
