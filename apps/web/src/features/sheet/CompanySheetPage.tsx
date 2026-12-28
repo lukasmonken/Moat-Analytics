@@ -25,6 +25,9 @@ import {
 } from '../multiples/multiplesRows';
 import { buildFundamentalRanks } from '../ranking/fundamentalRanks';
 import { compareNames } from '../screener/presentation';
+import { buildGrowthRows } from '../valuation/impliedGrowth';
+import { CompanyComparison } from './CompanyComparison';
+import { maxCompanies, type ComparedCompany } from './companyComparison';
 import { CompanySheet } from './CompanySheet';
 import { findCompanies, type SheetCompany } from './companySearch';
 import './company-sheet.css';
@@ -42,9 +45,15 @@ const matchLimit = 8;
 
 function CompanySearch({
   companies,
+  label,
+  action,
+  placeholder,
   onSelect,
 }: {
   companies: SheetCompany[];
+  label: string;
+  action: string;
+  placeholder: string;
   onSelect: (name: string) => void;
 }) {
   const id = useId();
@@ -70,9 +79,9 @@ function CompanySearch({
     <form className="company-sheet-search" role="search" onSubmit={submit}>
       <Input
         id={`${id}-company`}
-        label="Nome ou código da ação"
+        label={label}
         type="search"
-        placeholder="WEG ou WEGE3"
+        placeholder={placeholder}
         list={`${id}-companies`}
         autoComplete="off"
         value={text}
@@ -80,7 +89,7 @@ function CompanySearch({
           const { value } = event.currentTarget;
           setText(value);
           setMatches(null);
-          // Escolher na lista de sugestões já abre a ficha.
+          // Escolher na lista de sugestões já escolhe a empresa.
           if (companies.some(({ name }) => name === value)) open(value);
         }}
       />
@@ -92,7 +101,7 @@ function CompanySearch({
         ))}
       </datalist>
       <Button type="submit" variant="primary">
-        Abrir ficha
+        {action}
       </Button>
       {matches && (
         <div className="company-sheet-search__matches">
@@ -145,42 +154,98 @@ function SheetContent({ source }: { source: SheetSource }) {
     [rows],
   );
 
-  const requested = searchParams.get(sheetCompanyParam);
-  const row = rows.find(({ name }) => name === requested);
-  const company = comparison.companies.find(({ name }) => name === requested);
+  const requested = searchParams.getAll(sheetCompanyParam);
+  const compared: ComparedCompany[] = [...new Set(requested)]
+    .flatMap((requestedName) => {
+      const row = rows.find(({ name }) => name === requestedName);
+      const company = comparison.companies.find(({ name }) => name === requestedName);
+      if (!row || !company) return [];
+      return {
+        row,
+        company,
+        quarterly:
+          quarterly?.manifest.asOf === asOf
+            ? (quarterly.companies.find(({ name }) => name === requestedName) ?? null)
+            : null,
+        marketGap:
+          row.marketCap === null
+            ? (priced?.companies.find(({ name }) => name === requestedName)?.valuation.reason ??
+              null)
+            : null,
+      };
+    })
+    .slice(0, maxCompanies);
+  const names = compared.map(({ row }) => row.name);
+  const [only] = compared.length === 1 ? compared : [];
+  const comparing = compared.length > 1;
+  const open = (chosen: string[]) =>
+    setSearchParams(chosen.map((name): [string, string] => [sheetCompanyParam, name]));
+  const growth = comparing
+    ? buildGrowthRows(
+        {
+          comparison: { ...comparison, companies: compared.map(({ company }) => company) },
+          leverage,
+          reinvestment,
+          costs: accounts.costs ?? null,
+        },
+        priced,
+        null,
+      )
+    : null;
 
   return (
     <>
       <Panel aria-label="Escolher empresa">
-        <CompanySearch
-          companies={companies}
-          onSelect={(name) => setSearchParams({ [sheetCompanyParam]: name })}
-        />
+        <div className="company-sheet-searches">
+          {!comparing && (
+            <CompanySearch
+              companies={companies}
+              label="Nome ou código da ação"
+              action="Abrir ficha"
+              placeholder="WEG ou WEGE3"
+              onSelect={(name) => open([name])}
+            />
+          )}
+          {compared.length > 0 && compared.length < maxCompanies && (
+            <CompanySearch
+              companies={companies.filter(({ name }) => !names.includes(name))}
+              label={comparing ? 'Adicionar a terceira empresa' : 'Comparar com'}
+              action={comparing ? 'Adicionar' : 'Comparar'}
+              placeholder="Nome ou código"
+              onSelect={(name) => open([...names, name])}
+            />
+          )}
+          {comparing && (
+            <Button variant="quiet" onClick={() => open([])}>
+              Limpar comparação
+            </Button>
+          )}
+        </div>
       </Panel>
-      {row && company ? (
+      {comparing && growth ? (
+        <CompanyComparison
+          companies={compared}
+          context={{ ranks, growth }}
+          tradeDate={priced?.tradeDate ?? null}
+          loadingPrice={status === 'loading'}
+          onRemove={(removed) => open(names.filter((name) => name !== removed))}
+        />
+      ) : only ? (
         <CompanySheet
-          key={row.name}
-          row={row}
-          company={company}
+          key={only.row.name}
+          row={only.row}
+          company={only.company}
           ranks={ranks}
           medians={medians}
           tradeDate={priced?.tradeDate ?? null}
-          marketGap={
-            row.marketCap === null
-              ? (priced?.companies.find(({ name }) => name === row.name)?.valuation.reason ?? null)
-              : null
-          }
+          marketGap={only.marketGap}
           loadingPrice={status === 'loading'}
-          quarterlyResults={
-            quarterly?.manifest.asOf === asOf
-              ? (quarterly.companies.find(({ name }) => name === row.name) ?? null)
-              : null
-          }
+          quarterlyResults={only.quarterly}
           capitalParameters={
             accounts.costs?.manifest.asOf === asOf ? accounts.costs.manifest : null
           }
           actions={
-            <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
+            <ButtonLink to={companyValuationPath(only.row.name)} variant="quiet">
               Abrir Valuation
             </ButtonLink>
           }
@@ -188,11 +253,11 @@ function SheetContent({ source }: { source: SheetSource }) {
       ) : (
         <EmptyState
           icon="search"
-          title={requested ? 'Empresa fora da seleção' : 'Escolha uma empresa'}
+          title={requested.length > 0 ? 'Empresa fora da seleção' : 'Escolha uma empresa'}
           description={
-            requested
+            requested.length > 0
               ? 'Confira o nome ou o código. A ficha cobre as empresas da seleção anual do site.'
-              : 'A ficha reúne preço, múltiplos, contas, histórico e posição no ranking de uma empresa.'
+              : 'A ficha reúne preço, múltiplos, contas, histórico e posição no ranking de uma empresa. Depois de abrir uma, você pode comparar com outras duas.'
           }
         />
       )}
@@ -235,7 +300,7 @@ export function CompanySheetPage() {
     <div className="feature-page module-page">
       <PageHeader
         title="Ficha da empresa"
-        description="Veja em uma página o preço, os múltiplos, as contas e a posição de uma empresa no ranking."
+        description="Veja em uma página o preço, os múltiplos, as contas e a posição de uma empresa no ranking, ou compare até três."
       />
       {state.status === 'loading' && <p role="status">Carregando contas da CVM…</p>}
       {state.status === 'error' && (

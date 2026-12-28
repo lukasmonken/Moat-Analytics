@@ -18,6 +18,7 @@ import {
 import { formatRate } from '../company/QualityHistory';
 import { formatCompactCurrency, formatCurrency } from '../company/financialPresentation';
 import {
+  financialMultiples,
   formatMeasure,
   multipleColumns,
   peerMedian,
@@ -26,11 +27,9 @@ import {
 import { GrowthDetail } from '../ranking/GrowthDetail';
 import { RankingDetail } from '../ranking/RankingDetail';
 import {
-  orderFundamentalRanks,
-  rankPositions,
+  rankPlace,
   type buildFundamentalRanks,
   type FundamentalFactor,
-  type FundamentalRow,
 } from '../ranking/fundamentalRanks';
 import { accountsNote, formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
@@ -55,18 +54,6 @@ const accountRows = [
 
 /** Bancos e seguradoras não têm receita, EBIT nem dívida comparáveis. */
 const financialAccounts = new Set<string>(['netIncomeBrl', 'dividendsJcpBrl', 'equityBrl']);
-const financialMultiples = new Set<string>(['priceEarnings', 'priceBook', 'dividendYield']);
-
-/** Posição entre as empresas do mesmo grupo que têm o valor. */
-function position(rows: FundamentalRow[], row: FundamentalRow, factor: FundamentalFactor) {
-  const value = row[factor];
-  if (value === null) return null;
-  const group = orderFundamentalRanks(
-    rows.filter((entry) => entry.metric === row.metric && entry[factor] !== null),
-    factor,
-  );
-  return { place: rankPositions(group, factor).get(value), total: group.length };
-}
 
 function Figure({ label, value, note }: SheetFigure) {
   return (
@@ -141,7 +128,7 @@ export function CompanySheet({
   const context = year === undefined ? undefined : annualComparisonContext(company, year);
   const scoreKey: FundamentalFactor =
     isRoic && marketTradeDate === null ? 'accountingScore' : 'score';
-  const place = ranked && position(ranks.rows, ranked, scoreKey);
+  const place = ranked && rankPlace(ranks.rows, ranked, scoreKey);
   const quarterly = hasRecentFiling(accounts);
   const title = `${name}${quote ? ` (${quote.ticker})` : ''}`;
   const latestReturn = year === undefined ? null : annualRate(annualObservation(company, year));

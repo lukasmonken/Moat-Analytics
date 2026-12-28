@@ -145,3 +145,56 @@
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+.company-sheet-searches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 3rem;
+}
+
+.company-sheet-searches .company-sheet-search {
+  flex: 1 1 24rem;
+}
+
+.company-comparison__scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.company-comparison__table {
+  min-width: 44rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.company-comparison__table :is(th, td) {
+  vertical-align: top;
+}
+
+.company-comparison__table small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.company-comparison__table thead small a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.company-comparison__table tbody td {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.company-comparison__table tbody td[data-missing] {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.company-comparison__table th[scope='colgroup'] {
+  padding-top: 1.5rem;
+  color: var(--text-strong);
+  font-size: 1rem;
+}

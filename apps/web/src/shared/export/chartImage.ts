@@ -68,7 +68,20 @@ function wrap(context: CanvasRenderingContext2D, text: string, limit: number) {
   return [...lines, line];
 }
 
-function draw(context: CanvasRenderingContext2D, image: ChartImage) {
+/** Corta o nome comprido, que ficaria ilegível se a letra diminuísse. */
+function fit(context: CanvasRenderingContext2D, text: string, limit: number) {
+  if (context.measureText(text).width <= limit) return text;
+  let short = text;
+  while (short && context.measureText(`${short.trimEnd()}…`).width > limit)
+    short = short.slice(0, -1);
+  return `${short.trimEnd()}…`;
+}
+
+/** Fundo, títulos, marca e notas, iguais em todas as imagens. */
+function drawFrame(
+  context: CanvasRenderingContext2D,
+  { title, subtitle, notes }: Pick<ChartImage, 'title' | 'subtitle' | 'notes'>,
+) {
   const styles = getComputedStyle(document.documentElement);
   const color = (name: string) => styles.getPropertyValue(`--${name}`).trim();
   const { fontFamily } = getComputedStyle(document.body);
@@ -84,11 +97,28 @@ function draw(context: CanvasRenderingContext2D, image: ChartImage) {
 
   context.textAlign = 'left';
   context.fillStyle = color('text-strong');
-  setFont(700, 68, image.title, inner);
-  context.fillText(image.title, margin, 150);
+  setFont(700, 68, title, inner);
+  context.fillText(title, margin, 150);
   context.fillStyle = color('muted');
-  setFont(400, 40, image.subtitle, inner);
-  context.fillText(image.subtitle, margin, 214);
+  setFont(400, 40, subtitle, inner);
+  context.fillText(subtitle, margin, 214);
+
+  context.textAlign = 'right';
+  context.fillStyle = color('text-strong');
+  setFont(700, 30);
+  context.fillText('Moat Analytics', width - margin, 1020);
+  context.textAlign = 'left';
+  context.fillStyle = color('muted');
+  setFont(400, 26);
+  const lines = wrap(context, notes.join(' '), inner - 320);
+  lines.forEach((line, index) => {
+    context.fillText(line, margin, 1020 - (lines.length - 1 - index) * 36);
+  });
+  return { color, setFont, inner, bottom: 1020 - lines.length * 36 };
+}
+
+function drawChart(context: CanvasRenderingContext2D, image: ChartImage) {
+  const { color, setFont, inner } = drawFrame(context, image);
   context.fillStyle = color('text-strong');
   setFont(600, 44, image.highlight, inner);
   context.fillText(image.highlight, margin, 290);
@@ -137,22 +167,70 @@ function draw(context: CanvasRenderingContext2D, image: ChartImage) {
   });
   context.fillStyle = color('control');
   context.fillRect(margin, zero - 1, inner, 2);
+}
 
+export interface TableImage {
+  title: string;
+  subtitle: string;
+  /** Uma por empresa: o código em destaque e o nome embaixo. */
+  columns: { label: string; detail: string | null }[];
+  /** `known` separa o número do texto que explica a falta dele. */
+  rows: { label: string; hint: string; cells: { text: string; known: boolean }[] }[];
+  notes: string[];
+}
+
+/** Acima disso, as linhas ficam pequenas demais para vídeo. */
+export const maxImageRows = 7;
+
+function drawTable(context: CanvasRenderingContext2D, image: TableImage) {
+  const { color, setFont, inner, bottom } = drawFrame(context, image);
+  const labels = 600;
+  const step = (inner - labels) / image.columns.length;
+  const right = (index: number) => margin + labels + step * (index + 1);
   context.textAlign = 'right';
-  context.fillStyle = color('text-strong');
-  setFont(700, 30);
-  context.fillText('Moat Analytics', width - margin, 1020);
-  context.textAlign = 'left';
-  context.fillStyle = color('muted');
-  setFont(400, 26);
-  const lines = wrap(context, image.notes.join(' '), inner - 320);
-  lines.forEach((line, index) => {
-    context.fillText(line, margin, 1020 - (lines.length - 1 - index) * 36);
+  image.columns.forEach(({ label, detail }, index) => {
+    context.fillStyle = color('text-strong');
+    setFont(700, 48, label, step - 40);
+    context.fillText(label, right(index), 320);
+    if (!detail) return;
+    context.fillStyle = color('muted');
+    setFont(400, 24);
+    context.fillText(fit(context, detail, step - 40), right(index), 356);
+  });
+  const top = 380;
+  const rowHeight = Math.min(112, (bottom - 20 - top) / image.rows.length);
+  // O mesmo tamanho em todos os números, para nenhuma empresa parecer maior.
+  let size = 48;
+  for (const { cells } of image.rows)
+    for (const { text, known } of cells) {
+      if (!known) continue;
+      do setFont(600, size);
+      while (context.measureText(text).width > step - 40 && (size -= 2) > 24);
+    }
+  image.rows.forEach(({ label, hint, cells }, index) => {
+    const start = top + rowHeight * index;
+    const middle = start + rowHeight / 2;
+    context.fillStyle = color(index === 0 ? 'rule' : 'border');
+    context.fillRect(margin, start, inner, 2);
+    context.textAlign = 'left';
+    context.fillStyle = color('text-strong');
+    setFont(600, 34, label, labels - 20);
+    context.fillText(label, margin, middle);
+    context.fillStyle = color('muted');
+    setFont(400, 24, hint, labels - 20);
+    context.fillText(hint, margin, middle + 32);
+    context.textAlign = 'right';
+    cells.forEach(({ text, known }, column) => {
+      context.fillStyle = color(known ? 'text-strong' : 'muted');
+      if (known) setFont(600, size);
+      else setFont(400, 28, text, step - 40);
+      context.fillText(text, right(column), middle + 16);
+    });
   });
 }
 
-/** Gráfico em PNG de 1920 × 1080, com as cores do tema em uso. */
-export async function downloadChartImage(image: ChartImage, filename: string) {
+/** Imagem em PNG de 1920 × 1080, com as cores do tema em uso. */
+async function downloadImage(draw: (context: CanvasRenderingContext2D) => void, filename: string) {
   const { fontFamily } = getComputedStyle(document.body);
   await Promise.all(
     [400, 600, 700].map((weight) => document.fonts.load(`${weight} 40px ${fontFamily}`)),
@@ -162,8 +240,14 @@ export async function downloadChartImage(image: ChartImage, filename: string) {
   canvas.height = height;
   const context = canvas.getContext('2d');
   if (!context) throw new Error('O navegador não desenha imagens.');
-  draw(context, image);
+  draw(context);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('A imagem não foi gerada.');
   downloadBlob(blob, filename);
 }
+
+export const downloadChartImage = (image: ChartImage, filename: string) =>
+  downloadImage((context) => drawChart(context, image), filename);
+
+export const downloadTableImage = (image: TableImage, filename: string) =>
+  downloadImage((context) => drawTable(context, image), filename);

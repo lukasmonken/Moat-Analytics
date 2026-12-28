@@ -339,3 +339,14 @@ export function rankPositions(rows: FundamentalRow[], factor: FundamentalFactor)
   }
   return positions;
 }
+
+/** Posição entre as empresas do mesmo grupo que têm o valor. */
+export function rankPlace(rows: FundamentalRow[], row: FundamentalRow, factor: FundamentalFactor) {
+  const value = row[factor];
+  if (value === null) return null;
+  const group = orderFundamentalRanks(
+    rows.filter((entry) => entry.metric === row.metric && entry[factor] !== null),
+    factor,
+  );
+  return { place: rankPositions(group, factor).get(value), total: group.length };
+}

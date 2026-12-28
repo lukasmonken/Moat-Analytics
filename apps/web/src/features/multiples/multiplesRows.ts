@@ -107,6 +107,13 @@ export const capitalColumns: readonly (MeasureColumn & { key: CapitalKey })[] = 
   },
 ];
 
+/** Múltiplos que valem também para bancos e seguradoras. */
+export const financialMultiples: ReadonlySet<string> = new Set([
+  'priceEarnings',
+  'priceBook',
+  'dividendYield',
+]);
+
 /** Usam as ações confirmadas de 31/12 e por isso ficam no exercício. */
 const perShare = new Set<MeasureKey>(['earningsPerShare', 'bookPerShare']);
 
