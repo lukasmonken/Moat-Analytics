@@ -30,7 +30,8 @@ def dre(revenue, sold=0):
 class QuarterlyResultsTest(unittest.TestCase):
     def build(
         self, *, before=(100, 200, 300, 400), base=(200, 300, 400, 500), new=(300, 400, 500), sold=0,
-        totals=None, column=True, company=None, published=None, code=CODE, missing=(),
+        totals=None, column=True, company=None, published=None, code=CODE, missing=(), closing=None,
+        cutoff=date(2026, 12, 23),
     ):
         """Receita de cada trimestre em milhares. `totals` troca os nove meses de um ano."""
         dfp, old, current = Bundle("dfp", 2025), Bundle("itr", 2025), Bundle("itr", 2026)
@@ -52,6 +53,12 @@ class QuarterlyResultsTest(unittest.TestCase):
             })
         for index in set(range(len(new))) - set(missing):
             current.filing(code, f"2026-{ENDS[index]}", f"2026-1{index}-10", periods("ÚLTIMO", 2026, new, index))
+        files = [dfp, old, current]
+        if closing:
+            files.append(Bundle("dfp", 2026))
+            files[-1].filing(code, "2026-12-31", "2027-02-10", {
+                ("ÚLTIMO", "2026-01-01", "2026-12-31"): dre(closing),
+            })
         company = company or annual(
             revenueBrl=sum(base) * 1000, ebitBrl=sum(base) * 200, netIncomeBrl=sum(base) * 100,
         )
@@ -60,8 +67,8 @@ class QuarterlyResultsTest(unittest.TestCase):
             "companies": [company],
         }
         with tempfile.TemporaryDirectory() as directory:
-            archives = {(item.kind, item.year): item.write(directory) for item in (dfp, old, current)}
-            snapshot = create_quarterly_results(reference, {"A": code}, archives, date(2026, 12, 23), published)
+            archives = {(item.kind, item.year): item.write(directory) for item in files}
+            snapshot = create_quarterly_results(reference, {"A": code}, archives, cutoff, published)
         return snapshot["companies"][0]
 
     def revenue(self, **changes):
@@ -77,6 +84,17 @@ class QuarterlyResultsTest(unittest.TestCase):
         self.assertEqual((last_of_year["endDate"], last_of_year["form"]), ("2025-12-31", "DFP"))
         self.assertEqual((last_of_year["ebitBrl"], last_of_year["netIncomeBrl"]), (100_000, 50_000))
         self.assertTrue(last_of_year["filingUrl"].startswith("https://"))
+
+    def test_adds_the_fourth_quarter_as_soon_as_the_next_annual_report_arrives(self):
+        cutoff = date(2027, 3, 1)
+        company = self.build(closing=1900, cutoff=cutoff)
+        self.assertEqual(self.revenue(closing=1900, cutoff=cutoff)[-4:], [300, 400, 500, 700])
+        last = company["quarters"][-1]
+        # O lucro anual da base é o de 2025 e não pode entrar no 4º trimestre de 2026.
+        self.assertEqual((last["endDate"], last["form"], last["netIncomeBrl"]), ("2026-12-31", "DFP", 70_000))
+        # Se o arquivo da CVM faltar em uma coleta, a série publicada não perde o trimestre.
+        published = {"manifest": {"asOf": "2026-11-18"}, "companies": [company]}
+        self.assertEqual(self.build(published=published, cutoff=cutoff), company)
 
     def test_uses_the_difference_without_the_three_month_column(self):
         self.assertEqual(self.revenue(column=False), self.revenue())

@@ -13,17 +13,20 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def statement_archives(directory: Path, year: int, now: datetime, *, offline: bool) -> dict[tuple[str, int], Path]:
-    """DFP do ano-base e ITRs do ano-base e do ano corrente."""
+    """DFP do ano-base, ITRs do ano-base e do ano corrente e DFP do ano corrente, quando existe."""
     from src.moat_cvm.archives import acquire_archive
 
     archives = {}
-    for kind, archive_year in (("dfp", year), ("itr", year), ("itr", year + 1)):
+    for kind, archive_year in (("dfp", year), ("itr", year), ("itr", year + 1), ("dfp", year + 1)):
         filename = f"{kind}_cia_aberta_{archive_year}.zip"
         try:
             archives[kind, archive_year] = acquire_archive(
                 directory, filename, f"{CVM}/{kind.upper()}/DADOS/{filename}", offline=offline, refresh=not offline,
             )
         except OSError as error:
+            # A DFP do ano corrente só existe depois da primeira entrega.
+            if (kind, archive_year) == ("dfp", year + 1) and (offline or "404" in str(error)):
+                continue
             # Sem os trimestres do ano novo, valem as contas do exercício. Um lote já publicado
             # com trimestres não pode voltar ao ano por falha de rede.
             if (kind, archive_year) != ("itr", year + 1) or now.year > year + 1 or now.month > 4:

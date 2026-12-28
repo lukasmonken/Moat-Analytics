@@ -1,0 +1,4834 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "latest-results.v1",
+    "asOf": "2026-11-18",
+    "baseYear": 2025,
+    "cutoffDate": "2026-12-23",
+    "generatedAt": "2026-12-28T00:45:39+00:00",
+    "source": {
+      "name": "Comissão de Valores Mobiliários (CVM)",
+      "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "archives": [
+      {
+        "kind": "dfp",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
+        "retrievedAt": "2026-12-24T22:30:09+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+        "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
+        "retrievedAt": "2026-12-24T22:30:09+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2026,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
+        "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
+        "retrievedAt": "2026-12-24T22:30:11+00:00"
+      },
+      {
+        "kind": "dfp",
+        "year": 2026,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2026.zip",
+        "sha256": "7c492b90face01aecbc14abb57e85b71f0332645fb118c5718da70a62d60204a",
+        "retrievedAt": "2026-12-28T00:40:07+00:00"
+      }
+    ]
+  },
+  "companies": [
+    {
+      "name": "BANCO BMG S/A",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-26",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162861",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 629822000,
+        "returnRate": 0.12940281393006123,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160637",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 632313000,
+        "returnRate": 0.13255500012735333,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162366",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1422457000,
+        "returnRate": 0.12367547495969775,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160571",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1641805000,
+        "returnRate": 0.1447927506834818,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161945",
+        "firstReceivedAt": "2026-11-03",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 9188294000,
+        "returnRate": 0.6974453806083142,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160113",
+        "firstReceivedAt": "2026-08-03",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 9189317000,
+        "returnRate": 0.8594424273168874,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO ABC BRASIL S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162027",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1036748000,
+        "returnRate": 0.14580787316216504,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160278",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1019867000,
+        "returnRate": 0.147376238031525,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO BRADESCO S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161840",
+        "firstReceivedAt": "2026-10-22",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 26148439000,
+        "returnRate": 0.14108331563706622,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160166",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 24318943000,
+        "returnRate": 0.13687879068748687,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO BRASIL S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162333",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 11016424000,
+        "returnRate": 0.059828539558330035,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160511",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 12272045000,
+        "returnRate": 0.06668317438675626,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO BTG PACTUAL S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162649",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 19060840000,
+        "returnRate": 0.24757485078200397,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160881",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 18458126000,
+        "returnRate": 0.24613197369526157,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO PINE S.A",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162636",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 684892000,
+        "returnRate": 0.44004798243128546,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-28",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161142",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 603085000,
+        "returnRate": 0.4067415154415221,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BCO SANTANDER (BRASIL) S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161875",
+        "firstReceivedAt": "2026-10-28",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 12797015000,
+        "returnRate": 0.10149658188235473,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159747",
+        "firstReceivedAt": "2026-07-29",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": null,
+        "returnRate": null,
+        "leverage": null,
+        "gaps": {
+          "netIncomeBrl": "Lucro consolidado diverge da atribuição aos acionistas.",
+          "returnRate": "Lucro consolidado diverge da atribuição aos acionistas.",
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "current": null,
+      "previous": null,
+      "gap": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
+    },
+    {
+      "name": "BRBI BR PARTNERS S.A",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162044",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 140871000,
+        "returnRate": 0.1716949684480589,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160236",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 159559000,
+        "returnRate": 0.19736201672689446,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162175",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 4561660000,
+        "returnRate": 0.331568072993443,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160374",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 4522961000,
+        "returnRate": 0.33348646217987227,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162482",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -298034000,
+        "returnRate": -0.05866593336054361,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160766",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 240588000,
+        "returnRate": 0.04566956516457049,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161944",
+        "firstReceivedAt": "2026-11-03",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 47749000000,
+        "returnRate": 0.21499455185642116,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160139",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 46828000000,
+        "returnRate": 0.2196816520690739,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "PORTO SEGURO S.A.",
+      "metric": "ROE",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162028",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 3691122000,
+        "returnRate": 0.23342734096374987,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-07",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160285",
+        "firstReceivedAt": "2026-08-07",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3684011000,
+        "returnRate": 0.24071749804834167,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Sem uso em bancos e seguradoras."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "ALLOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162058",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1099935000,
+        "returnRate": 0.057021824506958675,
+        "leverage": 2.9294004847188995,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160247",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 934541000,
+        "returnRate": 0.050069142958310726,
+        "leverage": 3.188351704810836,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ALPARGATAS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162098",
+        "firstReceivedAt": "2026-11-06",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 705247000,
+        "returnRate": 0.12824390230654004,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160264",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 701038000,
+        "returnRate": 0.12567918431338554,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162063",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1030741000,
+        "returnRate": 0.07526040209600653,
+        "leverage": 4.539459028259009,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160254",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1386608000,
+        "returnRate": 0.0877526345259687,
+        "leverage": 3.887227368239842,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "AMBEV S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161890",
+        "firstReceivedAt": "2026-10-29",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 15747175000,
+        "returnRate": 0.20275826361198054,
+        "leverage": -0.5564162549371903,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159791",
+        "firstReceivedAt": "2026-07-30",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 16246910000,
+        "returnRate": 0.2052372946469859,
+        "leverage": -0.4508358211526245,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ANIMA HOLDING S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162057",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 205981000,
+        "returnRate": 0.08560965246920857,
+        "leverage": 3.9082169591344815,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160729",
+        "firstReceivedAt": "2026-08-14",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 153833000,
+        "returnRate": 0.08217962880757876,
+        "leverage": 3.9643004619320044,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162256",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 64192000,
+        "returnRate": 0.081985171533622,
+        "leverage": 3.779285902844996,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160454",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 61978000,
+        "returnRate": 0.07864246218313253,
+        "leverage": 4.005155159962132,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "AUREN ENERGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162234",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -652881000,
+        "returnRate": 0.03866770381024466,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160171",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -1089423000,
+        "returnRate": 0.031474182481473566,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "AXIA ENERGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161996",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 18617253000,
+        "returnRate": 0.062261839411660955,
+        "leverage": 3.2654449490586184,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160191",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 12056946000,
+        "returnRate": 0.04298018526490566,
+        "leverage": 3.8091089339435937,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "AZZAS 2154 S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162339",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 336937000,
+        "returnRate": 0.04852684401531165,
+        "leverage": 1.9384019925018159,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160622",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 324176000,
+        "returnRate": 0.04505790171073696,
+        "leverage": 2.072337377967083,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162472",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 5710039000,
+        "returnRate": 0.148478547907826,
+        "leverage": 1.7963285288355562,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160422",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 5329711000,
+        "returnRate": 0.14632883169245894,
+        "leverage": 1.8045722894589893,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "BEMOBI MOBILE TECH S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162431",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 161441000,
+        "returnRate": 0.15991285024610127,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160424",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 159702000,
+        "returnRate": 0.1480356763099975,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "BOA SAFRA SEMENTES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162363",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 15921000,
+        "returnRate": 0.02809125229126723,
+        "leverage": 10.120875189365353,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160912",
+        "firstReceivedAt": "2026-08-14",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 23199000,
+        "returnRate": 0.03162194019255216,
+        "leverage": 9.633173153318028,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "BRADESPAR S.A.",
+      "metric": "ROIC",
+      "current": null,
+      "previous": null,
+      "gap": "Lucro do exercício ausente na DRE."
+    },
+    {
+      "name": "BRAVA ENERGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162192",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -221923000,
+        "returnRate": 0.0712628841630287,
+        "leverage": 2.3928168464874147,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160174",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 54457000,
+        "returnRate": 0.06673319227402844,
+        "leverage": 2.4681347622368555,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "C&A MODAS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161997",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 663079000,
+        "returnRate": 0.17919074516052821,
+        "leverage": 0.2848838384859575,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160145",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 562295000,
+        "returnRate": 0.15711768750326283,
+        "leverage": 0.30918960221512765,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CAMIL ALIMENTOS S.A.",
+      "metric": "ROIC",
+      "current": null,
+      "previous": null,
+      "gap": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+    },
+    {
+      "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162485",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 5515346000,
+        "returnRate": 0.11177744480214663,
+        "leverage": 2.232745608479244,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160713",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 4595105000,
+        "returnRate": 0.09995359356935082,
+        "leverage": 2.36678878279077,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162190",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 167918000,
+        "returnRate": 0.007883711323624028,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160346",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 147516000,
+        "returnRate": 0.003868052983373802,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162420",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 3436827000,
+        "returnRate": 0.09067793024879611,
+        "leverage": 2.6505775113542716,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160183",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3134132000,
+        "returnRate": 0.08418941535612254,
+        "leverage": 2.8149544667921473,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162048",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 7265443000,
+        "returnRate": 0.11160514350246421,
+        "leverage": 2.5824512521223575,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160509",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 8040221000,
+        "returnRate": 0.10699853312185044,
+        "leverage": 3.0632846205029596,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162144",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1267950000,
+        "returnRate": 0.08277983245916481,
+        "leverage": 2.708711167679886,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160549",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1293036000,
+        "returnRate": 0.08170995499325338,
+        "leverage": 2.7398455871345018,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162447",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 511382000,
+        "returnRate": 0.10188018972628679,
+        "leverage": 0.8432579912045921,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160635",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 455251000,
+        "returnRate": 0.08421314134007689,
+        "leverage": 0.9599307756943298,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CIA SIDERURGICA NACIONAL",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162507",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -3608943000,
+        "returnRate": 0.012740276526065982,
+        "leverage": 7.725334191712375,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160568",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -2626882000,
+        "returnRate": 0.04202062340006845,
+        "leverage": 5.142130790682289,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162313",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 473028000,
+        "returnRate": 0.04347123021444133,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160512",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 701928000,
+        "returnRate": 0.047873814631810147,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161995",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1073582000,
+        "returnRate": 0.08649015861918102,
+        "leverage": 1.6038610910752376,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160138",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 597930000,
+        "returnRate": 0.07861117398867389,
+        "leverage": 1.6638446489352259,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CONSTRUTORA TENDA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162016",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 524416000,
+        "returnRate": 0.2517535656931093,
+        "leverage": 1.127185137182905,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160192",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 578815000,
+        "returnRate": 0.1919326876611443,
+        "leverage": 1.4152794139586087,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "COSAN S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162662",
+        "firstReceivedAt": "2026-11-13",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -7517225000,
+        "returnRate": 0.02415961489649519,
+        "leverage": 6.960371348697937,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160847",
+        "firstReceivedAt": "2026-08-14",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -8892040000,
+        "returnRate": 0.013287001238345168,
+        "leverage": 8.538161129479187,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CPFL ENERGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162455",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 5905499000,
+        "returnRate": 0.14369691171816884,
+        "leverage": 2.1200654112826185,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160685",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 6004881000,
+        "returnRate": 0.14886436651934146,
+        "leverage": 2.1007730536602507,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CSN MINERAÇÃO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162505",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1280155000,
+        "returnRate": 0.2168493893462772,
+        "leverage": 0.6608865177057087,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160566",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 2333063000,
+        "returnRate": 0.4887418701172946,
+        "leverage": 0.17394938317563982,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162236",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1157308000,
+        "returnRate": 0.4930671248773291,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160415",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1098648000,
+        "returnRate": 0.4975871449980209,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162317",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -194062000,
+        "returnRate": 0.22524871332948757,
+        "leverage": 0.5230784565581328,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160506",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -131925000,
+        "returnRate": 0.2474882096830772,
+        "leverage": 0.4693244996782327,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162416",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1912006000,
+        "returnRate": 0.06962044145997157,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160611",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 2039669000,
+        "returnRate": 0.07961248187052257,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "DESKTOP S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162356",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 78203000,
+        "returnRate": 0.1022011917253587,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160554",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 55865000,
+        "returnRate": 0.10260564850058634,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "DEXCO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161991",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -208979000,
+        "returnRate": 0.03323137686482373,
+        "leverage": 2.2110138155953503,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160177",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -36063000,
+        "returnRate": 0.04250911513542225,
+        "leverage": 2.317480877190651,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "DIAGNOSTICOS DA AMERICA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162079",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -825162000,
+        "returnRate": 0.030607046364426776,
+        "leverage": 3.2587327210819756,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160684",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -895115000,
+        "returnRate": 0.0319401657889346,
+        "leverage": 3.2519107025607354,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162073",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 148497000,
+        "returnRate": 0.07365561702841322,
+        "leverage": 2.4294598255784945,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160279",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 137651000,
+        "returnRate": 0.07315465926981032,
+        "leverage": 2.569173852360285,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "DIRECIONAL ENGENHARIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162147",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 826977000,
+        "returnRate": 0.1836702380211436,
+        "leverage": 1.309798380213569,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160412",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 855893000,
+        "returnRate": 0.20244616565715598,
+        "leverage": 1.2074967773058436,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162149",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 523477000,
+        "returnRate": 0.0857142117957268,
+        "leverage": 5.029417233100797,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159824",
+        "firstReceivedAt": "2026-07-30",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 546121000,
+        "returnRate": 0.10028017507168188,
+        "leverage": 4.447171730588953,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "EMBRAER S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162196",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 2073122000,
+        "returnRate": 0.10982477145231212,
+        "leverage": 0.7349998514997732,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160326",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 2329172000,
+        "returnRate": 0.0965926681655111,
+        "leverage": 1.0396203262852604,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161971",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 346171000,
+        "returnRate": 0.1348135670355926,
+        "leverage": 0.9756633475742853,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160118",
+        "firstReceivedAt": "2026-08-03",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 328407000,
+        "returnRate": 0.13757543272868114,
+        "leverage": 0.9819040619570101,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ENERGISA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162254",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1811041000,
+        "returnRate": 0.07162786297815622,
+        "leverage": 4.322404099799524,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160268",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1516835000,
+        "returnRate": 0.07143981457328873,
+        "leverage": 4.642551949771747,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ENEVA S.A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162311",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 933801000,
+        "returnRate": 0.055505134581012555,
+        "leverage": 3.4783844005230486,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160517",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 962660000,
+        "returnRate": 0.059857206863854866,
+        "leverage": 3.29138564594835,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ENGIE BRASIL ENERGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162248",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 3935787000,
+        "returnRate": 0.10200970618337063,
+        "leverage": 3.0949398340888616,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160167",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3959345000,
+        "returnRate": 0.11551976087748635,
+        "leverage": 3.0388442800863515,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "EQUATORIAL S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162294",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 1247005000,
+        "returnRate": 0.05790545051569181,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160526",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 958423000,
+        "returnRate": 0.058373657237919915,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162412",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 128261000,
+        "returnRate": 0.02197778012826005,
+        "leverage": 11.880593638662456,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160614",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 198104000,
+        "returnRate": 0.037602165121555314,
+        "leverage": 7.200511208761362,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162069",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 433110000,
+        "returnRate": 0.028778045339981462,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160256",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 531142000,
+        "returnRate": 0.038201828265368575,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "FLEURY S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162045",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 783698000,
+        "returnRate": 0.08141756256172081,
+        "leverage": 2.7550766668013282,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160244",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 704308000,
+        "returnRate": 0.08141446494430311,
+        "leverage": 2.3898990552894657,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "FRASLE MOBILITY S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162293",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 287361000,
+        "returnRate": 0.11714028658042988,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160411",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 292940000,
+        "returnRate": 0.12090578966351241,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "GERDAU S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161844",
+        "firstReceivedAt": "2026-10-26",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 2711842000,
+        "returnRate": 0.06337126181829494,
+        "leverage": 0.8207535661398928,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160130",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 2237081000,
+        "returnRate": 0.052384716339938284,
+        "leverage": 0.9624696867859814,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162453",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 921049000,
+        "returnRate": 0.1804723286635008,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160553",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 915632000,
+        "returnRate": 0.18130897886274258,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "GRENDENE S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162071",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 562670000,
+        "returnRate": 0.04731540788206811,
+        "leverage": 0.5018312231701353,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160250",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 579415000,
+        "returnRate": 0.051551896093959916,
+        "leverage": 0.024297791467330757,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "GRUPO MATEUS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162430",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1086016000,
+        "returnRate": 0.09664822940811268,
+        "leverage": 0.4379234412142282,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160663",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1624497000,
+        "returnRate": 0.10686467231167969,
+        "leverage": 0.4092261302919593,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "GRUPO SBF S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162148",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 315350000,
+        "returnRate": 0.068990028765283,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160349",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 418827000,
+        "returnRate": 0.07855014005561725,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162172",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1542863000,
+        "returnRate": 0.22676449351691258,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160179",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1531566000,
+        "returnRate": 0.22875255880143394,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162334",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -159690000,
+        "returnRate": 0.01814863018221937,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160544",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -173622000,
+        "returnRate": 0.0168438800961634,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162168",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": -215766000,
+        "returnRate": 0.07270952993345296,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160370",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -178869000,
+        "returnRate": 0.07543995602692449,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "HYPERA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161863",
+        "firstReceivedAt": "2026-10-27",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1811753000,
+        "returnRate": 0.08419951098273339,
+        "leverage": 1.946674029432727,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160259",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1746241000,
+        "returnRate": 0.08310566824349205,
+        "leverage": 2.067534610407384,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "IGUATEMI S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162250",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 952661000,
+        "returnRate": 0.10931896593624318,
+        "leverage": 2.427157217256273,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160148",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 638571000,
+        "returnRate": 0.08300230553195083,
+        "leverage": 3.4733703758158243,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161879",
+        "firstReceivedAt": "2026-10-28",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 624892000,
+        "returnRate": 0.12528599884699004,
+        "leverage": -1.0144001314080433,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159769",
+        "firstReceivedAt": "2026-07-29",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": null,
+        "returnRate": 0.11288180970319843,
+        "leverage": -0.9020605903192956,
+        "gaps": {
+          "netIncomeBrl": "O lucro dos controladores não fecha com o lucro consolidado da DRE."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "IOCHPE MAXION S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161972",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 40311000,
+        "returnRate": 0.07422639550828293,
+        "leverage": 2.5026333074099294,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160165",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 91458000,
+        "returnRate": 0.07081749188479382,
+        "leverage": 2.5940082764653822,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "IRANI PAPEL E EMBALAGEM S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161913",
+        "firstReceivedAt": "2026-10-30",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 144853000,
+        "returnRate": 0.09071740604753394,
+        "leverage": 1.7441380015563825,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-31",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159860",
+        "firstReceivedAt": "2026-07-31",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 129452000,
+        "returnRate": 0.08387063511543977,
+        "leverage": 1.9665271739130434,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ISA ENERGIA BRASIL",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161951",
+        "firstReceivedAt": "2026-11-03",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 2946198000,
+        "returnRate": 0.08830482493260633,
+        "leverage": 3.639889387775511,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160110",
+        "firstReceivedAt": "2026-08-03",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 2817169000,
+        "returnRate": 0.09180869027294183,
+        "leverage": 3.3142509911832514,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ITAÚSA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162174",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 18909000000,
+        "returnRate": 0.1223138490700154,
+        "leverage": 0.2571768626517496,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160385",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 18161000000,
+        "returnRate": 0.12345416465281134,
+        "leverage": 0.28875097732603594,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "JHSF PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162417",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 2119537000,
+        "returnRate": 0.1471343386063517,
+        "leverage": 1.6913414761442007,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160668",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 2131408000,
+        "returnRate": 0.15259578132889748,
+        "leverage": 1.4742540156132384,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "JSL S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161903",
+        "firstReceivedAt": "2026-10-29",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -98070000,
+        "returnRate": 0.06466478965219744,
+        "leverage": 4.329667717678594,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160377",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -104482000,
+        "returnRate": 0.06677016260681438,
+        "leverage": 4.186860289612256,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "KEPLER WEBER S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162281",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 101604000,
+        "returnRate": 0.09410050233669845,
+        "leverage": -0.08158015017956252,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160486",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 139768000,
+        "returnRate": 0.14034990544988843,
+        "leverage": -0.06392871559495866,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "KLABIN S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161867",
+        "firstReceivedAt": "2026-10-28",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 69421000,
+        "returnRate": 0.04155408235292583,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160160",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 176927000,
+        "returnRate": 0.04918633433358046,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162040",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 347787000,
+        "returnRate": 0.10399316017690594,
+        "leverage": 2.877451772907465,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160187",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 361088000,
+        "returnRate": 0.1047096214590141,
+        "leverage": 2.812521580779745,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "LOCALIZA RENT A CAR S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162080",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 4290271000,
+        "returnRate": 0.09576115997199369,
+        "leverage": 2.809052100108803,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160258",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3424267000,
+        "returnRate": 0.08586275138897272,
+        "leverage": 2.8548324795342808,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162143",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 384330000,
+        "returnRate": 0.06692103939149235,
+        "leverage": 3.6046991620824134,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160248",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 374063000,
+        "returnRate": 0.07022864295871795,
+        "leverage": 3.1036095373928663,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "LOJAS QUERO QUERO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162052",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -202467000,
+        "returnRate": -0.0006932299850105924,
+        "leverage": 11.054948569767019,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160251",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -197697000,
+        "returnRate": -0.0005893822303323674,
+        "leverage": 10.708899466320496,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "LOJAS RENNER S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162059",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1460984000,
+        "returnRate": 0.11917094766246804,
+        "leverage": -0.1513898868426616,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160266",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1493933000,
+        "returnRate": 0.1178260224597329,
+        "leverage": -0.14880165474482096,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "LWSA S/A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162411",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 122274000,
+        "returnRate": 0.0594378869895438,
+        "leverage": -0.7411420769892856,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160647",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -200225000,
+        "returnRate": -0.07133331516866322,
+        "leverage": null,
+        "gaps": {
+          "leverage": "EBITDA não positivo."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162435",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 590900000,
+        "returnRate": 0.05169664982306926,
+        "leverage": -0.9758949187422151,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160634",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 649200000,
+        "returnRate": 0.0557248414694772,
+        "leverage": -0.5897042655347575,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MAGAZINE LUIZA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162170",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -6777000,
+        "returnRate": 0.07250632112435539,
+        "leverage": 1.1939116609118259,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160274",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 88509000,
+        "returnRate": 0.07818377718053776,
+        "leverage": 1.2969305019057191,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MAHLE METAL LEVE S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162288",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 667275000,
+        "returnRate": 0.31685879990240057,
+        "leverage": 0.8478561931667529,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160474",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 697012000,
+        "returnRate": 0.3088592492481945,
+        "leverage": 1.0354255581089955,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MARCOPOLO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161942",
+        "firstReceivedAt": "2026-11-03",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1064331000,
+        "returnRate": 0.13163790135269254,
+        "leverage": 1.3387325238393328,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160105",
+        "firstReceivedAt": "2026-08-03",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1200686000,
+        "returnRate": 0.149439492190646,
+        "leverage": 1.2175140730772613,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MARFRIG GLOBAL FOODS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162437",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 480987000,
+        "returnRate": 0.05055160070672209,
+        "leverage": 5.321119206776842,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160631",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 364839000,
+        "returnRate": 0.04825680043084016,
+        "leverage": 5.329707911293255,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "METALURGICA GERDAU S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-26",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161846",
+        "firstReceivedAt": "2026-10-26",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 968160000,
+        "returnRate": 0.0632321766403278,
+        "leverage": 0.8146567248300591,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160131",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 794483000,
+        "returnRate": 0.05224821449726954,
+        "leverage": 0.9601063485140898,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162006",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 512521000,
+        "returnRate": 0.15356179997373465,
+        "leverage": 1.2174623241262017,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160178",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 449045000,
+        "returnRate": 0.14962249816769907,
+        "leverage": 1.3686459047044217,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MINERVA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162308",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -378635000,
+        "returnRate": 0.12671855325926468,
+        "leverage": 3.7288616495842613,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-17",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160946",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 458625000,
+        "returnRate": 0.12748337860862644,
+        "leverage": 3.4725711451941033,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-28",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161880",
+        "firstReceivedAt": "2026-10-28",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 6069757000,
+        "returnRate": 0.08315002657430152,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159773",
+        "firstReceivedAt": "2026-07-29",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 3877286000,
+        "returnRate": 0.09744895372855629,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "MOURA DUBEUX ENGENHARIA S/A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-16",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162704",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 592423000,
+        "returnRate": 0.1403682152119347,
+        "leverage": 1.1665679949399115,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-11-16",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162703",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 559850000,
+        "returnRate": 0.15733684351719388,
+        "leverage": 0.6860511954717087,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MOVIDA PARTICIPACOES SA",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161864",
+        "firstReceivedAt": "2026-10-27",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 514607000,
+        "returnRate": 0.10876581139281288,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160344",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 432464000,
+        "returnRate": 0.10177235406187625,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162323",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -510192000,
+        "returnRate": 0.05245591177064129,
+        "leverage": 6.131977155697032,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160562",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -575877000,
+        "returnRate": 0.04288893553735079,
+        "leverage": 7.386760343846968,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161900",
+        "firstReceivedAt": "2026-10-29",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1548300000,
+        "returnRate": 0.1343831330354649,
+        "leverage": 1.9852322599890202,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159814",
+        "firstReceivedAt": "2026-07-30",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1386266000,
+        "returnRate": 0.1297043378822873,
+        "leverage": 2.1101123690794217,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "MÉLIUZ S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162004",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -2367000,
+        "returnRate": -0.011421048615641218,
+        "leverage": -8.816189111747851,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160198",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -100710000,
+        "returnRate": -0.11008752052584866,
+        "leverage": null,
+        "gaps": {
+          "leverage": "EBITDA não positivo."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "NATURA COSMÉTICOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162433",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -681581000,
+        "returnRate": 0.036198542364161194,
+        "leverage": 2.233892608295897,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160364",
+        "firstReceivedAt": "2026-08-10",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -2656601000,
+        "returnRate": 0.04449050177780227,
+        "leverage": 2.648022102370107,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162193",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 140935000,
+        "returnRate": 0.04311689480629313,
+        "leverage": 7.077653413520436,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160255",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 167648000,
+        "returnRate": 0.1141143145415148,
+        "leverage": 2.0733481948563273,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162506",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 55331000,
+        "returnRate": 0.0537254512715388,
+        "leverage": 3.6035298216991656,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160749",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 50255000,
+        "returnRate": 0.046120804052897285,
+        "leverage": 4.074169813253717,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162255",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 140421000000,
+        "returnRate": 0.16779491732327156,
+        "leverage": 1.1280812653545698,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160282",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 133376000000,
+        "returnRate": 0.15819706052576057,
+        "leverage": 1.218239957852065,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "PETRORECÔNCAVO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162067",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 613311000,
+        "returnRate": 0.06393153273019854,
+        "leverage": 2.077110937066061,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160276",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 499164000,
+        "returnRate": 0.0650866286777197,
+        "leverage": 2.102651248593127,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162299",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 281636000,
+        "returnRate": 0.2047199736165678,
+        "leverage": 0.8273684930716059,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160561",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 305309000,
+        "returnRate": 0.23248236668356856,
+        "leverage": 0.34529840265920364,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "POSITIVO TECNOLOGIA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162307",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 19186000,
+        "returnRate": 0.07968972876784386,
+        "leverage": 2.1100339284874865,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160519",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 12465000,
+        "returnRate": 0.07529391189218444,
+        "leverage": 2.0098467020874424,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162403",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 48628000,
+        "returnRate": 0.12364203344164551,
+        "leverage": 1.9784551166380415,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160654",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 43844000,
+        "returnRate": 0.1079748469724176,
+        "leverage": 2.332610107606158,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "PRIO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161976",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 6156242000,
+        "returnRate": 0.1344493702329733,
+        "leverage": 1.1113718698284967,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160135",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3868893000,
+        "returnRate": 0.08240254360839801,
+        "leverage": 1.741629648759504,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162322",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -25112000,
+        "returnRate": 0.083327380018326,
+        "leverage": 1.692761402174854,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160498",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 26083000,
+        "returnRate": 0.08100771845887192,
+        "leverage": 1.6697475281996723,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "RAIA DROGASIL S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161943",
+        "firstReceivedAt": "2026-11-03",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 1296660000,
+        "returnRate": 0.1822352774410669,
+        "leverage": 0.5953215859345345,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160153",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 1342385000,
+        "returnRate": 0.18777377154145364,
+        "leverage": 0.5811204813250788,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "RANDONCORP S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162494",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": -350098000,
+        "returnRate": 0.05516557645616683,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160650",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -346194000,
+        "returnRate": 0.057359926283732196,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "REDE D'OR SÃO LUIZ S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162401",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 4625196000,
+        "returnRate": 0.11021853330314192,
+        "leverage": 3.5302528738043217,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160515",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 4822607000,
+        "returnRate": 0.11037157371256648,
+        "leverage": 3.726145804549272,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "RUMO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162521",
+        "firstReceivedAt": "2026-11-13",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1247182000,
+        "returnRate": 0.1052874589078329,
+        "leverage": 2.5668825137526396,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160490",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1227118000,
+        "returnRate": 0.11060020321020893,
+        "leverage": 2.411891655859567,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "SAO MARTINHO S.A.",
+      "metric": "ROIC",
+      "current": null,
+      "previous": null,
+      "gap": "Encerramento fiscal diferente de 31/12 no lote da CVM."
+    },
+    {
+      "name": "SENDAS DISTRIBUIDORA S.A.",
+      "metric": "ROIC",
+      "current": null,
+      "previous": null,
+      "gap": "Lucro do exercício ausente na DRE."
+    },
+    {
+      "name": "SER EDUCACIONAL S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162285",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 293312000,
+        "returnRate": 0.17795778474217483,
+        "leverage": 0.466050225241766,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160494",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 271665000,
+        "returnRate": 0.16952049171849834,
+        "leverage": 0.5631612125966603,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "SIMPAR S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162002",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 99069000,
+        "returnRate": 0.09149051199405867,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160564",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": -182352000,
+        "returnRate": 0.08726888207104636,
+        "leverage": null,
+        "gaps": {
+          "leverage": "Total de depreciação e amortização indisponível na DFC."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "SLC AGRICOLA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162314",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 596657000,
+        "returnRate": 0.1114775931399029,
+        "leverage": 2.8596146716882536,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160501",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 388387000,
+        "returnRate": 0.0968272670559879,
+        "leverage": 3.3655796843786163,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161993",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 754403000,
+        "returnRate": 0.11565107431583478,
+        "leverage": 1.5881928457652619,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160235",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 686466000,
+        "returnRate": 0.11364711954860057,
+        "leverage": 1.450093428495393,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "SUZANO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162068",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 8319120000,
+        "returnRate": 0.048513786282393646,
+        "leverage": 3.759699021495259,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160523",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 8168699000,
+        "returnRate": 0.05353040702195757,
+        "leverage": 3.4606919249847907,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TEGMA GESTAO LOGISTICA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161967",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 291150000,
+        "returnRate": 0.24854149532864003,
+        "leverage": 0.01023675141101843,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-03",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160115",
+        "firstReceivedAt": "2026-08-03",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 254011000,
+        "returnRate": 0.25245033623990476,
+        "leverage": 0.0700319223615374,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TELEFÔNICA BRASIL S.A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162224",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 7166941000,
+        "returnRate": 0.09292734766263035,
+        "leverage": 0.5247958917961912,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159694",
+        "firstReceivedAt": "2026-07-27",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 6598880000,
+        "returnRate": 0.08931239403411341,
+        "leverage": 0.43269122498580154,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TIM S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162171",
+        "firstReceivedAt": "2026-11-09",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 4108679000,
+        "returnRate": 0.1810680894161115,
+        "leverage": -0.08984604720624237,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-27",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159696",
+        "firstReceivedAt": "2026-07-27",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 4325640000,
+        "returnRate": 0.17728721263805444,
+        "leverage": -0.0020435965822601394,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TOTVS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161966",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": true,
+        "netIncomeBrl": 1420291000,
+        "returnRate": 0.12835938095417646,
+        "leverage": 1.874262555412503,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160172",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 1425728000,
+        "returnRate": 0.12795588947969513,
+        "leverage": 1.7859312068528244,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TRACK & FIELD CO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162446",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 152141000,
+        "returnRate": 0.20984670857275076,
+        "leverage": 0.4875253527577258,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160552",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 147004000,
+        "returnRate": 0.2161355178129159,
+        "leverage": 0.4544263963569555,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162336",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1645594000,
+        "returnRate": 0.1017312883728831,
+        "leverage": 4.316256307957242,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160451",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1625473000,
+        "returnRate": 0.10578869661936349,
+        "leverage": 3.5903425969284046,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162415",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 589796000,
+        "returnRate": 0.06277977546446441,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160613",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 588276000,
+        "returnRate": 0.03047047934850097,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "TUPY S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162062",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": -677359000,
+        "returnRate": -0.028755712286390466,
+        "leverage": 10.14852492370295,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160242",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -773241000,
+        "returnRate": -0.047555400581965675,
+        "leverage": 103.14910095320624,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "ULTRAPAR PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162321",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 5368387000,
+        "returnRate": 0.1824946721505264,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160525",
+        "firstReceivedAt": "2026-08-12",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 3457072000,
+        "returnRate": 0.1414059061684078,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162428",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 143512000,
+        "returnRate": 0.062130205332996354,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-06",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160246",
+        "firstReceivedAt": "2026-08-06",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 266558000,
+        "returnRate": 0.08430180345539309,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162423",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 220152000,
+        "returnRate": 0.1633412826623866,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160669",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 192456000,
+        "returnRate": 0.13391945181242787,
+        "leverage": null,
+        "gaps": {
+          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        }
+      },
+      "gap": null
+    },
+    {
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161914",
+        "firstReceivedAt": "2026-10-30",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1448756000,
+        "returnRate": 0.03735216943927166,
+        "leverage": 0.8437939715174558,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-30",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159792",
+        "firstReceivedAt": "2026-07-30",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": -2320418000,
+        "returnRate": -0.02425257180478973,
+        "leverage": 5.75231231740875,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VALE S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161911",
+        "firstReceivedAt": "2026-10-29",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 2188000000,
+        "returnRate": 0.05934941770851173,
+        "leverage": 1.577739082619255,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-31",
+        "version": 3,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159978",
+        "firstReceivedAt": "2026-07-30",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 10369000000,
+        "returnRate": 0.08056254864596474,
+        "leverage": 1.331773631409701,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VALID SOLUÇÕES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162329",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 223124000,
+        "returnRate": 0.10862846984387586,
+        "leverage": 0.4126842123513298,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160190",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 225809000,
+        "returnRate": 0.10157707840426292,
+        "leverage": 0.5290701460320523,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-29",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161909",
+        "firstReceivedAt": "2026-10-29",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 416275000,
+        "returnRate": 0.09448461215281857,
+        "leverage": 3.9594001562082566,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160445",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 315812000,
+        "returnRate": 0.09248266133790858,
+        "leverage": 4.104132995056449,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VIBRA ENERGIA S/A",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162001",
+        "firstReceivedAt": "2026-11-04",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 7106000000,
+        "returnRate": 0.18230396902226526,
+        "leverage": 1.1836964386204678,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-14",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160918",
+        "firstReceivedAt": "2026-08-14",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 5056000000,
+        "returnRate": 0.1414193579909122,
+        "leverage": 1.6182456140350878,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VITRU EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162345",
+        "firstReceivedAt": "2026-11-11",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 1090389000,
+        "returnRate": 0.07854858572530822,
+        "leverage": 2.341319965780928,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-11",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160441",
+        "firstReceivedAt": "2026-08-11",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 1093176000,
+        "returnRate": 0.0808080047713198,
+        "leverage": 1.9743277036599036,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VIVARA PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-09",
+        "version": 2,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162150",
+        "firstReceivedAt": "2026-11-05",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 516468773,
+        "returnRate": 0.1258963809959191,
+        "leverage": 0.13249161382746172,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-05",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
+        "firstReceivedAt": "2026-08-05",
+        "startDate": "2025-07-01",
+        "restated": true,
+        "netIncomeBrl": 585836365,
+        "returnRate": 0.15337386225339567,
+        "leverage": 0.11280827413175255,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "VULCABRAS S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-10",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162217",
+        "firstReceivedAt": "2026-11-10",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 527004000,
+        "returnRate": 0.13913753083740793,
+        "leverage": 0.5608834408765886,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-04",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160144",
+        "firstReceivedAt": "2026-08-04",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 929819000,
+        "returnRate": 0.1545806698813041,
+        "leverage": 0.7185914637547333,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-10-21",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161774",
+        "firstReceivedAt": "2026-10-21",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 6268804000,
+        "returnRate": 0.25704943950748965,
+        "leverage": -0.1931919472814837,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-07-22",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159608",
+        "firstReceivedAt": "2026-07-22",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 6254051000,
+        "returnRate": 0.2704716604698106,
+        "leverage": -0.30214221964449595,
+        "gaps": {}
+      },
+      "gap": null
+    },
+    {
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "current": {
+        "form": "ITR",
+        "referenceDate": "2026-09-30",
+        "receivedAt": "2026-11-12",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162400",
+        "firstReceivedAt": "2026-11-12",
+        "startDate": "2025-10-01",
+        "restated": false,
+        "netIncomeBrl": 132951000,
+        "returnRate": 0.07317363613933858,
+        "leverage": 2.8452409046687923,
+        "gaps": {}
+      },
+      "previous": {
+        "form": "ITR",
+        "referenceDate": "2026-06-30",
+        "receivedAt": "2026-08-13",
+        "version": 1,
+        "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160633",
+        "firstReceivedAt": "2026-08-13",
+        "startDate": "2025-07-01",
+        "restated": false,
+        "netIncomeBrl": 113536000,
+        "returnRate": 0.07230694363453016,
+        "leverage": 2.854675322700804,
+        "gaps": {}
+      },
+      "gap": null
+    }
+  ]
+}

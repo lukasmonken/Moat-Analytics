@@ -16,7 +16,7 @@ from .sector_multiples import METHOD as BASE_METHOD
 from .sector_multiples import _parent_income
 from .sector_roic import NEWEST, PRIOR
 from .trailing_accounts import (
-    DATASET, ROUNDING, Archive, Statements, attempt, bank_income, by_account, exact, individual_income, single,
+    DATASET, EMPTY, ROUNDING, Archive, Statements, attempt, bank_income, by_account, exact, individual_income, single,
     statement_basis,
 )
 
@@ -28,7 +28,6 @@ STATEMENTS = ("DRE", "DMPL")
 TOLERANCE = Decimal("0.1")
 DISCONTINUED = ("Resultado Líquido de Operações Descontinuadas",)
 
-EMPTY = "A empresa não preencheu a conta neste formulário."
 MISSING = "Formulário do trimestre indisponível na CVM."
 UNEVEN = "Os trimestres publicados não somam os nove meses do mesmo ano."
 SCOPE = "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre."
@@ -115,7 +114,8 @@ def year_results(
 
     for field, read in readers(company).items():
         totals = [filled(read, statements) for statements in to_date]
-        if order == NEWEST and company[field] is not None and filings[3]:
+        published = f"{year}-{ENDS[3]}" == company["filing"]["referenceDate"]
+        if order == NEWEST and published and company[field] is not None and filings[3]:
             totals[3] = exact(company[field]), ""
         nine, full = totals[2][0], totals[3][0]
         values: list[Value] = []
@@ -155,7 +155,8 @@ def year_results(
 
 
 def quarterly_company(
-    company: dict, code: str, annual: Archive, previous: Archive, current: Archive | None, cutoff: str,
+    company: dict, code: str, annual: Archive, previous: Archive, current: Archive | None,
+    closing: Archive | None, cutoff: str,
 ) -> dict:
     result = {"name": company["name"], "metric": company["metric"], "quarters": [], "gap": None}
     if company["filing"] is None:
@@ -167,7 +168,7 @@ def quarterly_company(
     quarters = [
         *year_results(company, code, base - 1, PRIOR, previous, annual, cutoff, uneven),
         *year_results(company, code, base, NEWEST, previous, annual, cutoff, uneven),
-        *year_results(company, code, base + 1, NEWEST, current, None, cutoff, uneven),
+        *year_results(company, code, base + 1, NEWEST, current, closing, cutoff, uneven),
     ]
     while quarters and quarters[-1]["filingUrl"] is None:
         quarters.pop()
@@ -195,16 +196,24 @@ def create_quarterly_results(
     companies = [
         quarterly_company(
             company, codes[company["name"]], read["dfp", year], read["itr", year], read.get(("itr", year + 1)),
-            cutoff.isoformat(),
+            read.get(("dfp", year + 1)), cutoff.isoformat(),
         )
         for company in base["companies"]
     ]
-    # Quando a base avança de ano, quem ainda não entregou a DFP nova mantém a série publicada.
+    # Quem ainda não entregou a DFP nova na virada da base mantém a série publicada. O mesmo vale
+    # se faltar um arquivo da CVM, para a série não perder trimestre.
     if published and published["manifest"]["asOf"] == manifest["asOf"]:
         kept = {company["name"]: company for company in published["companies"] if company["quarters"]}
         missing = {company["name"] for company in base["companies"] if company["filing"] is None}
+
+        def last(company: dict) -> str:
+            return company["quarters"][-1]["endDate"] if company["quarters"] else ""
+
         companies = [
-            kept.get(company["name"], company) if company["name"] in missing else company for company in companies
+            kept[name] if name in kept and (
+                name in missing or company["quarters"] and last(company) < last(kept[name]) <= cutoff.isoformat()
+            ) else company
+            for company in companies for name in [company["name"]]
         ]
     return {
         "manifest": {

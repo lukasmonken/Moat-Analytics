@@ -32,6 +32,7 @@ RESULTS = ("revenueBrl", "ebitBrl", "ebitdaBrl", "netIncomeBrl", "dividendsJcpBr
 FIELDS = (*RESULTS, "equityBrl", "netDebtBrl")
 BANK_FIELDS = ("netIncomeBrl", "dividendsJcpBrl", "equityBrl")
 ROUNDING = 2000
+EMPTY = "A empresa não preencheu a conta neste formulário."
 BOTH_HOLDERS = "controladores e nao controladores"
 HOLDERS = ("acionist", "controlador", "provento", "dividend", "jcp", "jscp", "capital proprio", "lucro")
 
@@ -252,8 +253,13 @@ def exact(value: int | float) -> Decimal:
 
 def trailing_company(
     company: dict, code: str, annual: Archive, previous: Archive | None, current: Archive | None, cutoff: str,
+    reference: str | None = None,
 ) -> dict:
-    """Contas de 12 meses de uma companhia. Sem ITR posterior, valem as do exercício."""
+    """Contas de 12 meses de uma companhia. Sem ITR posterior, valem as do exercício.
+
+    Com `reference`, vale o formulário dessa data. A DFP seguinte entra como `current`, com a DFP do
+    ano-base em `previous`: o período já é o ano inteiro e não precisa de soma.
+    """
     filing = company["filing"]
     fields = FIELDS if company["metric"] == "ROIC" else BANK_FIELDS
     gaps = {field: reason for field, reason in company["gaps"].items() if field in FIELDS}
@@ -271,11 +277,12 @@ def trailing_company(
             key: filing[key] for key in ("referenceDate", "receivedAt", "version", "filingUrl")
         }},
     )
-    interim = current.latest(code, cutoff) if current else None
+    interim = current.latest(code, cutoff, reference) if current else None
     if current is None or interim is None or interim["DT_REFER"] <= filing["referenceDate"]:
         return result
     end = interim["DT_REFER"]
     prior_end = f"{base_year}{end[4:]}"
+    full_year = end[5:] == "12-31"
     individual = filing.get("basis") == "individual"
     now = current.period(interim, NEWEST, end)
     if not any(now["DRE"].values()):
@@ -337,23 +344,32 @@ def trailing_company(
     parts: dict[str, tuple[Decimal, Decimal, Decimal]] = {}
     failures: dict[str, str] = {}
 
-    def combine(field: str, base: Decimal, read: Callable[[Statements], Decimal]) -> None:
+    def combine(field: str, base: int | float | Decimal | None, read: Callable[[Statements], Decimal]) -> None:
         latest, reason = attempt(lambda: read(now))
         if latest is None:
             failures[field] = reason
             return
+        if full_year:
+            if latest == 0 and field in ("revenueBrl", "ebitBrl", "netIncomeBrl"):
+                failures[field] = EMPTY
+            else:
+                parts[field] = latest, latest, latest
+            return
+        if base is None:
+            return
         for period in priors:
             before, reason = attempt(lambda: read(period))
             if before is not None:
-                parts[field] = base, latest, before
+                parts[field] = exact(base), latest, before
                 return
         failures[field] = reason
 
     for field, read in readers.items():
-        if company[field] is not None:
-            combine(field, exact(company[field]), read)
-    if "ebitBrl" in readers and company["ebitdaBrl"] is not None and company["ebitBrl"] is not None:
-        depreciation = exact(company["ebitdaBrl"]) - exact(company["ebitBrl"])
+        if full_year or company[field] is not None:
+            combine(field, company[field], read)
+    has_ebitda = company["ebitdaBrl"] is not None and company["ebitBrl"] is not None
+    if "ebitBrl" in readers and (full_year or has_ebitda):
+        depreciation = exact(company["ebitdaBrl"]) - exact(company["ebitBrl"]) if has_ebitda else None
 
         def basis_of(read: Callable[[Statements, str], Decimal]) -> Callable[[Statements], Decimal]:
             return lambda period: read(period, statement_basis(period, individual))
@@ -361,13 +377,13 @@ def trailing_company(
         combine("depreciation", depreciation, basis_of(dfc_depreciation))
         # Sem a leitura usual da DFC, vale uma conta que repita no ano a depreciação já aceita.
         for alternative in (dva_depreciation, dfc_total_depreciation):
-            if "depreciation" in parts or year is None:
+            if "depreciation" in parts or year is None or depreciation is None:
                 break
             published, _ = attempt(lambda: basis_of(alternative)(year))
             if published != depreciation:
                 continue
             combine("depreciation", depreciation, basis_of(alternative))
-            if "depreciation" in parts:
+            if "depreciation" in parts and not full_year:
                 rest = depreciation - parts["depreciation"][2]
                 # O resto do ano negativo ou alto demais indica contas de escopos diferentes.
                 if not 0 <= rest <= depreciation * (12 - int(prior_end[5:7])) / 6:
@@ -401,13 +417,14 @@ def trailing_company(
         values[field], reason = attempt(read_balance)
         if values[field] is None:
             failures[field] = reason
-    opening = previous.latest(code, cutoff, prior_end) if previous else None
+    # A DFP traz a abertura na coluna comparativa, como no ROIC e no ROE anuais.
+    opening = interim if full_year else previous.latest(code, cutoff, prior_end) if previous else None
     if withheld:
         result["capitalGap"] = company["gaps"]["equityBrl"]
     elif previous is None or opening is None:
         result["capitalGap"] = "Balanço do mesmo trimestre do ano anterior indisponível."
     else:
-        before = previous.period(opening, NEWEST, prior_end)
+        before = current.period(interim, PRIOR, prior_end) if full_year else previous.period(opening, NEWEST, prior_end)
         # Sem controladas não há consolidado. Vale passar a consolidar, mas não deixar de consolidar.
         same_scope = bool(now["BPP"]["con"]) or not before["BPP"]["con"]
         ends = [attempt(lambda: capital(period)) for period in (before, now)]
@@ -441,7 +458,7 @@ def trailing_company(
             for field in RESULTS if field in parts and result[field] is not None
         },
         filing={
-            "form": "ITR", "referenceDate": end, "receivedAt": interim["DT_RECEB"],
+            "form": "DFP" if full_year else "ITR", "referenceDate": end, "receivedAt": interim["DT_RECEB"],
             "version": int(interim["VERSAO"]), "filingUrl": interim["LINK_DOC"].replace("http://", "https://", 1),
         },
     )
