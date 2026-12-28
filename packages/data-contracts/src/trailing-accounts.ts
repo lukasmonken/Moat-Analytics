@@ -39,7 +39,7 @@ export interface TrailingCompany extends MultiplesAccounts {
   parts: Partial<Record<string, TrailingPart>>;
   /** A companhia mudou depois os números do mesmo período do ano anterior. */
   restated: boolean;
-  /** Capital investido ou patrimônio no balanço e no mesmo trimestre do ano anterior. Só com ITR. */
+  /** Capital investido ou patrimônio no balanço e na mesma data do ano anterior. Só depois da base. */
   capital: {
     openingDate: string;
     openingBrl: number;
@@ -77,8 +77,23 @@ function isFiling(input: unknown, cutoff: string) {
   );
 }
 
-function isCapital({ capital, capitalGap, filing }: Record<string, unknown>) {
-  if (!isObject(filing) || filing.form !== 'ITR') return capital === null && capitalGap === null;
+type Filing = NonNullable<TrailingCompany['filing']>;
+
+/** Contas de um formulário posterior à DFP da base anual: o ITR ou a DFP do ano seguinte. */
+export function hasRecentFiling<T extends TrailingCompany>(
+  company: T,
+): company is T & { filing: Filing } {
+  return company.filing !== null && (company.capital !== null || company.capitalGap !== null);
+}
+
+function isCapital({ capital, capitalGap, filing }: Record<string, unknown>, baseYear: number) {
+  // A DFP da base usa a rentabilidade anual já publicada e não repete o capital.
+  if (capital === null && capitalGap === null)
+    return (
+      !isObject(filing) ||
+      (filing.form === 'DFP' && String(filing.referenceDate) <= `${baseYear}-12-31`)
+    );
+  if (!isObject(filing)) return false;
   if (capital === null) return isText(capitalGap);
   return (
     capitalGap === null &&
@@ -93,7 +108,7 @@ function isCapital({ capital, capitalGap, filing }: Record<string, unknown>) {
   );
 }
 
-function isCompany(input: unknown, cutoff: string): input is TrailingCompany {
+function isCompany(input: unknown, cutoff: string, baseYear: number): input is TrailingCompany {
   if (
     !isObject(input) ||
     !isText(input.name) ||
@@ -104,7 +119,7 @@ function isCompany(input: unknown, cutoff: string): input is TrailingCompany {
     (input.filing === null
       ? input.startDate !== null
       : !isFiling(input.filing, cutoff) || !isDate(input.startDate)) ||
-    !isCapital(input)
+    !isCapital(input, baseYear)
   )
     return false;
   const { gaps, parts, filing, metric } = input;
@@ -136,17 +151,17 @@ function isCompany(input: unknown, cutoff: string): input is TrailingCompany {
 export function parseTrailingAccounts(input: unknown): TrailingAccountsSnapshot {
   if (isObject(input) && isObject(input.manifest)) {
     const { manifest, companies } = input;
-    const { cutoffDate } = manifest;
+    const { cutoffDate, baseYear } = manifest;
     if (
       manifest.schemaVersion === '1.0.0' &&
       manifest.methodologyVersion === 'multiples-base-ltm.v1' &&
       isDate(manifest.asOf) &&
-      isPositiveInteger(manifest.baseYear) &&
+      isPositiveInteger(baseYear) &&
       isDate(cutoffDate) &&
       isTimestamp(manifest.generatedAt) &&
       isCvmSource(manifest.source) &&
       isListOf(companies, (company): company is TrailingCompany =>
-        isCompany(company, cutoffDate),
+        isCompany(company, cutoffDate, baseYear),
       ) &&
       companies.length > 0 &&
       unique(companies, ({ name }) => name)

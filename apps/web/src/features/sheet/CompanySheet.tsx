@@ -1,4 +1,4 @@
-import type { QuarterlyCompany } from '@moat/data-contracts';
+import { hasRecentFiling, type QuarterlyCompany } from '@moat/data-contracts';
 import type { ReactNode } from 'react';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { privateHostEnabled } from '../../shared/privateHost';
@@ -142,7 +142,7 @@ export function CompanySheet({
   const scoreKey: FundamentalFactor =
     isRoic && marketTradeDate === null ? 'accountingScore' : 'score';
   const place = ranked && position(ranks.rows, ranked, scoreKey);
-  const quarterly = accounts.filing?.form === 'ITR';
+  const quarterly = hasRecentFiling(accounts);
   const title = `${name}${quote ? ` (${quote.ticker})` : ''}`;
   const latestReturn = year === undefined ? null : annualRate(annualObservation(company, year));
   const restatedYear = (accounts.restated && year) || null;
@@ -263,9 +263,11 @@ export function CompanySheet({
                     : null,
                   sources: [
                     ...(quarterly && accounts.filing
-                      ? [`ITR na CVM: ${accounts.filing.filingUrl}`]
+                      ? [
+                          `${accounts.filing.form} de ${formatDate(accounts.filing.referenceDate)} na CVM: ${accounts.filing.filingUrl}`,
+                        ]
                       : []),
-                    ...(annual.filing ? [`DFP na CVM: ${annual.filing.filingUrl}`] : []),
+                    ...(annual.filing ? [`DFP de ${year} na CVM: ${annual.filing.filingUrl}`] : []),
                     ...(quote && !privateHostEnabled ? ['Preço: Yahoo Finance'] : []),
                     `Ficha: ${window.location.href}`,
                   ],
@@ -363,7 +365,7 @@ export function CompanySheet({
           <p className="company-source-links">
             {quarterly && accounts.filing && (
               <a href={accounts.filing.filingUrl} target="_blank" rel="noreferrer">
-                ITR de {formatDate(accounts.filing.referenceDate)} na CVM
+                {accounts.filing.form} de {formatDate(accounts.filing.referenceDate)} na CVM
               </a>
             )}
             {annual.filing && (

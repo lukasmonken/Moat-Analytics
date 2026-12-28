@@ -5,7 +5,7 @@ const factors = [
   {
     name: 'Rentabilidade',
     scope: 'ROIC e ROE',
-    text: 'ROIC estimado ou ROE dos últimos 12 meses, sobre a média do balanço mais recente e do mesmo trimestre do ano anterior. Maior é melhor.',
+    text: 'ROIC estimado ou ROE dos últimos 12 meses, sobre a média do balanço mais recente e do balanço da mesma data do ano anterior. Maior é melhor.',
   },
   {
     name: (

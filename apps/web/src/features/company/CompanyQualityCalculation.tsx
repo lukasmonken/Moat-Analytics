@@ -326,7 +326,7 @@ export function CompanyCalculation({
       {recent && (
         <p className="company-source-links">
           <a href={recent.accounts.filing.filingUrl} target="_blank" rel="noreferrer">
-            Formulário ITR na CVM
+            Formulário {recent.accounts.filing.form} na CVM
           </a>
           <span>
             Data-base{' '}
@@ -339,11 +339,12 @@ export function CompanyCalculation({
             </time>
             {' · '}Versão {recent.accounts.filing.version}
           </span>
-          {recent.accounts.capital && (
-            <a href={recent.accounts.capital.openingFilingUrl} target="_blank" rel="noreferrer">
-              ITR de {formatDate(recent.accounts.capital.openingDate)}
-            </a>
-          )}
+          {recent.accounts.capital &&
+            recent.accounts.capital.openingFilingUrl !== recent.accounts.filing.filingUrl && (
+              <a href={recent.accounts.capital.openingFilingUrl} target="_blank" rel="noreferrer">
+                Balanço de {formatDate(recent.accounts.capital.openingDate)}
+              </a>
+            )}
         </p>
       )}
       {filing && (

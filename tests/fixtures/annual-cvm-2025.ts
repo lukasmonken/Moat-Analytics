@@ -61,6 +61,34 @@ export function trailingWithWeg() {
   };
 }
 
+/**
+ * WEG com uma DFP de 2026 inventada para o teste: os valores são os de 30/09/2026 com outra data.
+ * Representa quem entregou o balanço anual antes de a base inteira mudar de ano.
+ */
+export function trailingWithNewAnnual() {
+  const batch = trailingWithWeg();
+  return {
+    ...batch,
+    manifest: { ...batch.manifest, cutoffDate: '2027-02-26' },
+    companies: batch.companies.map((company) =>
+      company.filing?.form === 'ITR'
+        ? {
+            ...company,
+            startDate: '2026-01-01',
+            parts: {},
+            filing: {
+              ...company.filing,
+              form: 'DFP' as const,
+              referenceDate: '2026-12-31',
+              receivedAt: '2027-02-24',
+            },
+            capital: company.capital && { ...company.capital, openingDate: '2025-12-31' },
+          }
+        : company,
+    ),
+  };
+}
+
 export function readCvm2025(name: string): unknown {
   if (!Object.hasOwn(assets, name)) throw new Error(`Fixture CVM ausente: ${name}.`);
   return structuredClone(assets[name]);

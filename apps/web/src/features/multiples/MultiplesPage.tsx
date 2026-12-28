@@ -1,3 +1,4 @@
+import { hasRecentFiling } from '@moat/data-contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
@@ -35,6 +36,7 @@ import { ScreenerPages } from '../screener/ScreenerPages';
 import { MarketValue } from './MarketValue';
 import './multiples.css';
 import { maxCompared, MultiplesComparison } from './MultiplesComparison';
+import { accountsDateNotes, filterNotes } from './multiplesFilter';
 import { MultiplesFilter } from './MultiplesFilter';
 import { SectorMedians } from './SectorMedians';
 import { multiplesReport } from './multiplesReport';
@@ -98,6 +100,12 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
   const { manifest, companies } = accounts.annual;
   const accountsDate = commonAccountsDate(accounts.trailing);
   const trailing = hasTrailing(accounts.trailing);
+  // Enquanto os balanços novos chegam, as empresas têm datas diferentes.
+  const mostly = accounts.trailing.companies.every(
+    ({ filing }) => !filing || filing.referenceDate === accountsDate,
+  )
+    ? ''
+    : ' na maioria das empresas';
   const [searchParams] = useSearchParams();
   const view = searchParams.get('visao');
   const accounting = view === 'contabil';
@@ -271,14 +279,15 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
         ) : accounting ? (
           <p>
             {trailing && accountsDate
-              ? `Contas de 12 meses até ${formatDate(accountsDate)}. Lucro e patrimônio por ação usam o balanço anual de ${manifest.year}.`
+              ? `Contas de 12 meses até ${formatDate(accountsDate)}${mostly}. Lucro e patrimônio por ação usam o balanço anual de ${manifest.year}.`
               : `Contas do balanço anual de ${manifest.year}.`}
           </p>
         ) : batch ? (
           <p>
             Valor de mercado do pregão de{' '}
             <time dateTime={batch.tradeDate}>{formatDate(batch.tradeDate)}</time>
-            {accountsDate && `, com as contas de 12 meses até ${formatDate(accountsDate)}`}.
+            {accountsDate && `, com as contas de 12 meses até ${formatDate(accountsDate)}${mostly}`}
+            .
           </p>
         ) : marketStatus === 'loading' ? (
           <p role="status">Carregando valores de mercado…</p>
@@ -476,12 +485,14 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                                 <Link to={companySheetPath(row.name)}>{row.name}</Link>
                                 <small>
                                   {row.company.sector}
-                                  {accounting &&
-                                    trailing &&
-                                    row.accounts.filing?.form === 'DFP' &&
-                                    ` · Contas de ${manifest.year}`}
-                                  {!accounting &&
-                                    row.alerts.map(({ short }) => short && ` · ${short}`)}
+                                  {(!accounting
+                                    ? filterNotes(row, accountsDate)
+                                    : trailing &&
+                                        row.accounts.filing &&
+                                        !hasRecentFiling(row.accounts)
+                                      ? [`Contas de ${manifest.year}`]
+                                      : accountsDateNotes(row, accountsDate)
+                                  ).map((note) => ` · ${note}`)}
                                 </small>
                                 {row.notice && (
                                   <InfoNote

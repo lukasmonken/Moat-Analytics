@@ -198,7 +198,7 @@ export function comparisonReport(
       recentByName
         ? [
             'Período',
-            `Últimos 12 meses de cada empresa. Sem balanço trimestral compatível, vale o exercício de ${year}.`,
+            `Últimos 12 meses de cada empresa. Sem balanço mais recente, vale o exercício de ${year}.`,
           ]
         : ['Exercício', year],
       ['Filtro de indicador', metric || 'ROE e ROIC'],

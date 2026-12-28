@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { trailingWithWeg } from '../fixtures/annual-cvm-2025';
+import { trailingWithNewAnnual, trailingWithWeg } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 test('reúne os números da empresa com o preço do pregão e abre pela busca', async ({ page }) => {
@@ -106,6 +106,51 @@ test('repete em Empresas o ROIC de 12 meses da ficha e copia os números', async
   await expect(weg).toContainText('29,15%');
   await weg.getByRole('button', { name: /Ver cálculo/ }).click();
   await expect(region.getByRole('region', { name: 'WEG S.A. · 2025' })).toBeVisible();
+});
+
+test('mostra o balanço anual novo antes de a base mudar de ano', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.route('**/cvm-trailing-accounts-*.json', (route) =>
+    route.fulfill({ json: trailingWithNewAnnual() }),
+  );
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  const accounts = page.getByRole('table', { name: 'Contas de WEG S.A.' });
+  await expect(
+    accounts.getByRole('columnheader', { name: '12 meses até 31/12/2026' }),
+  ).toBeVisible();
+  await expect(accounts.getByRole('columnheader', { name: '2025', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'DFP de 31/12/2026 na CVM' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'DFP de 2025 na CVM' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'WEG S.A.', exact: true })).toContainText(
+    '12 meses até 31/12/2026',
+  );
+
+  await page.goto('./#/multiplos?visao=contabil');
+  await expect(
+    page.getByText('Contas de 12 meses até 31/12/2025 na maioria das empresas.'),
+  ).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await expect(page.getByRole('row', { name: /WEG S\.A\./ })).not.toContainText('Contas de 2025');
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('gerdau');
+  await expect(page.getByRole('row', { name: /METALURGICA GERDAU/ })).toContainText(
+    'Contas de 2025',
+  );
+
+  await page.goto('./#/multiplos');
+  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await expect(page.getByRole('row', { name: /WEG S\.A\./ })).toContainText(
+    'Contas até 31/12/2026',
+  );
+
+  await page.goto('./#/empresas');
+  const region = page.getByRole('region', { name: 'Comparar empresas' });
+  await region.getByLabel('Buscar empresa', { exact: true }).fill('WEG');
+  await region
+    .getByRole('row', { name: /WEG S\.A\./ })
+    .getByRole('button', { name: /Ver cálculo/ })
+    .click();
+  const detail = region.getByRole('region', { name: 'WEG S.A. · 12 meses até 31/12/2026' });
+  await expect(detail.getByRole('link', { name: 'Formulário DFP na CVM' })).toHaveCount(2);
 });
 
 test('oferece o texto quando o navegador recusa a cópia', async ({ page }) => {

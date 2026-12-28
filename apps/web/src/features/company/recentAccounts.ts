@@ -36,7 +36,7 @@ export function recentAccounts(
   return recent;
 }
 
-/** Retorno de 12 meses quando a empresa tem ITR no período escolhido. Sem ele, vale o exercício. */
+/** Retorno de 12 meses quando a empresa tem balanço posterior ao da base. Sem ele, vale o exercício. */
 export function companyRate(company: Company, year: number, recent: RecentAccounts | undefined) {
   if (recent) {
     const { value, gap } = recent.factors.profitability;

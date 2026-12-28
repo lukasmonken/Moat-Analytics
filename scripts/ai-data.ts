@@ -92,7 +92,7 @@ function rankingOf(input: AiInput['ranking']) {
     places,
     rows: new Map(ranks.rows.map((row) => [row.name, row])),
     excluded: new Map(ranks.excluded.map(({ name, note }) => [name, note])),
-    restated: new Set(trailing.companies.flatMap((entry) => (entry.restated ? entry.name : []))),
+    accounts: new Map(trailing.companies.map((entry) => [entry.name, entry])),
   };
 }
 
@@ -139,10 +139,13 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
     const profitability = isRoic ? price.roic_12m : price.roe_12m;
     const metric = company.metric.toLowerCase();
     const recent = quarters.empresas.filter((entry) => entry.empresa === name);
+    const recentAccounts = ranked.accounts.get(name);
     const notices = [
       ...(yearly.aviso ? [yearly.aviso] : []),
       ...(ranked.excluded.has(name) ? [ranked.excluded.get(name)] : []),
-      ...accountsAlerts(price.p_l, ranked.restated.has(name)).map((alert) => alert.text),
+      ...(recentAccounts
+        ? accountsAlerts(price.p_l, recentAccounts).map((alert) => alert.text)
+        : []),
     ];
     // O mesmo motivo costuma valer para vários campos.
     const gaps = new Map<string, string[]>();

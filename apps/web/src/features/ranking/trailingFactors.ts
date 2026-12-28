@@ -1,4 +1,6 @@
 import type { MarketYieldsSnapshot, TrailingCompany } from '@moat/data-contracts';
+// O build também usa este arquivo fora do Vite, que exige as extensões.
+import { hasRecentFiling } from '../../../../../packages/data-contracts/src/trailing-accounts.ts';
 import type { FactorGap } from './fundamentalRanks';
 
 interface Factor {
@@ -15,13 +17,13 @@ const notApplicable = (reason: string): Factor => ({
   gap: { status: 'not-applicable', reason },
 });
 
-/** Rentabilidade, dívida e preço com os últimos 12 meses. Sem ITR posterior à DFP, vale o exercício. */
+/** Rentabilidade, dívida e preço com os últimos 12 meses. Sem balanço posterior ao da base, vale o exercício. */
 export function trailingFactors(
   company: TrailingCompany | undefined,
   taxRate: number,
   market: MarketYieldsSnapshot | null,
 ) {
-  if (company?.filing?.form !== 'ITR') return null;
+  if (!company || !hasRecentFiling(company)) return null;
   const { capital, gaps, filing } = company;
   const isRoic = company.metric === 'ROIC';
   const earnings = isRoic

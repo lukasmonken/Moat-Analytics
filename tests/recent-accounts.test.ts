@@ -13,8 +13,9 @@ import {
   recentAccounts,
   resultParts,
 } from '../apps/web/src/features/company/recentAccounts';
+import { accountsAlerts } from '../apps/web/src/features/multiples/accountsAlerts';
 import { buildFundamentalRanks } from '../apps/web/src/features/ranking/fundamentalRanks';
-import { readCvm2025, trailingWithWeg } from './fixtures/annual-cvm-2025';
+import { readCvm2025, trailingWithNewAnnual, trailingWithWeg } from './fixtures/annual-cvm-2025';
 import { sheetText } from '../apps/web/src/features/sheet/sheetText';
 
 const read = (name: string): unknown =>
@@ -54,6 +55,53 @@ describe('Empresas com os últimos 12 meses', () => {
     );
     const other = { ...trailing, manifest: { ...trailing.manifest, asOf: '2020-01-01' } };
     expect(recentAccounts(data, other, null).size).toBe(0);
+  });
+
+  it('usa a DFP nova antes de a base mudar de ano', () => {
+    const fixed = combineSnapshots(
+      readCvm2025('cvm-sector-comparison') as SectorComparisonSnapshot,
+      readCvm2025('cvm-sector-roic') as SectorRoicSnapshot,
+    );
+    const batch = trailingWithNewAnnual();
+    const accounts = parseTrailingAccounts(batch);
+    const entries = recentAccounts(fixed, accounts, null);
+    // Só a WEG entregou. As outras continuam no exercício da base.
+    expect([...entries.keys()]).toEqual(['WEG S.A.']);
+    const weg = entries.get('WEG S.A.');
+    if (!weg) throw new Error('WEG ausente.');
+    expect(weg.factors.referenceDate).toBe('2026-12-31');
+    // O ano fechado não tem parcelas para somar.
+    expect(resultParts(weg).parts).toEqual([]);
+    const lev = readCvm2025('cvm-sector-leverage') as SectorLeverageSnapshot;
+    const { rows } = buildFundamentalRanks(fixed, lev, null, null, accounts);
+    const row = rows.find(({ name }) => name === 'WEG S.A.');
+    expect(row?.accountsDate).toBe('2026-12-31');
+    expect(row?.profitability).toBe(weg.factors.profitability.value);
+
+    const change = (values: object) => ({
+      ...batch,
+      companies: batch.companies.map((company) =>
+        company.name === 'WEG S.A.' ? { ...company, ...values } : company,
+      ),
+    });
+    const { capital } = weg.accounts;
+    expect(() => parseTrailingAccounts(change({ capital: null }))).toThrow();
+    expect(() => parseTrailingAccounts(change({ capitalGap: 'Motivo.' }))).toThrow();
+    expect(() =>
+      parseTrailingAccounts(change({ capital: { ...capital, openingDate: '2025-09-30' } })),
+    ).toThrow();
+    expect(() =>
+      parseTrailingAccounts(change({ capital: null, capitalGap: 'Motivo.' })),
+    ).not.toThrow();
+  });
+
+  it('explica a mudança dos números antigos conforme o balanço usado', () => {
+    const text = (batch: ReturnType<typeof trailingWithWeg>) => {
+      const weg = batch.companies.find(({ name }) => name === 'WEG S.A.');
+      return accountsAlerts(10, { restated: true, filing: weg?.filing ?? null })[0]?.text;
+    };
+    expect(text(trailingWithWeg())).toContain('soma de 12 meses');
+    expect(text(trailingWithNewAnnual())).not.toContain('soma de 12 meses');
   });
 
   it('exporta parcelas e bases que refazem o retorno publicado', () => {

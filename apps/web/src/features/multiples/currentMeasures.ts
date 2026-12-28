@@ -11,7 +11,7 @@ import { trailingFactors } from '../ranking/trailingFactors.ts';
 
 /**
  * Indicadores sem preço. ROIC ou ROE, margem e dívida usam 12 meses, com a mesma rentabilidade do
- * ranking. Os valores por ação ficam no exercício, assim como a empresa sem ITR posterior a ele.
+ * ranking. Os valores por ação ficam no exercício, assim como a empresa sem balanço posterior a ele.
  */
 export function currentMeasures(
   company: SectorMultiplesCompany,

@@ -1,8 +1,13 @@
+import type { TrailingCompany } from '@moat/data-contracts';
+
 /** Acima disso, o lucro do período é tão baixo que o P/L deixa de comparar preços. */
 const highPriceEarnings = 50;
 
 /** Ressalvas sobre as contas de 12 meses. */
-export function accountsAlerts(priceEarnings: number | null, restated: boolean) {
+export function accountsAlerts(
+  priceEarnings: number | null,
+  { restated, filing }: Pick<TrailingCompany, 'restated' | 'filing'>,
+) {
   const alerts: { short: string | null; text: string }[] = [];
   if ((priceEarnings ?? 0) > highPriceEarnings)
     alerts.push({
@@ -12,7 +17,10 @@ export function accountsAlerts(priceEarnings: number | null, restated: boolean) 
   if (restated)
     alerts.push({
       short: null,
-      text: 'A empresa mudou depois os números do ano anterior. A soma de 12 meses usa a versão original, que combina com o balanço anual.',
+      text:
+        filing?.form === 'DFP'
+          ? 'A empresa mudou depois os números do ano anterior. A comparação entre os dois anos pode ficar distorcida.'
+          : 'A empresa mudou depois os números do ano anterior. A soma de 12 meses usa a versão original, que combina com o balanço anual.',
     });
   return alerts;
 }

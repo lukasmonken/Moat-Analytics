@@ -7,6 +7,7 @@ import type {
   TrailingAccountsSnapshot,
   TrailingCompany,
 } from '@moat/data-contracts';
+import { hasRecentFiling } from '@moat/data-contracts';
 import { capitalMeasures, type CapitalKey } from '../../shared/analytics/capitalMeasures';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import {
@@ -114,9 +115,9 @@ export function accountingPeriod({ key }: MeasureColumn, year: number, trailing:
   return trailing && !perShare.has(key) ? '12 meses' : `${year}`;
 }
 
-/** Há balanço trimestral posterior ao anual em pelo menos uma empresa. */
+/** Há balanço posterior ao da base anual em pelo menos uma empresa. */
 export function hasTrailing({ companies }: TrailingAccountsSnapshot) {
-  return companies.some(({ filing }) => filing?.form === 'ITR');
+  return companies.some(hasRecentFiling);
 }
 
 export const reportFormats: Record<MeasureKind, ReportFormat> = {
@@ -225,7 +226,7 @@ export function buildMultiplesRows(
       entry,
       invalidEntry,
       notice: debtNotice(name),
-      alerts: accountsAlerts(multiples.priceEarnings.value, accounts.restated),
+      alerts: accountsAlerts(multiples.priceEarnings.value, accounts),
       capital: capital ?? null,
       measures: { ...multiples, ...current, ...capitalMeasures(capital, current.returnRate) },
     };

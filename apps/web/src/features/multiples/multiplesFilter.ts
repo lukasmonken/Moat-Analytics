@@ -154,12 +154,17 @@ export function filterCompanies(rows: MultiplesRow[], rules: FilterRule[], secto
   return { matches, unknown };
 }
 
-/** Ressalvas da linha, com a data das contas quando ela difere da maioria. */
-export function filterNotes({ accounts, alerts }: MultiplesRow, accountsDate: string | null) {
+/** Data das contas da empresa, quando ela difere da maioria. */
+export function accountsDateNotes({ accounts }: MultiplesRow, accountsDate: string | null) {
   const date = accounts.filing?.referenceDate;
+  return date && date !== accountsDate ? [`Contas até ${formatDate(date)}`] : [];
+}
+
+/** Ressalvas da linha, com a data das contas. */
+export function filterNotes(row: MultiplesRow, accountsDate: string | null) {
   return [
-    ...(date && date !== accountsDate ? [`Contas até ${formatDate(date)}`] : []),
-    ...alerts.flatMap(({ short }) => short ?? []),
+    ...accountsDateNotes(row, accountsDate),
+    ...row.alerts.flatMap(({ short }) => short ?? []),
   ];
 }
 
