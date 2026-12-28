@@ -6,7 +6,7 @@ from datetime import date
 
 from test_trailing_accounts import BALANCE, BANK, CODE, EBIT, INCOME, MINORITY, PARENT, REVENUE, Bundle, annual
 
-from apps.pipeline.src.moat_cvm.company_history import ALONE, NO_BALANCE, create_company_history
+from apps.pipeline.src.moat_cvm.company_history import ALONE, METHOD, NO_BALANCE, UNCLEAR_PAYMENT, create_company_history
 from apps.pipeline.src.moat_cvm.sector_multiples import METHOD as BASE_METHOD
 
 GROSS = ("3.03", "Resultado Bruto")
@@ -79,7 +79,7 @@ class CompanyHistoryTest(unittest.TestCase):
         )
         # Dívida de 250 + 300 e caixa de 100. As aplicações de 900 não entram.
         self.assertEqual((last["grossDebtBrl"], last["netDebtBrl"]), (550_000, 450_000))
-        self.assertEqual(last["gaps"], {})
+        self.assertEqual(set(last["gaps"]) - {"ebitdaBrl", "workingCapitalChangeBrl", "dividendsJcpBrl"}, set())
 
     def test_quarter_flows_subtract_and_balances_do_not(self):
         quarters = {row["endDate"]: row for row in self.build()["quarters"]}
@@ -106,7 +106,8 @@ class CompanyHistoryTest(unittest.TestCase):
         year = self.build(edit=only_individual)["years"][1]
         self.assertIsNone(year["revenueBrl"])
         self.assertIsNone(year["grossDebtBrl"])
-        self.assertEqual(set(year["gaps"].values()), {ALONE})
+        # Os dividendos já saem do balanço individual em todas as empresas.
+        self.assertEqual({reason for field, reason in year["gaps"].items() if field != "dividendsJcpBrl"}, {ALONE})
 
     def test_cash_flow_methods_must_agree(self):
         def disagree(files):
@@ -127,10 +128,72 @@ class CompanyHistoryTest(unittest.TestCase):
         self.assertEqual(result["years"][1]["netIncomeBrl"], 77_000)
         for year in result["years"]:
             self.assertIsNone(year["revenueBrl"])
-            self.assertLessEqual(set(year["gaps"]), {"netIncomeBrl"})
+            self.assertLessEqual(set(year["gaps"]), {"netIncomeBrl", "dividendsJcpBrl"})
+            self.assertIsNone(year["ebitdaBrl"])
+
+    def cash(self, *, label="Depreciação e amortização", working=True, dividends=-30, group=-30, consolidated=0, dva=60, **company):
+        """Acrescenta depreciação de 60, giro de 80 para 110 e dividendos a todas as DFPs."""
+        def add(files):
+            for year in range(2021, 2026):
+                rows = files["dfp", year].rows
+                if year < 2025:
+                    # As receitas de base são pequenas demais para ter EBIT.
+                    rows["DRE", "con"] = [
+                        line.rsplit(";", 1)[0] + ";20" if f";{EBIT[0]};" in line else line for line in rows["DRE", "con"]
+                    ]
+                more = Bundle("dfp", year)
+                giro = lambda clients: {
+                    ("BPA", "con"): [("1.01.03", "Contas a Receber", clients), ("1.01.04", "Estoques", 50)],
+                    ("BPP", "con"): [("2.01.02", "Fornecedores", 40)],
+                } if working else {}
+                more.filing(CODE, f"{year}-12-31", f"{year + 1}-03-01", {
+                    ("ÚLTIMO", f"{year}-01-01", f"{year}-12-31"): {
+                        **giro(100),
+                        ("DFC_MI", "con"): [
+                            ("6.01.01.02", label if year == 2023 else "Depreciação e amortização", 60),
+                            ("6.03.01", "Dividendos pagos", consolidated),
+                        ],
+                        ("DVA", "con"): [("7.04.01", "Depreciação, Amortização e Exaustão", -dva)],
+                        ("DFC_MI", "ind"): [
+                            ("6.03", "Caixa Líquido Atividades de Financiamento", group), ("6.03.01", "Dividendos pagos", dividends),
+                        ],
+                    },
+                    ("PENÚLTIMO", f"{year - 1}-01-01", f"{year - 1}-12-31"): giro(70),
+                })
+                for key, lines in more.rows.items():
+                    rows.setdefault(key, []).extend(lines)
+
+        values = {"revenueBrl": 1_400_000, "ebitBrl": 280_000, "ebitdaBrl": 340_000, "netIncomeBrl": 140_000, **company}
+        return self.build(company=annual(**values), edit=add)["years"]
+
+    def test_cash_accounts_follow_the_ebitda_and_working_capital_rules(self):
+        years = self.cash()
+        # EBIT de 20 mais 60 de depreciação.
+        self.assertEqual(years[1]["ebitdaBrl"], (20 + 60) * 1000)
+        self.assertEqual(years[-1]["ebitdaBrl"], 340_000)
+        self.assertEqual([year["workingCapitalChangeBrl"] for year in years], [30_000] * 5)
+        self.assertEqual(years[0]["dividendsJcpBrl"], 30_000)
+
+    def test_unclear_depreciation_needs_an_account_that_matches_the_base_year(self):
+        unclear = "Depreciação e impairment"
+        self.assertEqual(self.cash(label=unclear)[2]["ebitdaBrl"], 80_000)
+        other = self.cash(label=unclear, dva=75)[2]
+        self.assertIsNone(other["ebitdaBrl"])
+        self.assertIn("epreciação", other["gaps"]["ebitdaBrl"])
+
+    def test_zero_dividends_need_the_consolidated_to_agree(self):
+        self.assertEqual(self.cash(dividends=0, group=0)[0]["dividendsJcpBrl"], 0)
+        doubtful = self.cash(dividends=0, group=0, consolidated=-50)[0]
+        self.assertIsNone(doubtful["dividendsJcpBrl"])
+        self.assertEqual(doubtful["gaps"]["dividendsJcpBrl"], UNCLEAR_PAYMENT)
+
+    def test_missing_working_capital_stays_missing(self):
+        year = self.cash(working=False)[0]
+        self.assertIsNone(year["workingCapitalChangeBrl"])
+        self.assertIsNotNone(year["ebitdaBrl"])
 
     def test_company_waiting_for_the_new_base_keeps_the_published_series(self):
-        published = {"manifest": {"asOf": "2026-11-18"}, "companies": [self.build()]}
+        published = {"manifest": {"asOf": "2026-11-18", "methodologyVersion": METHOD}, "companies": [self.build()]}
         waiting = annual(filing=None, gaps={"netIncomeBrl": "DFP anual indisponível."})
         self.assertEqual(self.build(company=waiting, published=published), published["companies"][0])
         self.assertEqual(self.build(company=waiting)["gap"], "DFP anual indisponível.")

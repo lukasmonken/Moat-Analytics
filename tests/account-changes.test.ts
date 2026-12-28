@@ -34,6 +34,9 @@ function company(
     operatingCashBrl: 80,
     grossDebtBrl: 400,
     netDebtBrl: 200,
+    ebitdaBrl: 150,
+    workingCapitalChangeBrl: 20,
+    dividendsJcpBrl: 25,
     gaps: amounts.netDebtBrl === null ? { netDebtBrl: 'Balanço sem dívida legível.' } : {},
     ...amounts,
   });

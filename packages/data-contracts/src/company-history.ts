@@ -18,7 +18,15 @@ export const historyFields = [
   'netDebtBrl',
 ] as const;
 export type HistoryField = (typeof historyFields)[number];
-export const annualFields = ['revenueBrl', 'ebitBrl', 'netIncomeBrl', ...historyFields] as const;
+/** Só por ano. O aumento do capital de giro consome caixa. */
+export const cashFields = ['ebitdaBrl', 'workingCapitalChangeBrl', 'dividendsJcpBrl'] as const;
+export const annualFields = [
+  'revenueBrl',
+  'ebitBrl',
+  'netIncomeBrl',
+  ...historyFields,
+  ...cashFields,
+] as const;
 export type AnnualField = (typeof annualFields)[number];
 
 export interface HistoryQuarter extends Record<HistoryField, number | null> {
@@ -43,7 +51,7 @@ export interface CompanyHistory {
 export interface CompanyHistorySnapshot {
   manifest: {
     schemaVersion: '1.0.0';
-    methodologyVersion: 'company-history.v1';
+    methodologyVersion: 'company-history.v2';
     asOf: string;
     baseYear: number;
     cutoffDate: string;
@@ -53,6 +61,7 @@ export interface CompanyHistorySnapshot {
 }
 
 const ends = ['03-31', '06-30', '09-30', '12-31'];
+const bankFields = new Set(['netIncomeBrl', 'dividendsJcpBrl']);
 /** A Natura informa centavos em algumas contas. */
 const isAmount = (value: unknown) =>
   typeof value === 'number' && Math.abs(value) < Number.MAX_SAFE_INTEGER;
@@ -64,7 +73,7 @@ function hasValues(input: Record<string, unknown>, fields: readonly string[], me
     isObject(gaps) &&
     fields.every((field) => {
       const value = input[field];
-      if (metric === 'ROE' && field !== 'netIncomeBrl') return value === null && !(field in gaps);
+      if (metric === 'ROE' && !bankFields.has(field)) return value === null && !(field in gaps);
       return value === null ? isText(gaps[field]) : isAmount(value) && !(field in gaps);
     })
   );
@@ -114,7 +123,7 @@ export function parseCompanyHistory(input: unknown): CompanyHistorySnapshot {
     const { manifest, companies } = input;
     if (
       manifest.schemaVersion === '1.0.0' &&
-      manifest.methodologyVersion === 'company-history.v1' &&
+      manifest.methodologyVersion === 'company-history.v2' &&
       isDate(manifest.asOf) &&
       isPositiveInteger(manifest.baseYear) &&
       isDate(manifest.cutoffDate) &&

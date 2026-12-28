@@ -2,30 +2,40 @@
 
 Os anos vêm da DFP de cada exercício, como foi entregue. Os trimestres trazem as contas que o lote
 trimestral não guarda e usam a mesma separação dele. Dívida é saldo na data: não soma nem subtrai.
+EBITDA, capital de giro e dividendos só existem por ano.
 """
 
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from ..moat_sector_reinvestment import BALANCE_ACCOUNTS
 from .archives import read_archive
-from .dfp import SOURCE, CsvRow, amount
+from .dfp import SOURCE, CsvRow, amount, normalize
 from .quarterly_results import (
     CASH_FLOW, ENDS, MISSING, STATEMENTS, Read, Value, filled, period, readers, year_results,
 )
+from .sector_dividends import FINANCING_ACCOUNT, plain_label
 from .sector_multiples import METHOD as BASE_METHOD
+from .sector_multiples import OTHER_HOLDERS, PAYOUT
+from .sector_reinvestment_notes import EXCLUDED_ISSUERS
 from .sector_roic import INDIVIDUAL_FILINGS, NEWEST, PRIOR, filing_key
 from .trailing_accounts import (
-    BALANCES, DATASET, Archive, Statements, attempt, debt_and_cash, debt_reviewed, exact, single, statement_basis,
+    BALANCES, DATASET, ROUNDING, FLOWS as CASH_STATEMENTS, Archive, Statements, attempt, debt_and_cash, debt_reviewed,
+    dfc_depreciation, dfc_total_depreciation, dva_depreciation, exact, paid_dividends, single, statement_basis,
 )
 
-METHOD = "company-history.v1"
+METHOD = "company-history.v2"
 HISTORY_YEARS = 5
 DEBTS = ("grossDebtBrl", "netDebtBrl")
 FLOWS = ("grossProfitBrl", "totalIncomeBrl", "operatingCashBrl")
 RESULTS = ("revenueBrl", "ebitBrl", "netIncomeBrl")
+CASH = ("ebitdaBrl", "workingCapitalChangeBrl")
+DIVIDENDS = "dividendsJcpBrl"
 
 NO_BALANCE = "Balanço do trimestre indisponível na coleta."
+UNCLEAR_PAYMENT = "O balanço consolidado mostra dividendos pagos que não aparecem no individual da empresa."
 ALONE = "A empresa só entregou o balanço individual neste exercício."
 
 
@@ -80,6 +90,75 @@ def debts(archive: Archive, filing: CsvRow, order: str, end: str, reviewed: bool
     return (debt, ""), (debt - cash, "")
 
 
+def working_capital(statements: Statements, basis: str) -> Decimal:
+    """Clientes mais estoques menos fornecedores, as mesmas contas do reinvestimento."""
+    receivables, inventories, suppliers = (
+        single(statements[statement][basis], account, (label,))
+        for (statement, account), (_, label) in BALANCE_ACCOUNTS.items()
+    )
+    if min(receivables, inventories, suppliers) < 0:
+        raise ValueError("Saldo negativo nas contas de capital de giro.")
+    return receivables + inventories - suppliers
+
+
+def reliable_depreciation(company: dict, archive: Archive | None, filing: CsvRow | None, individual: bool) -> list[Read]:
+    """Leituras que repetem, no ano-base, a depreciação já conferida. Valem quando a DFC de outro ano não é clara."""
+    end = company["filing"]["referenceDate"]
+    if archive is None or filing is None or company["ebitdaBrl"] is None or company["ebitBrl"] is None:
+        return []
+    statements = own_only(filing, archive.period(filing, NEWEST, end))
+    accepted = exact(company["ebitdaBrl"]) - exact(company["ebitBrl"])
+
+    def of(read: Callable[[Statements, str], Decimal]) -> Read:
+        return lambda rows: read(rows, statement_basis(rows, individual))
+
+    return [read for read in map(of, (dva_depreciation, dfc_total_depreciation)) if attempt(lambda: read(statements))[0] == accepted]
+
+
+def cash_results(
+    company: dict, archive: Archive, filing: CsvRow, year: int, ebit: int | float | None, individual: bool,
+    alternatives: list[Read],
+) -> dict[str, Value]:
+    """EBITDA e aumento do capital de giro no ano, para o caixa a partir do EBITDA."""
+    end = f"{year}-12-31"
+    now = own_only(filing, archive.period(filing, NEWEST, end))
+    before = own_only(filing, archive.period(filing, PRIOR, f"{year - 1}-12-31"))
+    basis = statement_basis(now, individual)
+    if basis == "con" and not now["DRE"]["con"] and now["DRE"]["ind"]:
+        return dict.fromkeys(CASH, (None, ALONE))
+    if end == company["filing"]["referenceDate"]:
+        published = company["ebitdaBrl"]
+        ebitda = (None, company["gaps"].get("ebitdaBrl", "EBITDA indisponível.")) if published is None else (exact(published), "")
+    else:
+        depreciation, reason = attempt(lambda: dfc_depreciation(now, basis))
+        for read in alternatives:
+            if depreciation is None:
+                depreciation, _ = attempt(lambda: read(now))
+        if ebit is None or depreciation is None:
+            ebitda = None, reason or "EBIT indisponível no exercício."
+        else:
+            ebitda = exact(ebit) + depreciation, ""
+    if filing["CD_CVM"] in EXCLUDED_ISSUERS:
+        # O EBIT é quase todo lucro de participações, que não entra no caixa.
+        change: Value = None, EXCLUDED_ISSUERS[filing["CD_CVM"]]
+    else:
+        change = attempt(lambda: working_capital(now, basis) - working_capital(before, basis))
+    return {"ebitdaBrl": ebitda, "workingCapitalChangeBrl": change}
+
+
+def year_dividends(statements: Statements) -> Decimal:
+    """Dividendos e JCP pagos pela controladora. O zero só vale se o consolidado não mostrar outro pagamento."""
+    paid = paid_dividends(statements)
+    if paid == 0 and any(
+        PAYOUT.search(label) and not OTHER_HOLDERS.search(label) and normalize(row)[0] < -ROUNDING
+        for statement in CASH_FLOW for row in statements[statement]["con"]
+        if FINANCING_ACCOUNT.fullmatch(row["CD_CONTA"])
+        for label in (" ".join(plain_label(row["DS_CONTA"]).split()),)
+    ):
+        raise ValueError(UNCLEAR_PAYMENT)
+    return paid
+
+
 def write(entry: dict, field: str, value: Value) -> None:
     entry[field] = None if value[0] is None else amount(value[0])
     if value[0] is None:
@@ -92,7 +171,11 @@ def annual_results(
 ) -> list[dict]:
     fields = {**readers(company), **extra_readers(company)}
     individual = company["filing"].get("basis") == "individual"
-    names = (*RESULTS, *FLOWS, *DEBTS)
+    names = (*RESULTS, *FLOWS, *DEBTS, *CASH, DIVIDENDS)
+    closed = archives.get(("dfp", base))
+    alternatives = reliable_depreciation(
+        company, closed, closed.latest(code, cutoff, company["filing"]["referenceDate"]) if closed else None, individual,
+    ) if company["metric"] == "ROIC" else []
     years = []
     for year in range(base - HISTORY_YEARS + 1, base + 2):
         archive, end = archives.get(("dfp", year)), f"{year}-12-31"
@@ -103,7 +186,7 @@ def annual_results(
         }
         years.append(entry)
         if archive is None or filing is None:
-            wanted = (*fields, *(DEBTS if company["metric"] == "ROIC" else ()))
+            wanted = (*fields, DIVIDENDS, *((*DEBTS, *CASH) if company["metric"] == "ROIC" else ()))
             entry["gaps"] = dict.fromkeys(wanted, "DFP do exercício indisponível na CVM.")
             continue
         statements = own_only(filing, period(archive, filing, NEWEST, f"{year}-01-01", end))
@@ -120,6 +203,15 @@ def annual_results(
             reviewed = debt_reviewed(code, {"referenceDate": end, "version": filing["VERSAO"]})
             for field, value in zip(DEBTS, debts(archive, filing, NEWEST, end, reviewed, individual)):
                 write(entry, field, value)
+            for field, value in cash_results(
+                company, archive, filing, year, entry["ebitBrl"], individual, alternatives,
+            ).items():
+                write(entry, field, value)
+        paid = company[DIVIDENDS] if end == company["filing"]["referenceDate"] else None
+        # Os dividendos saem da DFC individual, que existe mesmo sem o consolidado.
+        write(entry, DIVIDENDS, (exact(paid), "") if paid is not None else attempt(
+            lambda: year_dividends(archive.period(filing, NEWEST, end)),
+        ))
     while years and years[-1]["filingUrl"] is None:
         years.pop()
     # A empresa que abriu o capital no período começa no primeiro formulário.
@@ -193,7 +285,8 @@ def create_company_history(
     sources = []
     for key, path in sorted(archives.items()):
         with read_archive(path) as (archive, checksum, collected):
-            read[key] = Archive(archive, *key, set(codes.values()), (*STATEMENTS, *CASH_FLOW, *BALANCES))
+            flows = CASH_STATEMENTS if key[0] == "dfp" else (*STATEMENTS, *CASH_FLOW)
+            read[key] = Archive(archive, *key, set(codes.values()), (*flows, *BALANCES))
             sources.append({
                 "kind": key[0], "year": key[1], "url": f"{DATASET}/{key[0].upper()}/DADOS/{path.name}",
                 "sha256": checksum, "retrievedAt": collected.isoformat(timespec="seconds"),
@@ -205,7 +298,8 @@ def create_company_history(
         for company in base["companies"]
     ]
     # Na virada da base, quem ainda não entregou a DFP nova mantém a série publicada.
-    if published and published["manifest"]["asOf"] == manifest["asOf"]:
+    previous = published and published["manifest"]
+    if published and previous and (previous["asOf"], previous.get("methodologyVersion")) == (manifest["asOf"], METHOD):
         kept = {company["name"]: company for company in published["companies"] if company["years"]}
         waiting = {company["name"] for company in base["companies"] if company["filing"] is None}
         companies = [kept.get(row["name"], row) if row["name"] in waiting else row for row in companies]
