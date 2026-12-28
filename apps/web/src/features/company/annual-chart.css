@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1rem 2rem;
-  margin-bottom: 1rem;
+  margin-block: 0.75rem 1rem;
 }
 
 .annual-chart {
@@ -45,7 +45,7 @@
   left: calc(50% - 0.75rem);
   width: 1.5rem;
   border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--accent);
+  background: var(--series, var(--accent));
 }
 
 .annual-chart__bar[data-negative='true'] {
@@ -73,4 +73,59 @@
   color: var(--muted);
   font-size: 0.75rem;
   text-align: center;
+}
+
+/* Uma cor por empresa comparada, conferida nos dois temas para quem não distingue cores. */
+[data-series='0'] {
+  --series: var(--series-1);
+}
+
+[data-series='1'] {
+  --series: var(--series-2);
+}
+
+[data-series='2'] {
+  --series: var(--series-3);
+}
+
+.grouped-chart {
+  margin: 0;
+}
+
+.grouped-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.grouped-chart__legend span::before,
+.series-mark::before {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.45rem;
+  border-radius: var(--radius);
+  background: var(--series);
+  content: '';
+}
+
+.grouped-chart .annual-chart__plot {
+  height: 11rem;
+}
+
+.grouped-chart__group {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin-inline: 0.35rem;
+}
+
+.grouped-chart .annual-chart__bar {
+  inset-inline: 1px;
+  width: auto;
+  max-width: 3.5rem;
+  margin-inline: auto;
 }

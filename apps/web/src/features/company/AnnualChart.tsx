@@ -3,7 +3,15 @@ import { annualObservation, annualRate, type Company } from './companyQualityDat
 import { formatRate } from './QualityHistory';
 
 /** Colunas com o retorno anual. A tabela ao lado traz os mesmos valores e os motivos das lacunas. */
-export function AnnualChart({ companies, years }: { companies: Company[]; years: number[] }) {
+export function AnnualChart({
+  companies,
+  years,
+  colors,
+}: {
+  companies: Company[];
+  years: number[];
+  colors?: number[] | undefined;
+}) {
   const series = companies.map((company) => ({
     name: company.name,
     points: years.map((year) => {
@@ -16,12 +24,13 @@ export function AnnualChart({ companies, years }: { companies: Company[]; years:
 
   return (
     <div className="annual-charts" aria-hidden="true">
-      {series.map(({ name, points }) => (
+      {series.map(({ name, points }, index) => (
         <ColumnChart
           key={name}
           title={series.length > 1 ? name : undefined}
           points={points}
           scale={known}
+          series={colors?.[index]}
         />
       ))}
     </div>

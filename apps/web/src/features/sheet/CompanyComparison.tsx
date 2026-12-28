@@ -8,6 +8,7 @@ import { Button, CopyButton, Panel, Table } from '../../shared/ui';
 import { AnnualReturns } from '../company/AnnualReturns';
 import { formatDate } from '../screener/presentation';
 import { growthReading } from '../valuation/impliedGrowth';
+import { ComparisonEvolution } from './ComparisonEvolution';
 import {
   comparisonGroups,
   comparisonImage,
@@ -38,7 +39,14 @@ export function CompanyComparison({
   onRemove: (name: string) => void;
 }) {
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set(defaultImageLines));
+  const [slots, setSlots] = useState<(string | null)[]>([]);
   const { years } = context.ranks;
+  // A cor acompanha a empresa: tirar uma não repinta as outras.
+  const names = companies.map(({ row }) => row.name);
+  const kept = [0, 1, 2].map((slot) => names.find((name) => name === slots[slot]) ?? null);
+  for (const name of names) if (!kept.includes(name)) kept[kept.indexOf(null)] = name;
+  if (kept.some((name, slot) => name !== (slots[slot] ?? null))) setSlots(kept);
+  const colors = names.map((name) => kept.indexOf(name));
   const groups = comparisonGroups(companies, context);
   const notices = comparisonNotices(companies, years.at(-1));
   const title = companies.map(shortName).join(' x ');
@@ -174,6 +182,8 @@ export function CompanyComparison({
         <p>{growthReading}</p>
       </Panel>
 
+      <ComparisonEvolution companies={companies} colors={colors} baseYear={years.at(-1)} />
+
       <Panel aria-labelledby="company-comparison-history">
         <h2 id="company-comparison-history">
           {isMixed(companies) ? 'ROIC e ROE' : companies[0]?.company.metric} por exercício
@@ -182,6 +192,7 @@ export function CompanyComparison({
           companies={companies.map(({ company }) => company)}
           years={years}
           label="Retorno anual das empresas comparadas"
+          colors={colors}
         />
       </Panel>
     </>

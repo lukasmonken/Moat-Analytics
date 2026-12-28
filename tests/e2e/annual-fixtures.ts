@@ -45,6 +45,9 @@ export async function serveCvm2025(page: Page) {
   await page.route('**/cvm-quarterly-results-*.json', (route) =>
     route.fulfill({ path: 'tests/fixtures/quarterly-results-2026-09.json' }),
   );
+  await page.route('**/cvm-company-history-*.json', (route) =>
+    route.fulfill({ path: 'tests/fixtures/company-history-2026-09.json' }),
+  );
   await page.route('**/cvm-latest-results-*.json', (route) =>
     route.fulfill({ path: 'tests/fixtures/latest-results-2026-09.json' }),
   );

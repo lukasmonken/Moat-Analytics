@@ -1,4 +1,4 @@
-import type { QuarterlyCompany } from '@moat/data-contracts';
+import type { CompanyHistory, QuarterlyCompany } from '@moat/data-contracts';
 import { financialGap, withoutCap, type Measure } from '../../shared/analytics/multiples';
 import { narrowGap } from '../../shared/analytics/capitalMeasures';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
@@ -17,7 +17,7 @@ import { rankPlace, type buildFundamentalRanks } from '../ranking/fundamentalRan
 import { formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
 import { formatGrowth, type buildGrowthRows } from '../valuation/impliedGrowth';
-import { quarterlyText } from './QuarterlyEvolution';
+import { measureText } from './evolutionMeasures';
 
 export const maxCompanies = 3;
 
@@ -25,6 +25,7 @@ export interface ComparedCompany {
   row: MultiplesRow;
   company: Company;
   quarterly: QuarterlyCompany | null;
+  history: CompanyHistory | null;
   /** Motivo do lote para a empresa sem valor de mercado. */
   marketGap: string | null;
 }
@@ -215,7 +216,7 @@ export function comparisonGroups(
             const restated = (row.accounts.restated && years.at(-1)) || null;
             const last = quarterly && quarterlyRows(quarterly, restated).at(-1);
             if (!last) return gap('Indisponível', quarterly?.gap ?? 'Trimestre indisponível.');
-            const { text, reason, change } = quarterlyText(last, 'netIncomeBrl');
+            const { text, reason, change } = measureText(last, 'netIncomeBrl');
             if (reason) return gap(text, reason);
             const amount = `${text} no ${last.label}`;
             return change ? found(change, amount) : gap('Sem comparação', amount);

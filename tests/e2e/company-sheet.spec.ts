@@ -191,7 +191,11 @@ test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ 
   const bank = page.getByRole('region', { name: 'Lucro por trimestre', exact: true });
   await expect(bank.getByRole('columnheader')).toHaveText(['Trimestre', 'Lucro', 'Fonte']);
   await expect(bank.getByRole('group', { name: 'Conta do gráfico' })).toHaveCount(0);
-  await expect(bank.getByRole('button')).toHaveText(['Baixar gráfico para vídeo']);
+  await expect(bank.getByRole('button')).toHaveText([
+    'Trimestral',
+    'Anual',
+    'Baixar gráfico para vídeo',
+  ]);
 
   await page.goto('./#/ficha?empresa=BRADSA%C3%9ADE+S.A.');
   await expect(bank).toContainText('Odontoprev');
@@ -203,6 +207,69 @@ test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+});
+
+test('mostra margens, dívida e caixa por trimestre e por ano', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  const panel = page.locator('.quarterly');
+  const chart = panel.locator('.quarterly__chart');
+  await expect(panel.getByRole('button', { name: 'Margem bruta', exact: true })).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Outros', exact: true }).click();
+  await panel.getByRole('button', { name: 'Margem bruta', exact: true }).click();
+  await expect(chart).toContainText('32,88%');
+  await expect(panel.getByRole('columnheader')).toHaveCount(11);
+
+  await panel.getByRole('button', { name: 'Anual', exact: true }).click();
+  await panel.getByRole('button', { name: 'Dívida líquida', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'Evolução anual' })).toBeVisible();
+  await expect(chart).toContainText(/2021.*2025/);
+  await expect(chart).toContainText(/-R\$\s1,71\sbi/);
+  const table = panel.getByRole('table', { name: 'Resultados anuais de WEG S.A.' });
+  await expect(table.getByRole('row')).toHaveCount(6);
+  await expect(table.getByRole('link', { name: 'DFP de 2025 na CVM' })).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    panel.getByRole('button', { name: /Baixar gráfico para vídeo/ }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('moat-weg-s-a-divida-liquida-2025.png');
+
+  // Fechar "Outros" volta para uma conta que continua à vista.
+  await panel.getByRole('button', { name: 'Menos', exact: true }).click();
+  await expect(panel.getByRole('button', { name: 'Receita', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
+test('continua com os trimestres sem o lote do histórico', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.route('**/cvm-company-history-*.json', (route) => route.fulfill({ status: 404 }));
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  const panel = page.getByRole('region', { name: 'Evolução trimestral', exact: true });
+  await expect(panel.getByRole('button')).toHaveText([
+    'Receita',
+    'EBIT',
+    'Margem EBIT',
+    'Lucro',
+    'Baixar gráfico para vídeo',
+  ]);
+});
+
+test('mantém busca e botão na mesma linha', async ({ page }) => {
+  await serveCvm2025(page);
+  for (const width of [390, 768, 1000, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./#/ficha?empresa=WEG+S.A.');
+    for (const [field, action] of [
+      ['Nome ou código da ação', 'Abrir ficha'],
+      ['Comparar com', 'Comparar'],
+    ] as const) {
+      const input = await page.getByLabel(field, { exact: true }).boundingBox();
+      const button = await page.getByRole('button', { name: action, exact: true }).boundingBox();
+      expect(Math.abs((input?.y ?? 0) - (button?.y ?? 99)), `${field} em ${width}`).toBeLessThan(3);
+    }
+  }
 });
 
 test('abre a ficha sem o lote trimestral', async ({ page }) => {

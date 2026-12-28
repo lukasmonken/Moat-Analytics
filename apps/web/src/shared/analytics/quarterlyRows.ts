@@ -5,77 +5,90 @@ import type {
 
 export type QuarterlyMeasure = QuarterlyField | 'operatingMargin';
 
-interface Measure {
+export interface Measure {
   value: number | null;
   reason: string | null;
   /** Sobre o mesmo trimestre do ano anterior: fração nos valores em reais e diferença na margem. */
   change: number | null;
 }
-export interface QuarterlyRow {
+export interface PeriodRow<Key extends string> {
   label: string;
   endDate: string;
   form: 'ITR' | 'DFP';
   filingUrl: string | null;
-  measures: Record<QuarterlyMeasure, Measure>;
+  measures: Record<Key, Measure>;
+}
+export type QuarterlyRow = PeriodRow<QuarterlyMeasure>;
+export interface Period<Key extends string> extends Omit<PeriodRow<Key>, 'measures'> {
+  values: Record<Key, number | null>;
+  reasons: Partial<Record<Key, string | undefined>>;
 }
 
 /** 2026-09-30 vira 3T26. */
 export const quarterLabel = (endDate: string) =>
   `${Number(endDate.slice(5, 7)) / 3}T${endDate.slice(2, 4)}`;
 
+/** Parte sobre a receita, com o motivo quando falta uma das contas. */
+export function marginOf(
+  part: number | null,
+  revenue: number | null,
+  partGap: string | undefined,
+  revenueGap: string | undefined,
+) {
+  if (part !== null && revenue !== null && revenue > 0) return { value: part / revenue };
+  return { value: null, reason: revenueGap ?? partGap ?? 'Receita negativa ou zero.' };
+}
+
+const isMargin = (key: string) => key.endsWith('Margin');
+
 /**
- * Trimestres com a margem e a variação anual. Quando a empresa muda depois os números do ano-base,
- * o trimestre novo e o publicado na época têm critérios diferentes e a variação fica vazia.
+ * Variação sobre o mesmo período do ano anterior, `lag` posições antes. Quando a empresa muda depois
+ * os números do ano-base, os dois períodos têm critérios diferentes e a variação fica vazia.
  */
-export function quarterlyRows(
-  { quarters }: Pick<QuarterlyCompany, 'quarters'>,
+export function comparePeriods<Key extends string>(
+  periods: Period<Key>[],
+  lag: number,
   restatedYear: number | null,
-): QuarterlyRow[] {
-  const known = quarters.map((quarter) => {
-    const { revenueBrl, ebitBrl, gaps } = quarter;
-    const margin = revenueBrl !== null && revenueBrl > 0 && ebitBrl !== null;
-    return {
-      quarter,
-      values: {
-        revenueBrl,
-        ebitBrl,
-        netIncomeBrl: quarter.netIncomeBrl,
-        operatingMargin: margin ? ebitBrl / revenueBrl : null,
-      },
-      reasons: {
-        ...gaps,
-        operatingMargin: margin
-          ? undefined
-          : (gaps.revenueBrl ?? gaps.ebitBrl ?? 'Receita negativa ou zero.'),
-      } as Partial<Record<QuarterlyMeasure, string>>,
-    };
-  });
-  return known.map(({ quarter, values, reasons }, index) => {
-    const { endDate, form, filingUrl } = quarter;
-    const comparable = Number(endDate.slice(0, 4)) - 1 !== restatedYear;
-    const before = comparable ? known[index - 4]?.values : undefined;
-    const measure = (key: QuarterlyMeasure): Measure => {
+): PeriodRow<Key>[] {
+  return periods.map(({ values, reasons, ...period }, index) => {
+    const comparable = Number(period.endDate.slice(0, 4)) - 1 !== restatedYear;
+    const before = comparable ? periods[index - lag]?.values : undefined;
+    const measure = (key: Key): Measure => {
       const value = values[key];
       const past = before?.[key] ?? null;
       let change = null;
       if (value !== null && past !== null) {
-        if (key === 'operatingMargin') change = value - past;
+        if (isMargin(key)) change = value - past;
         // Com prejuízo em um dos lados, o percentual não tem leitura.
         else if (past > 0 && value > 0) change = value / past - 1;
       }
       return { value, reason: value === null ? (reasons[key] ?? null) : null, change };
     };
-    return {
-      label: quarterLabel(endDate),
-      endDate,
-      form,
-      filingUrl,
-      measures: {
-        revenueBrl: measure('revenueBrl'),
-        ebitBrl: measure('ebitBrl'),
-        netIncomeBrl: measure('netIncomeBrl'),
-        operatingMargin: measure('operatingMargin'),
-      },
-    };
+    const measures = Object.fromEntries(
+      (Object.keys(values) as Key[]).map((key) => [key, measure(key)]),
+    ) as Record<Key, Measure>;
+    return { ...period, measures };
   });
+}
+
+/** Trimestres com a margem e a variação anual. */
+export function quarterlyRows(
+  { quarters }: Pick<QuarterlyCompany, 'quarters'>,
+  restatedYear: number | null,
+): QuarterlyRow[] {
+  return comparePeriods(
+    quarters.map(({ revenueBrl, ebitBrl, netIncomeBrl, gaps, endDate, form, filingUrl }) => {
+      const margin = marginOf(ebitBrl, revenueBrl, gaps.ebitBrl, gaps.revenueBrl);
+      return {
+        label: quarterLabel(endDate),
+        endDate,
+        form,
+        filingUrl,
+        values: { revenueBrl, ebitBrl, netIncomeBrl, operatingMargin: margin.value },
+        reasons: { ...gaps, operatingMargin: margin.reason },
+      };
+    }),
+    4,
+    restatedYear,
+  );
 }

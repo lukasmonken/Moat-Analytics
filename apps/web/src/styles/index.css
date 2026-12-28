@@ -23,6 +23,9 @@
   --focus: var(--accent);
   --favorable: #17694a;
   --adverse: #a3262f;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
   --notice: #fdf6e7;
   --notice-rule: #a15b08;
   --radius: 2px;
@@ -47,6 +50,9 @@
   --rule: #a3b1c6;
   --favorable: #7fd6ac;
   --adverse: #ff9c9c;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
   --notice: #2b2618;
   --notice-rule: #f0b562;
   --shadow: 0 8px 24px #00000088;
@@ -396,6 +402,10 @@ body {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+}
+
+td > .ui-info-note {
+  display: flex;
 }
 
 .ui-info-note span {

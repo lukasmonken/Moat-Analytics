@@ -1,5 +1,12 @@
 # Changelog
 
+## Mais gráficos na Ficha e na comparação
+
+- O gráfico da **Ficha** troca entre trimestral e anual, com cinco exercícios. **Outros** abre margem bruta, margem líquida, dívida líquida, dívida bruta e geração de caixa.
+- A **comparação** ganhou **Evolução lado a lado**: as mesmas contas para duas ou três empresas, uma cor para cada, na mesma escala.
+- Todos os gráficos baixam em 1920 × 1080 para vídeo.
+- Alinhamento: buscas da Ficha com o botão sempre ao lado do campo, exportações do ranking na mesma linha, coluna Comparar de Múltiplos no tamanho certo e selo de dívida ajustada abaixo do número.
+
 ## Busca de empresa e código mais conhecido
 
 - Toda busca de empresa sugere nomes e códigos enquanto a pessoa digita. Aceita o nome conhecido, como Assaí, Vivo e Sabesp, qualquer código da empresa e grafias próximas, como "veg" para WEG.

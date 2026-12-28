@@ -81,6 +81,7 @@ function build(...names: string[]) {
       row,
       company,
       quarterly: quarterly.companies.find((entry) => entry.name === name) ?? null,
+      history: null,
       marketGap: row.marketCap === null ? 'Sem preço no pregão.' : null,
     };
   });

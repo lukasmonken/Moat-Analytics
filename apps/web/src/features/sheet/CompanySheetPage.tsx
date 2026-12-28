@@ -1,4 +1,5 @@
 import type {
+  CompanyHistorySnapshot,
   QuarterlyResultsSnapshot,
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
@@ -6,6 +7,7 @@ import type {
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { sectorMedians } from '../../shared/analytics/sectorMedians';
+import { loadCompanyHistory } from '../../shared/data-client/companyHistory';
 import { loadQuarterlyResults } from '../../shared/data-client/quarterlyResults';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
@@ -38,6 +40,7 @@ interface SheetSource {
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
   quarterly: QuarterlyResultsSnapshot | null;
+  history: CompanyHistorySnapshot | null;
 }
 type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: SheetSource };
 
@@ -111,7 +114,7 @@ function CompanySearch({
 }
 
 function SheetContent({ source }: { source: SheetSource }) {
-  const { comparison, accounts, leverage, reinvestment, quarterly } = source;
+  const { comparison, accounts, leverage, reinvestment, quarterly, history } = source;
   const [searchParams, setSearchParams] = useSearchParams();
   const { batch, status } = useMarketYields();
   const asOf = accounts.annual.manifest.asOf;
@@ -149,6 +152,10 @@ function SheetContent({ source }: { source: SheetSource }) {
         quarterly:
           quarterly?.manifest.asOf === asOf
             ? (quarterly.companies.find(({ name }) => name === requestedName) ?? null)
+            : null,
+        history:
+          history?.manifest.asOf === asOf
+            ? (history.companies.find(({ name }) => name === requestedName) ?? null)
             : null,
         marketGap:
           row.marketCap === null
@@ -224,6 +231,7 @@ function SheetContent({ source }: { source: SheetSource }) {
           marketGap={only.marketGap}
           loadingPrice={status === 'loading'}
           quarterlyResults={only.quarterly}
+          history={only.history}
           capitalParameters={
             accounts.costs?.manifest.asOf === asOf ? accounts.costs.manifest : null
           }
@@ -262,15 +270,16 @@ export function CompanySheetPage() {
       loadSectorLeverage(signal).catch(() => null),
       loadSectorReinvestment(signal).catch(() => null),
       loadQuarterlyResults(signal).catch(() => null),
+      loadCompanyHistory(signal).catch(() => null),
     ])
-      .then(([roe, roic, accounts, leverage, reinvestment, quarterly]) => {
+      .then(([roe, roic, accounts, leverage, reinvestment, quarterly, history]) => {
         const comparison = combineSnapshots(roe, roic);
         if (comparison.roic.asOf !== accounts.annual.manifest.asOf)
           throw new Error('Os lotes da ficha têm seleções diferentes.');
         if (!signal.aborted)
           setState({
             status: 'ready',
-            source: { comparison, accounts, leverage, reinvestment, quarterly },
+            source: { comparison, accounts, leverage, reinvestment, quarterly, history },
           });
       })
       .catch(() => {

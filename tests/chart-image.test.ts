@@ -2,13 +2,14 @@ import { readFileSync } from 'node:fs';
 import { parseQuarterlyResults } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import {
-  quarterlyImage,
-  quarterlyMeasures,
-} from '../apps/web/src/features/sheet/QuarterlyEvolution';
+  comparisonChart,
+  evolutionImage,
+  measures,
+} from '../apps/web/src/features/sheet/evolutionMeasures';
 import {
-  quarterlyRows,
-  type QuarterlyMeasure,
-} from '../apps/web/src/shared/analytics/quarterlyRows';
+  evolutionRows,
+  type EvolutionMeasure,
+} from '../apps/web/src/shared/analytics/evolutionRows';
 import {
   chartFilename,
   columnScale,
@@ -19,11 +20,12 @@ const { companies } = parseQuarterlyResults(
   JSON.parse(readFileSync('tests/fixtures/quarterly-results-2026-09.json', 'utf8')),
 );
 
-function image(name: string, key: QuarterlyMeasure, restatedYear: number | null = null) {
+function image(name: string, key: EvolutionMeasure, restatedYear: number | null = null) {
   const company = companies.find((entry) => entry.name.startsWith(name));
-  const measure = quarterlyMeasures('ROIC').find((entry) => entry.key === key);
+  const measure = measures.find((entry) => entry.key === key);
   if (!company || !measure) throw new Error(name);
-  return quarterlyImage(company.name, quarterlyRows(company, restatedYear), measure, restatedYear);
+  const rows = evolutionRows(company, null, 'quarter', restatedYear);
+  return evolutionImage(company.name, rows, measure, 'quarter', restatedYear);
 }
 const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 
@@ -65,6 +67,32 @@ describe('Gráfico para vídeo', () => {
       'Fonte: CVM. Dados até 30/09/2026.',
       'A empresa mudou depois os números de 2025.',
     ]);
+  });
+
+  it('compara empresas na mesma unidade, sem esconder o período que falta', () => {
+    const rowsOf = (name: string) => {
+      const company = companies.find((entry) => entry.name.startsWith(name));
+      if (!company) throw new Error(name);
+      return evolutionRows(company, null, 'quarter', null);
+    };
+    const [revenue] = measures;
+    if (!revenue) throw new Error('Receita ausente.');
+    const chart = comparisonChart(
+      [
+        { name: 'WEGE3', color: 0, rows: rowsOf('WEG'), restatedYear: null },
+        { name: 'MOTV3', color: 2, rows: rowsOf('MOTIVA').slice(0, -1), restatedYear: 2025 },
+      ],
+      revenue,
+      'quarter',
+    );
+    expect(chart.title).toBe('WEGE3 x MOTV3');
+    expect(chart.subtitle).toBe('Receita por trimestre, em R$ bilhões');
+    expect(chart.groups.map(({ label }) => label)).toHaveLength(8);
+    expect(chart.groups.at(-1)?.label).toBe('3T26');
+    expect(chart.groups.at(-1)?.values.map(({ text }) => text)).toEqual(['10,86', 'sem dado']);
+    expect(plain(chart.series[0]?.latest ?? '')).toBe('3T26: R$ 10,86 bi');
+    expect(chart.series[1]?.color).toBe(2);
+    expect(chart.notes.at(-1)).toBe('MOTV3 mudou depois os números de 2025.');
   });
 
   it('gera um nome de arquivo sem acento nem espaço', () => {

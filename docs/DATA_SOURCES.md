@@ -44,6 +44,8 @@ Uma falha na coleta, nos testes ou na publicação agendada abre uma issue no re
 
 O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado, múltiplos e os indicadores de 12 meses ficam em `dados/multiplos.json` e `.csv`.
 
+[O histórico dos gráficos](../data/public/cvm-company-history.json) usa as DFPs dos cinco exercícios e os três ITRs mais recentes. O ITR mais antigo só traz a dívida de três trimestres.
+
 [O lote trimestral](../data/public/cvm-quarterly-results.json) usa a DFP e os dois ITRs do lote de 12 meses, com o endereço do formulário de cada trimestre. O build gera `dados/trimestres.json` e `.csv`, com uma linha por empresa e trimestre.
 
 [O lote dos últimos balanços](../data/public/cvm-latest-results.json) usa os mesmos arquivos e a DFP do ano corrente, quando a CVM já a publica. `run_latest_results.py` grava o balanço atual e o anterior de cada empresa. O build gera `dados/balancos.json` e `.csv`, com uma linha por empresa.

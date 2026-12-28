@@ -27,14 +27,17 @@ export function AnnualReturns({
   companies,
   years,
   label,
+  colors,
 }: {
   companies: Company[];
   years: number[];
   label: string;
+  /** Cor de cada empresa quando elas aparecem lado a lado. */
+  colors?: number[] | undefined;
 }) {
   return (
     <>
-      <AnnualChart companies={companies} years={years} />
+      <AnnualChart companies={companies} years={years} colors={colors} />
       <div className="company-table-scroll" role="region" aria-label={label} tabIndex={0}>
         <Table className="company-history-table annual-returns-table" aria-label={label}>
           <thead>

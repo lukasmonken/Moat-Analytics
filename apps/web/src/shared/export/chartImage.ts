@@ -11,6 +11,16 @@ export interface ChartImage {
   notes: string[];
 }
 
+/** Empresas lado a lado em cada período. */
+export interface GroupedImage {
+  title: string;
+  subtitle: string;
+  series: { name: string; color: number; latest: string }[];
+  /** `values` segue a ordem de `series`. */
+  groups: { label: string; values: { value: number | null; text: string }[] }[];
+  notes: string[];
+}
+
 interface Layout {
   width: number;
   height: number;
@@ -132,6 +142,13 @@ function drawFrame(
   return { color, setFont, inner, bottom: end - lines.length * 36 };
 }
 
+const longestText = (context: CanvasRenderingContext2D, texts: string[]) =>
+  texts.reduce(
+    (left, right) =>
+      context.measureText(right).width > context.measureText(left).width ? right : left,
+    '',
+  );
+
 function drawChart(context: CanvasRenderingContext2D, image: ChartImage) {
   const { color, setFont, inner } = drawFrame(context, image);
   context.fillStyle = color('text-strong');
@@ -149,12 +166,6 @@ function drawChart(context: CanvasRenderingContext2D, image: ChartImage) {
   const lowest = Math.max(zero, ...image.points.map(({ value }) => scale(value ?? 0)));
   // A lacuna não encolhe os números das outras colunas.
   const texts = image.points.flatMap(({ value, text }) => (value === null ? [] : [text]));
-  const longest = (list: string[]) =>
-    list.reduce(
-      (left, right) =>
-        context.measureText(right).width > context.measureText(left).width ? right : left,
-      '',
-    );
   context.textAlign = 'center';
   image.points.forEach(({ label, value, text }, index) => {
     const center = margin + step * (index + 0.5);
@@ -173,12 +184,84 @@ function drawChart(context: CanvasRenderingContext2D, image: ChartImage) {
       context.fill();
     }
     if (value === null) setFont(400, 28, text, step - 16);
-    else setFont(600, 38, longest(texts), step - 16);
+    else setFont(600, 38, longestText(context, texts), step - 16);
     context.fillStyle = color(value === null ? 'muted' : 'text-strong');
     context.fillText(text, center, value !== null && value < 0 ? end + 46 : end - 18);
     setFont(400, 34, label, step - 16);
     context.fillStyle = color('muted');
     context.fillText(label, center, lowest + (lowest > zero ? 104 : 56));
+  });
+  context.fillStyle = color('control');
+  context.fillRect(margin, zero - 1, inner, 2);
+}
+
+function drawGroups(context: CanvasRenderingContext2D, image: GroupedImage) {
+  const { color, setFont, inner } = drawFrame(context, image);
+  const seriesColor = (index: number) => color(`series-${index + 1}`);
+  // A legenda traz o número mais recente de cada empresa.
+  const slot = inner / image.series.length;
+  image.series.forEach(({ name, latest, color: index }, position) => {
+    const left = margin + slot * position;
+    context.fillStyle = seriesColor(index);
+    context.beginPath();
+    context.roundRect(left, 262, 32, 32, 4);
+    context.fill();
+    context.textAlign = 'left';
+    setFont(700, 38);
+    const label = fit(context, name, slot * 0.4);
+    const width = context.measureText(label).width;
+    context.fillStyle = color('text-strong');
+    context.fillText(label, left + 48, 292);
+    setFont(400, 34, latest, slot - width - 88);
+    context.fillStyle = color('muted');
+    context.fillText(latest, left + 64 + width, 292);
+  });
+
+  const values = image.groups.flatMap((group) => group.values);
+  const step = inner / image.groups.length;
+  const barStep = Math.min(120, (step * 0.88) / image.series.length);
+  const scale = columnScale(
+    values.map(({ value }) => value),
+    plot.top,
+    plot.bottom,
+  );
+  const zero = scale(0);
+  const lowest = Math.max(zero, ...values.map(({ value }) => scale(value ?? 0)));
+  const longest = longestText(
+    context,
+    values.flatMap(({ value, text }) => (value === null ? [] : [text])),
+  );
+  context.textAlign = 'center';
+  image.groups.forEach((group, index) => {
+    const middle = margin + step * (index + 0.5);
+    group.values.forEach(({ value, text }, position) => {
+      const center = middle + barStep * (position - (group.values.length - 1) / 2);
+      if (value === null) {
+        setFont(400, 28, text, barStep - 8);
+        context.fillStyle = color('muted');
+        context.fillText(text, center, zero - 18);
+        return;
+      }
+      const end = scale(value);
+      if (value !== 0) {
+        context.fillStyle = seriesColor(image.series[position]?.color ?? 0);
+        context.beginPath();
+        context.roundRect(
+          center - barStep / 2 + 3,
+          Math.min(end, zero),
+          barStep - 6,
+          Math.abs(end - zero),
+          value < 0 ? [0, 0, 6, 6] : [6, 6, 0, 0],
+        );
+        context.fill();
+      }
+      setFont(600, 34, longest, barStep - 6);
+      context.fillStyle = color('text-strong');
+      context.fillText(text, center, value < 0 ? end + 40 : end - 14);
+    });
+    setFont(400, 34, group.label, step - 16);
+    context.fillStyle = color('muted');
+    context.fillText(group.label, middle, lowest + (lowest > zero ? 98 : 56));
   });
   context.fillStyle = color('control');
   context.fillRect(margin, zero - 1, inner, 2);
@@ -321,6 +404,9 @@ async function downloadImage(
 
 export const downloadChartImage = (image: ChartImage, filename: string) =>
   downloadImage((context) => drawChart(context, image), filename);
+
+export const downloadGroupedImage = (image: GroupedImage, filename: string) =>
+  downloadImage((context) => drawGroups(context, image), filename);
 
 export const downloadTableImage = (image: TableImage, filename: string) =>
   downloadImage((context) => drawTable(context, image), filename);

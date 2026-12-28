@@ -11,11 +11,14 @@ export function ColumnChart({
   title,
   points,
   scale = points,
+  series,
 }: {
   title?: string | undefined;
   points: ChartPoint[];
   /** Pontos que definem a escala. Gráficos lado a lado usam os de todas as empresas. */
   scale?: ChartPoint[];
+  /** Posição da cor da empresa na comparação. */
+  series?: number | undefined;
 }) {
   const known = scale.flatMap(({ value }) => (value === null ? [] : [value]));
   const minimum = Math.min(0, ...known);
@@ -24,7 +27,7 @@ export function ColumnChart({
   const baseline = height(-minimum);
 
   return (
-    <figure className="annual-chart">
+    <figure className="annual-chart" data-series={series}>
       {title && <figcaption>{title}</figcaption>}
       <div className="annual-chart__plot">
         <span className="annual-chart__baseline" style={{ bottom: `${baseline}%` }} />

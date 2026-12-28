@@ -156,6 +156,18 @@ O lote privado associa um valor de mercado em reais a cada companhia da seleçã
 
 Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador. O ranking troca esse rendimento pelo de 12 meses quando o lote traz o valor de mercado. Sem ele, informa o exercício do balanço usado no preço quando difere do último ano comum.
 
+## Séries dos gráficos da Ficha
+
+`company-history.v1` traz cinco exercícios e as contas que o lote trimestral não guarda. Cada ano vem da DFP daquele exercício, na versão mais recente, sem trocar pelos números reapresentados no ano seguinte.
+
+- **Margens bruta e líquida.** As mesmas contas das margens anuais: `3.03 / 3.01` e `3.11 / 3.01`. A líquida usa o lucro com a parte dos não controladores. A conta Lucro mostra só a dos controladores.
+- **Dívida.** A mesma do ROIC: empréstimos e financiamentos, com os ajustes da Axia e da Quero-Quero. A líquida desconta caixa e equivalentes (`1.01.01`), sem as aplicações. É o saldo na data, sem soma nem subtração entre trimestres.
+- **Geração de caixa.** Caixa líquido das atividades operacionais (`6.01` da DFC), antes dos investimentos. A CVM publica o acumulado do ano; o trimestre é a diferença entre dois acumulados.
+- **Bancos e seguradoras.** Só o lucro.
+- **Balanço individual.** Quando a empresa só entregou a DFP individual, o exercício fica ausente, salvo nas que já foram conferidas. É o caso da Sabesp em 2021 e 2022.
+
+A variação anual compara com o exercício anterior e fica vazia nos mesmos casos da trimestral.
+
 ## Resultados por trimestre
 
 `quarterly-results.v1` separa receita, EBIT e lucro dos controladores de cada trimestre. Do 1º ao 3º, vale a coluna de três meses do ITR ou, sem ela, a diferença entre dois acumulados. A CVM não publica o 4º:

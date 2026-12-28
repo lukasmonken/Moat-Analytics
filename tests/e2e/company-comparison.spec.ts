@@ -98,3 +98,39 @@ test('compara sem preço e cabe no celular', async ({ page }) => {
     true,
   );
 });
+
+test('compara a evolução com uma cor por empresa', async ({ page }) => {
+  await serveCvm2025(page);
+  const names = [
+    'WEG S.A.',
+    'MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.',
+    'ITAU UNIBANCO HOLDING S.A.',
+  ];
+  const address = (list: string[]) =>
+    `./#/ficha?${new URLSearchParams(list.map((name) => ['empresa', name]))}`;
+  await page.goto(address(names));
+  const panel = page.getByRole('region', { name: 'Evolução lado a lado' });
+  const legend = panel.locator('.grouped-chart__legend span');
+  // Com banco, a comparação abre no lucro, que existe em todas.
+  await expect(legend).toHaveText(names);
+  await panel.getByRole('button', { name: 'Receita', exact: true }).click();
+  await expect(panel).toContainText('não se aplica a bancos');
+  await expect(legend).toHaveText(names.slice(0, 2));
+  await panel.getByRole('button', { name: 'Anual', exact: true }).click();
+  await panel.getByRole('button', { name: 'Outros', exact: true }).click();
+  await panel.getByRole('button', { name: 'Dívida bruta', exact: true }).click();
+  await expect(panel.getByRole('row')).toHaveCount(6);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    panel.getByRole('button', { name: /Baixar gráfico para vídeo/ }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe(
+    'moat-weg-s-a-motiva-infraestrutura-de-mobilidade-s-a-divida-bruta-2025.png',
+  );
+
+  // Tirar a primeira empresa não troca a cor das outras.
+  await expect(legend.nth(1)).toHaveAttribute('data-series', '1');
+  await page.getByRole('button', { name: 'Remover WEG S.A.' }).click();
+  await expect(legend).toHaveText(['MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.']);
+  await expect(legend).toHaveAttribute('data-series', '1');
+});

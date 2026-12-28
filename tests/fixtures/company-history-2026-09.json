@@ -1,0 +1,701 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "company-history.v1",
+    "asOf": "2026-11-18",
+    "baseYear": 2025,
+    "cutoffDate": "2026-12-23",
+    "generatedAt": "2026-12-28T12:39:01+00:00",
+    "source": {
+      "name": "Comissão de Valores Mobiliários (CVM)",
+      "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "archives": [
+      {
+        "kind": "dfp",
+        "year": 2021,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip",
+        "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
+      },
+      {
+        "kind": "dfp",
+        "year": 2022,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip",
+        "sha256": "e9770b868f45d6c51334cb2bcf84eb4656ff51fdd7ca61f250d3b3de4074a5ec",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
+      },
+      {
+        "kind": "dfp",
+        "year": 2023,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip",
+        "sha256": "5b405356e2baae4ee1d93bc5e41e31785d2d510607717a33359e852ccfae4372",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
+      },
+      {
+        "kind": "dfp",
+        "year": 2024,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip",
+        "sha256": "bfb4bef43f8b6f3e315f48d920bfac8884c6d1cf9cbaaa62053d0c262cf4d256",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
+      },
+      {
+        "kind": "dfp",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+        "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+        "retrievedAt": "2026-12-28T12:24:32+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2024,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2024.zip",
+        "sha256": "398552b2abf58e1b440539b1318b398326641231d1f66c398f74e8ed71f7797c",
+        "retrievedAt": "2026-12-28T12:36:38+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2025,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+        "sha256": "dc93a39f1339ab4e21a689672a8c17f46bf26499ed0ac51dcf89222263c114a3",
+        "retrievedAt": "2026-12-28T12:24:30+00:00"
+      },
+      {
+        "kind": "itr",
+        "year": 2026,
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
+        "sha256": "71edd78bb4f7bcb8e48584970edfa480db822f98ac7c0e726a993cfe0f8dcae3",
+        "retrievedAt": "2026-12-28T12:24:33+00:00"
+      }
+    ]
+  },
+  "companies": [
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "years": [],
+      "quarters": [],
+      "gap": "Este exercício reflete a Odontoprev. A incorporação das ações da Bradesco Gestão de Saúde foi concluída em 30/04/2026."
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "years": [
+        {
+          "endDate": "2021-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=111702",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 26760000000,
+          "grossProfitBrl": null,
+          "totalIncomeBrl": null,
+          "operatingCashBrl": null,
+          "grossDebtBrl": null,
+          "netDebtBrl": null,
+          "gaps": {}
+        },
+        {
+          "endDate": "2022-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123392",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 29702000000,
+          "grossProfitBrl": null,
+          "totalIncomeBrl": null,
+          "operatingCashBrl": null,
+          "grossDebtBrl": null,
+          "netDebtBrl": null,
+          "gaps": {}
+        },
+        {
+          "endDate": "2023-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=133853",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 33105000000,
+          "grossProfitBrl": null,
+          "totalIncomeBrl": null,
+          "operatingCashBrl": null,
+          "grossDebtBrl": null,
+          "netDebtBrl": null,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=144592",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 41085000000,
+          "grossProfitBrl": null,
+          "totalIncomeBrl": null,
+          "operatingCashBrl": null,
+          "grossDebtBrl": null,
+          "netDebtBrl": null,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154741",
+          "revenueBrl": null,
+          "ebitBrl": null,
+          "netIncomeBrl": 44857000000,
+          "grossProfitBrl": null,
+          "totalIncomeBrl": null,
+          "operatingCashBrl": null,
+          "grossDebtBrl": null,
+          "netDebtBrl": null,
+          "gaps": {}
+        }
+      ],
+      "quarters": [],
+      "gap": null
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "years": [
+        {
+          "endDate": "2021-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112866",
+          "revenueBrl": 9883385000,
+          "ebitBrl": 543270000,
+          "netIncomeBrl": 497795000,
+          "grossProfitBrl": 3065926000,
+          "totalIncomeBrl": 500336000,
+          "operatingCashBrl": 212410000,
+          "grossDebtBrl": 5595931000,
+          "netDebtBrl": 5248675000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2022-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123765",
+          "revenueBrl": 23748803000,
+          "ebitBrl": -155867000,
+          "netIncomeBrl": -777234000,
+          "grossProfitBrl": 5655096000,
+          "totalIncomeBrl": -775839000,
+          "operatingCashBrl": 971907000,
+          "grossDebtBrl": 11717681000,
+          "netDebtBrl": 10449766000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2023-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=137197",
+          "revenueBrl": 27769790000,
+          "ebitBrl": 1171657000,
+          "netIncomeBrl": -757931000,
+          "grossProfitBrl": 3039876000,
+          "totalIncomeBrl": -757409000,
+          "operatingCashBrl": 2334666000,
+          "grossDebtBrl": 11526414000,
+          "netDebtBrl": 10096270000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145552",
+          "revenueBrl": 28914698000,
+          "ebitBrl": 740991000,
+          "netIncomeBrl": -649301000,
+          "grossProfitBrl": 3300753000,
+          "totalIncomeBrl": -649376000,
+          "operatingCashBrl": 2726232000,
+          "grossDebtBrl": 12754691000,
+          "netDebtBrl": 12157938000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155457",
+          "revenueBrl": 31577240000,
+          "ebitBrl": 1456626000,
+          "netIncomeBrl": -141747000,
+          "grossProfitBrl": 3723539000,
+          "totalIncomeBrl": -142169000,
+          "operatingCashBrl": 2063160000,
+          "grossDebtBrl": 12868220000,
+          "netDebtBrl": 11992776000,
+          "gaps": {}
+        }
+      ],
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "grossProfitBrl": 993699000,
+          "totalIncomeBrl": 65159000,
+          "operatingCashBrl": 924389000,
+          "gaps": {},
+          "grossDebtBrl": 10933859000,
+          "netDebtBrl": 10107277000
+        },
+        {
+          "endDate": "2024-06-30",
+          "grossProfitBrl": 149900000,
+          "totalIncomeBrl": -380723000,
+          "operatingCashBrl": 516109000,
+          "gaps": {},
+          "grossDebtBrl": 11761325000,
+          "netDebtBrl": 11341643000
+        },
+        {
+          "endDate": "2024-09-30",
+          "grossProfitBrl": 1020099000,
+          "totalIncomeBrl": -81467000,
+          "operatingCashBrl": 723783000,
+          "gaps": {},
+          "grossDebtBrl": 11072719000,
+          "netDebtBrl": 10583880000
+        },
+        {
+          "endDate": "2024-12-31",
+          "grossProfitBrl": 1137055000,
+          "totalIncomeBrl": -252345000,
+          "operatingCashBrl": 561951000,
+          "gaps": {},
+          "grossDebtBrl": 12754691000,
+          "netDebtBrl": 12157938000
+        },
+        {
+          "endDate": "2025-03-31",
+          "grossProfitBrl": 1282084000,
+          "totalIncomeBrl": 185897000,
+          "operatingCashBrl": 885056000,
+          "gaps": {},
+          "grossDebtBrl": 13144413000,
+          "netDebtBrl": 12649379000
+        },
+        {
+          "endDate": "2025-06-30",
+          "grossProfitBrl": 651464000,
+          "totalIncomeBrl": -331511000,
+          "operatingCashBrl": 639325000,
+          "gaps": {},
+          "grossDebtBrl": 13074815000,
+          "netDebtBrl": 12464609000
+        },
+        {
+          "endDate": "2025-09-30",
+          "grossProfitBrl": 950968000,
+          "totalIncomeBrl": 87109000,
+          "operatingCashBrl": 278644000,
+          "gaps": {},
+          "grossDebtBrl": 13364160000,
+          "netDebtBrl": 12693412000
+        },
+        {
+          "endDate": "2025-12-31",
+          "grossProfitBrl": 839023000,
+          "totalIncomeBrl": -83664000,
+          "operatingCashBrl": 260135000,
+          "gaps": {},
+          "grossDebtBrl": 12868220000,
+          "netDebtBrl": 11992776000
+        },
+        {
+          "endDate": "2026-03-31",
+          "grossProfitBrl": 1228912000,
+          "totalIncomeBrl": -100698000,
+          "operatingCashBrl": 626289000,
+          "gaps": {},
+          "grossDebtBrl": 13303932000,
+          "netDebtBrl": 12384805000
+        },
+        {
+          "endDate": "2026-06-30",
+          "grossProfitBrl": 1073016000,
+          "totalIncomeBrl": -75830000,
+          "operatingCashBrl": 343897000,
+          "gaps": {},
+          "grossDebtBrl": 12911686000,
+          "netDebtBrl": 11909690000
+        },
+        {
+          "endDate": "2026-09-30",
+          "grossProfitBrl": 1103979000,
+          "totalIncomeBrl": 101685000,
+          "operatingCashBrl": 532825000,
+          "gaps": {},
+          "grossDebtBrl": 13009350000,
+          "netDebtBrl": 12398782000
+        }
+      ],
+      "gap": null
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "years": [
+        {
+          "endDate": "2021-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112062",
+          "revenueBrl": 12244247000,
+          "ebitBrl": 3643001000,
+          "netIncomeBrl": 695631000,
+          "grossProfitBrl": 4642647000,
+          "totalIncomeBrl": 805596000,
+          "operatingCashBrl": 4590146000,
+          "grossDebtBrl": 26751149000,
+          "netDebtBrl": 22157549000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2022-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123561",
+          "revenueBrl": 19181691000,
+          "ebitBrl": 10112177000,
+          "netIncomeBrl": 4133088000,
+          "grossProfitBrl": 11196089000,
+          "totalIncomeBrl": 4212180000,
+          "operatingCashBrl": 6485584000,
+          "grossDebtBrl": 29031254000,
+          "netDebtBrl": 23802181000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2023-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=133937",
+          "revenueBrl": 18932725000,
+          "ebitBrl": 6223804000,
+          "netIncomeBrl": 1704840000,
+          "grossProfitBrl": 8119261000,
+          "totalIncomeBrl": 1854501000,
+          "operatingCashBrl": 6817411000,
+          "grossDebtBrl": 30654269000,
+          "netDebtBrl": 26105552000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=144617",
+          "revenueBrl": 21783791000,
+          "ebitBrl": 5428889000,
+          "netIncomeBrl": 1248695000,
+          "grossProfitBrl": 7335706000,
+          "totalIncomeBrl": 1311615000,
+          "operatingCashBrl": 7172545000,
+          "grossDebtBrl": 33878743000,
+          "netDebtBrl": 29690838000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154655",
+          "revenueBrl": 18850645000,
+          "ebitBrl": 7268199000,
+          "netIncomeBrl": 3279585000,
+          "grossProfitBrl": 8942944000,
+          "totalIncomeBrl": 3503497000,
+          "operatingCashBrl": 5747434000,
+          "grossDebtBrl": 37240691000,
+          "netDebtBrl": 33589147000,
+          "gaps": {}
+        }
+      ],
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "grossProfitBrl": 1826775000,
+          "totalIncomeBrl": 337920000,
+          "operatingCashBrl": 1376964000,
+          "gaps": {},
+          "grossDebtBrl": 32153075000,
+          "netDebtBrl": 26256354000
+        },
+        {
+          "endDate": "2024-06-30",
+          "grossProfitBrl": 1730646000,
+          "totalIncomeBrl": 285389000,
+          "operatingCashBrl": 1830549000,
+          "gaps": {},
+          "grossDebtBrl": 31232878000,
+          "netDebtBrl": 26768021000
+        },
+        {
+          "endDate": "2024-09-30",
+          "grossProfitBrl": 1944318000,
+          "totalIncomeBrl": 458370000,
+          "operatingCashBrl": 2043778000,
+          "gaps": {},
+          "grossDebtBrl": 34391929000,
+          "netDebtBrl": 27595190000
+        },
+        {
+          "endDate": "2024-12-31",
+          "grossProfitBrl": null,
+          "totalIncomeBrl": 229936000,
+          "operatingCashBrl": null,
+          "gaps": {
+            "grossProfitBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre.",
+            "operatingCashBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre."
+          },
+          "grossDebtBrl": 33878743000,
+          "netDebtBrl": 29690838000
+        },
+        {
+          "endDate": "2025-03-31",
+          "grossProfitBrl": 2252785000,
+          "totalIncomeBrl": 549283000,
+          "operatingCashBrl": 1252127000,
+          "gaps": {},
+          "grossDebtBrl": 37647432000,
+          "netDebtBrl": 32199360000
+        },
+        {
+          "endDate": "2025-06-30",
+          "grossProfitBrl": 2045570000,
+          "totalIncomeBrl": 884434000,
+          "operatingCashBrl": 1801284000,
+          "gaps": {},
+          "grossDebtBrl": 38965561000,
+          "netDebtBrl": 34618142000
+        },
+        {
+          "endDate": "2025-09-30",
+          "grossProfitBrl": 3433727000,
+          "totalIncomeBrl": 1419122000,
+          "operatingCashBrl": 2830991000,
+          "gaps": {},
+          "grossDebtBrl": 40263608000,
+          "netDebtBrl": 34923908000
+        },
+        {
+          "endDate": "2025-12-31",
+          "grossProfitBrl": null,
+          "totalIncomeBrl": 650658000,
+          "operatingCashBrl": null,
+          "gaps": {
+            "grossProfitBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre.",
+            "operatingCashBrl": "O ano e os nove meses incluem negócios diferentes. A diferença não mostra só o 4º trimestre."
+          },
+          "grossDebtBrl": 37240691000,
+          "netDebtBrl": 33589147000
+        },
+        {
+          "endDate": "2026-03-31",
+          "grossProfitBrl": 2144000000,
+          "totalIncomeBrl": 643000000,
+          "operatingCashBrl": 1090000000,
+          "gaps": {},
+          "grossDebtBrl": 40125000000,
+          "netDebtBrl": 34969000000
+        },
+        {
+          "endDate": "2026-06-30",
+          "grossProfitBrl": 2210000000,
+          "totalIncomeBrl": 1402000000,
+          "operatingCashBrl": 2145000000,
+          "gaps": {},
+          "grossDebtBrl": 43524000000,
+          "netDebtBrl": 38712000000
+        },
+        {
+          "endDate": "2026-09-30",
+          "grossProfitBrl": 2423000000,
+          "totalIncomeBrl": 3447000000,
+          "operatingCashBrl": 1954000000,
+          "gaps": {},
+          "grossDebtBrl": 40382000000,
+          "netDebtBrl": 35496000000
+        }
+      ],
+      "gap": null
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "years": [
+        {
+          "endDate": "2021-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=111794",
+          "revenueBrl": 23563338000,
+          "ebitBrl": 4158343000,
+          "netIncomeBrl": 3585947000,
+          "grossProfitBrl": 6960957000,
+          "totalIncomeBrl": 3657480000,
+          "operatingCashBrl": 939385000,
+          "grossDebtBrl": 1789115000,
+          "netDebtBrl": -925312000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2022-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123532",
+          "revenueBrl": 29904722000,
+          "ebitBrl": 5051587000,
+          "netIncomeBrl": 4208084000,
+          "grossProfitBrl": 8695487000,
+          "totalIncomeBrl": 4272872000,
+          "operatingCashBrl": 2982930000,
+          "grossDebtBrl": 3459692000,
+          "netDebtBrl": -991310000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2023-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134151",
+          "revenueBrl": 32503601000,
+          "ebitBrl": 6462125000,
+          "netIncomeBrl": 5731670000,
+          "grossProfitBrl": 10800864000,
+          "totalIncomeBrl": 5867615000,
+          "operatingCashBrl": 7021823000,
+          "grossDebtBrl": 2835061000,
+          "netDebtBrl": -3653393000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2024-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145023",
+          "revenueBrl": 37986941000,
+          "ebitBrl": 7690528000,
+          "netIncomeBrl": 6042593000,
+          "grossProfitBrl": 12813845000,
+          "totalIncomeBrl": 6318763000,
+          "operatingCashBrl": 7252269000,
+          "grossDebtBrl": 3595237000,
+          "netDebtBrl": -3752362000,
+          "gaps": {}
+        },
+        {
+          "endDate": "2025-12-31",
+          "form": "DFP",
+          "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154872",
+          "revenueBrl": 40804110000,
+          "ebitBrl": 7998741000,
+          "netIncomeBrl": 6376219000,
+          "grossProfitBrl": 13681633000,
+          "totalIncomeBrl": 6775958000,
+          "operatingCashBrl": 6451033000,
+          "grossDebtBrl": 4590822000,
+          "netDebtBrl": -1705676000,
+          "gaps": {}
+        }
+      ],
+      "quarters": [
+        {
+          "endDate": "2024-03-31",
+          "grossProfitBrl": 2670704000,
+          "totalIncomeBrl": 1377254000,
+          "operatingCashBrl": 1578370000,
+          "gaps": {},
+          "grossDebtBrl": 2685099000,
+          "netDebtBrl": -3235986000
+        },
+        {
+          "endDate": "2024-06-30",
+          "grossProfitBrl": 3126195000,
+          "totalIncomeBrl": 1512063000,
+          "operatingCashBrl": 1500446000,
+          "gaps": {},
+          "grossDebtBrl": 4180977000,
+          "netDebtBrl": -2429808000
+        },
+        {
+          "endDate": "2024-09-30",
+          "grossProfitBrl": 3398719000,
+          "totalIncomeBrl": 1660518000,
+          "operatingCashBrl": 1591467000,
+          "gaps": {},
+          "grossDebtBrl": 3027026000,
+          "netDebtBrl": -2447177000
+        },
+        {
+          "endDate": "2024-12-31",
+          "grossProfitBrl": 3618227000,
+          "totalIncomeBrl": 1768928000,
+          "operatingCashBrl": 2581986000,
+          "gaps": {},
+          "grossDebtBrl": 3595237000,
+          "netDebtBrl": -3752362000
+        },
+        {
+          "endDate": "2025-03-31",
+          "grossProfitBrl": 3316020000,
+          "totalIncomeBrl": 1637180000,
+          "operatingCashBrl": 540543000,
+          "gaps": {},
+          "grossDebtBrl": 3235284000,
+          "netDebtBrl": -1753936000
+        },
+        {
+          "endDate": "2025-06-30",
+          "grossProfitBrl": 3435581000,
+          "totalIncomeBrl": 1692662000,
+          "operatingCashBrl": 1426302000,
+          "gaps": {},
+          "grossDebtBrl": 2584148000,
+          "netDebtBrl": -2399379000
+        },
+        {
+          "endDate": "2025-09-30",
+          "grossProfitBrl": 3448548000,
+          "totalIncomeBrl": 1744754000,
+          "operatingCashBrl": 2271486000,
+          "gaps": {},
+          "grossDebtBrl": 3850855000,
+          "netDebtBrl": -2565732000
+        },
+        {
+          "endDate": "2025-12-31",
+          "grossProfitBrl": 3481484000,
+          "totalIncomeBrl": 1701362000,
+          "operatingCashBrl": 2212702000,
+          "gaps": {},
+          "grossDebtBrl": 4590822000,
+          "netDebtBrl": -1705676000
+        },
+        {
+          "endDate": "2026-03-31",
+          "grossProfitBrl": 2995816000,
+          "totalIncomeBrl": 1579701000,
+          "operatingCashBrl": 1262449000,
+          "gaps": {},
+          "grossDebtBrl": 4092481000,
+          "netDebtBrl": -2268066000
+        },
+        {
+          "endDate": "2026-06-30",
+          "grossProfitBrl": 3372575000,
+          "totalIncomeBrl": 1646544000,
+          "operatingCashBrl": 1188789000,
+          "gaps": {},
+          "grossDebtBrl": 5066346000,
+          "netDebtBrl": -2683910000
+        },
+        {
+          "endDate": "2026-09-30",
+          "grossProfitBrl": 3570493000,
+          "totalIncomeBrl": 1762671000,
+          "operatingCashBrl": 1421379000,
+          "gaps": {},
+          "grossDebtBrl": 3754445000,
+          "netDebtBrl": -1729571000
+        }
+      ],
+      "gap": null
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-import { hasRecentFiling, type QuarterlyCompany } from '@moat/data-contracts';
+import { hasRecentFiling, type CompanyHistory, type QuarterlyCompany } from '@moat/data-contracts';
 import type { ReactNode } from 'react';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { privateHostEnabled } from '../../shared/privateHost';
-import { quarterlyRows } from '../../shared/analytics/quarterlyRows';
+import { evolutionRows } from '../../shared/analytics/evolutionRows';
 import { withoutCap } from '../../shared/analytics/multiples';
 import { sectorGroup, type SectorSummary } from '../../shared/analytics/sectorMedians';
 import { DownloadChartButton } from '../../shared/export/DownloadChartButton';
@@ -39,7 +39,8 @@ import {
   capitalVerdict,
   type CapitalParameters,
 } from './CostOfCapital';
-import { QuarterlyEvolution, quarterlyMeasures, quarterlyText } from './QuarterlyEvolution';
+import { CompanyEvolution } from './CompanyEvolution';
+import { measuresFor, measureText } from './evolutionMeasures';
 import { sheetText, type SheetFigure } from './sheetText';
 
 const accountRows = [
@@ -102,6 +103,7 @@ export function CompanySheet({
   marketGap,
   loadingPrice,
   quarterlyResults,
+  history,
   capitalParameters,
   actions,
 }: {
@@ -115,6 +117,8 @@ export function CompanySheet({
   loadingPrice: boolean;
   /** Null quando o lote trimestral não carregou. */
   quarterlyResults: QuarterlyCompany | null;
+  /** Null quando o lote com os anos e a dívida não carregou. */
+  history: CompanyHistory | null;
   /** Null quando o lote do custo do capital não carregou. */
   capitalParameters: CapitalParameters | null;
   actions: ReactNode;
@@ -221,13 +225,15 @@ export function CompanySheet({
                   recentDate:
                     quarterly && accounts.filing ? formatDate(accounts.filing.referenceDate) : null,
                   quarters: quarterlyResults
-                    ? quarterlyRows(quarterlyResults, restatedYear).map((entry) => ({
-                        label: entry.label,
-                        values: quarterlyMeasures(company.metric).map(({ key, label }) => ({
-                          label,
-                          ...quarterlyText(entry, key),
-                        })),
-                      }))
+                    ? evolutionRows(quarterlyResults, null, 'quarter', restatedYear).map(
+                        (entry) => ({
+                          label: entry.label,
+                          values: measuresFor(company.metric, false).map(({ key, label }) => ({
+                            label,
+                            ...measureText(entry, key),
+                          })),
+                        }),
+                      )
                     : [],
                   capital: capitalParameters
                     ? {
@@ -370,7 +376,12 @@ export function CompanySheet({
       {capitalParameters && <CostOfCapital row={row} parameters={capitalParameters} />}
 
       {quarterlyResults && (
-        <QuarterlyEvolution title={title} company={quarterlyResults} restatedYear={restatedYear} />
+        <CompanyEvolution
+          title={title}
+          company={quarterlyResults}
+          history={history}
+          restatedYear={restatedYear}
+        />
       )}
 
       <Panel className="company-sheet__history" aria-labelledby="company-sheet-history">
