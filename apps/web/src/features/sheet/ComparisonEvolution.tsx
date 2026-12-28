@@ -1,11 +1,16 @@
-import { evolutionRows } from '../../shared/analytics/evolutionRows';
+import { appliesTo, evolutionRows } from '../../shared/analytics/evolutionRows';
 import { DownloadImageButton } from '../../shared/export/DownloadChartButton';
 import { chartFilename, downloadGroupedImage } from '../../shared/export/chartImage';
 import { Panel, Table } from '../../shared/ui';
 import { GroupedColumnChart } from '../company/GroupedColumnChart';
 import { EvolutionControls } from './EvolutionControls';
 import { isMixed, shortName, type ComparedCompany } from './companyComparison';
-import { comparedPeriods, comparisonChart, measuresFor, measureText } from './evolutionMeasures';
+import {
+  comparedMeasures,
+  comparedPeriods,
+  comparisonChart,
+  measureText,
+} from './evolutionMeasures';
 import { useEvolutionChoice } from './useEvolutionChoice';
 
 /** A mesma conta de duas ou três empresas, uma cor para cada, na mesma escala. */
@@ -20,14 +25,13 @@ export function ComparisonEvolution({
 }) {
   const corporate = companies.some(({ company }) => company.metric === 'ROIC');
   const hasHistory = companies.some(({ history }) => history !== null);
-  const options = measuresFor(corporate ? 'ROIC' : 'ROE', hasHistory);
   const choice = useEvolutionChoice(
-    options,
+    (span) => comparedMeasures(corporate ? 'ROIC' : 'ROE', hasHistory, span),
     false,
-    // O lucro é a única conta que existe em todas.
+    // O lucro existe em todas, por trimestre e por ano.
     isMixed(companies) ? 'netIncomeBrl' : 'revenueBrl',
   );
-  const { measure, period, othersOpen } = choice;
+  const { options, measure, period, othersOpen } = choice;
   const available = companies.map((entry, index) => {
     const { quarterly, history, row, company } = entry;
     const restatedYear = (row.accounts.restated && baseYear) || null;
@@ -40,8 +44,7 @@ export function ComparisonEvolution({
       rows: evolutionRows(quarterly, history, period, restatedYear),
     };
   });
-  const applies = ({ metric }: { metric: 'ROIC' | 'ROE' }) =>
-    metric === 'ROIC' || measure.key === 'netIncomeBrl';
+  const applies = ({ metric }: { metric: 'ROIC' | 'ROE' }) => appliesTo(metric, measure.key);
   const series = available.filter((entry) => applies(entry) && entry.rows.length > 0);
   const image = comparisonChart(series, measure, period);
   const periods = comparedPeriods(series, period);

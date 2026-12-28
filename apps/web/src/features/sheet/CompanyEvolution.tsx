@@ -29,9 +29,11 @@ export function CompanyEvolution({
   restatedYear: number | null;
 }) {
   const hasYears = history !== null && history.years.length > 0;
-  const options = measuresFor(company.metric, history !== null);
-  const choice = useEvolutionChoice(options, company.quarters.length === 0 && hasYears);
-  const { measure, period, othersOpen } = choice;
+  const choice = useEvolutionChoice(
+    () => measuresFor(company.metric, history !== null),
+    company.quarters.length === 0 && hasYears,
+  );
+  const { options, measure, period, othersOpen } = choice;
   const rows = evolutionRows(company, history, period, restatedYear);
   const isYear = period === 'year';
   const columns = options.filter(({ other }) => !other || othersOpen);

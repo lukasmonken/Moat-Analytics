@@ -25,6 +25,7 @@ import {
 } from '../apps/web/src/shared/analytics/multiples.ts';
 import { latestRows } from '../apps/web/src/shared/analytics/latestRows.ts';
 import {
+  appliesTo,
   evolutionRows,
   type EvolutionMeasure,
   type EvolutionRow,
@@ -350,22 +351,32 @@ const periodAccounts = {
   divida_liquida: 'netDebtBrl',
   caixa_operacional: 'operatingCashBrl',
 } as const satisfies Record<string, EvolutionMeasure>;
-type PeriodAccount = keyof typeof periodAccounts;
-const periodAccountNames = Object.keys(periodAccounts) as PeriodAccount[];
+const yearAccounts = {
+  ...periodAccounts,
+  ebitda: 'ebitdaBrl',
+  aumento_capital_giro: 'workingCapitalChangeBrl',
+  caixa_do_ebitda: 'ebitdaCashBrl',
+  parte_do_ebitda_em_caixa: 'ebitdaCashShare',
+  dividendos_jcp_pagos: 'dividendsJcpBrl',
+  parte_do_lucro_em_dividendos: 'payoutShare',
+} as const satisfies Record<string, EvolutionMeasure>;
 
 /** Contas de um trimestre ou de um ano, com o motivo de cada ausência. */
-function periodValues({ measures }: EvolutionRow, metric: 'ROIC' | 'ROE') {
+function periodValues<Name extends string>(
+  { measures }: EvolutionRow,
+  metric: 'ROIC' | 'ROE',
+  accounts: Record<Name, EvolutionMeasure>,
+) {
+  const names = Object.keys(accounts) as Name[];
   const values = Object.fromEntries(
-    periodAccountNames.map((name) => [name, measures[periodAccounts[name]].value]),
-  ) as Record<PeriodAccount, number | null>;
+    names.map((name) => [name, measures[accounts[name]].value]),
+  ) as Record<Name, number | null>;
   return {
     values,
     lacunas: Object.fromEntries(
-      periodAccountNames.flatMap((name) => {
-        const { reason } = measures[periodAccounts[name]];
-        return reason && (metric === 'ROIC' || name === 'lucro_controladores')
-          ? [[name, reason]]
-          : [];
+      names.flatMap((name) => {
+        const { reason } = measures[accounts[name]];
+        return reason && appliesTo(metric, accounts[name]) ? [[name, reason]] : [];
       }),
     ),
   };
@@ -419,7 +430,7 @@ export function quarterDataset(
     ),
     empresas: companies.flatMap((company) =>
       evolutionRows(company, histories.get(company.name) ?? null, 'quarter', null).map((row) => {
-        const { values, lacunas } = periodValues(row, company.metric);
+        const { values, lacunas } = periodValues(row, company.metric, periodAccounts);
         return {
           empresa: company.name,
           codigo: codes.get(company.name) ?? null,
@@ -443,6 +454,15 @@ const yearFields = {
   margem_ebit: 'EBIT dividido pela receita, em fração (0,15 = 15%)',
   lucro_controladores: 'Lucro do ano atribuído aos sócios da controladora, em reais',
   ...extraFields,
+  ebitda: 'EBIT mais depreciação e amortização, em reais',
+  aumento_capital_giro:
+    'Aumento de clientes e estoques, menos fornecedores, em reais. Negativo libera caixa',
+  caixa_do_ebitda:
+    'EBITDA menos imposto estimado de 34% do EBIT positivo e menos aumento_capital_giro, em reais. Antes de juros e investimentos',
+  parte_do_ebitda_em_caixa: 'caixa_do_ebitda dividido pelo EBITDA, em fração',
+  dividendos_jcp_pagos: 'Dividendos e JCP pagos no ano pela controladora, em reais',
+  parte_do_lucro_em_dividendos:
+    'dividendos_jcp_pagos dividido pelo lucro_controladores do mesmo ano, em fração',
   documento_cvm: 'Endereço da DFP usada',
   lacunas: 'Motivo de cada campo ausente',
 } as const;
@@ -466,7 +486,7 @@ export function yearDataset(historyInput: unknown, marketInput: unknown) {
     ),
     empresas: companies.flatMap((company) =>
       evolutionRows(null, company, 'year', null).map((row) => {
-        const { values, lacunas } = periodValues(row, company.metric);
+        const { values, lacunas } = periodValues(row, company.metric, yearAccounts);
         return {
           empresa: company.name,
           codigo: codes.get(company.name) ?? null,

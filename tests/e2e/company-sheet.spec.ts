@@ -212,7 +212,8 @@ test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ 
 test('mostra margens, dívida e caixa por trimestre e por ano', async ({ page }) => {
   await serveCvm2025(page);
   await page.goto('./#/ficha?empresa=WEG+S.A.');
-  const panel = page.locator('.quarterly');
+  // A ficha tem outros gráficos por ano logo abaixo.
+  const panel = page.locator('[aria-labelledby="company-sheet-quarters"]');
   const chart = panel.locator('.quarterly__chart');
   await expect(panel.getByRole('button', { name: 'Margem bruta', exact: true })).toHaveCount(0);
   await panel.getByRole('button', { name: 'Outros', exact: true }).click();
@@ -305,4 +306,29 @@ test('baixa o gráfico em tamanho de vídeo e avisa se falhar', async ({ page })
   });
   await page.getByRole('button', { name: /Baixar gráfico para vídeo: ROIC/ }).click();
   await expect(page.getByRole('alert')).toHaveText('Falha ao gerar a imagem. Tente de novo.');
+});
+
+test('mostra a conta do EBITDA ao caixa e os dividendos por ano', async ({ page }) => {
+  await page.goto('./#/ficha?empresa=WEG%20S.A.');
+  const cash = page.getByRole('region', { name: 'Quanto do EBITDA vira caixa', exact: true });
+  const row = cash.getByRole('row', { name: /^2025/ });
+  await expect(row).toContainText('R$ 9,00 bi');
+  await expect(row).toContainText('R$ 2,72 bi');
+  await expect(row).toContainText('R$ 1,44 bi');
+  await expect(row).toContainText('R$ 4,84 bi');
+  await expect(row).toContainText('53,80%');
+  await expect(cash.getByText(/^Soma de 2021 a 2025/)).toBeVisible();
+  await cash.getByRole('button', { name: 'Reais', exact: true }).click();
+  const [image] = await Promise.all([
+    page.waitForEvent('download'),
+    cash.getByRole('button', { name: /^Baixar gráfico/ }).click(),
+  ]);
+  expect(image.suggestedFilename()).toContain('caixa-a-partir-do-ebitda');
+  const dividends = page.getByRole('region', { name: 'Dividendos por ano', exact: true });
+  await expect(dividends.getByRole('row', { name: /^2025/ })).toContainText('84,32%');
+
+  // Banco tem dividendos, mas não EBITDA.
+  await page.goto('./#/ficha?empresa=ITAU%20UNIBANCO%20HOLDING%20S.A.');
+  await expect(dividends.getByRole('row', { name: /^2025/ })).toContainText('%');
+  await expect(cash).toHaveCount(0);
 });

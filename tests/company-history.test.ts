@@ -6,6 +6,7 @@ import {
 } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import {
+  comparedMeasures,
   comparedPeriods,
   evolutionImage,
   measures,
@@ -13,6 +14,8 @@ import {
 } from '../apps/web/src/features/sheet/evolutionMeasures';
 import {
   evolutionRows,
+  noEbitda,
+  noProfit,
   type EvolutionMeasure,
   type EvolutionPeriod,
 } from '../apps/web/src/shared/analytics/evolutionRows';
@@ -112,11 +115,95 @@ describe('Histórico dos gráficos', () => {
     });
   });
 
+  it('parte do EBITDA, tira imposto e giro e não usa o caixa da DFC', () => {
+    const last = rowsOf('WEG', 'year').at(-1)?.measures;
+    expect(last?.ebitdaBrl.value).toBe(9_000_037_000);
+    expect(last?.estimatedTaxBrl.value).toBeCloseTo(0.34 * 7_998_741_000, 0);
+    // 9.000,0 − 2.719,6 − 1.438,5, em R$ milhões.
+    expect(last?.ebitdaCashBrl.value).toBeCloseTo(4_841_986_060, 0);
+    expect(last?.ebitdaCashShare.value).toBeCloseTo(0.538, 3);
+    expect(last?.payoutShare.value).toBeCloseTo(5_376_507 / 6_376_219, 9);
+    expect(rowsOf('WEG', 'quarter').at(-1)?.measures.ebitdaCashBrl.value).toBeNull();
+  });
+
+  it('não cobra imposto de EBIT negativo nem calcula parte de lucro ou EBITDA negativo', () => {
+    const year = fixture()
+      .companies.find(({ name }) => name.startsWith('WEG'))
+      ?.years.at(-1);
+    if (!year) throw new Error('Ano ausente.');
+    const row = (accounts: Partial<typeof year>) =>
+      evolutionRows(null, { years: [{ ...year, ...accounts }], quarters: [] }, 'year', null)[0]
+        ?.measures;
+    const loss = row({
+      ebitBrl: -50,
+      ebitdaBrl: 100,
+      workingCapitalChangeBrl: -30,
+      netIncomeBrl: -10,
+    });
+    expect(loss?.estimatedTaxBrl.value).toBe(0);
+    expect(loss?.ebitdaCashBrl.value).toBe(130);
+    expect(loss?.payoutShare).toMatchObject({ value: null, reason: noProfit });
+    const negative = row({ ebitBrl: -200, ebitdaBrl: -100, workingCapitalChangeBrl: 0 });
+    expect(negative?.ebitdaCashBrl.value).toBe(-100);
+    expect(negative?.ebitdaCashShare).toMatchObject({ value: null, reason: noEbitda });
+    const missing = row({
+      workingCapitalChangeBrl: null,
+      gaps: { workingCapitalChangeBrl: 'Balanço sem estoques.' },
+    });
+    expect(missing?.ebitdaCashBrl).toMatchObject({ value: null, reason: 'Balanço sem estoques.' });
+  });
+
+  it('repete EBITDA, giro e dividendos dos lotes já publicados', () => {
+    const published = parseCompanyHistory(read('data/public/cvm-company-history.json'));
+    const byName = <T extends { name: string }>(name: string) =>
+      new Map(
+        (read(`data/public/${name}.json`) as { companies: T[] }).companies.map((c) => [c.name, c]),
+      );
+    const multiples = byName<{
+      name: string;
+      ebitdaBrl: number | null;
+      dividendsJcpBrl: number | null;
+    }>('cvm-sector-multiples');
+    const reinvestment = byName<{
+      name: string;
+      inputs: {
+        workingCapitalHistory: { year: number; openingBrl: number; closingBrl: number }[];
+      } | null;
+    }>('cvm-sector-reinvestment');
+    let compared = 0;
+    for (const { name, years } of published.companies) {
+      const last = years.find(({ endDate }) =>
+        endDate.startsWith(`${published.manifest.baseYear}`),
+      );
+      const base = multiples.get(name);
+      if (!last || !base) continue;
+      expect([name, last.ebitdaBrl]).toEqual([name, base.ebitdaBrl]);
+      if (base.dividendsJcpBrl !== null)
+        expect([name, last.dividendsJcpBrl]).toEqual([name, base.dividendsJcpBrl]);
+      for (const entry of reinvestment.get(name)?.inputs?.workingCapitalHistory ?? []) {
+        const year = years.find(({ endDate }) => endDate.startsWith(`${entry.year}`));
+        if (!year || year.workingCapitalChangeBrl === null) continue;
+        expect(year.workingCapitalChangeBrl, name).toBeCloseTo(
+          entry.closingBrl - entry.openingBrl,
+          0,
+        );
+        compared += 1;
+      }
+    }
+    expect(compared).toBeGreaterThan(400);
+  });
+
   it('oferece aos bancos só o lucro', () => {
     expect(measuresFor('ROE', true).map(({ key }) => key)).toEqual(['netIncomeBrl']);
     expect(measuresFor('ROIC', false)).toHaveLength(4);
     const keys: EvolutionMeasure[] = measuresFor('ROIC', true).map(({ key }) => key);
     expect(keys).toHaveLength(9);
+    // Dividendos e caixa do EBITDA só existem por ano.
+    const compared = (metric: 'ROIC' | 'ROE', period: EvolutionPeriod) =>
+      comparedMeasures(metric, true, period).map(({ key }) => key);
+    expect(compared('ROE', 'year')).toEqual(['netIncomeBrl', 'dividendsJcpBrl', 'payoutShare']);
+    expect(compared('ROIC', 'quarter')).toHaveLength(9);
+    expect(compared('ROIC', 'year')).toContain('ebitdaCashShare');
   });
 
   it('alinha os períodos de empresas com datas diferentes', () => {

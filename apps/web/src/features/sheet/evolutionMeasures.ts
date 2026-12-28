@@ -1,9 +1,10 @@
 import {
+  appliesTo,
   type EvolutionMeasure,
   type EvolutionPeriod,
   type EvolutionRow,
 } from '../../shared/analytics/evolutionRows';
-import type { Measure } from '../../shared/analytics/quarterlyRows';
+import { isRate, type Measure } from '../../shared/analytics/quarterlyRows';
 import {
   currencyPoints,
   missing,
@@ -19,6 +20,8 @@ export interface MeasureOption {
   label: string;
   /** Aparece só depois de "Outros". */
   other?: boolean;
+  /** Só existe por ano. Na ficha, tem um quadro próprio. */
+  annual?: boolean;
 }
 export const measures: readonly MeasureOption[] = [
   { key: 'revenueBrl', label: 'Receita' },
@@ -32,13 +35,45 @@ export const measures: readonly MeasureOption[] = [
   { key: 'operatingCashBrl', label: 'Geração de caixa', other: true },
 ];
 
-/** Bancos e seguradoras só têm o lucro: as outras contas não têm o mesmo sentido neles. */
-export const measuresFor = (metric: 'ROIC' | 'ROE', withOthers: boolean) =>
-  measures.filter(({ key, other }) =>
-    metric === 'ROIC' ? withOthers || !other : key === 'netIncomeBrl',
-  );
+export const cashShare: MeasureOption = {
+  key: 'ebitdaCashShare',
+  label: 'Parte do EBITDA que vira caixa',
+};
+export const ebitdaCashMeasure: MeasureOption = {
+  key: 'ebitdaCashBrl',
+  label: 'Caixa a partir do EBITDA',
+};
+export const dividendsMeasure: MeasureOption = {
+  key: 'dividendsJcpBrl',
+  label: 'Dividendos e JCP pagos',
+};
+export const payoutMeasure: MeasureOption = {
+  key: 'payoutShare',
+  label: 'Parte do lucro paga em dividendos',
+};
+const annualMeasures: readonly MeasureOption[] = [
+  { key: 'ebitdaBrl' as const, label: 'EBITDA' },
+  ebitdaCashMeasure,
+  cashShare,
+  dividendsMeasure,
+  payoutMeasure,
+].map((measure) => ({ ...measure, other: true, annual: true }));
 
-const isMargin = (key: EvolutionMeasure) => key.endsWith('Margin');
+export const measuresFor = (metric: 'ROIC' | 'ROE', withOthers: boolean) =>
+  measures.filter(({ key, other }) => appliesTo(metric, key) && (withOthers || !other));
+
+/** As contas da comparação. As que só existem por ano entram com a série anual aberta. */
+export const comparedMeasures = (
+  metric: 'ROIC' | 'ROE',
+  withHistory: boolean,
+  period: EvolutionPeriod,
+) => [
+  ...measuresFor(metric, withHistory),
+  ...(withHistory && period === 'year' ? annualMeasures : []).filter(({ key }) =>
+    appliesTo(metric, key),
+  ),
+];
+
 const variation = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
   minimumFractionDigits: 1,
@@ -51,12 +86,12 @@ export function measureText<Key extends EvolutionMeasure>(
   key: Key,
 ) {
   const { value, reason, change } = values[key];
-  let text = 'Indisponível';
-  if (value !== null) text = isMargin(key) ? formatRate(value) : formatCompactCurrency(value);
+  let text = reason?.startsWith('Não se aplica') ? 'Não se aplica' : 'Indisponível';
+  if (value !== null) text = isRate(key) ? formatRate(value) : formatCompactCurrency(value);
   let difference = null;
   if (change !== null)
-    difference = isMargin(key) ? formatPoints(change * 100, true) : variation.format(change);
-  return { text, reason, change: difference };
+    difference = isRate(key) ? formatPoints(change * 100, true) : variation.format(change);
+  return { text, reason: reason?.replace(/^Não se aplica: /, '') ?? null, change: difference };
 }
 
 /** O que a conta reúne, para a página e a imagem. */
@@ -67,6 +102,13 @@ const definitions: Partial<Record<EvolutionMeasure, string>> = {
     'Dívida líquida: empréstimos menos caixa, sem descontar aplicações financeiras. Negativa indica mais caixa que dívida.',
   grossDebtBrl: 'Dívida bruta: empréstimos e financiamentos do balanço.',
   operatingCashBrl: 'Geração de caixa: caixa das operações, antes dos investimentos.',
+  ebitdaBrl: 'EBITDA: EBIT mais depreciação e amortização.',
+  ebitdaCashBrl:
+    'EBITDA menos imposto de 34% do EBIT e aumento do capital de giro. Antes de juros e investimentos.',
+  ebitdaCashShare:
+    'Caixa: EBITDA menos imposto de 34% do EBIT e aumento do capital de giro. Antes de juros e investimentos.',
+  dividendsJcpBrl: 'Dividendos e JCP pagos no ano pela controladora.',
+  payoutShare: 'Dividendos e JCP pagos no ano sobre o lucro dos controladores do mesmo ano.',
 };
 export const definitionOf = (key: EvolutionMeasure) => definitions[key] ?? null;
 
@@ -86,9 +128,9 @@ export const periodName = (key: EvolutionMeasure, period: EvolutionPeriod) =>
     : `por ${period === 'quarter' ? 'trimestre' : 'ano'}`;
 
 function chartPoints(key: EvolutionMeasure, points: { label: string; value: number | null }[]) {
-  if (!isMargin(key)) return currencyPoints(points);
+  if (!isRate(key)) return currencyPoints(points);
   return {
-    unit: 'sobre a receita',
+    unit: key.endsWith('Share') ? 'em percentual' : 'sobre a receita',
     points: points.map((point) => ({
       ...point,
       text: point.value === null ? missing : formatRate(point.value),

@@ -1,6 +1,6 @@
 import type { CompanyHistory, QuarterlyCompany } from '@moat/data-contracts';
 import { evolutionRows, type EvolutionMeasure } from './evolutionRows';
-import { quarterLabel } from './quarterlyRows';
+import { isRate, quarterLabel } from './quarterlyRows';
 
 export type ChangeSpan = 'quarter' | 'year' | 'years';
 export type ChangeUnit = 'percent' | 'amount';
@@ -34,7 +34,7 @@ export interface AccountChange {
 /** Abaixo disso, a conta parte de quase zero e o percentual fica enorme sem dizer nada. */
 export const weakBaseShare = 0.02;
 
-export const isMargin = (measure: EvolutionMeasure) => measure.endsWith('Margin');
+export const isMargin = (measure: EvolutionMeasure) => isRate(measure);
 const isDebt = (measure: EvolutionMeasure) =>
   measure === 'netDebtBrl' || measure === 'grossDebtBrl';
 

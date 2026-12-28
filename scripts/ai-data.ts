@@ -144,6 +144,8 @@ const evolutionColumns = [
   ['divida_bruta', 'divida_bruta'],
   ['divida_liquida', 'divida_liquida'],
   ['caixa_operacional', 'caixa_operacional'],
+  ['caixa_do_ebitda', 'caixa_do_ebitda'],
+  ['dividendos_jcp', 'dividendos_jcp_pagos'],
 ] as const;
 
 /** Textos curtos para quem lê sem abrir a página. Os números são os dos arquivos e do ranking. */
@@ -253,6 +255,20 @@ export function aiFiles({
       ...(history.sem_anos[name] ? [history.sem_anos[name]] : []),
       ...yearlyAccounts.map((entry) => `${entry.ano}: ${periodLine(entry, isRoic)}`),
       '',
+      isRoic
+        ? '## Por ano em R$ milhões: EBITDA | caixa do EBITDA | parte do EBITDA em caixa | dividendos e JCP | parte do lucro'
+        : '## Por ano em R$ milhões: dividendos e JCP | parte do lucro',
+      ...yearlyAccounts.map((entry) => {
+        const { ebitda, caixa_do_ebitda: cash, parte_do_ebitda_em_caixa: share } = entry;
+        return `${entry.ano}: ${[
+          ...(isRoic
+            ? [text(millions(ebitda)), text(millions(cash)), text(percent(share), '%')]
+            : []),
+          text(millions(entry.dividendos_jcp_pagos)),
+          text(percent(entry.parte_do_lucro_em_dividendos), '%'),
+        ].join(' | ')}`;
+      }),
+      '',
       `## ${company.metric} por exercício`,
       ...years.map(
         (year) => `${year}: ${text(percent(annualRate(annualObservation(company, year))), '%')}`,
@@ -343,7 +359,7 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 
 ## Comparar ou filtrar empresas
 - [Resumo](${siteUrl}ia/resumo.csv) (${size(summary)}): uma linha por empresa com os principais indicadores.
-- [Evolução](${siteUrl}ia/evolucao.csv) (${size(evolution)}): receita, lucro, margens, dívida e caixa das operações em ${evolutionYears.join(', ')}, uma linha por empresa. Serve para perguntas como "quem reduziu a dívida e aumentou a margem desde ${evolutionYears[0]}?".
+- [Evolução](${siteUrl}ia/evolucao.csv) (${size(evolution)}): receita, lucro, margens, dívida, caixa e dividendos em ${evolutionYears.join(', ')}, uma linha por empresa. Serve para perguntas como "quem reduziu a dívida e aumentou a margem desde ${evolutionYears[0]}?".
 - [Últimos balanços](${siteUrl}dados/balancos.csv): quem entregou resultado por último, com lucro, ROIC ou ROE e dívida antes e depois. Também em [JSON](${siteUrl}dados/balancos.json)
 - [Medianas por setor](${siteUrl}dados/setores.csv)
 
@@ -360,6 +376,8 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 - Custo do capital é estimado: WACC nas empresas e custo do capital próprio em bancos e seguradoras. O sufixo _pp é ponto percentual. Diferença menor que 2 p.p. é empate.
 - A CVM não publica o 4º trimestre. Ele é o ano menos os nove meses.
 - Cada ano aparece como foi entregue na época. Compra, venda ou fusão de negócios também muda os números. O percentual sobre um valor inicial negativo ou muito pequeno engana: mostre os dois valores.
+- Caixa das operações vem da demonstração publicada pela empresa. Caixa do EBITDA é estimado: EBITDA menos imposto de 34% do EBIT e menos o aumento de clientes e estoques, líquido de fornecedores. É antes de juros e investimentos.
+- Dividendos são os pagos no ano. Podem vir do lucro de anos anteriores e passar de 100% do lucro.
 - Dívida líquida negativa indica mais caixa do que empréstimos.
 - O ranking é uma pontuação do Moat Analytics, separada para empresas e para bancos e seguradoras. Não é recomendação de investimento.
 

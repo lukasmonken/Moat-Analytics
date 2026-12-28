@@ -39,7 +39,8 @@ export function marginOf(
   return { value: null, reason: revenueGap ?? partGap ?? 'Receita negativa ou zero.' };
 }
 
-const isMargin = (key: string) => key.endsWith('Margin');
+/** Margem ou parte de outra conta: aparece em percentual e varia em pontos. */
+export const isRate = (key: string) => /(Margin|Share)$/.test(key);
 
 /**
  * Variação sobre o mesmo período do ano anterior, `lag` posições antes. Quando a empresa muda depois
@@ -58,7 +59,7 @@ export function comparePeriods<Key extends string>(
       const past = before?.[key] ?? null;
       let change = null;
       if (value !== null && past !== null) {
-        if (isMargin(key)) change = value - past;
+        if (isRate(key)) change = value - past;
         // Com prejuízo em um dos lados, o percentual não tem leitura.
         else if (past > 0 && value > 0) change = value / past - 1;
       }

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CompanySearchField } from '../../shared/search/CompanySearchField';
 import { matchCompanies, normalizeSearch } from '../../shared/search/companySearch';
 import { Button, EmptyState, PageHeader, Panel, Select } from '../../shared/ui';
+import { CashRanking } from '../ranking/CashRanking';
 import { ChangesRanking } from '../ranking/ChangesRanking';
 import { FundamentalRanking } from '../ranking/FundamentalRanking';
 import { RoicDrawdownRanking } from '../ranking/RoicDrawdownRanking';
@@ -166,7 +167,8 @@ export function ScreenerPage() {
   const showCompanies = searchParams.get('visao') === 'companhias';
   const showDrawdown = !showCompanies && searchParams.get('ranking') === 'drawdown-roic';
   const showChanges = !showCompanies && searchParams.get('ranking') === 'melhoras';
-  const showFundamentals = !showCompanies && !showDrawdown && !showChanges;
+  const showCash = !showCompanies && searchParams.get('ranking') === 'caixa';
+  const showFundamentals = !showCompanies && !showDrawdown && !showChanges && !showCash;
 
   return (
     <div className="feature-page module-page">
@@ -181,6 +183,9 @@ export function ScreenerPage() {
         <Link to="/screener?ranking=melhoras" aria-current={showChanges ? 'page' : undefined}>
           Melhoras e pioras
         </Link>
+        <Link to="/screener?ranking=caixa" aria-current={showCash ? 'page' : undefined}>
+          Caixa do EBITDA
+        </Link>
         <Link to="/screener?ranking=drawdown-roic" aria-current={showDrawdown ? 'page' : undefined}>
           Drawdown do ROIC
         </Link>
@@ -190,6 +195,7 @@ export function ScreenerPage() {
       </nav>
       {showFundamentals && <FundamentalRanking />}
       {showChanges && <ChangesRanking />}
+      {showCash && <CashRanking />}
       {showDrawdown && <RoicDrawdownRanking />}
       {showCompanies && <CompanyScreener />}
     </div>

@@ -4,7 +4,7 @@ import { measures, type MeasureOption } from './evolutionMeasures';
 
 /** Escolhas do gráfico. Uma conta que a empresa nova não tem dá lugar à primeira disponível. */
 export function useEvolutionChoice(
-  options: readonly MeasureOption[],
+  optionsFor: (period: EvolutionPeriod) => readonly MeasureOption[],
   annualOnly: boolean,
   initial: EvolutionMeasure = 'revenueBrl',
 ) {
@@ -12,10 +12,12 @@ export function useEvolutionChoice(
   const chosen = choice ?? initial;
   const [chosenPeriod, setPeriod] = useState<EvolutionPeriod>('quarter');
   const [othersOpen, setOthersOpen] = useState(false);
+  const period: EvolutionPeriod = annualOnly ? 'year' : chosenPeriod;
+  const options = optionsFor(period);
   const measure =
     options.find(({ key }) => key === chosen) ?? options[0] ?? (measures[0] as MeasureOption);
-  const period: EvolutionPeriod = annualOnly ? 'year' : chosenPeriod;
   return {
+    options,
     measure,
     period,
     othersOpen,

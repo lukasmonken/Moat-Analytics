@@ -39,6 +39,7 @@ import {
   capitalVerdict,
   type CapitalParameters,
 } from './CostOfCapital';
+import { AnnualCash, AnnualDividends } from './AnnualPanels';
 import { CompanyEvolution } from './CompanyEvolution';
 import { measuresFor, measureText } from './evolutionMeasures';
 import { sheetText, type SheetFigure } from './sheetText';
@@ -382,6 +383,13 @@ export function CompanySheet({
           history={history}
           restatedYear={restatedYear}
         />
+      )}
+
+      {history && history.years.length > 0 && (
+        <>
+          {isRoic && <AnnualCash title={title} history={history} restatedYear={restatedYear} />}
+          <AnnualDividends title={title} history={history} restatedYear={restatedYear} />
+        </>
       )}
 
       <Panel className="company-sheet__history" aria-labelledby="company-sheet-history">
