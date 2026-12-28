@@ -1,5 +1,11 @@
 # Changelog
 
+## Comparação de empresas
+
+- A **Ficha** compara duas ou três empresas lado a lado: preço, múltiplos, crescimento embutido, rentabilidade, custo do capital, dívida, crescimento, tamanho e posição no ranking. O endereço guarda a comparação.
+- **Baixar imagem para vídeo** gera uma tabela em 1920 × 1080 com até sete linhas à escolha, datas, fontes e as ressalvas que mudam a leitura. **Copiar comparação** leva tudo em texto.
+- Os gráficos de retorno anual lado a lado usam a mesma escala, para a altura das colunas ser comparável.
+
 ## Balanço anual sem espera
 
 - Ficha, Múltiplos, Empresas, Ranking, custo do capital e os arquivos usam o balanço anual de cada empresa assim que a CVM o recebe. Antes, esperavam 80% das empresas.
