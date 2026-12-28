@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CompanySearchField } from '../../shared/search/CompanySearchField';
 import { matchCompanies, normalizeSearch } from '../../shared/search/companySearch';
 import { Button, EmptyState, PageHeader, Panel, Select } from '../../shared/ui';
+import { ChangesRanking } from '../ranking/ChangesRanking';
 import { FundamentalRanking } from '../ranking/FundamentalRanking';
 import { RoicDrawdownRanking } from '../ranking/RoicDrawdownRanking';
 import { CompanyDirectory } from './CompanyDirectory';
@@ -164,7 +165,8 @@ export function ScreenerPage() {
   const [searchParams] = useSearchParams();
   const showCompanies = searchParams.get('visao') === 'companhias';
   const showDrawdown = !showCompanies && searchParams.get('ranking') === 'drawdown-roic';
-  const showFundamentals = !showCompanies && !showDrawdown;
+  const showChanges = !showCompanies && searchParams.get('ranking') === 'melhoras';
+  const showFundamentals = !showCompanies && !showDrawdown && !showChanges;
 
   return (
     <div className="feature-page module-page">
@@ -176,6 +178,9 @@ export function ScreenerPage() {
         <Link to="/screener" aria-current={showFundamentals ? 'page' : undefined}>
           Rankings
         </Link>
+        <Link to="/screener?ranking=melhoras" aria-current={showChanges ? 'page' : undefined}>
+          Melhoras e pioras
+        </Link>
         <Link to="/screener?ranking=drawdown-roic" aria-current={showDrawdown ? 'page' : undefined}>
           Drawdown do ROIC
         </Link>
@@ -184,6 +189,7 @@ export function ScreenerPage() {
         </Link>
       </nav>
       {showFundamentals && <FundamentalRanking />}
+      {showChanges && <ChangesRanking />}
       {showDrawdown && <RoicDrawdownRanking />}
       {showCompanies && <CompanyScreener />}
     </div>

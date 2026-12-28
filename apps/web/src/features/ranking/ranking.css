@@ -143,3 +143,18 @@
   display: grid;
   gap: 0.35rem;
 }
+
+.changes-missing {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+/* Seis filtros: três por linha no computador, sem sobra. */
+.changes-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 30%)), 1fr));
+}

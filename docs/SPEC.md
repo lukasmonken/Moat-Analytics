@@ -43,6 +43,8 @@ Pesquisa por empresa/ticker; filtros por índice (IBOV/SMLL/IDIV), setor e categ
 
 A página Empresas reúne todas as companhias da seleção anual em uma lista com setor, período, indicador e valor. O período inicial são os últimos 12 meses, com os cinco exercícios à escolha. Os detalhes de cada companhia mostram as principais contas usadas no cálculo, a fonte ou o motivo da indisponibilidade do indicador. A comparação de históricos reúne duas companhias com o mesmo indicador.
 
+A aba **Melhoras e pioras** do Screener ordena as empresas pela mudança de uma conta entre duas datas, com o valor inicial e o final sempre à vista.
+
 A página **Ficha** reúne os números de uma única companhia: preço, múltiplos com a mediana do setor, contas, evolução trimestral e anual, histórico e posição no ranking. Os valores são os mesmos das outras páginas. Com duas ou três empresas, a página vira uma comparação lado a lado, com texto para copiar e imagem de 1920 × 1080 com até sete linhas à escolha. O gráfico de evolução mostra receita, EBIT, lucro, margens, dívida e geração de caixa, também na comparação, com uma cor por empresa.
 
 ### 3.1 ROIC para as demais companhias

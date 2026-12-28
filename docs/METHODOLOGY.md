@@ -168,6 +168,16 @@ Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à
 
 A variação anual compara com o exercício anterior e fica vazia nos mesmos casos da trimestral.
 
+## Melhoras e pioras
+
+A lista compara a mesma conta em duas datas, com os valores dos gráficos da Ficha.
+
+- **Período.** O último trimestre contra o mesmo do ano anterior, o último exercício contra o anterior, ou contra o de quatro anos antes. O trimestre é o mais recente que pelo menos metade das empresas já entregou.
+- **Unidade.** Margens em pontos percentuais. As outras contas, em percentual ou em reais.
+- **Sem percentual.** Quando um dos lados é negativo ou zero, ou quando o valor inicial é menor que 2% da receita do período. Partindo de quase zero, o percentual fica enorme e não informa. Em reais, essas empresas entram.
+- **Direção.** Dívida menor conta como melhora. Nas outras contas, melhora é subir.
+- **Fora da lista.** Quem não tem uma das datas, ou mudou depois os números do ano anterior na comparação trimestral, aparece com o motivo. Bancos e seguradoras só entram no lucro.
+
 ## Resultados por trimestre
 
 `quarterly-results.v1` separa receita, EBIT e lucro dos controladores de cada trimestre. Do 1º ao 3º, vale a coluna de três meses do ITR ou, sem ela, a diferença entre dois acumulados. A CVM não publica o 4º:

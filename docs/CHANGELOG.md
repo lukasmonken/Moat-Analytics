@@ -1,5 +1,11 @@
 # Changelog
 
+## Melhoras e pioras, e cinco anos nos dados para IA
+
+- **Screener e Rankings** ganhou a aba **Melhoras e pioras**: quem mais melhorou e quem mais piorou em margens, dívida, geração de caixa, receita, EBIT ou lucro, no último trimestre, no último ano fechado ou em cinco anos. Filtra por setor, exporta em Excel e baixa a imagem deitada ou em pé.
+- Os arquivos de cada empresa para IA trazem margens, dívida e caixa das operações por trimestre e por ano. `ia/evolucao.csv` põe a evolução de todas em um arquivo só.
+- Os novos `dados/anos.json` e `.csv` trazem cinco exercícios por empresa. `dados/trimestres` ganhou margens, dívida e caixa das operações.
+
 ## Mais gráficos na Ficha e na comparação
 
 - O gráfico da **Ficha** troca entre trimestral e anual, com cinco exercícios. **Outros** abre margem bruta, margem líquida, dívida líquida, dívida bruta e geração de caixa.
