@@ -10,11 +10,14 @@ export interface ChartPoint {
 export function ColumnChart({
   title,
   points,
+  scale = points,
 }: {
   title?: string | undefined;
   points: ChartPoint[];
+  /** Pontos que definem a escala. Gráficos lado a lado usam os de todas as empresas. */
+  scale?: ChartPoint[];
 }) {
-  const known = points.flatMap(({ value }) => (value === null ? [] : [value]));
+  const known = scale.flatMap(({ value }) => (value === null ? [] : [value]));
   const minimum = Math.min(0, ...known);
   const span = Math.max(0, ...known) - minimum || 1;
   const height = (value: number) => (value / span) * 100;

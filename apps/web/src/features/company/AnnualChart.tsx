@@ -17,7 +17,12 @@ export function AnnualChart({ companies, years }: { companies: Company[]; years:
   return (
     <div className="annual-charts" aria-hidden="true">
       {series.map(({ name, points }) => (
-        <ColumnChart key={name} title={series.length > 1 ? name : undefined} points={points} />
+        <ColumnChart
+          key={name}
+          title={series.length > 1 ? name : undefined}
+          points={points}
+          scale={known}
+        />
       ))}
     </div>
   );
