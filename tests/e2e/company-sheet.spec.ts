@@ -147,7 +147,8 @@ test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ 
   await page.goto('./#/ficha?empresa=ITAU+UNIBANCO+HOLDING+S.A.');
   const bank = page.getByRole('region', { name: 'Lucro por trimestre', exact: true });
   await expect(bank.getByRole('columnheader')).toHaveText(['Trimestre', 'Lucro', 'Fonte']);
-  await expect(bank.getByRole('button')).toHaveCount(0);
+  await expect(bank.getByRole('group', { name: 'Conta do gráfico' })).toHaveCount(0);
+  await expect(bank.getByRole('button')).toHaveText(['Baixar gráfico para vídeo']);
 
   await page.goto('./#/ficha?empresa=BRADSA%C3%9ADE+S.A.');
   await expect(bank).toContainText('Odontoprev');
