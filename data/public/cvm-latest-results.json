@@ -5,7 +5,7 @@
     "asOf": "2026-11-18",
     "baseYear": 2025,
     "cutoffDate": "2026-12-23",
-    "generatedAt": "2026-12-28T00:45:39+00:00",
+    "generatedAt": "2026-12-28T17:36:13+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -17,29 +17,22 @@
         "kind": "dfp",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-        "retrievedAt": "2026-12-24T22:30:09+00:00"
+        "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+        "retrievedAt": "2026-12-28T12:24:32+00:00"
       },
       {
         "kind": "itr",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
-        "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
-        "retrievedAt": "2026-12-24T22:30:09+00:00"
+        "sha256": "dc93a39f1339ab4e21a689672a8c17f46bf26499ed0ac51dcf89222263c114a3",
+        "retrievedAt": "2026-12-28T12:24:30+00:00"
       },
       {
         "kind": "itr",
         "year": 2026,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
-        "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-        "retrievedAt": "2026-12-24T22:30:11+00:00"
-      },
-      {
-        "kind": "dfp",
-        "year": 2026,
-        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2026.zip",
-        "sha256": "7c492b90face01aecbc14abb57e85b71f0332645fb118c5718da70a62d60204a",
-        "retrievedAt": "2026-12-28T00:40:07+00:00"
+        "sha256": "71edd78bb4f7bcb8e48584970edfa480db822f98ac7c0e726a993cfe0f8dcae3",
+        "retrievedAt": "2026-12-28T12:24:33+00:00"
       }
     ]
   },
@@ -618,10 +611,8 @@
         "restated": false,
         "netIncomeBrl": 705247000,
         "returnRate": 0.12824390230654004,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.3571459616920704,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -634,10 +625,8 @@
         "restated": false,
         "netIncomeBrl": 701038000,
         "returnRate": 0.12567918431338554,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.5352083247902302,
+        "gaps": {}
       },
       "gap": null
     },
@@ -787,10 +776,8 @@
         "restated": false,
         "netIncomeBrl": -652881000,
         "returnRate": 0.03866770381024466,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 5.283162405683612,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -803,10 +790,8 @@
         "restated": false,
         "netIncomeBrl": -1089423000,
         "returnRate": 0.031474182481473566,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 5.950195782591515,
+        "gaps": {}
       },
       "gap": null
     },
@@ -923,10 +908,8 @@
         "restated": false,
         "netIncomeBrl": 161441000,
         "returnRate": 0.15991285024610127,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": -0.9125510279818897,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -939,10 +922,8 @@
         "restated": false,
         "netIncomeBrl": 159702000,
         "returnRate": 0.1480356763099975,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": -1.0316925967287403,
+        "gaps": {}
       },
       "gap": null
     },
@@ -1033,7 +1014,7 @@
         "restated": false,
         "netIncomeBrl": 663079000,
         "returnRate": 0.17919074516052821,
-        "leverage": 0.2848838384859575,
+        "leverage": 0.22640645337532742,
         "gaps": {}
       },
       "previous": {
@@ -1047,7 +1028,7 @@
         "restated": false,
         "netIncomeBrl": 562295000,
         "returnRate": 0.15711768750326283,
-        "leverage": 0.30918960221512765,
+        "leverage": 0.23964473100928105,
         "gaps": {}
       },
       "gap": null
@@ -1106,10 +1087,8 @@
         "restated": false,
         "netIncomeBrl": 167918000,
         "returnRate": 0.007883711323624028,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.02344062072555167,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -1122,10 +1101,8 @@
         "restated": false,
         "netIncomeBrl": 147516000,
         "returnRate": 0.003868052983373802,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.26206969147498455,
+        "gaps": {}
       },
       "gap": null
     },
@@ -1308,10 +1285,8 @@
         "restated": false,
         "netIncomeBrl": 473028000,
         "returnRate": 0.04347123021444133,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.857705364161605,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -1324,10 +1299,8 @@
         "restated": false,
         "netIncomeBrl": 701928000,
         "returnRate": 0.047873814631810147,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.7650010576047634,
+        "gaps": {}
       },
       "gap": null
     },
@@ -1510,10 +1483,8 @@
         "restated": false,
         "netIncomeBrl": 1157308000,
         "returnRate": 0.4930671248773291,
-        "leverage": null,
-        "gaps": {
-          "leverage": "Total de depreciação e amortização indisponível na DFC."
-        }
+        "leverage": 0.1976826225514461,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -1526,10 +1497,8 @@
         "restated": false,
         "netIncomeBrl": 1098648000,
         "returnRate": 0.4975871449980209,
-        "leverage": null,
-        "gaps": {
-          "leverage": "Total de depreciação e amortização indisponível na DFC."
-        }
+        "leverage": -0.02152349646127528,
+        "gaps": {}
       },
       "gap": null
     },
@@ -1582,7 +1551,7 @@
         "returnRate": 0.06962044145997157,
         "leverage": null,
         "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "leverage": "A conta de depreciação usada no exercício não aparece neste formulário."
         }
       },
       "previous": {
@@ -1598,7 +1567,7 @@
         "returnRate": 0.07961248187052257,
         "leverage": null,
         "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "leverage": "A conta de depreciação usada no exercício não aparece neste formulário."
         }
       },
       "gap": null
@@ -1617,10 +1586,8 @@
         "restated": false,
         "netIncomeBrl": 78203000,
         "returnRate": 0.1022011917253587,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.9667171930814062,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -1633,10 +1600,8 @@
         "restated": false,
         "netIncomeBrl": 55865000,
         "returnRate": 0.10260564850058634,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.7894604199450654,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2054,10 +2019,8 @@
         "restated": false,
         "netIncomeBrl": 433110000,
         "returnRate": 0.028778045339981462,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 5.526351061299996,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2070,10 +2033,8 @@
         "restated": false,
         "netIncomeBrl": 531142000,
         "returnRate": 0.038201828265368575,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 4.121522300902775,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2124,10 +2085,8 @@
         "restated": false,
         "netIncomeBrl": 287361000,
         "returnRate": 0.11714028658042988,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.318189960910197,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2140,10 +2099,8 @@
         "restated": false,
         "netIncomeBrl": 292940000,
         "returnRate": 0.12090578966351241,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.2282349259315333,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2194,10 +2151,8 @@
         "restated": false,
         "netIncomeBrl": 921049000,
         "returnRate": 0.1804723286635008,
-        "leverage": null,
-        "gaps": {
-          "leverage": "Total de depreciação e amortização indisponível na DFC."
-        }
+        "leverage": 0.8984410797911836,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2210,10 +2165,8 @@
         "restated": false,
         "netIncomeBrl": 915632000,
         "returnRate": 0.18130897886274258,
-        "leverage": null,
-        "gaps": {
-          "leverage": "Total de depreciação e amortização indisponível na DFC."
-        }
+        "leverage": 0.961905464954664,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2297,10 +2250,8 @@
         "restated": false,
         "netIncomeBrl": 315350000,
         "returnRate": 0.068990028765283,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.6435278750619475,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2313,10 +2264,8 @@
         "restated": false,
         "netIncomeBrl": 418827000,
         "returnRate": 0.07855014005561725,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.431305598933202,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2334,10 +2283,8 @@
         "restated": false,
         "netIncomeBrl": 1542863000,
         "returnRate": 0.22676449351691258,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.47209382487494217,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2350,10 +2297,8 @@
         "restated": false,
         "netIncomeBrl": 1531566000,
         "returnRate": 0.22875255880143394,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.47575280425675015,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2408,10 +2353,8 @@
         "restated": true,
         "netIncomeBrl": -215766000,
         "returnRate": 0.07270952993345296,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.773531604302385,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2424,10 +2367,8 @@
         "restated": false,
         "netIncomeBrl": -178869000,
         "returnRate": 0.07543995602692449,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 2.8786116697756765,
+        "gaps": {}
       },
       "gap": null
     },
@@ -2777,10 +2718,8 @@
         "restated": false,
         "netIncomeBrl": 69421000,
         "returnRate": 0.04155408235292583,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.5697545210156214,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -2793,10 +2732,8 @@
         "restated": false,
         "netIncomeBrl": 176927000,
         "returnRate": 0.04918633433358046,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.192235222059724,
+        "gaps": {}
       },
       "gap": null
     },
@@ -3665,7 +3602,7 @@
         "restated": false,
         "netIncomeBrl": 305309000,
         "returnRate": 0.23248236668356856,
-        "leverage": 0.34529840265920364,
+        "leverage": 0.351522868744883,
         "gaps": {}
       },
       "gap": null
@@ -3849,10 +3786,8 @@
         "restated": true,
         "netIncomeBrl": -350098000,
         "returnRate": 0.05516557645616683,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.954805625831218,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -3865,10 +3800,8 @@
         "restated": false,
         "netIncomeBrl": -346194000,
         "returnRate": 0.057359926283732196,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.956557264679784,
+        "gaps": {}
       },
       "gap": null
     },
@@ -4036,7 +3969,7 @@
         "restated": false,
         "netIncomeBrl": 596657000,
         "returnRate": 0.1114775931399029,
-        "leverage": 2.8596146716882536,
+        "leverage": 2.570468893115411,
         "gaps": {}
       },
       "previous": {
@@ -4050,7 +3983,7 @@
         "restated": false,
         "netIncomeBrl": 388387000,
         "returnRate": 0.0968272670559879,
-        "leverage": 3.3655796843786163,
+        "leverage": 2.9690461893444553,
         "gaps": {}
       },
       "gap": null
@@ -4135,7 +4068,7 @@
         "restated": false,
         "netIncomeBrl": 291150000,
         "returnRate": 0.24854149532864003,
-        "leverage": 0.01023675141101843,
+        "leverage": 0.009452410491506897,
         "gaps": {}
       },
       "previous": {
@@ -4149,7 +4082,7 @@
         "restated": false,
         "netIncomeBrl": 254011000,
         "returnRate": 0.25245033623990476,
-        "leverage": 0.0700319223615374,
+        "leverage": 0.06471139687605051,
         "gaps": {}
       },
       "gap": null
@@ -4333,10 +4266,8 @@
         "restated": false,
         "netIncomeBrl": 589796000,
         "returnRate": 0.06277977546446441,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.3076415772575727,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -4349,10 +4280,8 @@
         "restated": false,
         "netIncomeBrl": 588276000,
         "returnRate": 0.03047047934850097,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 7.521184425752401,
+        "gaps": {}
       },
       "gap": null
     },
@@ -4403,10 +4332,8 @@
         "restated": false,
         "netIncomeBrl": 5368387000,
         "returnRate": 0.1824946721505264,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.42930391888281,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -4419,10 +4346,8 @@
         "restated": false,
         "netIncomeBrl": 3457072000,
         "returnRate": 0.1414059061684078,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 1.623359084387614,
+        "gaps": {}
       },
       "gap": null
     },
@@ -4440,10 +4365,8 @@
         "restated": false,
         "netIncomeBrl": 143512000,
         "returnRate": 0.062130205332996354,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.8807223850188177,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -4456,10 +4379,8 @@
         "restated": false,
         "netIncomeBrl": 266558000,
         "returnRate": 0.08430180345539309,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 3.3149319134493367,
+        "gaps": {}
       },
       "gap": null
     },
@@ -4477,10 +4398,8 @@
         "restated": false,
         "netIncomeBrl": 220152000,
         "returnRate": 0.1633412826623866,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": -0.01234970181643053,
+        "gaps": {}
       },
       "previous": {
         "form": "ITR",
@@ -4493,10 +4412,8 @@
         "restated": false,
         "netIncomeBrl": 192456000,
         "returnRate": 0.13391945181242787,
-        "leverage": null,
-        "gaps": {
-          "leverage": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-        }
+        "leverage": 0.17753934990727452,
+        "gaps": {}
       },
       "gap": null
     },

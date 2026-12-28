@@ -1086,9 +1086,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 6.298704414278498,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 8.286481232461568,
@@ -1406,9 +1406,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 8.539620311892978,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 16.658931982406138,
@@ -1485,9 +1485,9 @@
           "reason": null
         },
         "dividendYield": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "Pagamento de dividendos ou JCP indisponível na DFC individual."
+          "value": 0.030494063532902065,
+          "status": "ok",
+          "reason": null
         }
       }
     },
@@ -1662,9 +1662,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 6.815344061678913,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 9.404253435374846,
@@ -1918,7 +1918,7 @@
           "reason": null
         },
         "evEbitda": {
-          "value": 1.6816809625870284,
+          "value": 1.3364865640382875,
           "status": "ok",
           "reason": null
         },
@@ -2105,9 +2105,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 5.990743030757871,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 50.487185126622634,
@@ -2489,9 +2489,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 4.368069593603157,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 7.44328163473018,
@@ -2873,9 +2873,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "Total de depreciação e amortização indisponível na DFC."
+          "value": 5.360948668247342,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 5.483781593506961,
@@ -3003,7 +3003,7 @@
         "evEbitda": {
           "value": null,
           "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "reason": "A conta de depreciação usada no exercício não aparece neste formulário."
         },
         "evEbit": {
           "value": 8.28075719779915,
@@ -3065,9 +3065,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 5.45040704608479,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 9.048332227938845,
@@ -3897,9 +3897,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 13.689486837007914,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 14.794353920512382,
@@ -4025,9 +4025,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 6.939965984105206,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 9.567401436659367,
@@ -4153,9 +4153,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "Total de depreciação e amortização indisponível na DFC."
+          "value": 4.7664826629772685,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 5.8558581793017135,
@@ -4345,9 +4345,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 3.4381926738357067,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 6.306806040978814,
@@ -4409,9 +4409,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 1.2982722306220877,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 1.7446932978181917,
@@ -4537,9 +4537,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 8.17902505831443,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 13.736304357859918,
@@ -5241,9 +5241,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 5.905741057961146,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 16.372661212354018,
@@ -7289,9 +7289,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 4.921811105108113,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 7.746422669833561,
@@ -7727,7 +7727,7 @@
           "reason": null
         },
         "evEbitda": {
-          "value": 6.357237019839612,
+          "value": 5.714434244391405,
           "status": "ok",
           "reason": null
         },
@@ -7919,7 +7919,7 @@
           "reason": null
         },
         "evEbitda": {
-          "value": 5.110113877528595,
+          "value": 4.718576439861085,
           "status": "ok",
           "reason": null
         },
@@ -8303,9 +8303,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 9.85911175264684,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 12.264223431001486,
@@ -8431,9 +8431,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 4.335744156213479,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 5.091528302719617,
@@ -8495,9 +8495,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 9.855250322108624,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 16.839831509124373,
@@ -8559,9 +8559,9 @@
           "reason": null
         },
         "evEbitda": {
-          "value": null,
-          "status": "unavailable",
-          "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+          "value": 3.9953380765654756,
+          "status": "ok",
+          "reason": null
         },
         "evEbit": {
           "value": 8.396305187510166,

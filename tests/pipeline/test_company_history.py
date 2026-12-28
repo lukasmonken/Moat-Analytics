@@ -6,7 +6,9 @@ from datetime import date
 
 from test_trailing_accounts import BALANCE, BANK, CODE, EBIT, INCOME, MINORITY, PARENT, REVENUE, Bundle, annual
 
-from apps.pipeline.src.moat_cvm.company_history import ALONE, METHOD, NO_BALANCE, UNCLEAR_PAYMENT, create_company_history
+from apps.pipeline.src.moat_cvm.company_history import (
+    ALONE, BLANK_BALANCE, METHOD, NO_BALANCE, UNCLEAR_PAYMENT, create_company_history,
+)
 from apps.pipeline.src.moat_cvm.sector_multiples import METHOD as BASE_METHOD
 
 GROSS = ("3.03", "Resultado Bruto")
@@ -109,6 +111,31 @@ class CompanyHistoryTest(unittest.TestCase):
         # Os dividendos já saem do balanço individual em todas as empresas.
         self.assertEqual({reason for field, reason in year["gaps"].items() if field != "dividendsJcpBrl"}, {ALONE})
 
+    def test_individual_is_accepted_when_the_next_filing_repeats_it(self):
+        def only_individual(revenue):
+            labels = {INCOME[1]: "Lucro/Prejuízo do Período", "Patrimônio Líquido Consolidado": "Patrimônio Líquido"}
+
+            def edit(files):
+                files["dfp", 2022] = Bundle("dfp", 2022)
+                files["dfp", 2022].filing(CODE, "2022-12-31", "2023-03-01", {
+                    ("ÚLTIMO", "2022-01-01", "2022-12-31"): {
+                        (statement, "ind"): [
+                            (code, labels.get(label, label), value) for code, label, value in rows
+                            if code not in (PARENT[0], MINORITY[0], "2.03.09")
+                        ]
+                        for (statement, _), rows in {**flows(revenue), **balance(240)}.items()
+                    },
+                })
+            return edit
+
+        # A DFP de 2023 traz 2022 consolidado com receita de 1.000 e o mesmo balanço.
+        year = self.build(edit=only_individual(1000))["years"][1]
+        self.assertEqual((year["revenueBrl"], year["ebitBrl"], year["netIncomeBrl"]), (1_000_000, 200_000, 100_000))
+        self.assertIsNotNone(year["grossDebtBrl"])
+        other = self.build(edit=only_individual(1100))["years"][1]
+        self.assertIsNone(other["revenueBrl"])
+        self.assertEqual(other["gaps"]["revenueBrl"], ALONE)
+
     def test_cash_flow_methods_must_agree(self):
         def disagree(files):
             rows = files["dfp", 2023].rows
@@ -131,7 +158,10 @@ class CompanyHistoryTest(unittest.TestCase):
             self.assertLessEqual(set(year["gaps"]), {"netIncomeBrl", "dividendsJcpBrl"})
             self.assertIsNone(year["ebitdaBrl"])
 
-    def cash(self, *, label="Depreciação e amortização", working=True, dividends=-30, group=-30, consolidated=0, dva=60, **company):
+    def cash(
+        self, *, label="Depreciação e amortização", working=True, dividends=-30, group=-30, consolidated=0, dva=60, blank=None, lease=None,
+        renamed=None, **company,
+    ):
         """Acrescenta depreciação de 60, giro de 80 para 110 e dividendos a todas as DFPs."""
         def add(files):
             for year in range(2021, 2026):
@@ -143,14 +173,17 @@ class CompanyHistoryTest(unittest.TestCase):
                     ]
                 more = Bundle("dfp", year)
                 giro = lambda clients: {
-                    ("BPA", "con"): [("1.01.03", "Contas a Receber", clients), ("1.01.04", "Estoques", 50)],
-                    ("BPP", "con"): [("2.01.02", "Fornecedores", 40)],
+                    ("BPA", "con"): [
+                        ("1.01.03", "Contas a Receber", clients), ("1.01.04", "Estoques", 50 if clients else 0),
+                    ],
+                    ("BPP", "con"): [("2.01.02", "Fornecedores", 40 if clients else 0)],
                 } if working else {}
                 more.filing(CODE, f"{year}-12-31", f"{year + 1}-03-01", {
                     ("ÚLTIMO", f"{year}-01-01", f"{year}-12-31"): {
                         **giro(100),
                         ("DFC_MI", "con"): [
                             ("6.01.01.02", label if year == 2023 else "Depreciação e amortização", 60),
+                            *([("6.01.01.03", renamed if renamed and year == 2023 else lease, 30)] if lease else []),
                             ("6.03.01", "Dividendos pagos", consolidated),
                         ],
                         ("DVA", "con"): [("7.04.01", "Depreciação, Amortização e Exaustão", -dva)],
@@ -158,7 +191,7 @@ class CompanyHistoryTest(unittest.TestCase):
                             ("6.03", "Caixa Líquido Atividades de Financiamento", group), ("6.03.01", "Dividendos pagos", dividends),
                         ],
                     },
-                    ("PENÚLTIMO", f"{year - 1}-01-01", f"{year - 1}-12-31"): giro(70),
+                    ("PENÚLTIMO", f"{year - 1}-01-01", f"{year - 1}-12-31"): giro(0 if year == blank else 70),
                 })
                 for key, lines in more.rows.items():
                     rows.setdefault(key, []).extend(lines)
@@ -180,6 +213,22 @@ class CompanyHistoryTest(unittest.TestCase):
         other = self.cash(label=unclear, dva=75)[2]
         self.assertIsNone(other["ebitdaBrl"])
         self.assertIn("epreciação", other["gaps"]["ebitdaBrl"])
+
+    def test_blank_working_capital_is_missing_and_not_zero(self):
+        years = self.cash(blank=2022)
+        self.assertIsNone(years[1]["workingCapitalChangeBrl"])
+        self.assertEqual(years[1]["gaps"]["workingCapitalChangeBrl"], BLANK_BALANCE)
+        self.assertEqual(years[2]["workingCapitalChangeBrl"], 30_000)
+
+    def test_separate_depreciation_lines_are_summed_in_every_year(self):
+        lease = "Depreciação de direito de uso"
+        years = self.cash(lease=lease, dva=90, ebitdaBrl=370_000)
+        self.assertEqual([year["ebitdaBrl"] for year in years], [110_000] * 4 + [370_000])
+        # Em 2023 a linha muda para um nome que o site não reconhece. A DVA mostra que falta uma parcela.
+        renamed = self.cash(lease=lease, renamed="Aluguéis IFRS", dva=90, ebitdaBrl=370_000)[2]
+        self.assertEqual(renamed["ebitdaBrl"], 110_000)
+        missing = self.cash(lease=lease, renamed="Aluguéis IFRS", dva=89, ebitdaBrl=370_000)[2]
+        self.assertIsNone(missing["ebitdaBrl"])
 
     def test_zero_dividends_need_the_consolidated_to_agree(self):
         self.assertEqual(self.cash(dividends=0, group=0)[0]["dividendsJcpBrl"], 0)

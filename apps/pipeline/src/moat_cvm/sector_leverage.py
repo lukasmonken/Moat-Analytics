@@ -22,6 +22,17 @@ AMORTIZATION = {"amortizacao", "amortizacoes", "amotizacao"}
 DEPLETION = {"exaustao", "exaustoes", "deplecao", "deplecoes"}
 ASSETS = ("direito de uso", "direitos de uso", "imobilizado", "intang", "mais valia", "arrendamento", "concessao")
 DVA_CODE = "7.04.01"
+DVA_OTHER_CODE = "7.04.02"
+DVA_OTHER_DETAIL = re.compile(r"7\.04\.02\.\d{2}")
+# A DVA pode ficar um pouco abaixo da DFC por causa dos créditos de PIS e Cofins sobre a depreciação.
+DVA_TOLERANCE = Decimal("0.01")
+DEPRECIATION_WORD = re.compile(r"\b(?:deprec|amortiz|amotiz|exaus|deple)")
+# Citam amortização, mas são juros, perdas, receita antecipada ou despesa de venda.
+OTHER_AMORTIZATION = re.compile(
+    r"\b(?:baixa|juros|custos? (?:de |da )?(?:transac|captac)|captac|emprestimo|debenture|divida|encargo|premio|"
+    r"desagio|impairment|recuperave|credito|reversao|provisao|contratos com clientes|comercializacao|"
+    r"despesas? antecipada|atualizacao monetaria)"
+)
 INVESTMENTS_CODE = "1.01.02"
 INVESTMENTS_LABEL = "aplicacoes financeiras"
 DVA_LABEL = "depreciacao, amortizacao e exaustao"
@@ -92,6 +103,11 @@ def _dva_row(rows: tuple[CsvRow, ...], code: str, label: str) -> CsvRow | None:
     return None
 
 
+def dva_evidence(row: CsvRow) -> bool:
+    code = row["CD_CONTA"]
+    return code in (DVA_CODE, DVA_IMPAIRMENT_CODE, DVA_OTHER_CODE) or DVA_OTHER_DETAIL.fullmatch(code) is not None
+
+
 def _account(statement: str, row: CsvRow) -> dict:
     return {
         "statement": statement,
@@ -120,6 +136,71 @@ def _corroborated_total(total: DFCRow, separate: DFCRow, dva_rows: tuple[CsvRow,
     if value > 0 or value != -normalize(total_row)[0]:
         return None
     return {**_account("DVA", dva), "amountBrl": amount(value)}
+
+
+def depreciation_lines(rows: list[DFCRow]) -> list[DFCRow]:
+    """Linhas de depreciação, amortização e exaustão da DFC com valor, inclusive as de direito de uso.
+
+    Linhas negativas são estornos e ficam fora.
+    """
+    lines = []
+    for statement, row in rows:
+        label = _label(row["DS_CONTA"])
+        if DEPRECIATION_WORD.search(label) and not OTHER_AMORTIZATION.search(label) and normalize(row)[0] > 0:
+            lines.append((statement, row))
+    codes = [row["CD_CONTA"] for _, row in lines]
+    if (
+        not lines or len({statement for statement, _ in lines}) != 1 or len(set(codes)) != len(codes)
+        or len({code.rsplit(".", 1)[0] for code in codes}) != 1
+    ):
+        raise ValueError("Linhas de depreciação e amortização sem leitura inequívoca na DFC.")
+    return sorted(lines, key=lambda entry: entry[1]["CD_CONTA"])
+
+
+def dva_depreciation_accounts(dva_rows: tuple[CsvRow, ...]) -> list[list[dict]]:
+    """A depreciação da DVA, sozinha e com a parcela publicada em outras retenções."""
+    main = _dva_row(dva_rows, DVA_CODE, DVA_LABEL)
+    if main is None:
+        return []
+    accounts = [{**_account("DVA", main), "amountBrl": amount(normalize(main)[0])}]
+    details = [row for row in dva_rows if DVA_OTHER_DETAIL.fullmatch(row["CD_CONTA"])]
+    others = [row for row in dva_rows if row["CD_CONTA"] == DVA_OTHER_CODE]
+    related = [
+        row for row in details
+        if DEPRECIATION_WORD.search(_label(row["DS_CONTA"])) and not OTHER_AMORTIZATION.search(_label(row["DS_CONTA"]))
+    ]
+    if len(others) != 1 or not related or len({row["CD_CONTA"] for row in details}) != len(details):
+        return [accounts]
+    # O valor pode vir só no total do grupo, como na C&A. O que não é amortização sai da conta.
+    value = normalize(others[0])[0] - sum(normalize(row)[0] for row in details if row not in related)
+    return [accounts, [*accounts, {**_account("DVA", others[0]), "amountBrl": amount(value)}]]
+
+
+def confirmed_lines(rows: list[DFCRow], dva_rows: tuple[CsvRow, ...]) -> tuple[Decimal, dict] | None:
+    """Soma as linhas separadas da DFC quando o total bate com a DVA do mesmo formulário."""
+    try:
+        lines = depreciation_lines(rows)
+    except ValueError:
+        return None
+    values = [normalize(row)[0] for _, row in lines]
+    total = sum(values, Decimal(0))
+    for accounts in dva_depreciation_accounts(dva_rows):
+        published = -sum(Decimal(str(account["amountBrl"])) for account in accounts)
+        if len(lines) == 1:
+            if total == published and len(accounts) == 1:
+                return total, {"depreciationAccount": _account(*lines[0]), "depreciationDvaAccount": accounts[0]}
+            continue
+        gap = abs(total - published)
+        # A diferença também precisa ser menor que a menor linha, para nenhuma sobrar nem faltar.
+        if published > 0 and gap <= published * DVA_TOLERANCE and gap < min(values):
+            return total, {
+                "depreciationAccounts": [
+                    {**_account(statement, row), "amountBrl": amount(value)}
+                    for (statement, row), value in zip(lines, values)
+                ],
+                "depreciationDvaAccounts": accounts,
+            }
+    return None
 
 
 def _split_impairment(rows: list[DFCRow], dva_rows: tuple[CsvRow, ...]) -> tuple[Decimal, dict] | None:
@@ -162,6 +243,9 @@ def _split_impairment(rows: list[DFCRow], dva_rows: tuple[CsvRow, ...]) -> tuple
 
 def _depreciation(rows: list[DFCRow], dva_rows: tuple[CsvRow, ...] = ()) -> tuple[Decimal, dict]:
     totals = [(statement, row) for statement, row in rows if _total(_label(row["DS_CONTA"]))]
+    confirmed = confirmed_lines(rows, dva_rows)
+    if confirmed is not None and (not totals or "depreciationAccounts" in confirmed[1]):
+        return confirmed
     if len(totals) > 1:
         raise ValueError("Mais de uma conta de depreciação e amortização na DFC.")
 
@@ -238,7 +322,7 @@ def _read_depreciation_rows(
                 ):
                     continue
                 if statement == "DVA":
-                    if row["CD_CONTA"] in (DVA_CODE, DVA_IMPAIRMENT_CODE) and row not in dva_rows[code]:
+                    if dva_evidence(row) and row not in dva_rows[code]:
                         dva_rows[code].append(row)
                 elif row["CD_CONTA"].startswith(GROUPS[statement]):
                     entry = statement, row
@@ -297,13 +381,9 @@ def _leverage(
     if net_debt is None:
         return {**result, "reason": "Dívida líquida indisponível no balanço de fechamento."}
     try:
-        try:
-            depreciation, evidence = _depreciation(rows, dva_rows)
-        except ValueError:
-            reviewed = review_cyrela_depreciation(issuer, filing, rows)
-            if reviewed is None:
-                raise
-            depreciation, evidence = reviewed
+        # A nota auditada vale mais que a soma das linhas.
+        reviewed = review_cyrela_depreciation(issuer, filing, rows)
+        depreciation, evidence = reviewed or _depreciation(rows, dva_rows)
         ebit = Decimal(str(inputs["ebitBrl"]))
         ebitda = ebit + depreciation
         if not ebitda.is_finite() or abs(ebitda) >= 2**53:

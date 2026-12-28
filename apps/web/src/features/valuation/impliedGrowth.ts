@@ -11,6 +11,7 @@ import { annualComparisonContext, type Company } from '../company/companyQuality
 import { formatDate } from '../company/financialPresentation';
 import { compareNames } from '../screener/presentation';
 import {
+  leaseNotice,
   baseFlow,
   buildValuationBase,
   type AutomaticValuationBase,
@@ -79,6 +80,9 @@ function flowWarnings(base: AutomaticValuationBase): GrowthRow['warnings'] {
             text: `A variação média do capital de giro supera o NOPAT. ${workingCapitalChangeBrl > 0 ? tooHigh : tooLow}`,
           },
         ]
+      : []),
+    ...(base.leaseDepreciationBrl
+      ? [{ label: 'Aluguéis no fluxo', text: `${leaseNotice} ${tooLow}` }]
       : []),
     ...(base.worksOutsideCapex
       ? [{ label: 'Obras fora do CAPEX', text: `${worksOutsideCapexNotice} ${tooLow}` }]

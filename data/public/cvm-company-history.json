@@ -5,7 +5,7 @@
     "asOf": "2026-11-18",
     "baseYear": 2025,
     "cutoffDate": "2026-12-23",
-    "generatedAt": "2026-12-28T13:13:25+00:00",
+    "generatedAt": "2026-12-28T17:39:09+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -18,7 +18,7 @@
         "year": 2021,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip",
         "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
-        "retrievedAt": "2026-12-28T12:33:41+00:00"
+        "retrievedAt": "2026-11-18T10:11:46+00:00"
       },
       {
         "kind": "dfp",
@@ -1606,12 +1606,10 @@
           "operatingCashBrl": 787284000,
           "grossDebtBrl": 110504000,
           "netDebtBrl": -472672000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 749978000,
           "workingCapitalChangeBrl": -117067000,
           "dividendsJcpBrl": 148590000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -1625,12 +1623,10 @@
           "operatingCashBrl": -638181000,
           "grossDebtBrl": 1275251000,
           "netDebtBrl": 627734000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 364613000,
           "workingCapitalChangeBrl": 723518000,
           "dividendsJcpBrl": 89283000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -1644,12 +1640,10 @@
           "operatingCashBrl": 371568000,
           "grossDebtBrl": 1485605000,
           "netDebtBrl": 563080000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": -1777736000,
           "workingCapitalChangeBrl": -306995000,
           "dividendsJcpBrl": 23000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -1663,12 +1657,10 @@
           "operatingCashBrl": 845031000,
           "grossDebtBrl": 1423524000,
           "netDebtBrl": -64987000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 301051000,
           "workingCapitalChangeBrl": -234742000,
           "dividendsJcpBrl": 18000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -1682,12 +1674,10 @@
           "operatingCashBrl": 612229000,
           "grossDebtBrl": 1235533000,
           "netDebtBrl": 679938000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 855282000,
           "workingCapitalChangeBrl": 255829000,
           "dividendsJcpBrl": 304065000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -2417,29 +2407,18 @@
           "endDate": "2023-12-31",
           "form": "DFP",
           "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=135146",
-          "revenueBrl": null,
-          "ebitBrl": null,
-          "netIncomeBrl": null,
-          "grossProfitBrl": null,
-          "totalIncomeBrl": null,
-          "operatingCashBrl": null,
-          "grossDebtBrl": null,
-          "netDebtBrl": null,
-          "ebitdaBrl": null,
-          "workingCapitalChangeBrl": null,
+          "revenueBrl": 1360967000,
+          "ebitBrl": 455087000,
+          "netIncomeBrl": 163283000,
+          "grossProfitBrl": 626830000,
+          "totalIncomeBrl": 163283000,
+          "operatingCashBrl": 125875000,
+          "grossDebtBrl": 2136720000,
+          "netDebtBrl": 1882315000,
+          "ebitdaBrl": 640739000,
+          "workingCapitalChangeBrl": -2254000,
           "dividendsJcpBrl": 100000000,
-          "gaps": {
-            "revenueBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossProfitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "totalIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "operatingCashBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitdaBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "workingCapitalChangeBrl": "A empresa só entregou o balanço individual neste exercício."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -2598,7 +2577,7 @@
           "operatingCashBrl": 1016884000,
           "grossDebtBrl": 4716372000,
           "netDebtBrl": 3120554000,
-          "ebitdaBrl": 1918896000,
+          "ebitdaBrl": 1953855000,
           "workingCapitalChangeBrl": -133403000,
           "dividendsJcpBrl": null,
           "gaps": {
@@ -2617,12 +2596,10 @@
           "operatingCashBrl": 416769000,
           "grossDebtBrl": 5874521000,
           "netDebtBrl": 2748562000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2006623000,
           "workingCapitalChangeBrl": -34212000,
           "dividendsJcpBrl": 99987000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -2636,12 +2613,10 @@
           "operatingCashBrl": 4661845000,
           "grossDebtBrl": 6418563000,
           "netDebtBrl": 3180169000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1751189000,
           "workingCapitalChangeBrl": 38314000,
           "dividendsJcpBrl": 2999626000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -2655,12 +2630,10 @@
           "operatingCashBrl": 600534000,
           "grossDebtBrl": 27215299000,
           "netDebtBrl": 20014750000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2004855000,
           "workingCapitalChangeBrl": 80202000,
           "dividendsJcpBrl": 399950000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -2674,12 +2647,10 @@
           "operatingCashBrl": 1394795000,
           "grossDebtBrl": 24685323000,
           "netDebtBrl": 20859196000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 4239087000,
           "workingCapitalChangeBrl": 67580000,
           "dividendsJcpBrl": 59586000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -2803,10 +2774,8 @@
           "netDebtBrl": 43398211000,
           "ebitdaBrl": 15132154000,
           "workingCapitalChangeBrl": -827025000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-          }
+          "dividendsJcpBrl": 3813501000,
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -2822,10 +2791,8 @@
           "netDebtBrl": 47311765000,
           "ebitdaBrl": 10411074000,
           "workingCapitalChangeBrl": -471851000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-          }
+          "dividendsJcpBrl": 1433059000,
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -2841,10 +2808,8 @@
           "netDebtBrl": 49657015000,
           "ebitdaBrl": 17351840000,
           "workingCapitalChangeBrl": 966244000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-          }
+          "dividendsJcpBrl": 864192000,
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -2860,10 +2825,8 @@
           "netDebtBrl": 51154360000,
           "ebitdaBrl": 26236679000,
           "workingCapitalChangeBrl": 923314000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-          }
+          "dividendsJcpBrl": 1296222000,
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -2879,10 +2842,8 @@
           "netDebtBrl": 60357817000,
           "ebitdaBrl": 8523501000,
           "workingCapitalChangeBrl": -1514763000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-          }
+          "dividendsJcpBrl": 12186149000,
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -3407,12 +3368,10 @@
           "operatingCashBrl": 200912000,
           "grossDebtBrl": 0,
           "netDebtBrl": -359295000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 162221000,
           "workingCapitalChangeBrl": 8445000,
           "dividendsJcpBrl": 17895000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -3426,12 +3385,10 @@
           "operatingCashBrl": 97705000,
           "grossDebtBrl": 0,
           "netDebtBrl": -262973000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 153484000,
           "workingCapitalChangeBrl": 74354000,
           "dividendsJcpBrl": 20322000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -3445,12 +3402,10 @@
           "operatingCashBrl": 167143000,
           "grossDebtBrl": 0,
           "netDebtBrl": -378610000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 186649000,
           "workingCapitalChangeBrl": 65184000,
           "dividendsJcpBrl": 40425000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -3464,12 +3419,10 @@
           "operatingCashBrl": 117609000,
           "grossDebtBrl": 19286000,
           "netDebtBrl": -221870000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 213054000,
           "workingCapitalChangeBrl": 399200000,
           "dividendsJcpBrl": 265424000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -3620,9 +3573,11 @@
           "grossDebtBrl": 283290000,
           "netDebtBrl": 28551000,
           "ebitdaBrl": 191894000,
-          "workingCapitalChangeBrl": 261876000,
+          "workingCapitalChangeBrl": null,
           "dividendsJcpBrl": 4700000,
-          "gaps": {}
+          "gaps": {
+            "workingCapitalChangeBrl": "As contas de capital de giro vieram zeradas no formulário da CVM."
+          }
         },
         {
           "endDate": "2023-12-31",
@@ -3808,7 +3763,7 @@
           "operatingCashBrl": 62839000,
           "grossDebtBrl": 48212000,
           "netDebtBrl": -70513000,
-          "ebitdaBrl": 532413000,
+          "ebitdaBrl": 531768000,
           "workingCapitalChangeBrl": 50595000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -4001,7 +3956,7 @@
           "operatingCashBrl": 480793000,
           "grossDebtBrl": 1374826000,
           "netDebtBrl": 324575000,
-          "ebitdaBrl": 339453000,
+          "ebitdaBrl": 677778000,
           "workingCapitalChangeBrl": 47919000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -4018,7 +3973,7 @@
           "operatingCashBrl": 1090374000,
           "grossDebtBrl": 2150832000,
           "netDebtBrl": 476741000,
-          "ebitdaBrl": 944771000,
+          "ebitdaBrl": 944772000,
           "workingCapitalChangeBrl": -328283000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -4052,7 +4007,7 @@
           "operatingCashBrl": 1485047000,
           "grossDebtBrl": 1498013000,
           "netDebtBrl": 94788000,
-          "ebitdaBrl": 1158372000,
+          "ebitdaBrl": 1516935000,
           "workingCapitalChangeBrl": -372125000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -4069,7 +4024,7 @@
           "operatingCashBrl": 1312329000,
           "grossDebtBrl": 960472000,
           "netDebtBrl": 185951000,
-          "ebitdaBrl": 1389161000,
+          "ebitdaBrl": 1764861000,
           "workingCapitalChangeBrl": 506346000,
           "dividendsJcpBrl": 101934000,
           "gaps": {}
@@ -4394,12 +4349,10 @@
           "operatingCashBrl": 759731000,
           "grossDebtBrl": 405319000,
           "netDebtBrl": 188807000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 957978000,
           "workingCapitalChangeBrl": 231871000,
           "dividendsJcpBrl": 102003000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -4413,12 +4366,10 @@
           "operatingCashBrl": 1194604000,
           "grossDebtBrl": 337992000,
           "netDebtBrl": -136110000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1334154000,
           "workingCapitalChangeBrl": 62760000,
           "dividendsJcpBrl": 448745000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -4432,12 +4383,10 @@
           "operatingCashBrl": 476565000,
           "grossDebtBrl": 271385000,
           "netDebtBrl": -70402000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 519751000,
           "workingCapitalChangeBrl": -92576000,
           "dividendsJcpBrl": 225870000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -4451,12 +4400,10 @@
           "operatingCashBrl": 357120000,
           "grossDebtBrl": 420556000,
           "netDebtBrl": -43530000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 432465000,
           "workingCapitalChangeBrl": 60847000,
           "dividendsJcpBrl": 173500000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -4470,12 +4417,10 @@
           "operatingCashBrl": 403186000,
           "grossDebtBrl": 364253000,
           "netDebtBrl": -8471000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 324989000,
           "workingCapitalChangeBrl": -119716000,
           "dividendsJcpBrl": 108515000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -4847,9 +4792,11 @@
           "grossDebtBrl": 19536350000,
           "netDebtBrl": 18697866000,
           "ebitdaBrl": 9136566000,
-          "workingCapitalChangeBrl": 3475360000,
+          "workingCapitalChangeBrl": null,
           "dividendsJcpBrl": 823671000,
-          "gaps": {}
+          "gaps": {
+            "workingCapitalChangeBrl": "As contas de capital de giro vieram zeradas no formulário da CVM."
+          }
         },
         {
           "endDate": "2024-12-31",
@@ -5588,7 +5535,7 @@
           "workingCapitalChangeBrl": 2940000,
           "dividendsJcpBrl": 0,
           "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+            "ebitdaBrl": "A DFC mostra menos depreciação e amortização que a DVA."
           }
         },
         {
@@ -5603,12 +5550,10 @@
           "operatingCashBrl": 117347000,
           "grossDebtBrl": 8204323000,
           "netDebtBrl": 8082551000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1235976000,
           "workingCapitalChangeBrl": 31865000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -5622,12 +5567,10 @@
           "operatingCashBrl": 679847000,
           "grossDebtBrl": 7775596000,
           "netDebtBrl": 7151113000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1649205000,
           "workingCapitalChangeBrl": 14632000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -5641,12 +5584,10 @@
           "operatingCashBrl": 867436000,
           "grossDebtBrl": 6873212000,
           "netDebtBrl": 6778247000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2278341000,
           "workingCapitalChangeBrl": 293962000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -5660,12 +5601,10 @@
           "operatingCashBrl": 1285616000,
           "grossDebtBrl": 6649824000,
           "netDebtBrl": 6571372000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2222270000,
           "workingCapitalChangeBrl": -19010000,
           "dividendsJcpBrl": 120297000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -6771,12 +6710,10 @@
           "operatingCashBrl": 382294000,
           "grossDebtBrl": 391228000,
           "netDebtBrl": -81824000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 396973000,
           "workingCapitalChangeBrl": 207197000,
           "dividendsJcpBrl": 165000000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -6790,12 +6727,10 @@
           "operatingCashBrl": 347366000,
           "grossDebtBrl": 480988000,
           "netDebtBrl": -81276000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 453037000,
           "workingCapitalChangeBrl": -28589000,
           "dividendsJcpBrl": 150000000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -6809,12 +6744,10 @@
           "operatingCashBrl": 455902000,
           "grossDebtBrl": 613352000,
           "netDebtBrl": -30278000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 607812000,
           "workingCapitalChangeBrl": -151078000,
           "dividendsJcpBrl": 328348000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -6828,12 +6761,10 @@
           "operatingCashBrl": 479564000,
           "grossDebtBrl": 986382000,
           "netDebtBrl": 11158000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 850809000,
           "workingCapitalChangeBrl": 15809000,
           "dividendsJcpBrl": 483537000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -6847,12 +6778,10 @@
           "operatingCashBrl": 747046000,
           "grossDebtBrl": 1474887000,
           "netDebtBrl": 119493000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1302938000,
           "workingCapitalChangeBrl": -39383000,
           "dividendsJcpBrl": 1352338000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -7167,12 +7096,10 @@
           "operatingCashBrl": -396758000,
           "grossDebtBrl": 3641588000,
           "netDebtBrl": 3435644000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1102960000,
           "workingCapitalChangeBrl": 1100047000,
           "dividendsJcpBrl": 200901000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -7186,12 +7113,10 @@
           "operatingCashBrl": -402798000,
           "grossDebtBrl": 4879009000,
           "netDebtBrl": 4749996000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 956763000,
           "workingCapitalChangeBrl": 720489000,
           "dividendsJcpBrl": 25034000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -7205,12 +7130,10 @@
           "operatingCashBrl": -615686000,
           "grossDebtBrl": 5158268000,
           "netDebtBrl": 4916476000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1192527000,
           "workingCapitalChangeBrl": 514973000,
           "dividendsJcpBrl": 317126000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -7224,12 +7147,10 @@
           "operatingCashBrl": 63449000,
           "grossDebtBrl": 5974580000,
           "netDebtBrl": 5442851000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2043612000,
           "workingCapitalChangeBrl": 1975906000,
           "dividendsJcpBrl": 223746000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -7368,12 +7289,10 @@
           "operatingCashBrl": 752975000,
           "grossDebtBrl": 706127000,
           "netDebtBrl": 564634000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 129368000,
           "workingCapitalChangeBrl": -10016000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -7387,12 +7306,10 @@
           "operatingCashBrl": 88471000,
           "grossDebtBrl": 881249000,
           "netDebtBrl": 812620000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 325471000,
           "workingCapitalChangeBrl": 13905000,
           "dividendsJcpBrl": 1144000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -7406,12 +7323,10 @@
           "operatingCashBrl": 205706000,
           "grossDebtBrl": 1168367000,
           "netDebtBrl": 838712000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 494147000,
           "workingCapitalChangeBrl": 42259000,
           "dividendsJcpBrl": 2148000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -7425,12 +7340,10 @@
           "operatingCashBrl": 288810000,
           "grossDebtBrl": 1347339000,
           "netDebtBrl": 1056386000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 573194000,
           "workingCapitalChangeBrl": -2291000,
           "dividendsJcpBrl": 5273000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -7444,12 +7357,10 @@
           "operatingCashBrl": 392678000,
           "grossDebtBrl": 1626263000,
           "netDebtBrl": 1161626000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 620814000,
           "workingCapitalChangeBrl": 2558000,
           "dividendsJcpBrl": 4266000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -8538,7 +8449,7 @@
           "operatingCashBrl": 2853204000,
           "grossDebtBrl": 22472050000,
           "netDebtBrl": 12324849000,
-          "ebitdaBrl": 2164688000,
+          "ebitdaBrl": 2181044000,
           "workingCapitalChangeBrl": -1852281000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -8555,7 +8466,7 @@
           "operatingCashBrl": 3840872000,
           "grossDebtBrl": 16713435000,
           "netDebtBrl": 7233486000,
-          "ebitdaBrl": 527466000,
+          "ebitdaBrl": 530178000,
           "workingCapitalChangeBrl": 129849000,
           "dividendsJcpBrl": 0,
           "gaps": {}
@@ -8725,29 +8636,18 @@
           "endDate": "2021-12-31",
           "form": "DFP",
           "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112347",
-          "revenueBrl": null,
-          "ebitBrl": null,
-          "netIncomeBrl": null,
-          "grossProfitBrl": null,
-          "totalIncomeBrl": null,
-          "operatingCashBrl": null,
-          "grossDebtBrl": null,
-          "netDebtBrl": null,
-          "ebitdaBrl": null,
-          "workingCapitalChangeBrl": null,
+          "revenueBrl": 7528710000,
+          "ebitBrl": 373989000,
+          "netIncomeBrl": 164457000,
+          "grossProfitBrl": 2420563000,
+          "totalIncomeBrl": 164457000,
+          "operatingCashBrl": 136402000,
+          "grossDebtBrl": 1189611000,
+          "netDebtBrl": 535490000,
+          "ebitdaBrl": 652643000,
+          "workingCapitalChangeBrl": 240652000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "revenueBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossProfitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "totalIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "operatingCashBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitdaBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "workingCapitalChangeBrl": "A empresa só entregou o balanço individual neste exercício."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -9922,12 +9822,10 @@
           "operatingCashBrl": 8992000,
           "grossDebtBrl": 29359000,
           "netDebtBrl": -32686000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 314567000,
           "workingCapitalChangeBrl": 222631000,
           "dividendsJcpBrl": 96238000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -9941,12 +9839,10 @@
           "operatingCashBrl": -349661000,
           "grossDebtBrl": 527526000,
           "netDebtBrl": 478423000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 252963000,
           "workingCapitalChangeBrl": 267150000,
           "dividendsJcpBrl": 171789000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -9960,12 +9856,10 @@
           "operatingCashBrl": -228599000,
           "grossDebtBrl": 856171000,
           "netDebtBrl": 771985000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 213446000,
           "workingCapitalChangeBrl": 188647000,
           "dividendsJcpBrl": 44692000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -9979,12 +9873,10 @@
           "operatingCashBrl": -28991000,
           "grossDebtBrl": 1136382000,
           "netDebtBrl": 1065001000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 363597000,
           "workingCapitalChangeBrl": 91933000,
           "dividendsJcpBrl": 235677000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -9998,12 +9890,10 @@
           "operatingCashBrl": 503785000,
           "grossDebtBrl": 1705985000,
           "netDebtBrl": 1639410000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 462747000,
           "workingCapitalChangeBrl": -87243000,
           "dividendsJcpBrl": 338883000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -10318,12 +10208,10 @@
           "operatingCashBrl": 245036000,
           "grossDebtBrl": 975436000,
           "netDebtBrl": 611837000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 388698000,
           "workingCapitalChangeBrl": 237366000,
           "dividendsJcpBrl": 72569000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -10337,12 +10225,10 @@
           "operatingCashBrl": -105071000,
           "grossDebtBrl": 921870000,
           "netDebtBrl": 354015000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 453119000,
           "workingCapitalChangeBrl": -3994000,
           "dividendsJcpBrl": 70110000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -10356,12 +10242,10 @@
           "operatingCashBrl": 1037516000,
           "grossDebtBrl": 878142000,
           "netDebtBrl": -172270000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 667248000,
           "workingCapitalChangeBrl": 25616000,
           "dividendsJcpBrl": 111267000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -10375,12 +10259,10 @@
           "operatingCashBrl": 113984000,
           "grossDebtBrl": 1111178000,
           "netDebtBrl": 266297000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 677883000,
           "workingCapitalChangeBrl": 115466000,
           "dividendsJcpBrl": 162805000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -10394,12 +10276,10 @@
           "operatingCashBrl": 1530042000,
           "grossDebtBrl": 2748800000,
           "netDebtBrl": 1432552000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 991530000,
           "workingCapitalChangeBrl": 452249000,
           "dividendsJcpBrl": 163658000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -10714,12 +10594,10 @@
           "operatingCashBrl": 367354000,
           "grossDebtBrl": 2064905000,
           "netDebtBrl": 1412471000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 735769000,
           "workingCapitalChangeBrl": 383091000,
           "dividendsJcpBrl": 525000000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -10733,11 +10611,10 @@
           "operatingCashBrl": 403541000,
           "grossDebtBrl": 3296124000,
           "netDebtBrl": 2406965000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1122329000,
           "workingCapitalChangeBrl": 549059000,
           "dividendsJcpBrl": null,
           "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC.",
             "dividendsJcpBrl": "O balanço consolidado mostra dividendos pagos que não aparecem no individual da empresa."
           }
         },
@@ -10753,12 +10630,10 @@
           "operatingCashBrl": 423857000,
           "grossDebtBrl": 3030491000,
           "netDebtBrl": 2040763000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1376961000,
           "workingCapitalChangeBrl": 461401000,
           "dividendsJcpBrl": 174124000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -10772,12 +10647,10 @@
           "operatingCashBrl": 752529000,
           "grossDebtBrl": 5207292000,
           "netDebtBrl": 3739028000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1674954000,
           "workingCapitalChangeBrl": 843523000,
           "dividendsJcpBrl": 215094000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -10791,12 +10664,10 @@
           "operatingCashBrl": 786118000,
           "grossDebtBrl": 6220989000,
           "netDebtBrl": 2328375000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1853563000,
           "workingCapitalChangeBrl": 452788000,
           "dividendsJcpBrl": 219276000,
-          "gaps": {
-            "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -11325,7 +11196,7 @@
           "workingCapitalChangeBrl": 432282000,
           "dividendsJcpBrl": 28637000,
           "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+            "ebitdaBrl": "A DFC mostra menos depreciação e amortização que a DVA."
           }
         },
         {
@@ -11340,12 +11211,10 @@
           "operatingCashBrl": 625410000,
           "grossDebtBrl": 3008466000,
           "netDebtBrl": 2132552000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 946109000,
           "workingCapitalChangeBrl": 251849000,
           "dividendsJcpBrl": 33085000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -11359,12 +11228,10 @@
           "operatingCashBrl": 1069935000,
           "grossDebtBrl": 2917310000,
           "netDebtBrl": 1920597000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1040094000,
           "workingCapitalChangeBrl": 146980000,
           "dividendsJcpBrl": 42284000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -11378,12 +11245,10 @@
           "operatingCashBrl": 641706000,
           "grossDebtBrl": 2937837000,
           "netDebtBrl": 2257868000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 992207000,
           "workingCapitalChangeBrl": 144422000,
           "dividendsJcpBrl": 127358000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -11505,12 +11370,10 @@
           "operatingCashBrl": 30439000,
           "grossDebtBrl": 3576867000,
           "netDebtBrl": 1851092000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 961545000,
           "workingCapitalChangeBrl": 1722396000,
           "dividendsJcpBrl": 173624000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -11524,12 +11387,10 @@
           "operatingCashBrl": 1107540000,
           "grossDebtBrl": 4083946000,
           "netDebtBrl": 2039797000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 961948000,
           "workingCapitalChangeBrl": 115835000,
           "dividendsJcpBrl": 201401000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -11543,12 +11404,10 @@
           "operatingCashBrl": 1327995000,
           "grossDebtBrl": 3508856000,
           "netDebtBrl": 2222873000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1052397000,
           "workingCapitalChangeBrl": -620278000,
           "dividendsJcpBrl": 60136000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -11562,12 +11421,10 @@
           "operatingCashBrl": 1505901000,
           "grossDebtBrl": 1970996000,
           "netDebtBrl": 812790000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1454030000,
           "workingCapitalChangeBrl": 353005000,
           "dividendsJcpBrl": 59797000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -11581,13 +11438,10 @@
           "operatingCashBrl": 922562000,
           "grossDebtBrl": 2463246000,
           "netDebtBrl": 1047803000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 3137876000,
           "workingCapitalChangeBrl": 563103000,
-          "dividendsJcpBrl": null,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
-            "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
-          }
+          "dividendsJcpBrl": 1129030000,
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -11709,12 +11563,10 @@
           "operatingCashBrl": 212410000,
           "grossDebtBrl": 5595931000,
           "netDebtBrl": 5248675000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1438355000,
           "workingCapitalChangeBrl": 43521000,
           "dividendsJcpBrl": 285120000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -11728,12 +11580,10 @@
           "operatingCashBrl": 971907000,
           "grossDebtBrl": 11717681000,
           "netDebtBrl": 10449766000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2031416000,
           "workingCapitalChangeBrl": 889061000,
           "dividendsJcpBrl": 17945000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -11912,12 +11762,10 @@
           "operatingCashBrl": 47731000,
           "grossDebtBrl": 4937257000,
           "netDebtBrl": 4860803000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 423544000,
           "workingCapitalChangeBrl": 56428000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -11931,12 +11779,10 @@
           "operatingCashBrl": 514575000,
           "grossDebtBrl": 4550256000,
           "netDebtBrl": 4148711000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 673664000,
           "workingCapitalChangeBrl": -64413000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -11950,12 +11796,10 @@
           "operatingCashBrl": 441616000,
           "grossDebtBrl": 4296315000,
           "netDebtBrl": 3632396000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 737282000,
           "workingCapitalChangeBrl": -65203000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -11969,12 +11813,10 @@
           "operatingCashBrl": 121882000,
           "grossDebtBrl": 5119667000,
           "netDebtBrl": 4131217000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 49156000,
           "workingCapitalChangeBrl": 119710000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -11988,12 +11830,10 @@
           "operatingCashBrl": 1055645000,
           "grossDebtBrl": 3728137000,
           "netDebtBrl": 2644890000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 942276000,
           "workingCapitalChangeBrl": -76064000,
           "dividendsJcpBrl": 0,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -14058,12 +13898,10 @@
           "operatingCashBrl": 4891249000,
           "grossDebtBrl": 29338419000,
           "netDebtBrl": 22933219000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 8203215000,
           "workingCapitalChangeBrl": 1124061000,
           "dividendsJcpBrl": 402000000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -14077,12 +13915,10 @@
           "operatingCashBrl": 8420814000,
           "grossDebtBrl": 27540612000,
           "netDebtBrl": 22856667000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 9859749000,
           "workingCapitalChangeBrl": -126853000,
           "dividendsJcpBrl": 1660000000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -14096,12 +13932,10 @@
           "operatingCashBrl": 7592726000,
           "grossDebtBrl": 31341244000,
           "netDebtBrl": 21782415000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 7575792000,
           "workingCapitalChangeBrl": -2032000,
           "dividendsJcpBrl": 1358000000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -14115,12 +13949,10 @@
           "operatingCashBrl": 7425327000,
           "grossDebtBrl": 39704237000,
           "netDebtBrl": 32968066000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 8460993000,
           "workingCapitalChangeBrl": -86949000,
           "dividendsJcpBrl": 1562624000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -14134,12 +13966,10 @@
           "operatingCashBrl": 6396244000,
           "grossDebtBrl": 36721042000,
           "netDebtBrl": 26615026000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 9470786000,
           "workingCapitalChangeBrl": -141606000,
           "dividendsJcpBrl": 957000000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -16991,12 +16821,10 @@
           "operatingCashBrl": 6485584000,
           "grossDebtBrl": 29031254000,
           "netDebtBrl": 23802181000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 11845097000,
           "workingCapitalChangeBrl": 1506112000,
           "dividendsJcpBrl": 768204000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -20350,12 +20178,10 @@
           "operatingCashBrl": 2581808000,
           "grossDebtBrl": 9607358000,
           "netDebtBrl": 5785498000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1355186000,
           "workingCapitalChangeBrl": 332421000,
           "dividendsJcpBrl": 84066000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -21278,7 +21104,7 @@
           "operatingCashBrl": 435090000,
           "grossDebtBrl": 2587759000,
           "netDebtBrl": 2447979000,
-          "ebitdaBrl": 2059237000,
+          "ebitdaBrl": 2192524000,
           "workingCapitalChangeBrl": 1350617000,
           "dividendsJcpBrl": 199690000,
           "gaps": {}
@@ -21295,7 +21121,7 @@
           "operatingCashBrl": 1991777000,
           "grossDebtBrl": 3454271000,
           "netDebtBrl": 2218496000,
-          "ebitdaBrl": 2683107000,
+          "ebitdaBrl": 2993850000,
           "workingCapitalChangeBrl": 154526000,
           "dividendsJcpBrl": 504422000,
           "gaps": {}
@@ -21312,7 +21138,7 @@
           "operatingCashBrl": 1852819000,
           "grossDebtBrl": 4393379000,
           "netDebtBrl": 2779676000,
-          "ebitdaBrl": 2154869000,
+          "ebitdaBrl": 2454411000,
           "workingCapitalChangeBrl": 582792000,
           "dividendsJcpBrl": 592600000,
           "gaps": {}
@@ -21329,7 +21155,7 @@
           "operatingCashBrl": 1480131000,
           "grossDebtBrl": 5598404000,
           "netDebtBrl": 3618829000,
-          "ebitdaBrl": 1799351000,
+          "ebitdaBrl": 2088453000,
           "workingCapitalChangeBrl": -364742000,
           "dividendsJcpBrl": 385755000,
           "gaps": {}
@@ -21346,7 +21172,7 @@
           "operatingCashBrl": 1808281000,
           "grossDebtBrl": 7728284000,
           "netDebtBrl": 5080698000,
-          "ebitdaBrl": 2193133000,
+          "ebitdaBrl": 2529396000,
           "workingCapitalChangeBrl": 3202000,
           "dividendsJcpBrl": 638311000,
           "gaps": {}
@@ -21859,7 +21685,7 @@
           "operatingCashBrl": 53501000,
           "grossDebtBrl": 198613000,
           "netDebtBrl": 51485000,
-          "ebitdaBrl": 149424000,
+          "ebitdaBrl": 178274000,
           "workingCapitalChangeBrl": 75667000,
           "dividendsJcpBrl": 51816000,
           "gaps": {}
@@ -21876,7 +21702,7 @@
           "operatingCashBrl": 207790000,
           "grossDebtBrl": 155303000,
           "netDebtBrl": -34996000,
-          "ebitdaBrl": 223307000,
+          "ebitdaBrl": 254277000,
           "workingCapitalChangeBrl": 16034000,
           "dividendsJcpBrl": 73963000,
           "gaps": {}
@@ -21893,7 +21719,7 @@
           "operatingCashBrl": 216436000,
           "grossDebtBrl": 172269000,
           "netDebtBrl": -60270000,
-          "ebitdaBrl": 250880000,
+          "ebitdaBrl": 281302000,
           "workingCapitalChangeBrl": 30371000,
           "dividendsJcpBrl": 112754000,
           "gaps": {}
@@ -21910,7 +21736,7 @@
           "operatingCashBrl": 258687000,
           "grossDebtBrl": 177073000,
           "netDebtBrl": -64262000,
-          "ebitdaBrl": 394839000,
+          "ebitdaBrl": 424328000,
           "workingCapitalChangeBrl": 82766000,
           "dividendsJcpBrl": 178691000,
           "gaps": {}
@@ -21927,7 +21753,7 @@
           "operatingCashBrl": 243240000,
           "grossDebtBrl": 202017000,
           "netDebtBrl": 88157000,
-          "ebitdaBrl": 358143000,
+          "ebitdaBrl": 388604000,
           "workingCapitalChangeBrl": 20161000,
           "dividendsJcpBrl": 292104000,
           "gaps": {}
@@ -22263,9 +22089,11 @@
           "grossDebtBrl": 4969825000,
           "netDebtBrl": 2421112000,
           "ebitdaBrl": 9987091000,
-          "workingCapitalChangeBrl": -580018000,
+          "workingCapitalChangeBrl": null,
           "dividendsJcpBrl": 1199201000,
-          "gaps": {}
+          "gaps": {
+            "workingCapitalChangeBrl": "As contas de capital de giro vieram zeradas no formulário da CVM."
+          }
         },
         {
           "endDate": "2023-12-31",
@@ -22288,28 +22116,18 @@
           "endDate": "2024-12-31",
           "form": "DFP",
           "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=144695",
-          "revenueBrl": null,
-          "ebitBrl": null,
-          "netIncomeBrl": null,
-          "grossProfitBrl": null,
-          "totalIncomeBrl": null,
-          "operatingCashBrl": null,
-          "grossDebtBrl": null,
-          "netDebtBrl": null,
-          "ebitdaBrl": null,
-          "workingCapitalChangeBrl": 570563000,
+          "revenueBrl": 25447930000,
+          "ebitBrl": 5506687000,
+          "netIncomeBrl": 3153881000,
+          "grossProfitBrl": 13554815000,
+          "totalIncomeBrl": 3153881000,
+          "operatingCashBrl": 12331543000,
+          "grossDebtBrl": 3035501000,
+          "netDebtBrl": -223242000,
+          "ebitdaBrl": 12532722000,
+          "workingCapitalChangeBrl": 555115000,
           "dividendsJcpBrl": 2720095000,
-          "gaps": {
-            "revenueBrl": "A empresa não preencheu a conta neste formulário.",
-            "ebitBrl": "A empresa não preencheu a conta neste formulário.",
-            "netIncomeBrl": "A empresa não preencheu a conta neste formulário.",
-            "grossProfitBrl": "A empresa não preencheu a conta neste formulário.",
-            "totalIncomeBrl": "A empresa não preencheu a conta neste formulário.",
-            "operatingCashBrl": "A empresa não preencheu a conta neste formulário.",
-            "grossDebtBrl": "Capital investido incompatível no balanço.",
-            "netDebtBrl": "Capital investido incompatível no balanço.",
-            "ebitdaBrl": "EBIT indisponível no exercício."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -23038,29 +22856,18 @@
           "endDate": "2021-12-31",
           "form": "DFP",
           "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=111851",
-          "revenueBrl": null,
-          "ebitBrl": null,
-          "netIncomeBrl": null,
-          "grossProfitBrl": null,
-          "totalIncomeBrl": null,
-          "operatingCashBrl": null,
-          "grossDebtBrl": null,
-          "netDebtBrl": null,
-          "ebitdaBrl": null,
-          "workingCapitalChangeBrl": null,
+          "revenueBrl": 5339317000,
+          "ebitBrl": 353594000,
+          "netIncomeBrl": 430306000,
+          "grossProfitBrl": 701054000,
+          "totalIncomeBrl": 430306000,
+          "operatingCashBrl": 105523000,
+          "grossDebtBrl": 799700000,
+          "netDebtBrl": 448110000,
+          "ebitdaBrl": 381058000,
+          "workingCapitalChangeBrl": 355383000,
           "dividendsJcpBrl": 25721000,
-          "gaps": {
-            "revenueBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossProfitBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "totalIncomeBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "operatingCashBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "grossDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "netDebtBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "ebitdaBrl": "A empresa só entregou o balanço individual neste exercício.",
-            "workingCapitalChangeBrl": "A empresa só entregou o balanço individual neste exercício."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -23074,12 +22881,10 @@
           "operatingCashBrl": 257697000,
           "grossDebtBrl": 1096070000,
           "netDebtBrl": 371756000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 575397000,
           "workingCapitalChangeBrl": 228296000,
           "dividendsJcpBrl": 7595000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -23093,12 +22898,10 @@
           "operatingCashBrl": 863505000,
           "grossDebtBrl": 1272512000,
           "netDebtBrl": 244029000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 499287000,
           "workingCapitalChangeBrl": -396023000,
           "dividendsJcpBrl": 57238000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -23112,12 +22915,10 @@
           "operatingCashBrl": 726212000,
           "grossDebtBrl": 2066879000,
           "netDebtBrl": 370021000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1340661000,
           "workingCapitalChangeBrl": 531442000,
           "dividendsJcpBrl": 58411000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -23131,12 +22932,10 @@
           "operatingCashBrl": 602294000,
           "grossDebtBrl": 4660963000,
           "netDebtBrl": 2100897000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 658376000,
           "workingCapitalChangeBrl": 370905000,
           "dividendsJcpBrl": 95059000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -23451,12 +23250,10 @@
           "operatingCashBrl": 2585960000,
           "grossDebtBrl": 17725954000,
           "netDebtBrl": 15445880000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 2683214000,
           "workingCapitalChangeBrl": -1588729000,
           "dividendsJcpBrl": 694406000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2022-12-31",
@@ -23470,12 +23267,10 @@
           "operatingCashBrl": 2004694000,
           "grossDebtBrl": 13274130000,
           "netDebtBrl": 7652361000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 4369593000,
           "workingCapitalChangeBrl": 457398000,
           "dividendsJcpBrl": 635725000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2023-12-31",
@@ -23489,12 +23284,10 @@
           "operatingCashBrl": 3849822000,
           "grossDebtBrl": 13291951000,
           "netDebtBrl": 7366263000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 5732619000,
           "workingCapitalChangeBrl": 1587412000,
           "dividendsJcpBrl": 380898000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -23508,12 +23301,10 @@
           "operatingCashBrl": 3735576000,
           "grossDebtBrl": 15787262000,
           "netDebtBrl": 13715669000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 6156184000,
           "workingCapitalChangeBrl": -453172000,
           "dividendsJcpBrl": 713066000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -23527,12 +23318,10 @@
           "operatingCashBrl": 5452502000,
           "grossDebtBrl": 21832894000,
           "netDebtBrl": 18657769000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 6565426000,
           "workingCapitalChangeBrl": 434457000,
           "dividendsJcpBrl": 1892861000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -23691,12 +23480,10 @@
           "operatingCashBrl": 1065124000,
           "grossDebtBrl": 2061387000,
           "netDebtBrl": 718183000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1226611000,
           "workingCapitalChangeBrl": -297491000,
           "dividendsJcpBrl": 345392000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -23710,12 +23497,10 @@
           "operatingCashBrl": 692727000,
           "grossDebtBrl": 2317982000,
           "netDebtBrl": 1472640000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 947997000,
           "workingCapitalChangeBrl": 234644000,
           "dividendsJcpBrl": 438648000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -23729,12 +23514,10 @@
           "operatingCashBrl": 1109123000,
           "grossDebtBrl": 3526567000,
           "netDebtBrl": 3006296000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 1109677000,
           "workingCapitalChangeBrl": 102377000,
           "dividendsJcpBrl": 1319692000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -23856,12 +23639,10 @@
           "operatingCashBrl": 310133000,
           "grossDebtBrl": 0,
           "netDebtBrl": -98385000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 347776000,
           "workingCapitalChangeBrl": 43869000,
           "dividendsJcpBrl": 788000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2024-12-31",
@@ -23875,12 +23656,10 @@
           "operatingCashBrl": 377320000,
           "grossDebtBrl": 0,
           "netDebtBrl": -183445000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 436143000,
           "workingCapitalChangeBrl": -10848000,
           "dividendsJcpBrl": 558000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         },
         {
           "endDate": "2025-12-31",
@@ -23894,12 +23673,10 @@
           "operatingCashBrl": 532656000,
           "grossDebtBrl": 0,
           "netDebtBrl": -451624000,
-          "ebitdaBrl": null,
+          "ebitdaBrl": 474630000,
           "workingCapitalChangeBrl": 5510000,
           "dividendsJcpBrl": 1110000,
-          "gaps": {
-            "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-          }
+          "gaps": {}
         }
       ],
       "quarters": [
@@ -24461,7 +24238,7 @@
           "operatingCashBrl": 438198000,
           "grossDebtBrl": 599216000,
           "netDebtBrl": 29744000,
-          "ebitdaBrl": 581543000,
+          "ebitdaBrl": 583350000,
           "workingCapitalChangeBrl": 93215000,
           "dividendsJcpBrl": 129429000,
           "gaps": {}

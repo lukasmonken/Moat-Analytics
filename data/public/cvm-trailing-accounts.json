@@ -5,7 +5,7 @@
     "asOf": "2026-11-18",
     "baseYear": 2025,
     "cutoffDate": "2026-12-23",
-    "generatedAt": "2026-12-26T03:18:25+00:00",
+    "generatedAt": "2026-12-28T17:36:16+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -17,22 +17,22 @@
         "kind": "dfp",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-        "retrievedAt": "2026-12-22T17:35:35+00:00"
+        "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+        "retrievedAt": "2026-12-28T12:24:32+00:00"
       },
       {
         "kind": "itr",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
-        "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
-        "retrievedAt": "2026-12-26T03:18:01+00:00"
+        "sha256": "dc93a39f1339ab4e21a689672a8c17f46bf26499ed0ac51dcf89222263c114a3",
+        "retrievedAt": "2026-12-28T12:24:30+00:00"
       },
       {
         "kind": "itr",
         "year": 2026,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip",
-        "sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-        "retrievedAt": "2026-12-26T03:18:02+00:00"
+        "sha256": "71edd78bb4f7bcb8e48584970edfa480db822f98ac7c0e726a993cfe0f8dcae3",
+        "retrievedAt": "2026-12-28T12:24:33+00:00"
       }
     ]
   },
@@ -690,7 +690,7 @@
       },
       "revenueBrl": 4950701000,
       "ebitBrl": 786986000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1035347000,
       "netIncomeBrl": 705247000,
       "dividendsJcpBrl": 336835000,
       "equityBrl": 3813770000,
@@ -706,6 +706,11 @@
           "current": 625876000,
           "prior": 433638000
         },
+        "ebitdaBrl": {
+          "annual": 855282000,
+          "current": 809968000,
+          "prior": 629903000
+        },
         "netIncomeBrl": {
           "annual": 568809000,
           "current": 507994000,
@@ -718,9 +723,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 3916991000,
@@ -962,7 +965,7 @@
       },
       "revenueBrl": 13234400000,
       "ebitBrl": 1970005000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 3843049000,
       "netIncomeBrl": -652881000,
       "dividendsJcpBrl": 0,
       "equityBrl": 11557190000,
@@ -978,6 +981,11 @@
           "current": 912328000,
           "prior": 1258447000
         },
+        "ebitdaBrl": {
+          "annual": 4239087000,
+          "current": 2307905000,
+          "prior": 2703943000
+        },
         "netIncomeBrl": {
           "annual": -664032000,
           "current": -992777000,
@@ -990,9 +998,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 34079803000,
@@ -1016,7 +1022,7 @@
       "ebitBrl": 16637132000,
       "ebitdaBrl": 21609249000,
       "netIncomeBrl": 18617253000,
-      "dividendsJcpBrl": null,
+      "dividendsJcpBrl": 4297560000,
       "equityBrl": 118289932000,
       "netDebtBrl": 70563813000,
       "parts": {
@@ -1039,12 +1045,15 @@
           "annual": 6558475000,
           "current": 4931662000,
           "prior": -7127116000
+        },
+        "dividendsJcpBrl": {
+          "annual": 12186149000,
+          "current": 93024000,
+          "prior": 7981613000
         }
       },
       "restated": false,
-      "gaps": {
-        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 163817836000,
@@ -1176,7 +1185,7 @@
       },
       "revenueBrl": 1967337000,
       "ebitBrl": 195280000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 269460000,
       "netIncomeBrl": 161441000,
       "dividendsJcpBrl": 157902000,
       "equityBrl": 971509000,
@@ -1192,6 +1201,11 @@
           "current": 160473000,
           "prior": 108844000
         },
+        "ebitdaBrl": {
+          "annual": 213054000,
+          "current": 217506000,
+          "prior": 161100000
+        },
         "netIncomeBrl": {
           "annual": 156660000,
           "current": 110205000,
@@ -1204,9 +1218,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 861252000,
@@ -1380,7 +1392,7 @@
       },
       "revenueBrl": 8056423000,
       "ebitBrl": 1118739000,
-      "ebitdaBrl": 1483710000,
+      "ebitdaBrl": 1866930000,
       "netIncomeBrl": 663079000,
       "dividendsJcpBrl": 241713000,
       "equityBrl": 3939863000,
@@ -1397,9 +1409,9 @@
           "prior": 602658000
         },
         "ebitdaBrl": {
-          "annual": 1389161000,
-          "current": 953162000,
-          "prior": 858613000
+          "annual": 1764861000,
+          "current": 1240056000,
+          "prior": 1137987000
         },
         "netIncomeBrl": {
           "annual": 587087000,
@@ -1516,7 +1528,7 @@
       },
       "revenueBrl": 2239279000,
       "ebitBrl": 39211000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 330452000,
       "netIncomeBrl": 167918000,
       "dividendsJcpBrl": 213000000,
       "equityBrl": 3353812000,
@@ -1532,6 +1544,11 @@
           "current": 34826000,
           "prior": 42704000
         },
+        "ebitdaBrl": {
+          "annual": 324989000,
+          "current": 256366000,
+          "prior": 250903000
+        },
         "netIncomeBrl": {
           "annual": 188378000,
           "current": 68220000,
@@ -1544,9 +1561,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 3201853000,
@@ -1843,7 +1858,7 @@
       },
       "revenueBrl": 7752202000,
       "ebitBrl": 1331810000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 2269432000,
       "netIncomeBrl": 473028000,
       "dividendsJcpBrl": 146603000,
       "equityBrl": 13697555000,
@@ -1859,6 +1874,11 @@
           "current": 825006000,
           "prior": 800215000
         },
+        "ebitdaBrl": {
+          "annual": 2222270000,
+          "current": 1530058000,
+          "prior": 1482896000
+        },
         "netIncomeBrl": {
           "annual": 625519000,
           "current": 253022000,
@@ -1871,9 +1891,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 20246019000,
@@ -2170,7 +2188,7 @@
       },
       "revenueBrl": 6560577000,
       "ebitBrl": 1560194000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1595942000,
       "netIncomeBrl": 1157308000,
       "dividendsJcpBrl": 1483000000,
       "equityBrl": 1778937000,
@@ -2186,6 +2204,11 @@
           "current": 1214272000,
           "prior": 922138000
         },
+        "ebitdaBrl": {
+          "annual": 1302938000,
+          "current": 1240950000,
+          "prior": 947946000
+        },
         "netIncomeBrl": {
           "annual": 975536000,
           "current": 887231000,
@@ -2198,9 +2221,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 1677981000,
@@ -2306,7 +2327,7 @@
       },
       "restated": false,
       "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
+        "ebitdaBrl": "A conta de depreciação usada no exercício não aparece neste formulário."
       },
       "capital": {
         "openingDate": "2025-09-30",
@@ -2329,7 +2350,7 @@
       },
       "revenueBrl": 1288554000,
       "ebitBrl": 410110000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 680832000,
       "netIncomeBrl": 78203000,
       "dividendsJcpBrl": 21566000,
       "equityBrl": 1400088000,
@@ -2345,6 +2366,11 @@
           "current": 299195000,
           "prior": 271249000
         },
+        "ebitdaBrl": {
+          "annual": 620814000,
+          "current": 523267000,
+          "prior": 463249000
+        },
         "netIncomeBrl": {
           "annual": 71484000,
           "current": 56706000,
@@ -2357,9 +2383,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 2557766000,
@@ -3035,7 +3059,7 @@
       },
       "revenueBrl": 1314604000,
       "ebitBrl": 299619000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 323801000,
       "netIncomeBrl": 433110000,
       "dividendsJcpBrl": 274658000,
       "equityBrl": 5291446000,
@@ -3051,6 +3075,11 @@
           "current": 212683000,
           "prior": 354921000
         },
+        "ebitdaBrl": {
+          "annual": 462747000,
+          "current": 227976000,
+          "prior": 366922000
+        },
         "netIncomeBrl": {
           "annual": 535012000,
           "current": 315557000,
@@ -3063,9 +3092,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 6546537000,
@@ -3142,7 +3169,7 @@
       },
       "revenueBrl": 5400490000,
       "ebitBrl": 700514000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 965725000,
       "netIncomeBrl": 287361000,
       "dividendsJcpBrl": 172179000,
       "equityBrl": 2505102000,
@@ -3158,6 +3185,11 @@
           "current": 553379000,
           "prior": 576971000
         },
+        "ebitdaBrl": {
+          "annual": 991530000,
+          "current": 745406000,
+          "prior": 771211000
+        },
         "netIncomeBrl": {
           "annual": 276895000,
           "current": 232818000,
@@ -3170,9 +3202,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 4097084000,
@@ -3249,7 +3279,7 @@
       },
       "revenueBrl": 18193432000,
       "ebitBrl": 1717775000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 2110371000,
       "netIncomeBrl": 921049000,
       "dividendsJcpBrl": 219992000,
       "equityBrl": 4640873000,
@@ -3265,6 +3295,11 @@
           "current": 1279088000,
           "prior": 995087000
         },
+        "ebitdaBrl": {
+          "annual": 1853563000,
+          "current": 1571304000,
+          "prior": 1314496000
+        },
         "netIncomeBrl": {
           "annual": 684022000,
           "current": 658983000,
@@ -3277,9 +3312,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 5997878000,
@@ -3411,7 +3444,7 @@
       },
       "revenueBrl": 8468401000,
       "ebitBrl": 591818000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1085594000,
       "netIncomeBrl": 315350000,
       "dividendsJcpBrl": 119752000,
       "equityBrl": 3217790000,
@@ -3427,6 +3460,11 @@
           "current": 426514000,
           "prior": 363257000
         },
+        "ebitdaBrl": {
+          "annual": 992207000,
+          "current": 801406000,
+          "prior": 708019000
+        },
         "netIncomeBrl": {
           "annual": 328062000,
           "current": 187269000,
@@ -3439,9 +3477,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 5235784000,
@@ -3463,7 +3499,7 @@
       },
       "revenueBrl": 10724317000,
       "ebitBrl": 2381144000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 3199919000,
       "netIncomeBrl": 1542863000,
       "dividendsJcpBrl": null,
       "equityBrl": 5445343000,
@@ -3479,6 +3515,11 @@
           "current": 533115000,
           "prior": 527699000
         },
+        "ebitdaBrl": {
+          "annual": 3137876000,
+          "current": 1134064000,
+          "prior": 1072021000
+        },
         "netIncomeBrl": {
           "annual": 1475168000,
           "current": 257839000,
@@ -3487,7 +3528,6 @@
       },
       "restated": false,
       "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
       },
       "capital": {
@@ -3563,7 +3603,7 @@
       },
       "revenueBrl": 2248031000,
       "ebitBrl": 519980000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 873283000,
       "netIncomeBrl": -215766000,
       "dividendsJcpBrl": null,
       "equityBrl": 2173037000,
@@ -3579,6 +3619,11 @@
           "current": 551542000,
           "prior": 601905000
         },
+        "ebitdaBrl": {
+          "annual": 942276000,
+          "current": 812981000,
+          "prior": 881974000
+        },
         "netIncomeBrl": {
           "annual": -140918000,
           "current": 145612000,
@@ -3587,7 +3632,6 @@
       },
       "restated": true,
       "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
       },
       "capital": {
@@ -4161,7 +4205,7 @@
       },
       "revenueBrl": 20827973000,
       "ebitBrl": 2654035000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 7357860000,
       "netIncomeBrl": 69421000,
       "dividendsJcpBrl": 928619000,
       "equityBrl": 9882846000,
@@ -4177,6 +4221,11 @@
           "current": 1744897000,
           "prior": 3571211000
         },
+        "ebitdaBrl": {
+          "annual": 9470786000,
+          "current": 5204546000,
+          "prior": 7317472000
+        },
         "netIncomeBrl": {
           "annual": 1403135000,
           "current": -11832000,
@@ -4189,9 +4238,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 41538193000,
@@ -5903,7 +5950,7 @@
       },
       "revenueBrl": 13143995000,
       "ebitBrl": 904356000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1423363000,
       "netIncomeBrl": -350098000,
       "dividendsJcpBrl": 1000,
       "equityBrl": 3036615000,
@@ -5919,6 +5966,11 @@
           "current": 872294000,
           "prior": 824335000
         },
+        "ebitdaBrl": {
+          "annual": 1355186000,
+          "current": 1256331000,
+          "prior": 1188154000
+        },
         "netIncomeBrl": {
           "annual": -250743000,
           "current": -118805000,
@@ -5931,9 +5983,7 @@
         }
       },
       "restated": true,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 11429045000,
@@ -6240,7 +6290,7 @@
       },
       "revenueBrl": 10097478000,
       "ebitBrl": 2066487000,
-      "ebitdaBrl": 2424997000,
+      "ebitdaBrl": 2697779000,
       "netIncomeBrl": 596657000,
       "dividendsJcpBrl": 397287000,
       "equityBrl": 5573895000,
@@ -6257,9 +6307,9 @@
           "prior": 1603380000
         },
         "ebitdaBrl": {
-          "annual": 2193133000,
-          "current": 2139969000,
-          "prior": 1908105000
+          "annual": 2529396000,
+          "current": 2365108000,
+          "prior": 2196725000
         },
         "netIncomeBrl": {
           "annual": 555573000,
@@ -6405,7 +6455,7 @@
       },
       "revenueBrl": 2632309000,
       "ebitBrl": 366311000,
-      "ebitdaBrl": 400420000,
+      "ebitdaBrl": 433646000,
       "netIncomeBrl": 291150000,
       "dividendsJcpBrl": 239354000,
       "equityBrl": 1035995000,
@@ -6422,9 +6472,9 @@
           "prior": 257363000
         },
         "ebitdaBrl": {
-          "annual": 358143000,
-          "current": 322674000,
-          "prior": 280397000
+          "annual": 388604000,
+          "current": 348105000,
+          "prior": 303063000
         },
         "netIncomeBrl": {
           "annual": 242963000,
@@ -6735,7 +6785,7 @@
       },
       "revenueBrl": 19128373000,
       "ebitBrl": 703334000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 874911000,
       "netIncomeBrl": 589796000,
       "dividendsJcpBrl": 91015000,
       "equityBrl": 5211334000,
@@ -6751,6 +6801,11 @@
           "current": 605947000,
           "prior": 441601000
         },
+        "ebitdaBrl": {
+          "annual": 658376000,
+          "current": 745406000,
+          "prior": 528871000
+        },
         "netIncomeBrl": {
           "annual": 815667000,
           "current": 501538000,
@@ -6763,9 +6818,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 6675727000,
@@ -6842,7 +6895,7 @@
       },
       "revenueBrl": 160655722000,
       "ebitBrl": 10096128000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 11856032000,
       "netIncomeBrl": 5368387000,
       "dividendsJcpBrl": 2155417000,
       "equityBrl": 19352599000,
@@ -6858,6 +6911,11 @@
           "current": 8898203000,
           "prior": 3781338000
         },
+        "ebitdaBrl": {
+          "annual": 6565426000,
+          "current": 10222363000,
+          "prior": 4931757000
+        },
         "netIncomeBrl": {
           "annual": 2453853000,
           "current": 5044932000,
@@ -6870,9 +6928,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 34625852000,
@@ -6894,7 +6950,7 @@
       },
       "revenueBrl": 5255665000,
       "ebitBrl": 460744000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 787281000,
       "netIncomeBrl": 143512000,
       "dividendsJcpBrl": 684434000,
       "equityBrl": 1998075000,
@@ -6910,6 +6966,11 @@
           "current": 420737000,
           "prior": 753520000
         },
+        "ebitdaBrl": {
+          "annual": 1109677000,
+          "current": 661955000,
+          "prior": 984351000
+        },
         "netIncomeBrl": {
           "annual": 488622000,
           "current": 148647000,
@@ -6922,9 +6983,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 4725025000,
@@ -6946,7 +7005,7 @@
       },
       "revenueBrl": 5961623000,
       "ebitBrl": 497973000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1046503000,
       "netIncomeBrl": 220152000,
       "dividendsJcpBrl": 173925000,
       "equityBrl": 3251501000,
@@ -6962,6 +7021,11 @@
           "current": 460094000,
           "prior": 182230000
         },
+        "ebitdaBrl": {
+          "annual": 474630000,
+          "current": 943681000,
+          "prior": 371808000
+        },
         "netIncomeBrl": {
           "annual": 109339000,
           "current": 201662000,
@@ -6974,9 +7038,7 @@
         }
       },
       "restated": false,
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      },
+      "gaps": {},
       "capital": {
         "openingDate": "2025-09-30",
         "openingBrl": 785662000,

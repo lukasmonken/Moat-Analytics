@@ -34,8 +34,10 @@ SHARE_SCALES = (1, 1000)
 SCALE_TOLERANCE = Decimal(3)
 # Abaixo disso, o próprio lucro por ação costuma estar em outra escala.
 MINIMUM_SHARES = 10_000_000
+# Sobra de arredondamento de uma conta em milhares de reais.
+ROUNDING = 2000
 PAYOUT = re.compile(
-    r"dividendo|\bjs?cp\b|\bjuros (?:s/|sobre|de)? ?(?:o )?capital|pagamentos? de proventos|distribuicao de lucro"
+    r"dividendo|remuneracao (?:paga )?aos acionistas|\bjs?cp\b|\bjuros (?:s/|sobre|de)? ?(?:o )?capital|pagamentos? de proventos|distribuicao de lucro"
 )
 OTHER_HOLDERS = re.compile(r"nao controlador|minoritari|^imposto")
 SHARE_FIELDS = {
@@ -191,9 +193,9 @@ def _paid_dividends(statements: dict[str, list[CsvRow]]) -> Decimal:
                 raise ValueError("A DFC individual soma dividendos pagos e recebidos na mesma conta.")
             if received:
                 continue
-            if value > 0:
+            if value > ROUNDING:
                 raise ValueError("Conta de dividendos ou JCP sem sinal de saída na DFC individual.")
-            total -= value
+            total -= min(value, Decimal(0))
         totals.add(total)
     if not totals:
         raise ValueError("Pagamento de dividendos ou JCP indisponível na DFC individual.")

@@ -4,7 +4,7 @@
     "methodologyVersion": "multiples-base-dfp.v1",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-26T03:18:00+00:00",
+    "generatedAt": "2026-12-28T17:32:20+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -15,8 +15,8 @@
       "kind": "dfp",
       "year": 2025,
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-      "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-      "retrievedAt": "2026-12-22T17:35:35+00:00"
+      "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+      "retrievedAt": "2026-12-28T12:24:32+00:00"
     }
   },
   "companies": [
@@ -447,7 +447,7 @@
       "returnRate": 0.098439949698367,
       "revenueBrl": 4564874000,
       "ebitBrl": 594748000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 855282000,
       "netIncomeBrl": 568809000,
       "equityBrl": 3323904000,
       "netDebtBrl": 679938000,
@@ -457,9 +457,7 @@
         "preferred": 338342067,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "ALUPAR INVESTIMENTO S/A",
@@ -579,7 +577,7 @@
       "returnRate": 0.044223368882276556,
       "revenueBrl": 13176952000,
       "ebitBrl": 2316124000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 4239087000,
       "netIncomeBrl": -664032000,
       "equityBrl": 12508762000,
       "netDebtBrl": 20859196000,
@@ -589,9 +587,7 @@
         "preferred": 0,
         "reportedScale": 1000
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "AXIA ENERGIA S.A.",
@@ -611,15 +607,13 @@
       "netIncomeBrl": 6558475000,
       "equityBrl": 118430137000,
       "netDebtBrl": 60357817000,
-      "dividendsJcpBrl": null,
+      "dividendsJcpBrl": 12186149000,
       "shares": {
         "common": 1975745000,
         "preferred": 863703000,
         "reportedScale": 1000
       },
-      "gaps": {
-        "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual."
-      }
+      "gaps": {}
     },
     {
       "name": "AZZAS 2154 S.A.",
@@ -687,7 +681,7 @@
       "returnRate": 0.12289672282872172,
       "revenueBrl": 1696407000,
       "ebitBrl": 143651000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 213054000,
       "netIncomeBrl": 156660000,
       "equityBrl": 954572000,
       "netDebtBrl": -221870000,
@@ -697,9 +691,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "BOA SAFRA SEMENTES S.A.",
@@ -796,7 +788,7 @@
       "returnRate": 0.188973574626971,
       "revenueBrl": 7982958000,
       "ebitBrl": 1044549000,
-      "ebitdaBrl": 1389161000,
+      "ebitdaBrl": 1764861000,
       "netIncomeBrl": 587087000,
       "equityBrl": 3707054000,
       "netDebtBrl": 185951000,
@@ -874,7 +866,7 @@
       "returnRate": 0.009453879441723961,
       "revenueBrl": 2334454000,
       "ebitBrl": 47089000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 324989000,
       "netIncomeBrl": 188378000,
       "equityBrl": 3284363000,
       "netDebtBrl": -8471000,
@@ -884,9 +876,7 @@
         "preferred": 221267600,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "CIA PARANAENSE DE ENERGIA - COPEL",
@@ -1034,14 +1024,13 @@
       "returnRate": 0.04275802448525761,
       "revenueBrl": 7016663000,
       "ebitBrl": 1307019000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 2222270000,
       "netIncomeBrl": 625519000,
       "equityBrl": 13453669000,
       "netDebtBrl": 6571372000,
       "dividendsJcpBrl": 120297000,
       "shares": null,
       "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "shares": "Sem lucro por ação na DFP para confirmar a escala da quantidade de ações."
       }
     },
@@ -1185,7 +1174,7 @@
       "returnRate": 0.5395575589798868,
       "revenueBrl": 5399424000,
       "ebitBrl": 1268060000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1302938000,
       "netIncomeBrl": 975536000,
       "equityBrl": 1381706000,
       "netDebtBrl": 119493000,
@@ -1195,9 +1184,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      "gaps": {}
     },
     {
       "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
@@ -1265,7 +1252,7 @@
       "returnRate": 0.10038677216047588,
       "revenueBrl": 1218547000,
       "ebitBrl": 382164000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 620814000,
       "netIncomeBrl": 71484000,
       "equityBrl": 1407988000,
       "netDebtBrl": 1161626000,
@@ -1275,9 +1262,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "DEXCO S.A.",
@@ -1609,7 +1594,7 @@
       "returnRate": 0.045898427644794376,
       "revenueBrl": 1498822000,
       "ebitBrl": 441857000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 462747000,
       "netIncomeBrl": 535012000,
       "equityBrl": 5030546000,
       "netDebtBrl": 1639410000,
@@ -1619,9 +1604,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "FLEURY S.A.",
@@ -1663,7 +1646,7 @@
       "returnRate": 0.1486081176153232,
       "revenueBrl": 5490878000,
       "ebitBrl": 724106000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 991530000,
       "netIncomeBrl": 276895000,
       "equityBrl": 2459834000,
       "netDebtBrl": 1432552000,
@@ -1673,9 +1656,7 @@
         "preferred": 0,
         "reportedScale": 1000
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "GERDAU S.A.",
@@ -1717,7 +1698,7 @@
       "returnRate": 0.13984222044936293,
       "revenueBrl": 17283159000,
       "ebitBrl": 1433774000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1853563000,
       "netIncomeBrl": 684022000,
       "equityBrl": 3950638000,
       "netDebtBrl": 2328375000,
@@ -1727,9 +1708,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "Total de depreciação e amortização indisponível na DFC."
-      }
+      "gaps": {}
     },
     {
       "name": "GRENDENE S.A.",
@@ -1797,7 +1776,7 @@
       "returnRate": 0.06806433923935987,
       "revenueBrl": 7736413000,
       "ebitBrl": 528561000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 992207000,
       "netIncomeBrl": 328062000,
       "equityBrl": 3059794000,
       "netDebtBrl": 2257868000,
@@ -1807,9 +1786,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "GUARARAPES CONFECCOES S.A.",
@@ -1825,20 +1802,17 @@
       "returnRate": 0.248551922120485,
       "revenueBrl": 10497046000,
       "ebitBrl": 2375728000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 3137876000,
       "netIncomeBrl": 1475168000,
       "equityBrl": 5352712000,
       "netDebtBrl": 1047803000,
-      "dividendsJcpBrl": null,
+      "dividendsJcpBrl": 1129030000,
       "shares": {
         "common": 500055678,
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
-        "dividendsJcpBrl": "Conta de dividendos ou JCP sem sinal de saída na DFC individual."
-      }
+      "gaps": {}
     },
     {
       "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
@@ -1882,14 +1856,13 @@
       "returnRate": 0.07536025191462986,
       "revenueBrl": 2241099000,
       "ebitBrl": 570343000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 942276000,
       "netIncomeBrl": -140918000,
       "equityBrl": 2162052000,
       "netDebtBrl": 2644890000,
       "dividendsJcpBrl": null,
       "shares": null,
       "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
         "dividendsJcpBrl": "Pagamento de dividendos ou JCP indisponível na DFC individual.",
         "shares": "O lucro por ação da DFP não confirma a quantidade de ações."
       }
@@ -2168,7 +2141,7 @@
       "returnRate": 0.0715802586383408,
       "revenueBrl": 20697507000,
       "ebitBrl": 4480349000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 9470786000,
       "netIncomeBrl": 1403135000,
       "equityBrl": 7885946000,
       "netDebtBrl": 26615026000,
@@ -2178,9 +2151,7 @@
         "preferred": 3843835480,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
@@ -3010,7 +2981,7 @@
       "returnRate": 0.05790685033788181,
       "revenueBrl": 13143266000,
       "ebitBrl": 856397000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1355186000,
       "netIncomeBrl": -250743000,
       "equityBrl": 3232963000,
       "netDebtBrl": 5785498000,
@@ -3020,9 +2991,7 @@
         "preferred": 124805038,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "REDE D'OR SÃO LUIZ S.A.",
@@ -3201,7 +3170,7 @@
       "returnRate": 0.12961103613618222,
       "revenueBrl": 9759214000,
       "ebitBrl": 1812542000,
-      "ebitdaBrl": 2193133000,
+      "ebitdaBrl": 2529396000,
       "netIncomeBrl": 555573000,
       "equityBrl": 5031103000,
       "netDebtBrl": 5080698000,
@@ -3279,7 +3248,7 @@
       "returnRate": 0.23740197861171464,
       "revenueBrl": 2225428000,
       "ebitBrl": 326884000,
-      "ebitdaBrl": 358143000,
+      "ebitdaBrl": 388604000,
       "netIncomeBrl": 242963000,
       "equityBrl": 872233000,
       "netDebtBrl": 88157000,
@@ -3435,7 +3404,7 @@
       "returnRate": 0.06342985677414179,
       "revenueBrl": 16423694000,
       "ebitBrl": 538988000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 658376000,
       "netIncomeBrl": 815667000,
       "equityBrl": 4694617000,
       "netDebtBrl": 2100897000,
@@ -3445,9 +3414,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "TUPY S.A.",
@@ -3489,7 +3456,7 @@
       "returnRate": 0.10036706009029517,
       "revenueBrl": 142369540000,
       "ebitBrl": 4979263000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 6565426000,
       "netIncomeBrl": 2453853000,
       "equityBrl": 15666272000,
       "netDebtBrl": 18657769000,
@@ -3499,9 +3466,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "UNIPAR CARBOCLORO S.A.",
@@ -3517,7 +3482,7 @@
       "returnRate": 0.1149842187767576,
       "revenueBrl": 5142676000,
       "ebitBrl": 793527000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 1109677000,
       "netIncomeBrl": 488622000,
       "equityBrl": 1803799000,
       "netDebtBrl": 3006296000,
@@ -3527,9 +3492,7 @@
         "preferred": 72636770,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
@@ -3545,7 +3508,7 @@
       "returnRate": 0.20371603258964255,
       "revenueBrl": 3013799000,
       "ebitBrl": 220109000,
-      "ebitdaBrl": null,
+      "ebitdaBrl": 474630000,
       "netIncomeBrl": 109339000,
       "equityBrl": 1073007000,
       "netDebtBrl": -451624000,
@@ -3555,9 +3518,7 @@
         "preferred": 0,
         "reportedScale": 1
       },
-      "gaps": {
-        "ebitdaBrl": "A DFC apresenta componentes de depreciação e amortização em contas separadas."
-      }
+      "gaps": {}
     },
     {
       "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",

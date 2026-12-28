@@ -10,7 +10,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from ..moat_sector_reinvestment import BALANCE_ACCOUNTS
+from ..moat_sector_reinvestment import BALANCE_ACCOUNTS, BLANK_BALANCE
 from .archives import read_archive
 from .dfp import SOURCE, CsvRow, amount, normalize
 from .quarterly_results import (
@@ -23,7 +23,8 @@ from .sector_reinvestment_notes import EXCLUDED_ISSUERS
 from .sector_roic import INDIVIDUAL_FILINGS, NEWEST, PRIOR, filing_key
 from .trailing_accounts import (
     BALANCES, DATASET, ROUNDING, FLOWS as CASH_STATEMENTS, Archive, Statements, attempt, debt_and_cash, debt_reviewed,
-    dfc_depreciation, dfc_total_depreciation, dva_depreciation, exact, paid_dividends, single, statement_basis,
+    dfc_depreciation, dfc_lines_depreciation, dfc_total_depreciation, dva_depreciation, exact, paid_dividends,
+    same_scope_depreciation, single, statement_basis,
 )
 
 METHOD = "company-history.v2"
@@ -33,6 +34,8 @@ FLOWS = ("grossProfitBrl", "totalIncomeBrl", "operatingCashBrl")
 RESULTS = ("revenueBrl", "ebitBrl", "netIncomeBrl")
 CASH = ("ebitdaBrl", "workingCapitalChangeBrl")
 DIVIDENDS = "dividendsJcpBrl"
+# Receita, EBIT, lucro, ativo e patrimônio.
+CONFIRMING_ACCOUNTS = (("DRE", "3.01"), ("DRE", "3.05"), ("DRE", "3.11"), ("BPA", "1"), ("BPP", "2.03"))
 
 NO_BALANCE = "Balanço do trimestre indisponível na coleta."
 UNCLEAR_PAYMENT = "O balanço consolidado mostra dividendos pagos que não aparecem no individual da empresa."
@@ -70,16 +73,45 @@ def extra_readers(company: dict) -> dict[str, Read]:
     }
 
 
-def own_only(filing: CsvRow, statements: Statements) -> Statements:
+def confirmed_alone(archives: dict[tuple[str, int], Archive], code: str, year: int, cutoff: str) -> bool:
+    """O individual vale pelo consolidado quando a DFP seguinte repete os mesmos números como comparativo."""
+    end = f"{year}-12-31"
+    pair = [(archives.get(("dfp", when)), f"{when}-12-31") for when in (year, year + 1)]
+    filings = [archive.latest(code, cutoff, reference) if archive else None for archive, reference in pair]
+    if not all(filings):
+        return False
+    own, later = (
+        archive.period(filing, order, end)  # type: ignore[union-attr,arg-type]
+        for (archive, _), filing, order in zip(pair, filings, (NEWEST, PRIOR))
+    )
+    scope = "ind" if filing_key(code, filings[1]) in INDIVIDUAL_FILINGS else "con"  # type: ignore[arg-type]
+
+    def total(statements: Statements, basis: str, statement: str, account: str) -> Decimal:
+        rows = [row for row in statements[statement][basis] if row["CD_CONTA"] == account]
+        if len(rows) != 1:
+            raise ValueError("Conta ausente ou repetida.")
+        return normalize(rows[0])[0]
+
+    for statement, account in CONFIRMING_ACCOUNTS:
+        before, _ = attempt(lambda: total(own, "ind", statement, account))
+        after, _ = attempt(lambda: total(later, scope, statement, account))
+        if not before or after is None or abs(before - after) > ROUNDING:
+            return False
+    return True
+
+
+def own_only(filing: CsvRow, statements: Statements, alone: bool = False) -> Statements:
     """A DFP conferida como individual pode trazer o consolidado em branco, como a da TIM."""
-    if filing_key(filing["CD_CVM"], filing) not in INDIVIDUAL_FILINGS:
+    if not alone and filing_key(filing["CD_CVM"], filing) not in INDIVIDUAL_FILINGS:
         return statements
     return {name: {**bases, "con": []} for name, bases in statements.items()}
 
 
-def debts(archive: Archive, filing: CsvRow, order: str, end: str, reviewed: bool, individual: bool) -> tuple[Value, Value]:
+def debts(
+    archive: Archive, filing: CsvRow, order: str, end: str, reviewed: bool, individual: bool, alone: bool = False,
+) -> tuple[Value, Value]:
     """Dívida bruta e líquida com as mesmas contas do ROIC."""
-    statements = own_only(filing, archive.period(filing, order, end))
+    statements = own_only(filing, archive.period(filing, order, end), alone)
     basis = "ind" if individual and not statements["BPP"]["con"] else "con"
     if not statements["BPP"][basis] and statements["BPP"]["ind"]:
         return (None, ALONE), (None, ALONE)
@@ -96,33 +128,44 @@ def working_capital(statements: Statements, basis: str) -> Decimal:
         single(statements[statement][basis], account, (label,))
         for (statement, account), (_, label) in BALANCE_ACCOUNTS.items()
     )
+    if not any((receivables, inventories, suppliers)):
+        raise ValueError(BLANK_BALANCE)
     if min(receivables, inventories, suppliers) < 0:
         raise ValueError("Saldo negativo nas contas de capital de giro.")
     return receivables + inventories - suppliers
 
 
 def reliable_depreciation(company: dict, archive: Archive | None, filing: CsvRow | None, individual: bool) -> list[Read]:
-    """Leituras que repetem, no ano-base, a depreciação já conferida. Valem quando a DFC de outro ano não é clara."""
+    """Leituras para os outros anos, na ordem de uso.
+
+    Se a empresa separa a depreciação em linhas, a escolha conferida no ano-base vale em todos os anos.
+    Depois vêm as leituras que repetem no ano-base o valor já conferido.
+    """
     end = company["filing"]["referenceDate"]
-    if archive is None or filing is None or company["ebitdaBrl"] is None or company["ebitBrl"] is None:
-        return []
-    statements = own_only(filing, archive.period(filing, NEWEST, end))
-    accepted = exact(company["ebitdaBrl"]) - exact(company["ebitBrl"])
 
     def of(read: Callable[[Statements, str], Decimal]) -> Read:
-        return lambda rows: read(rows, statement_basis(rows, individual))
+        # Sem consolidado, só chega aqui o individual já conferido.
+        return lambda rows: read(rows, statement_basis(rows, True))
 
-    return [read for read in map(of, (dva_depreciation, dfc_total_depreciation)) if attempt(lambda: read(statements))[0] == accepted]
+    usual = of(dfc_depreciation)
+    if archive is None or filing is None or company["ebitdaBrl"] is None or company["ebitBrl"] is None:
+        return [usual]
+    statements = own_only(filing, archive.period(filing, NEWEST, end))
+    accepted = exact(company["ebitdaBrl"]) - exact(company["ebitBrl"])
+    same_scope = same_scope_depreciation(statements, statement_basis(statements, individual), accepted)
+    first = usual if same_scope is None else of(same_scope)
+    others = map(of, (dfc_lines_depreciation, dva_depreciation, dfc_total_depreciation))
+    return [first, *(read for read in others if attempt(lambda: read(statements))[0] == accepted)]
 
 
 def cash_results(
     company: dict, archive: Archive, filing: CsvRow, year: int, ebit: int | float | None, individual: bool,
-    alternatives: list[Read],
+    depreciations: list[Read], alone: bool = False,
 ) -> dict[str, Value]:
     """EBITDA e aumento do capital de giro no ano, para o caixa a partir do EBITDA."""
     end = f"{year}-12-31"
-    now = own_only(filing, archive.period(filing, NEWEST, end))
-    before = own_only(filing, archive.period(filing, PRIOR, f"{year - 1}-12-31"))
+    now = own_only(filing, archive.period(filing, NEWEST, end), alone)
+    before = own_only(filing, archive.period(filing, PRIOR, f"{year - 1}-12-31"), alone)
     basis = statement_basis(now, individual)
     if basis == "con" and not now["DRE"]["con"] and now["DRE"]["ind"]:
         return dict.fromkeys(CASH, (None, ALONE))
@@ -130,10 +173,11 @@ def cash_results(
         published = company["ebitdaBrl"]
         ebitda = (None, company["gaps"].get("ebitdaBrl", "EBITDA indisponível.")) if published is None else (exact(published), "")
     else:
-        depreciation, reason = attempt(lambda: dfc_depreciation(now, basis))
-        for read in alternatives:
+        depreciation, reason = None, ""
+        for read in depreciations:
             if depreciation is None:
-                depreciation, _ = attempt(lambda: read(now))
+                depreciation, failure = attempt(lambda: read(now))
+                reason = reason or failure
         if ebit is None or depreciation is None:
             ebitda = None, reason or "EBIT indisponível no exercício."
         else:
@@ -169,11 +213,13 @@ def annual_results(
     company: dict, code: str, archives: dict[tuple[str, int], Archive], base: int, cutoff: str,
     incomes: dict[int, int | float],
 ) -> list[dict]:
-    fields = {**readers(company), **extra_readers(company)}
+    alone_company = {**company, "filing": {**company["filing"], "basis": "individual"}}
+    usual_fields = {**readers(company), **extra_readers(company)}
+    own_fields = {**readers(alone_company), **extra_readers(alone_company)}
     individual = company["filing"].get("basis") == "individual"
     names = (*RESULTS, *FLOWS, *DEBTS, *CASH, DIVIDENDS)
     closed = archives.get(("dfp", base))
-    alternatives = reliable_depreciation(
+    depreciations = reliable_depreciation(
         company, closed, closed.latest(code, cutoff, company["filing"]["referenceDate"]) if closed else None, individual,
     ) if company["metric"] == "ROIC" else []
     years = []
@@ -186,12 +232,21 @@ def annual_results(
         }
         years.append(entry)
         if archive is None or filing is None:
-            wanted = (*fields, DIVIDENDS, *((*DEBTS, *CASH) if company["metric"] == "ROIC" else ()))
+            wanted = (*usual_fields, DIVIDENDS, *((*DEBTS, *CASH) if company["metric"] == "ROIC" else ()))
             entry["gaps"] = dict.fromkeys(wanted, "DFP do exercício indisponível na CVM.")
             continue
         statements = own_only(filing, period(archive, filing, NEWEST, f"{year}-01-01", end))
         # Sem conferir que a empresa não tem controladas, o individual não substitui o consolidado.
-        alone = company["metric"] == "ROIC" and not individual and not statements["DRE"]["con"] and statements["DRE"]["ind"]
+        blank = not any(normalize(row)[0] for row in statements["DRE"]["con"])
+        alone = bool(company["metric"] == "ROIC" and blank and statements["DRE"]["ind"])
+        confirmed = alone and filing_key(code, filing) not in INDIVIDUAL_FILINGS and confirmed_alone(
+            archives, code, year, cutoff,
+        )
+        if confirmed:
+            statements = own_only(filing, statements, True)
+        own = individual or confirmed
+        alone = alone and not individual and not confirmed and not statements["DRE"]["con"]
+        fields = own_fields if confirmed else usual_fields
         for field, read in fields.items():
             # No ano-base vale o número já conferido, o mesmo que a ficha mostra.
             checked = company.get(field) if end == company["filing"]["referenceDate"] else None
@@ -201,10 +256,10 @@ def annual_results(
             write(entry, field, value if checked is None else (exact(checked), ""))
         if company["metric"] == "ROIC":
             reviewed = debt_reviewed(code, {"referenceDate": end, "version": filing["VERSAO"]})
-            for field, value in zip(DEBTS, debts(archive, filing, NEWEST, end, reviewed, individual)):
+            for field, value in zip(DEBTS, debts(archive, filing, NEWEST, end, reviewed, own, confirmed)):
                 write(entry, field, value)
             for field, value in cash_results(
-                company, archive, filing, year, entry["ebitBrl"], individual, alternatives,
+                company, archive, filing, year, entry["ebitBrl"], own, depreciations, confirmed,
             ).items():
                 write(entry, field, value)
         paid = company[DIVIDENDS] if end == company["filing"]["referenceDate"] else None

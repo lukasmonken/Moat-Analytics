@@ -20,7 +20,10 @@ from .archives import read_archive
 from .dfp import SOURCE, CsvRow, amount, normalize
 from .sector_debt_notes import AUDITED_DEBT_REVIEWS, REVIEWED_DEBT_CODES, REVIEWED_DEBT_LABELS
 from .sector_dividends import FINANCING_ACCOUNT, plain_label
-from .sector_leverage import DVA_CODE, DVA_IMPAIRMENT_CODE, DVA_LABEL, GROUPS, _depreciation, _dva_row, _label, _total
+from .sector_leverage import (
+    DVA_CODE, DVA_LABEL, DVA_TOLERANCE, GROUPS, DFCRow, _depreciation, _dva_row, _label, _total, depreciation_lines,
+    dva_depreciation_accounts, dva_evidence,
+)
 from .sector_multiples import METHOD as BASE_METHOD
 from .sector_multiples import OTHER_HOLDERS, PAYOUT, _paid_dividends, _parent_equity, _parent_income
 from .sector_roic import DEBT_UNDER_REVIEW, NEWEST, PRIOR, balance_capital, other_debt
@@ -39,6 +42,7 @@ HOLDERS = ("acionist", "controlador", "provento", "dividend", "jcp", "jscp", "ca
 
 # Demonstração → base → linhas de um formulário em um período.
 Statements = dict[str, dict[str, list[CsvRow]]]
+DepreciationReader = Callable[[Statements, str], Decimal]
 Reader = Callable[[], Decimal]
 
 
@@ -163,13 +167,51 @@ def dva_depreciation(period: Statements, basis: str) -> Decimal:
     return value
 
 
-def dfc_depreciation(period: Statements, basis: str) -> Decimal:
-    rows = [
+def operating_rows(period: Statements, basis: str) -> list[DFCRow]:
+    return [
         (statement, row) for statement, prefix in GROUPS.items()
         for row in period[statement][basis] if row["CD_CONTA"].startswith(prefix)
     ]
-    dva = tuple(row for row in period["DVA"][basis] if row["CD_CONTA"] in (DVA_CODE, DVA_IMPAIRMENT_CODE))
-    return _depreciation(rows, dva)[0]
+
+
+def dfc_depreciation(period: Statements, basis: str) -> Decimal:
+    return _depreciation(operating_rows(period, basis), tuple(filter(dva_evidence, period["DVA"][basis])))[0]
+
+
+def dfc_lines_depreciation(period: Statements, basis: str) -> Decimal:
+    """Soma das linhas da DFC. Bem abaixo da DVA, alguma linha está com outro nome e a soma não vale."""
+    total = sum((normalize(row)[0] for _, row in depreciation_lines(operating_rows(period, basis))), Decimal(0))
+    published = dva_depreciation_accounts(tuple(filter(dva_evidence, period["DVA"][basis])))
+    complete = -sum(exact(account["amountBrl"]) for account in published[-1]) if published else Decimal(0)
+    if total < complete * (1 - DVA_TOLERANCE):
+        raise ValueError("A DFC mostra menos depreciação e amortização que a DVA.")
+    return total
+
+
+def same_scope_depreciation(year: Statements, basis: str, accepted: Decimal) -> DepreciationReader | None:
+    """Repete em outro período a escolha feita no exercício conferido, que soma as linhas ou usa uma delas.
+
+    Com uma linha só, não há escolha a repetir.
+    """
+    try:
+        lines = [(_label(row["DS_CONTA"]), normalize(row)[0]) for _, row in depreciation_lines(operating_rows(year, basis))]
+    except (DecimalException, KeyError, ValueError):
+        return None
+    if len(lines) < 2:
+        return None
+    if sum(value for _, value in lines) == accepted:
+        return dfc_lines_depreciation
+    chosen = [label for label, value in lines if value == accepted]
+    if len(chosen) != 1:
+        return None
+
+    def read(period: Statements, scope: str) -> Decimal:
+        values = [normalize(row)[0] for _, row in operating_rows(period, scope) if _label(row["DS_CONTA"]) == chosen[0]]
+        if len(values) != 1 or values[0] < 0:
+            raise ValueError("A conta de depreciação usada no exercício não aparece neste formulário.")
+        return values[0]
+
+    return read
 
 
 def dfc_total_depreciation(period: Statements, basis: str) -> Decimal:
@@ -389,7 +431,18 @@ def trailing_company(
         def basis_of(read: Callable[[Statements, str], Decimal]) -> Callable[[Statements], Decimal]:
             return lambda period: read(period, statement_basis(period, individual))
 
-        combine("depreciation", depreciation, basis_of(dfc_depreciation))
+        def check_scope(total: Decimal) -> None:
+            # O resto do ano negativo ou alto demais indica contas de escopos diferentes.
+            if not 0 <= total - parts["depreciation"][2] <= total * (12 - int(prior_end[5:7])) / 6:
+                del parts["depreciation"]
+                failures["depreciation"] = "A depreciação dos trimestres e a do ano têm escopos diferentes."
+
+        same_scope = None if year is None or depreciation is None else same_scope_depreciation(
+            year, statement_basis(year, individual), depreciation,
+        )
+        combine("depreciation", depreciation, basis_of(same_scope or dfc_depreciation))
+        if same_scope and depreciation is not None and "depreciation" in parts and not full_year:
+            check_scope(depreciation)
         # Sem a leitura usual da DFC, vale uma conta que repita no ano a depreciação já aceita.
         for alternative in (dva_depreciation, dfc_total_depreciation):
             if "depreciation" in parts or year is None or depreciation is None:
@@ -399,11 +452,7 @@ def trailing_company(
                 continue
             combine("depreciation", depreciation, basis_of(alternative))
             if "depreciation" in parts and not full_year:
-                rest = depreciation - parts["depreciation"][2]
-                # O resto do ano negativo ou alto demais indica contas de escopos diferentes.
-                if not 0 <= rest <= depreciation * (12 - int(prior_end[5:7])) / 6:
-                    del parts["depreciation"]
-                    failures["depreciation"] = "A depreciação dos trimestres e a do ano têm escopos diferentes."
+                check_scope(depreciation)
         if "ebitBrl" in parts and "depreciation" in parts:
             parts["ebitdaBrl"] = tuple(  # type: ignore[assignment]
                 left + right for left, right in zip(parts["ebitBrl"], parts["depreciation"])

@@ -4,7 +4,7 @@
     "methodologyVersion": "nopat-reinvestment-dfp.v2",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-26T03:17:59+00:00",
+    "generatedAt": "2026-12-28T17:38:24+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -15,8 +15,8 @@
       "kind": "dfp",
       "year": 2025,
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-      "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-      "retrievedAt": "2026-12-22T17:35:35+00:00"
+      "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+      "retrievedAt": "2026-12-28T12:24:32+00:00"
     }
   },
   "companies": [
@@ -1394,12 +1394,6 @@
         ],
         "workingCapitalHistory": [
           {
-            "year": 2022,
-            "openingBrl": 0,
-            "closingBrl": 261876000,
-            "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=124603"
-          },
-          {
             "year": 2023,
             "openingBrl": 261876000,
             "closingBrl": 466815000,
@@ -2005,12 +1999,6 @@
           }
         ],
         "workingCapitalHistory": [
-          {
-            "year": 2023,
-            "openingBrl": 0,
-            "closingBrl": 3475360000,
-            "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134989"
-          },
           {
             "year": 2024,
             "openingBrl": 3475360000,
@@ -11305,22 +11293,10 @@
         ],
         "workingCapitalHistory": [
           {
-            "year": 2022,
-            "openingBrl": 0,
-            "closingBrl": -580018000,
-            "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123456"
-          },
-          {
             "year": 2023,
             "openingBrl": -580018000,
             "closingBrl": -570563000,
             "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=133877"
-          },
-          {
-            "year": 2024,
-            "openingBrl": -570563000,
-            "closingBrl": 0,
-            "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=144695"
           },
           {
             "year": 2025,

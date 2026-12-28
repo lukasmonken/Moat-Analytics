@@ -13,7 +13,7 @@ from apps.pipeline.src.moat_cvm.comparison_identity import classification_url
 from apps.pipeline.src.moat_cvm.sector_roic import observe_roic
 from apps.pipeline.src.moat_cvm.sector_reinvestment_notes import RENTAL_FLEETS
 from apps.pipeline.src.moat_sector_reinvestment import (
-    _capex, _fleet, _infrastructure_revenue, _reinvestment, create_sector_reinvestment,
+    BLANK_BALANCE, _capex, _fleet, _infrastructure_revenue, _reinvestment, create_sector_reinvestment,
 )
 
 
@@ -199,6 +199,12 @@ class SectorReinvestmentTest(unittest.TestCase):
         self.assertIsNone(result["value"])
         self.assertEqual(result["inputs"]["reinvestmentBrl"], -15_000)
         self.assertIn("menor ou igual a zero", result["reason"])
+        blank = {
+            key: (statement, {**row, "VL_CONTA": "0"}) if key.startswith("opening") else (statement, row)
+            for key, (statement, row) in accounts.items()
+        }
+        result = _reinvestment("COMPANHIA", observation, blank, capex, False)
+        self.assertEqual((result["inputs"], result["reason"]), (None, BLANK_BALANCE))
         del accounts["openingInventories"]
         result = _reinvestment("COMPANHIA", observation, accounts, capex, False)
         self.assertIsNone(result["inputs"])

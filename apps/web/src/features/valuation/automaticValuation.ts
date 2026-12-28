@@ -22,6 +22,8 @@ interface DcfBase extends ValuationReference {
   depreciationBrl: number;
   depreciationAdjustment?: 'impairment' | 'separate-right-of-use';
   depreciationReview?: DfpAccountReview;
+  /** Parcela da depreciação que vem de aluguéis, publicada em linha própria. */
+  leaseDepreciationBrl?: number;
   capexBrl: number;
   capexReview?: DfpAccountReview;
   /** Compras fora das contas de imobilizado e intangível, já somadas ao CAPEX. */
@@ -45,6 +47,10 @@ export interface ValuationData {
   reinvestment: SectorReinvestmentSnapshot | null;
   costs: CostOfCapitalSnapshot | null;
 }
+
+const leaseLabel = /direitos? de uso|arrendamento|ifrs/i;
+export const leaseNotice =
+  'O fluxo soma a depreciação dos aluguéis e não desconta o pagamento deles.';
 
 type Unavailable = { status: 'unavailable'; reason: string };
 
@@ -120,6 +126,8 @@ export function buildAutomaticDcfBase(
     );
   }
   const {
+    depreciationAccount,
+    depreciationAccounts,
     depreciationBrl,
     depreciationDvaAccount,
     depreciationImpairmentReconciliation,
@@ -140,9 +148,12 @@ export function buildAutomaticDcfBase(
   const debtNote = debtNotice(company.name);
   const depreciationAdjustment = depreciationImpairmentReconciliation
     ? 'impairment'
-    : depreciationDvaAccount
+    : depreciationDvaAccount && /amorti/i.test(depreciationAccount?.label ?? '')
       ? 'separate-right-of-use'
       : undefined;
+  const leaseDepreciationBrl = (depreciationAccounts ?? [])
+    .filter(({ label }) => leaseLabel.test(label))
+    .reduce((sum, { amountBrl }) => sum + amountBrl, 0);
   return {
     status: 'ready',
     base: {
@@ -154,6 +165,7 @@ export function buildAutomaticDcfBase(
       depreciationBrl,
       ...(depreciationAdjustment && { depreciationAdjustment }),
       ...(depreciationReview && { depreciationReview }),
+      ...(leaseDepreciationBrl > 0 && { leaseDepreciationBrl }),
       capexBrl,
       ...(capexReview && { capexReview }),
       ...(separate.length > 0 && { separateCapex: separate }),

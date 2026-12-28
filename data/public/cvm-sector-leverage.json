@@ -4,7 +4,7 @@
     "methodologyVersion": "net-debt-ebitda-dfp.v2",
     "asOf": "2026-11-18",
     "year": 2025,
-    "generatedAt": "2026-12-26T03:17:48+00:00",
+    "generatedAt": "2026-12-28T17:32:11+00:00",
     "source": {
       "name": "Comissão de Valores Mobiliários (CVM)",
       "datasetUrl": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
@@ -15,8 +15,8 @@
       "kind": "dfp",
       "year": 2025,
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-      "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-      "retrievedAt": "2026-12-22T17:35:35+00:00"
+      "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+      "retrievedAt": "2026-12-28T12:24:32+00:00"
     }
   },
   "companies": [
@@ -53,8 +53,8 @@
     },
     {
       "name": "ALPARGATAS S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 0.7949869165959298,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-05",
@@ -62,7 +62,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155116"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 594748000,
+        "depreciationBrl": 260534000,
+        "ebitdaBrl": 855282000,
+        "netDebtBrl": 679938000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 216989000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.16",
+            "label": "Depreciação Direito de Uso - IFRS16",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 43545000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -260783000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
+        }
+      }
     },
     {
       "name": "ALUPAR INVESTIMENTO S/A",
@@ -207,8 +244,8 @@
     },
     {
       "name": "AUREN ENERGIA S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 4.920681269339365,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-03",
@@ -216,7 +253,51 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155028"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 2316124000,
+        "depreciationBrl": 1922963000,
+        "ebitdaBrl": 4239087000,
+        "netDebtBrl": 20859196000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 1550238000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Amortização de mais valia",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 372725000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -1550238000
+          },
+          {
+            "statement": "DVA",
+            "code": "7.04.02",
+            "label": "Outras",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -372746000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 556295000
+        }
+      }
     },
     {
       "name": "AXIA ENERGIA S.A.",
@@ -313,8 +394,8 @@
     },
     {
       "name": "BEMOBI MOBILE TECH S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": -1.041379180864945,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-19",
@@ -322,7 +403,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155508"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 143651000,
+        "depreciationBrl": 69403000,
+        "ebitdaBrl": 213054000,
+        "netDebtBrl": -221870000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação de direitos de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 2908000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 66495000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -69403000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 122000000
+        }
+      }
     },
     {
       "name": "BOA SAFRA SEMENTES S.A.",
@@ -401,7 +519,7 @@
     },
     {
       "name": "C&A MODAS S.A.",
-      "value": 0.13385849444376857,
+      "value": 0.10536297192810086,
       "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
@@ -412,22 +530,41 @@
       },
       "inputs": {
         "ebitBrl": 1044549000,
-        "depreciationBrl": 344612000,
-        "ebitdaBrl": 1389161000,
+        "depreciationBrl": 720312000,
+        "ebitdaBrl": 1764861000,
         "netDebtBrl": 185951000,
-        "depreciationAccount": {
-          "statement": "DFC_MI",
-          "code": "6.01.01.02",
-          "label": "Depreciação e Amortização",
-          "referenceDate": "2025-12-31"
-        },
-        "depreciationDvaAccount": {
-          "statement": "DVA",
-          "code": "7.04.01",
-          "label": "Depreciação, Amortização e Exaustão",
-          "referenceDate": "2025-12-31",
-          "amountBrl": -344612000
-        },
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 344612000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Amortização do direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 375700000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -344612000
+          },
+          {
+            "statement": "DVA",
+            "code": "7.04.02",
+            "label": "Outras",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -375701000
+          }
+        ],
         "shortTermInvestments": {
           "statement": "BPA",
           "code": "1.01.02",
@@ -477,8 +614,8 @@
     },
     {
       "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": -0.02606549760145728,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-06",
@@ -486,7 +623,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155153"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 47089000,
+        "depreciationBrl": 277900000,
+        "ebitdaBrl": 324989000,
+        "netDebtBrl": -8471000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Depreciações, Amortizações e Exaustões",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 202201000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Exaustão Ativos Biológicos",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 75699000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -277900000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 616873000
+        }
+      }
     },
     {
       "name": "CIA PARANAENSE DE ENERGIA - COPEL",
@@ -647,8 +821,8 @@
     },
     {
       "name": "COGNA EDUCAÇÃO S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.957053823342798,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-27",
@@ -656,7 +830,58 @@
         "version": 2,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155805"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 1307019000,
+        "depreciationBrl": 915251000,
+        "ebitdaBrl": 2222270000,
+        "netDebtBrl": 6571372000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 433393000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.13",
+            "label": "Depreciação IFRS-16",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 245858000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.14",
+            "label": "Amortização de intangíveis gerados em combinação de negócios",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 236000000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -679251000
+          },
+          {
+            "statement": "DVA",
+            "code": "7.04.02",
+            "label": "Outras",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -236000000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1204440000
+        }
+      }
     },
     {
       "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
@@ -815,8 +1040,8 @@
     },
     {
       "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
-      "value": null,
-      "reason": "Total de depreciação e amortização indisponível na DFC.",
+      "value": 0.09171042674325255,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-10",
@@ -824,7 +1049,32 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155237"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 1268060000,
+        "depreciationBrl": 34878000,
+        "ebitdaBrl": 1302938000,
+        "netDebtBrl": 119493000,
+        "depreciationAccount": {
+          "statement": "DFC_MI",
+          "code": "6.01.01.02",
+          "label": "Depreciação",
+          "referenceDate": "2025-12-31"
+        },
+        "depreciationDvaAccount": {
+          "statement": "DVA",
+          "code": "7.04.01",
+          "label": "Depreciação, Amortização e Exaustão",
+          "referenceDate": "2025-12-31",
+          "amountBrl": -34878000
+        },
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 435543000
+        }
+      }
     },
     {
       "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
@@ -895,8 +1145,8 @@
     },
     {
       "name": "DESKTOP S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 1.8711337051033,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-17",
@@ -904,7 +1154,51 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155444"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 382164000,
+        "depreciationBrl": 238650000,
+        "ebitdaBrl": 620814000,
+        "netDebtBrl": 1161626000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 184768000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Amortização de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 21604000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.07",
+            "label": "Amortização de mais valia",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 32278000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -238650000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 15509000
+        }
+      }
     },
     {
       "name": "DEXCO S.A.",
@@ -1262,8 +1556,8 @@
     },
     {
       "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 3.542778235191152,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-12",
@@ -1271,7 +1565,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155329"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 441857000,
+        "depreciationBrl": 20890000,
+        "ebitdaBrl": 462747000,
+        "netDebtBrl": 1639410000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.05",
+            "label": "Depreciações e amortizações",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 12042000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.13",
+            "label": "Amortizações de mais valia",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 8848000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -20890000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 1491967000
+        }
+      }
     },
     {
       "name": "FLEURY S.A.",
@@ -1306,8 +1637,8 @@
     },
     {
       "name": "FRASLE MOBILITY S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 1.4447893659294222,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-11",
@@ -1315,7 +1646,51 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155265"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 724106000,
+        "depreciationBrl": 267424000,
+        "ebitdaBrl": 991530000,
+        "netDebtBrl": 1432552000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 201677000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.13",
+            "label": "Amortização de Arrendamentos",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 44332000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.19",
+            "label": "Amortização mais valia de estoques",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 21415000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -267424000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 13869000
+        }
+      }
     },
     {
       "name": "GERDAU S.A.",
@@ -1350,8 +1725,8 @@
     },
     {
       "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
-      "value": null,
-      "reason": "Total de depreciação e amortização indisponível na DFC.",
+      "value": 1.2561617813907593,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-05",
@@ -1359,7 +1734,51 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155121"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 1433774000,
+        "depreciationBrl": 419789000,
+        "ebitdaBrl": 1853563000,
+        "netDebtBrl": 2328375000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.06",
+            "label": "Depreciação de imobilizado",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 153662000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.07",
+            "label": "Amortização de intangível e de ativo de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 72263000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.09",
+            "label": "Amortização de mais valia - carteira de clientes, marcas, acordo de não concorrência e ativos fixos",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 193864000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -419607000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
+        }
+      }
     },
     {
       "name": "GRENDENE S.A.",
@@ -1425,8 +1844,8 @@
     },
     {
       "name": "GRUPO SBF S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.2756017645511473,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-09",
@@ -1434,12 +1853,49 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155192"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 528561000,
+        "depreciationBrl": 463646000,
+        "ebitdaBrl": 992207000,
+        "netDebtBrl": 2257868000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 236922000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.20",
+            "label": "Amortização do direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 226724000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -466088000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 0
+        }
+      }
     },
     {
       "name": "GUARARAPES CONFECCOES S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 0.3339210982205798,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-02-11",
@@ -1447,7 +1903,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154721"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 2375728000,
+        "depreciationBrl": 762148000,
+        "ebitdaBrl": 3137876000,
+        "netDebtBrl": 1047803000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 491475000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.19",
+            "label": "Depreciação sobre direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 270673000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -758497000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 895398000
+        }
+      }
     },
     {
       "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
@@ -1464,8 +1957,8 @@
     },
     {
       "name": "HIDROVIAS DO BRASIL S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.8069164448632886,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-02",
@@ -1473,7 +1966,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154999"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 570343000,
+        "depreciationBrl": 371933000,
+        "ebitdaBrl": 942276000,
+        "netDebtBrl": 2644890000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 321912000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.19",
+            "label": "Amortização do bem de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 50021000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -371933000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 29284000
+        }
+      }
     },
     {
       "name": "HYPERA S.A.",
@@ -1567,6 +2097,15 @@
             "label": "Amortização",
             "referenceDate": "2025-12-31",
             "amountBrl": 48881000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -116625000
           }
         ],
         "shortTermInvestments": {
@@ -1797,8 +2336,8 @@
     },
     {
       "name": "KLABIN S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.810223565393622,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-02-11",
@@ -1806,7 +2345,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154693"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 4480349000,
+        "depreciationBrl": 4990437000,
+        "ebitdaBrl": 9470786000,
+        "netDebtBrl": 26615026000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 2292455000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Exaustão dos ativos biológicos",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 2697982000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -4990437000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 785369000
+        }
+      }
     },
     {
       "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
@@ -2735,8 +3311,8 @@
     },
     {
       "name": "RANDONCORP S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 4.26915419728362,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-12",
@@ -2744,7 +3320,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155317"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 856397000,
+        "depreciationBrl": 498789000,
+        "ebitdaBrl": 1355186000,
+        "netDebtBrl": 5785498000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 470064000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.09",
+            "label": "Amortização mais valias estoques",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 28725000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -498789000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 256146000
+        }
+      }
     },
     {
       "name": "REDE D'OR SÃO LUIZ S.A.",
@@ -2874,7 +3487,7 @@
     },
     {
       "name": "SLC AGRICOLA S.A.",
-      "value": 2.3166392553483988,
+      "value": 2.0086605656053855,
       "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
@@ -2885,22 +3498,41 @@
       },
       "inputs": {
         "ebitBrl": 1812542000,
-        "depreciationBrl": 380591000,
-        "ebitdaBrl": 2193133000,
+        "depreciationBrl": 716854000,
+        "ebitdaBrl": 2529396000,
         "netDebtBrl": 5080698000,
-        "depreciationAccount": {
-          "statement": "DFC_MI",
-          "code": "6.01.01.02",
-          "label": "Depreciação e amortização",
-          "referenceDate": "2025-12-31"
-        },
-        "depreciationDvaAccount": {
-          "statement": "DVA",
-          "code": "7.04.01",
-          "label": "Depreciação, Amortização e Exaustão",
-          "referenceDate": "2025-12-31",
-          "amountBrl": -380591000
-        },
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 380591000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.11",
+            "label": "Depreciação de Direito de Uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 336263000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -380591000
+          },
+          {
+            "statement": "DVA",
+            "code": "7.04.02",
+            "label": "Outras",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -336263000
+          }
+        ],
         "shortTermInvestments": {
           "statement": "BPA",
           "code": "1.01.02",
@@ -2974,7 +3606,7 @@
     },
     {
       "name": "TEGMA GESTAO LOGISTICA S.A.",
-      "value": 0.24615028075377712,
+      "value": 0.22685561651449804,
       "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
@@ -2985,22 +3617,41 @@
       },
       "inputs": {
         "ebitBrl": 326884000,
-        "depreciationBrl": 31259000,
-        "ebitdaBrl": 358143000,
+        "depreciationBrl": 61720000,
+        "ebitdaBrl": 388604000,
         "netDebtBrl": 88157000,
-        "depreciationAccount": {
-          "statement": "DFC_MI",
-          "code": "6.01.01.03",
-          "label": "Depreciação e amortização",
-          "referenceDate": "2025-12-31"
-        },
-        "depreciationDvaAccount": {
-          "statement": "DVA",
-          "code": "7.04.01",
-          "label": "Depreciação, Amortização e Exaustão",
-          "referenceDate": "2025-12-31",
-          "amountBrl": -31259000
-        },
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 31259000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.06",
+            "label": "Amortização direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 30461000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -31259000
+          },
+          {
+            "statement": "DVA",
+            "code": "7.04.02",
+            "label": "Outras",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -30462000
+          }
+        ],
         "shortTermInvestments": {
           "statement": "BPA",
           "code": "1.01.02",
@@ -3169,8 +3820,8 @@
     },
     {
       "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 3.1910291383647036,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-05",
@@ -3178,7 +3829,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155096"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 538988000,
+        "depreciationBrl": 119388000,
+        "ebitdaBrl": 658376000,
+        "netDebtBrl": 2100897000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 112088000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Amortização direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 7300000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -119388000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 195360000
+        }
+      }
     },
     {
       "name": "TUPY S.A.",
@@ -3213,8 +3901,8 @@
     },
     {
       "name": "ULTRAPAR PARTICIPACOES S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.841821536028279,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-04",
@@ -3222,12 +3910,49 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155064"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 4979263000,
+        "depreciationBrl": 1586163000,
+        "ebitdaBrl": 6565426000,
+        "netDebtBrl": 18657769000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.04",
+            "label": "Depreciações e amortizações",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 1219034000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.13",
+            "label": "Amortização de ativos de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 367129000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -1586163000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 3851758000
+        }
+      }
     },
     {
       "name": "UNIPAR CARBOCLORO S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": 2.709163116834899,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-19",
@@ -3235,12 +3960,49 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155510"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 793527000,
+        "depreciationBrl": 316150000,
+        "ebitdaBrl": 1109677000,
+        "netDebtBrl": 3006296000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.02",
+            "label": "Depreciação e Amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 314164000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.14",
+            "label": "Amortização de ativos de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 1986000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -316152000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 553952000
+        }
+      }
     },
     {
       "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
-      "value": null,
-      "reason": "A DFC apresenta componentes de depreciação e amortização em contas separadas.",
+      "value": -0.9515285590881318,
+      "reason": null,
       "filing": {
         "referenceDate": "2025-12-31",
         "receivedAt": "2026-03-26",
@@ -3248,7 +4010,44 @@
         "version": 1,
         "filingUrl": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155746"
       },
-      "inputs": null
+      "inputs": {
+        "ebitBrl": 220109000,
+        "depreciationBrl": 254521000,
+        "ebitdaBrl": 474630000,
+        "netDebtBrl": -451624000,
+        "depreciationAccounts": [
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.03",
+            "label": "Depreciação e amortização",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 108168000
+          },
+          {
+            "statement": "DFC_MI",
+            "code": "6.01.01.05",
+            "label": "Depreciação de direito de uso",
+            "referenceDate": "2025-12-31",
+            "amountBrl": 146353000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -254521000
+          }
+        ],
+        "shortTermInvestments": {
+          "statement": "BPA",
+          "code": "1.01.02",
+          "label": "Aplicações Financeiras",
+          "referenceDate": "2025-12-31",
+          "amountBrl": 2484000
+        }
+      }
     },
     {
       "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
@@ -3342,6 +4141,15 @@
             "label": "Amortização",
             "referenceDate": "2025-12-31",
             "amountBrl": 54249000
+          }
+        ],
+        "depreciationDvaAccounts": [
+          {
+            "statement": "DVA",
+            "code": "7.04.01",
+            "label": "Depreciação, Amortização e Exaustão",
+            "referenceDate": "2025-12-31",
+            "amountBrl": -118541000
           }
         ],
         "shortTermInvestments": {

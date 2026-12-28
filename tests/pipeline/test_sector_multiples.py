@@ -87,11 +87,13 @@ class SectorMultiplesTest(unittest.TestCase):
             "pgto de dividendos/juros s/ capital proprio", "dividendos e jscp pagos", "pagamento de proventos",
             "jcp pago a investidores", "pagamentos de juros sobre capital proprio",
             "pagamento de dividendos e jcp bruto de imposto de renda", "distribuicao de lucros",
+            "pagamento e remuneracao aos acionistas", "remuneracao paga aos acionistas",
         ):
             with self.subTest(label=label):
                 self.assertTrue(PAYOUT.search(label) and not OTHER_HOLDERS.search(label))
         for label in (
             "juros sobre debentures", "proventos de emprestimos e mutuos", "aumento de capital proveniente da emissao de acoes",
+            "pagamento aos acionistas dissidentes - incorporacao de acoes",
             "dividendos pagos a acionistas nao controladores", "dividendos pagos a minoritarios",
             "imposto de renda na fonte do juros sobre capital proprio pagos",
         ):
@@ -109,6 +111,8 @@ class SectorMultiplesTest(unittest.TestCase):
         self.assertEqual(paid(("6.03.01", "Dividendos", -30), ("6.03.01.01", "Dividendos", -30)), 30_000)
         self.assertEqual(paid(("6.03.01", "Dividendos recebidos", 90), ("6.03.02", "JCP pagos", -20)), 20_000)
         self.assertEqual(paid(("6.03.01", "Dividendos pagos", 0)), 0)
+        # A sobra de arredondamento não é entrada de dinheiro.
+        self.assertEqual(paid(("6.03.01", "Dividendos pagos", -30), ("6.03.02", "JCP pagos", 1)), 30_000)
         with self.assertRaisesRegex(ValueError, "sinal de saída"):
             paid(("6.03.01", "Dividendos pagos", 30))
         with self.assertRaisesRegex(ValueError, "pagos e recebidos"):

@@ -189,6 +189,23 @@ class TrailingAccountsTest(unittest.TestCase):
         self.assertIsNone(row["ebitdaBrl"])
         self.assertTrue(row["gaps"]["ebitdaBrl"])
 
+    def test_quarters_must_have_every_depreciation_line_summed_in_the_year(self):
+        def lines(period, lease, total):
+            period = {**period, ("DVA", "con"): [(*DVA, -total)]}
+            period["DFC_MI", "con"] = [*period["DFC_MI", "con"], ("6.01.01.03", lease, total - period["DFC_MI", "con"][0][2])]
+            return period
+
+        lease, company = "Depreciação de direito de uso", annual(ebitdaBrl=270_000)
+        build = lambda name: self.build(
+            company, year=lines(results(1000, 200, 100, 40, -50), lease, 70),
+            now={**lines(results(900, 210, 120, 33, -60), lease, 63), **BALANCE},
+            original=lines(results(700, 150, 80, 30, -20), name, 52),
+        )
+        # EBIT de 260 e depreciação de 70 + 63 − 52.
+        self.assertEqual(build(lease)["ebitdaBrl"], 341_000)
+        # Sem reconhecer a linha em um dos trimestres, vale a DVA, que repete o valor do ano.
+        self.assertEqual(build("Aluguéis")["ebitdaBrl"], 341_000)
+
     def test_quarterly_debt_includes_accounts_mapped_outside_borrowings(self):
         def quarter(label):
             liabilities = [*BALANCE["BPP", "con"], ("2.01.05.02.05", label, 70)]
@@ -241,7 +258,7 @@ class TrailingAccountsTest(unittest.TestCase):
         original = results(700, 150, 80, 30, -20)
         self.assertEqual(self.build(now=without_payment(70), original=original)["dividendsJcpBrl"], 30_000)
         self.assertIsNone(self.build(now=without_payment(20), original=original)["dividendsJcpBrl"])
-        unnamed = ("6.03.01", "Remuneração aos acionistas", -70)
+        unnamed = ("6.03.01", "Pagamento aos acionistas", -70)
         self.assertIsNone(self.build(now=without_payment(-70, unnamed), original=original)["dividendsJcpBrl"])
 
     def test_bank_split_falls_back_to_the_changes_in_equity(self):

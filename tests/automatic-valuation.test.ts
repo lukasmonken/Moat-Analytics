@@ -251,6 +251,7 @@ describe('Avisos do Valuation automático', () => {
     expect(alerts({ ...dcf, depreciationBrl: 100, capexBrl: 151 })).toEqual([
       expect.stringMatching(/^CAPEX alto: equivale a 151,0%.*baixa demais\.$/),
     ]);
+    expect(alerts({ ...dcf, leaseDepreciationBrl: 50 })[0]).toContain('não desconta o pagamento');
     expect(alerts({ ...dcf, worksOutsideCapex: true })).toEqual([
       expect.stringMatching(/^Obras de transmissão fora do CAPEX.*alta demais\.$/),
     ]);

@@ -50,6 +50,7 @@ type LeverageInputs = {
   | {
       depreciationAccount: DepreciationAccount;
       depreciationAccounts?: never;
+      depreciationDvaAccounts?: never;
       depreciationDvaAccount?: DvaAccount<'7.04.01'>;
       depreciationImpairmentReconciliation?: DepreciationImpairmentReconciliation;
       depreciationReview?: DfpAccountReview;
@@ -57,6 +58,8 @@ type LeverageInputs = {
   | {
       depreciationAccount?: never;
       depreciationAccounts: (DepreciationAccount & { amountBrl: number })[];
+      /** DVA que confirma a soma das linhas, com até 1% de diferença. */
+      depreciationDvaAccounts?: DvaAccount<'7.04.01' | '7.04.02'>[];
       depreciationDvaAccount?: never;
       depreciationImpairmentReconciliation?: never;
       depreciationReview?: never;
@@ -158,6 +161,27 @@ function reconcilesImpairment(value: unknown, referenceDate: string, depreciatio
   );
 }
 
+function confirmsLines(accounts: unknown, referenceDate: string, amounts: number[]) {
+  const codes = ['7.04.01', '7.04.02'];
+  if (!Array.isArray(accounts) || accounts.length === 0 || accounts.length > 2) return false;
+  let published = 0;
+  for (const [index, account] of (accounts as unknown[]).entries()) {
+    if (
+      !isObject(account) ||
+      account.statement !== 'DVA' ||
+      account.code !== codes[index] ||
+      !isText(account.label) ||
+      account.referenceDate !== referenceDate ||
+      !isAmount(account.amountBrl)
+    ) {
+      return false;
+    }
+    published -= account.amountBrl;
+  }
+  const gap = Math.abs(amounts.reduce((sum, value) => sum + value, 0) - published);
+  return published > 0 && gap <= published * 0.01 + 0.005 && gap < Math.min(...amounts);
+}
+
 function isInvestmentsAccount(account: unknown, referenceDate: string) {
   return (
     isObject(account) &&
@@ -213,29 +237,36 @@ function isLeverageInputs(input: unknown, referenceDate: string): input is Lever
     input.depreciationImpairmentReconciliation !== undefined ||
     input.depreciationReview !== undefined ||
     !Array.isArray(input.depreciationAccounts) ||
-    input.depreciationAccounts.length !== 2
+    input.depreciationAccounts.length < 2
   ) {
     return false;
   }
-  const components = input.depreciationAccounts as unknown[];
-  const [left, right] = components;
-  if (
-    !isObject(left) ||
-    !isObject(right) ||
-    !isAmount(left.amountBrl) ||
-    !isAmount(right.amountBrl) ||
-    !isDepreciationAccount(left, referenceDate) ||
-    !isDepreciationAccount(right, referenceDate)
-  ) {
-    return false;
+  const amounts: number[] = [];
+  const codes: string[] = [];
+  const statements = new Set<string>();
+  for (const account of input.depreciationAccounts as unknown[]) {
+    if (
+      !isObject(account) ||
+      !isAmount(account.amountBrl) ||
+      account.amountBrl < 0 ||
+      !isDepreciationAccount(account, referenceDate)
+    ) {
+      return false;
+    }
+    amounts.push(account.amountBrl);
+    codes.push(account.code);
+    statements.add(account.statement);
   }
+  const total = amounts.reduce((sum, value) => sum + value, 0);
   return (
-    left.amountBrl >= 0 &&
-    right.amountBrl >= 0 &&
-    left.statement === right.statement &&
-    left.code !== right.code &&
-    left.code.slice(0, -3) === right.code.slice(0, -3) &&
-    Math.abs(input.depreciationBrl - (left.amountBrl + right.amountBrl)) < 0.005
+    statements.size === 1 &&
+    new Set(codes).size === codes.length &&
+    new Set(codes.map((code) => code.slice(0, -3))).size === 1 &&
+    Math.abs(input.depreciationBrl - total) < 0.005 &&
+    // Mais de duas linhas só valem com a confirmação da DVA.
+    (input.depreciationDvaAccounts === undefined
+      ? codes.length === 2
+      : confirmsLines(input.depreciationDvaAccounts, referenceDate, amounts))
   );
 }
 

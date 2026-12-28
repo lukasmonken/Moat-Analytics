@@ -3,7 +3,7 @@
     "schemaVersion": "1.0.0",
     "methodologyVersion": "roe-dfp-comparisons.v1",
     "asOf": "2026-11-18",
-    "generatedAt": "2026-12-26T03:17:42+00:00",
+    "generatedAt": "2026-12-28T17:32:06+00:00",
     "years": [
       2021,
       2022,
@@ -35,29 +35,29 @@
         "kind": "dfp",
         "year": 2022,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip",
-        "sha256": "19a6f829fd1cc7f652645e0c7f4381aa42bb6bf348cc8cea5c50fdbd12187c45",
-        "retrievedAt": "2026-12-22T17:35:33+00:00"
+        "sha256": "e9770b868f45d6c51334cb2bcf84eb4656ff51fdd7ca61f250d3b3de4074a5ec",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
       },
       {
         "kind": "dfp",
         "year": 2023,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip",
-        "sha256": "1764c73cf973f5a5dd9c0849005cc3477c8ebc992936c0f6b7360c245553a58f",
-        "retrievedAt": "2026-12-22T17:35:34+00:00"
+        "sha256": "5b405356e2baae4ee1d93bc5e41e31785d2d510607717a33359e852ccfae4372",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
       },
       {
         "kind": "dfp",
         "year": 2024,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip",
-        "sha256": "0b0182b18d7580c4e009f6d30b361db10ce410c9b9028cedd3a48c3db2df2b73",
-        "retrievedAt": "2026-12-22T17:35:34+00:00"
+        "sha256": "bfb4bef43f8b6f3e315f48d920bfac8884c6d1cf9cbaaa62053d0c262cf4d256",
+        "retrievedAt": "2026-12-28T12:33:41+00:00"
       },
       {
         "kind": "dfp",
         "year": 2025,
         "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
-        "sha256": "fd3336caa10657aa00ec32508ca1c87e662aef297f4c68c442abb1337d188a8c",
-        "retrievedAt": "2026-12-22T17:35:35+00:00"
+        "sha256": "afe4ecc4cde5b3a9ca03d1ee2ee7acae577025a7d4810230e39736cc6a8c6f64",
+        "retrievedAt": "2026-12-28T12:24:32+00:00"
       },
       {
         "kind": "fca",

@@ -283,6 +283,10 @@ def _read_accounts(
     return positions, cash_flows, conflicts
 
 
+# Quem passa a consolidar, ou deixa de fazer isso, pode entregar o consolidado do outro ano zerado.
+BLANK_BALANCE = "As contas de capital de giro vieram zeradas no formulário da CVM."
+
+
 def _working_capital(stage: str, rows: dict[str, EachRow]) -> tuple[Decimal, list[dict]]:
     accounts = []
     values = []
@@ -296,6 +300,8 @@ def _working_capital(stage: str, rows: dict[str, EachRow]) -> tuple[Decimal, lis
             raise ValueError(f"Saldo negativo em {statement} {code}.")
         accounts.append(detail)
         values.append(value)
+    if not any(values):
+        raise ValueError(BLANK_BALANCE)
     receivables, inventories, suppliers = values
     return receivables + inventories - suppliers, accounts
 

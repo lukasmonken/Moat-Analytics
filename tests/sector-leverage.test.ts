@@ -166,6 +166,48 @@ describe('Dívida líquida/EBITDA da CVM', () => {
     expect(() => parseSectorLeverage(data)).toThrow();
   });
 
+  it('confere pela DVA a soma das linhas de depreciação, com os aluguéis', () => {
+    const data = snapshot();
+    const ca = data.companies.find(({ name }) => name === 'C&A MODAS S.A.');
+    const account = ca?.inputs?.depreciationAccount;
+    if (!ca?.inputs || !account) throw new Error('Conta da C&A ausente.');
+    const { ebitBrl, netDebtBrl } = ca.inputs;
+    const { referenceDate } = account;
+    const main = {
+      statement: 'DVA' as const,
+      code: '7.04.01' as const,
+      label: 'Depreciação, Amortização e Exaustão',
+      referenceDate,
+      amountBrl: -344_612_000,
+    };
+    const other = {
+      ...main,
+      code: '7.04.02' as const,
+      label: 'Outras',
+      amountBrl: -375_701_000,
+    };
+    const confirmation = [main, other];
+    ca.inputs = {
+      ebitBrl,
+      netDebtBrl,
+      depreciationBrl: 720_312_000,
+      ebitdaBrl: ebitBrl + 720_312_000,
+      depreciationAccounts: [
+        { ...account, code: '6.01.01.02', amountBrl: 344_612_000 },
+        { ...account, code: '6.01.01.03', amountBrl: 375_700_000 },
+      ],
+      depreciationDvaAccounts: confirmation,
+    };
+    ca.value = netDebtBrl / ca.inputs.ebitdaBrl;
+    expect(() => parseSectorLeverage(data)).not.toThrow();
+    // Diferença acima de 1% entre as duas demonstrações.
+    main.amountBrl += 10_000_000;
+    expect(() => parseSectorLeverage(data)).toThrow();
+    main.amountBrl -= 10_000_000;
+    confirmation.reverse();
+    expect(() => parseSectorLeverage(data)).toThrow();
+  });
+
   it('rejeita uma perda de ativos que não concilia com a DFC da Ambev', () => {
     const data = snapshot();
     const ambev = data.companies.find(({ name }) => name === 'AMBEV S.A.');

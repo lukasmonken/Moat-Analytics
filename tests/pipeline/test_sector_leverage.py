@@ -69,7 +69,7 @@ class SectorLeverageTest(unittest.TestCase):
                 self.assertEqual(value, 15_000)
                 self.assertEqual(evidence["depreciationAccount"]["label"], label)
 
-    def test_dva_corroborates_dfc_amount_without_adding_right_of_use(self):
+    def test_dva_confirms_only_the_main_account_when_the_sum_does_not_match(self):
         document = filing("000111")
         rows = [("DFC_MI", row) for row in dfc(document, [
             ("6.01.01.02", "Depreciação e amortização", 15),
@@ -87,7 +87,7 @@ class SectorLeverageTest(unittest.TestCase):
         })
 
         for dva_rows in (
-            (), ({**evidence_row, "VL_CONTA": "-21"},),
+            (), ({**evidence_row, "VL_CONTA": "-18"},),
             ({**evidence_row, "VL_CONTA": "15"},),
             ({**evidence_row, "DS_CONTA": "Retenções"},),
             (evidence_row, {**evidence_row, "VL_CONTA": "-14"}),
@@ -98,6 +98,43 @@ class SectorLeverageTest(unittest.TestCase):
         alternative = dfc(document, [("6.01.01.05", "Amortiz. com perda recuperável", 8)])[0]
         with self.assertRaisesRegex(ValueError, "contas separadas"):
             _depreciation([*rows, ("DFC_MI", alternative)], (evidence_row,))
+
+    def test_sums_every_line_when_the_dva_confirms_the_total(self):
+        document = filing("000111")
+        label = "Depreciação, Amortização e Exaustão"
+
+        def read(lines, *dva):
+            entries = [(f"6.01.01.{index:02}", *line) for index, line in enumerate(lines, 2)]
+            return _depreciation([("DFC_MI", row) for row in dfc(document, entries)], tuple(dfc(document, list(dva))))
+
+        lines = [
+            ("Depreciação e amortização", 1000), ("Depreciação de direito de uso", 400), ("Amortização de mais valia", 100),
+            ("Amortização do custo de transação", 30), ("Baixa de direito de uso", 7),
+        ]
+        value, evidence = read(lines, ("7.04.01", label, -1500))
+        self.assertEqual(value, 1_500_000)
+        self.assertEqual([item["amountBrl"] for item in evidence["depreciationAccounts"]], [1_000_000, 400_000, 100_000])
+        self.assertEqual([item["amountBrl"] for item in evidence["depreciationDvaAccounts"]], [-1_500_000])
+        # Até 1% de diferença, a soma da DFC continua valendo.
+        self.assertEqual(read(lines, ("7.04.01", label, -1486))[0], 1_500_000)
+        for main in (-1480, -1520, 1500):
+            with self.subTest(main=main), self.assertRaisesRegex(ValueError, "contas separadas"):
+                read(lines, ("7.04.01", label, main))
+        # A diferença do tamanho de uma linha pode ser a própria linha, então a soma não vale.
+        with self.assertRaisesRegex(ValueError, "contas separadas"):
+            read([("Depreciação e amortização", 1000), ("Amortização de mais valia", 5)], ("7.04.01", label, -999))
+
+        rest = [("7.04.02", "Outras", -487), ("7.04.02.01", "Amortização de direito de uso", -500), ("7.04.02.02", "Contratos", 13)]
+        value, evidence = read(lines, ("7.04.01", label, -1000), *rest)
+        self.assertEqual(value, 1_500_000)
+        self.assertEqual([item["amountBrl"] for item in evidence["depreciationDvaAccounts"]], [-1_000_000, -500_000])
+        # Sem a rubrica de amortização, o grupo não confirma nada e vale só a conta principal.
+        with self.assertRaisesRegex(ValueError, "contas separadas"):
+            read(lines, ("7.04.01", label, -1000), ("7.04.02", "Outras", -500), ("7.04.02.01", "Provisões", -500))
+
+        self.assertEqual(read([("Depreciação", 20), ("Amortização do custo de transação", 3)], ("7.04.01", label, -20))[0], 20_000)
+        with self.assertRaisesRegex(ValueError, "indisponível"):
+            read([("Depreciação", 20)], ("7.04.01", label, -21))
 
     def test_dva_separates_depreciation_and_asset_impairment_in_the_dfc(self):
         document = filing("000111")

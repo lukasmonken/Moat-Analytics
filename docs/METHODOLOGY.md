@@ -121,7 +121,7 @@ Denominador ou valor da firma zero ou negativo resulta em "Não se aplica". Banc
 - **Período anterior.** Vale o número publicado na época, no ITR do ano da DFP. O comparativo reapresentado no ITR novo pode excluir um negócio que a DFP ainda soma. Ele só entra quando falta o original. O site avisa quando a diferença passa de 2% em receita, EBIT ou lucro.
 - **DFP nova.** O balanço anual já traz os 12 meses e substitui a soma assim que chega à CVM, empresa por empresa. A abertura do capital vem da coluna comparativa do mesmo formulário. Se o lucro ou o patrimônio não puderem ser lidos, como em um formulário em branco, a empresa continua no ITR, com a data dele.
 - **Sem balanço posterior.** Valem as contas da DFP da base. Quando a base anual avança, quem ainda não entregou a DFP nova mantém os 12 meses já publicados.
-- **Depreciação.** Segue a leitura da DFC usada no ano. Se a conta mudar de nome no ITR, vale a DVA ou o total da DFC, desde que repita no ano a depreciação já aceita e que o resto do ano não seja negativo nem maior que o dobro do ritmo médio.
+- **Depreciação.** Segue a leitura da DFC usada no ano, com a mesma soma de linhas. Se a conta mudar de nome no ITR, vale a DVA ou o total da DFC, desde que repita no ano a depreciação já aceita e que o resto do ano não seja negativo nem maior que o dobro do ritmo médio.
 - **Dividendos ausentes no trimestre.** Contam como zero só quando o grupo de financiamento da DFC individual fecha com o total sem nenhuma saída aos sócios.
 - **Bancos.** Se a atribuição da DRE não soma o lucro consolidado, vale o lucro individual da controladora ou a DMPL do mesmo formulário, quando fecham com o total.
 - **P/L acima de 50.** O site avisa que o lucro do período foi muito baixo. O número continua visível.
@@ -174,9 +174,10 @@ A variação anual compara com o exercício anterior e fica vazia nos mesmos cas
 
 O resultado é antes de juros e investimentos e aparece também como parte do EBITDA. É uma estimativa. A geração de caixa dos gráficos é outra conta: vem pronta da DFC.
 
-- **EBITDA.** EBIT mais depreciação e amortização da DFC, como na dívida líquida/EBITDA. Se a DFC de um ano anterior não for clara, vale a DVA ou o total da DFC, desde que a mesma leitura repita no último exercício a depreciação já aceita.
+- **EBITDA.** EBIT mais depreciação e amortização da DFC, como na dívida líquida/EBITDA. Quem publica a depreciação em várias linhas tem a mesma escolha de linhas em todos os anos. A soma não vale quando fica mais de 1% abaixo da DVA, sinal de que falta uma linha. Se a DFC de um ano não for clara, vale a DVA ou o total da DFC, desde que a mesma leitura repita no último exercício a depreciação já aceita.
+- **Ano só com o balanço individual.** Vale quando a DFP seguinte repete a receita, o EBIT, o lucro, o ativo e o patrimônio como comparativo. Sem isso, o ano fica sem dado.
 - **Imposto.** 34% do EBIT positivo. EBIT negativo não gera imposto nem crédito.
-- **Capital de giro.** Clientes (`1.01.03`) mais estoques (`1.01.04`) menos fornecedores (`2.01.02`), fechamento menos abertura da mesma DFP. Contas de longo prazo e terrenos fora dessas linhas não entram. Redução soma ao caixa.
+- **Capital de giro.** Clientes (`1.01.03`) mais estoques (`1.01.04`) menos fornecedores (`2.01.02`), fechamento menos abertura da mesma DFP. Contas de longo prazo e terrenos fora dessas linhas não entram. Com as três contas zeradas, o formulário veio em branco e o ano fica sem dado, aqui e na média do Valuation. Redução soma ao caixa.
 - **Cinco anos.** Soma do caixa dividida pela soma do EBITDA. Exige todos os anos.
 - **Sem percentual.** EBITDA zero ou negativo.
 - **Fora.** Bancos, seguradoras e a Itaúsa, cujo EBIT é quase todo lucro de participações.
@@ -261,7 +262,9 @@ O modo automático usa o último exercício comum da seleção. Para companhias 
 
 A cobertura do DCF depende dos insumos conciliados dos lotes de alavancagem e reinvestimento. O fluxo de caixa pode usar as contas de depreciação e amortização disponíveis mesmo quando o EBITDA do exercício é zero ou negativo. Uma rubrica ambígua ou ausente deixa o fluxo indisponível.
 
-Se a DFC apresenta um total de depreciação e amortização e uma conta separada de direito de uso, o cálculo usa apenas a D&A principal quando a DVA da mesma DFP confirma exatamente o valor na conta `7.04.01`. A parcela de direito de uso publicada em separado fica fora dessa soma. O lote guarda a conta da DFC e a confirmação da DVA. Divergências entre os valores mantêm o insumo indisponível. [CPC 09 (R1)](https://www.cpc.org.br/CPC/Documentos-Emitidos/Pronunciamentos/Pronunciamento?Id=40)
+Se a DFC separa a depreciação e a amortização em várias linhas, o cálculo soma todas, inclusive direito de uso (aluguéis) e mais-valia, quando a DVA da mesma DFP confirma o total. A DVA usa a conta `7.04.01` e, se ela não bastar, com a parcela de amortização da `7.04.02`. A diferença pode chegar a 1%, por causa de créditos de PIS e Cofins, e precisa ser menor que a menor linha somada. Ficam fora custos de transação, juros, baixas, perdas, contratos com clientes e despesas antecipadas, mesmo com amortização no nome.
+
+Sem confirmação do total, vale só a D&A principal quando a `7.04.01` a repete exatamente. Nos demais casos, o insumo fica indisponível. O fluxo do Valuation soma a depreciação dos aluguéis e não desconta o pagamento deles, que a DFC mostra no financiamento. Por isso a estimativa pode ficar alta demais, e a tela avisa. [CPC 09 (R1)](https://www.cpc.org.br/CPC/Documentos-Emitidos/Pronunciamentos/Pronunciamento?Id=40)
 
 Se a DFC agrupa D&A e perdas de ativos, o pipeline aceita a D&A isolada da DVA quando os valores das contas `7.04.01` e `7.02.03` somam exatamente o ajuste agregado da mesma DFP. Na Ambev em 2025, a D&A de R$ 6.396,868 milhões e a perda de ativos de R$ 435,217 milhões conciliam a rubrica de R$ 6.832,085 milhões da DFC. [Demonstrações auditadas da Ambev, pp. 10–11](https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/cbe52073-2977-e121-1bda-aec127f1218b?origin=2#page=27)
 
