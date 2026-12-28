@@ -42,6 +42,7 @@ jobs:
       quarterly: ${{ steps.quarterly.outcome }}
       latest: ${{ steps.latest.outcome }}
       prices: ${{ steps.prices.outcome }}
+      capital: ${{ steps.capital.outcome }}
     steps:
       - name: Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -90,6 +91,16 @@ jobs:
           candidate="$RUNNER_TEMP/annual-cvm-candidate"
           python3 apps/pipeline/run_market_prices.py --accounts-dir "$candidate" --output "$candidate/market-prices.json" ||
             { echo '::warning::Os preços não foram atualizados. O site continua com o último pregão coletado.'; exit 1; }
+      - name: Calcular o beta e o custo do capital
+        id: capital
+        continue-on-error: true
+        run: |
+          candidate="$RUNNER_TEMP/annual-cvm-candidate"
+          cp -- data/public/cost-of-capital.json "$candidate/"
+          # Sem o pregão novo, a conta usa o último lote de preços publicado.
+          [[ -s "$candidate/market-prices.json" ]] || cp -- data/public/market-prices.json "$candidate/"
+          python3 apps/pipeline/run_cost_of_capital.py --offline --accounts-dir "$candidate" --output "$candidate/cost-of-capital.json" ||
+            { echo '::warning::O custo do capital não foi atualizado. O site continua com o último publicado.'; exit 1; }
       - name: Guardar os indicadores para validação
         id: candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -142,7 +153,7 @@ jobs:
             git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
-          for snapshot in cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json; do
+          for snapshot in cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
             if [[ -s "$candidate/$snapshot" ]]; then
               cp -- "$candidate/$snapshot" data/public/
             fi
@@ -196,6 +207,7 @@ jobs:
             data/public/cvm-quarterly-results.json
             data/public/cvm-latest-results.json
             data/public/market-prices.json
+            data/public/cost-of-capital.json
           if-no-files-found: error
       - name: Enviar artefato do GitHub Pages
         id: artifact
@@ -235,7 +247,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json; do
+          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"
           done
@@ -291,6 +303,7 @@ jobs:
           QUARTERLY: ${{ needs.refresh_annual.outputs.quarterly }}
           LATEST: ${{ needs.refresh_annual.outputs.latest }}
           PRICES: ${{ needs.refresh_annual.outputs.prices }}
+          CAPITAL: ${{ needs.refresh_annual.outputs.capital }}
           VALIDATE: ${{ needs.validate.result }}
           DEPLOY: ${{ needs.deploy.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -308,6 +321,7 @@ jobs:
               [[ "$QUARTERLY" == success ]] || problems+=('Os resultados trimestrais não foram atualizados.')
               [[ "$LATEST" == success ]] || problems+=('Os últimos balanços não foram atualizados.')
               [[ "$PRICES" == success ]] || problems+=('Os preços do último pregão não foram atualizados.')
+              [[ "$CAPITAL" == success ]] || problems+=('O beta e o custo do capital não foram atualizados.')
             fi
             if [[ "$VALIDATE" != success ]]; then
               problems+=('Os testes do site falharam, e nada novo foi publicado.')
