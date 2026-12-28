@@ -1,5 +1,10 @@
 # Changelog
 
+## Crescimento embutido no preço
+
+- O Valuation ganhou a conta inversa: quanto o caixa da companhia precisaria crescer por ano, para sempre, para justificar o valor de mercado. Usa o custo do capital de cada companhia e mostra também o resultado pelo CDI.
+- Uma lista ordena todas as companhias com cálculo, avisa quando o CAPEX ou o capital de giro distorcem o fluxo e pode ser copiada em texto ou baixada em Excel. Quem fica fora aparece com o motivo.
+
 ## Valuation pelo WACC
 
 - O Valuation automático ganhou a escolha da **Taxa de desconto**: o CDI, que continua como padrão, ou o WACC da companhia. Em bancos e seguradoras, a segunda opção é o custo do capital próprio.

@@ -149,6 +149,7 @@
 - **Balanços novos.** O balanço anterior é recalculado com os arquivos da CVM quando eles ainda estão na coleta. Na virada da base, vem do lote já publicado. A ordem usa a data da primeira entrega, para uma reapresentação não parecer resultado novo.
 - **DFP nova sem espera.** Balanços e trimestres leem a DFP do ano seguinte ao da base assim que ela chega. O resto do site continua no ITR mais recente até a cobertura de 80%, porque ranking, medianas e exercícios fechados comparam as empresas no mesmo ano.
 - **Beta e WACC.** Fórmula aprovada em 28/12/2026: beta de cinco anos com retornos semanais e ajuste de Blume, prefixado longo do Tesouro menos o risco do país, prêmio de risco do Damodaran e dívida a CDI mais 2%. O acréscimo de 2% é uma premissa única, porque a despesa financeira da CVM mistura câmbio, arrendamentos e outros encargos. O Valuation automático usa o CDI como padrão e oferece essa taxa como opção, por decisão de 28/12/2026.
+- **Crescimento embutido no preço.** Aprovado em 28/12/2026. Usa o mesmo fluxo, a mesma dívida líquida e as mesmas exclusões do Valuation automático, para as duas contas fecharem entre si. A taxa é sempre o custo do capital, com o CDI ao lado, sem depender da opção escolhida na estimativa.
 
 ## Preços diários no site público
 

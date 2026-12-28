@@ -232,6 +232,12 @@ O modo automático avisa quando a variação média do capital de giro supera o 
 
 O CDI é a taxa padrão. A opção **Taxa de desconto** troca o CDI pelo WACC da companhia no DCF e pelo custo do capital próprio no DDM, ambos de `cost-of-capital.v1`. Fluxos, IPCA e dívida líquida não mudam. A perpetuidade passa a exigir essa taxa maior que o IPCA, e o peso dela varia por companhia. Sem custo do capital, a estimativa fica ausente com o motivo. Um WACC abaixo do CDI aumenta o valor estimado, o que pode acontecer em companhias com beta baixo ou muita dívida.
 
+### Crescimento embutido no preço
+
+A conta inverte a estimativa automática: em vez de aplicar o IPCA ao fluxo, procura o crescimento anual e perpétuo `g` que iguala o resultado ao valor de mercado. Com o mesmo crescimento nos dez anos e na perpetuidade, o valor é `fluxo × (1 + g) ÷ (taxa − g)`. Logo, `g = (valor × taxa − fluxo) ÷ (valor + fluxo)`. No DCF, o valor é o de mercado mais a dívida líquida da DFP, e a taxa é o WACC. No DDM, o valor é o de mercado, o fluxo são os dividendos e JCP pagos, e a taxa é o custo do capital próprio. A tela mostra também o resultado com o CDI.
+
+O valor de mercado é do último pregão, e o fluxo e a dívida são do último exercício. A conta exige fluxo e valor da firma positivos. Os avisos usam os mesmos cortes de CAPEX e capital de giro da estimativa automática e dizem se o crescimento pode estar alto ou baixo demais. Crescimento muito acima da economia não se sustenta para sempre: o número mede a expectativa embutida e não é uma previsão. Em bancos, quem distribui pouco do lucro aparece com crescimento maior.
+
 ### Cenários manuais
 
 Os cenários usam valores e taxas nominais. O DCF calcula EBIT como receita vezes margem EBIT, aplica a alíquota informada e soma depreciação e amortização ao NOPAT. O CAPEX e o aumento do capital de giro consomem caixa. No DDM, dividendos projetados são o lucro atribuível aos acionistas vezes o payout de cada ano. Previsões de payout e adequação ao capital regulatório ficam a cargo das premissas do usuário.

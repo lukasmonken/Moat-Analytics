@@ -134,6 +134,8 @@ Rotinas independentes para cotações, demonstrativos e seleção anual. O workf
 
 O modo automático é a entrada padrão. Ao escolher uma companhia, projeta por dez anos o fluxo observado no último exercício comum. Usa o IPCA acumulado em 12 meses para correção nominal anual e, para desconto, o CDI anualizado corrente ou, por escolha na tela, o WACC da companhia (custo do capital próprio no DDM). A perpetuidade usa o mesmo IPCA quando o fluxo-base é positivo e a taxa de desconto supera o IPCA. O resultado mostra valores agregados em reais, a data da DFP e a referência de cada taxa. Campos ausentes e mudanças de perímetro ficam explícitos.
 
+A mesma página mostra o crescimento embutido no preço, a conta inversa a partir do valor de mercado, para a companhia escolhida e em lista.
+
 ### 7.1 Empresas não financeiras — DCF (FCFF)
 
 No automático, o FCFF reúne o NOPAT do ROIC, depreciação e amortização, CAPEX e variação do capital de giro da mesma DFP. O valor estimado do patrimônio deduz a dívida líquida desse exercício.
