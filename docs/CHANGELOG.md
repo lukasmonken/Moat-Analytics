@@ -1,5 +1,13 @@
 # Changelog
 
+## Caixa a partir do EBITDA e dividendos por ano
+
+- A **Ficha** ganhou **Quanto do EBITDA vira caixa**: EBITDA, imposto estimado, aumento do capital de giro e caixa de cada um dos cinco exercícios, com a soma, gráfico e imagem para vídeo.
+- **Dividendos por ano** mostra dividendos e JCP pagos em cinco exercícios e a parte do lucro que eles representam, também para bancos e seguradoras.
+- O **Screener** ganhou a aba **Caixa do EBITDA**, com quem menos e quem mais transforma EBITDA em caixa, em cinco anos somados ou no último. Filtra por setor, exporta em Excel e baixa a imagem deitada ou em pé.
+- A **comparação** traz EBITDA, caixa e dividendos na série anual, em **Outros**.
+- `dados/anos` e os arquivos para IA incluem as contas novas.
+
 ## Melhoras e pioras, e cinco anos nos dados para IA
 
 - **Screener e Rankings** ganhou a aba **Melhoras e pioras**: quem mais melhorou e quem mais piorou em margens, dívida, geração de caixa, receita, EBIT ou lucro, no último trimestre, no último ano fechado ou em cinco anos. Filtra por setor, exporta em Excel e baixa a imagem deitada ou em pé.

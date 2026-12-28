@@ -158,15 +158,34 @@ Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à
 
 ## Séries dos gráficos da Ficha
 
-`company-history.v1` traz cinco exercícios e as contas que o lote trimestral não guarda. Cada ano vem da DFP daquele exercício, na versão mais recente, sem trocar pelos números reapresentados no ano seguinte.
+`company-history.v2` traz cinco exercícios e as contas que o lote trimestral não guarda. Cada ano vem da DFP daquele exercício, na versão mais recente, sem trocar pelos números reapresentados no ano seguinte.
 
 - **Margens bruta e líquida.** As mesmas contas das margens anuais: `3.03 / 3.01` e `3.11 / 3.01`. A líquida usa o lucro com a parte dos não controladores. A conta Lucro mostra só a dos controladores.
 - **Dívida.** A mesma do ROIC: empréstimos e financiamentos, com os ajustes da Axia e da Quero-Quero. A líquida desconta caixa e equivalentes (`1.01.01`), sem as aplicações. É o saldo na data, sem soma nem subtração entre trimestres.
 - **Geração de caixa.** Caixa líquido das atividades operacionais (`6.01` da DFC), antes dos investimentos. A CVM publica o acumulado do ano; o trimestre é a diferença entre dois acumulados.
-- **Bancos e seguradoras.** Só o lucro.
+- **Bancos e seguradoras.** Só o lucro e, por ano, os dividendos.
 - **Balanço individual.** Quando a empresa só entregou a DFP individual, o exercício fica ausente, salvo nas que já foram conferidas. É o caso da Sabesp em 2021 e 2022.
 
 A variação anual compara com o exercício anterior e fica vazia nos mesmos casos da trimestral.
+
+## Caixa a partir do EBITDA
+
+`caixa = EBITDA − 34% do EBIT − aumento do capital de giro`
+
+O resultado é antes de juros e investimentos e aparece também como parte do EBITDA. É uma estimativa. A geração de caixa dos gráficos é outra conta: vem pronta da DFC.
+
+- **EBITDA.** EBIT mais depreciação e amortização da DFC, como na dívida líquida/EBITDA. Se a DFC de um ano anterior não for clara, vale a DVA ou o total da DFC, desde que a mesma leitura repita no último exercício a depreciação já aceita.
+- **Imposto.** 34% do EBIT positivo. EBIT negativo não gera imposto nem crédito.
+- **Capital de giro.** Clientes (`1.01.03`) mais estoques (`1.01.04`) menos fornecedores (`2.01.02`), fechamento menos abertura da mesma DFP. Contas de longo prazo e terrenos fora dessas linhas não entram. Redução soma ao caixa.
+- **Cinco anos.** Soma do caixa dividida pela soma do EBITDA. Exige todos os anos.
+- **Sem percentual.** EBITDA zero ou negativo.
+- **Fora.** Bancos, seguradoras e a Itaúsa, cujo EBIT é quase todo lucro de participações.
+
+## Dividendos por ano
+
+Dividendos e JCP que saíram do caixa da controladora em cada exercício, pela mesma leitura da DFC individual usada nos 12 meses. A parte do lucro divide esse valor pelo lucro dos controladores do mesmo ano. O pagamento pode vir do lucro de anos anteriores, e a parte pode passar de 100%. Sem lucro no ano, o percentual não se aplica.
+
+O zero só aparece quando a DFC individual sustenta que nada foi pago e o consolidado não mostra outro pagamento aos sócios. Se mostrar, o ano fica ausente.
 
 ## Melhoras e pioras
 
