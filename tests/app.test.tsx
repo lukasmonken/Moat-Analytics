@@ -63,19 +63,20 @@ describe('Moat Analytics', () => {
     render(<App />);
     const pages = [
       ['Screener e Rankings', '#/screener'],
+      ['Balanços', '#/balancos'],
       ['Empresas', '#/empresas'],
-      ['Valuation e Premissas', '#/valuation'],
+      ['Valuation', '#/valuation', 'Valuation e Premissas'],
       ['Carteiras', '#/carteiras'],
-      ['Simulador e Backtest', '#/simulador'],
+      ['Simulador', '#/simulador', 'Simulador e Backtest'],
       ['Metodologia', '#/metodologia'],
     ] as const;
 
-    for (const [name, hash] of pages) {
+    for (const [name, hash, title = name] of pages) {
       const navigation = screen.getByRole('navigation', { name: 'Navegação principal' });
       const link = within(navigation).getByRole('link', { name });
       await user.click(link);
       expect(window.location.hash).toBe(hash);
-      expect(screen.getByRole('heading', { level: 1, name })).toBeTruthy();
+      expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
       expect(link.getAttribute('aria-current')).toBe('page');
     }
   });

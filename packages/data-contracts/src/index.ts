@@ -78,3 +78,4 @@ export * from './sector-margins.ts';
 export * from './sector-multiples.ts';
 export * from './quarterly-results.ts';
 export * from './trailing-accounts.ts';
+export * from './latest-results.ts';

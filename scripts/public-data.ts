@@ -3,6 +3,7 @@ import type { Plugin } from 'vite';
 import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
+import { parseLatestResults } from '../packages/data-contracts/src/latest-results.ts';
 import { parseQuarterlyResults } from '../packages/data-contracts/src/quarterly-results.ts';
 import {
   parseTrailingAccounts,
@@ -15,6 +16,7 @@ import {
   outstandingShares,
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
+import { latestRows } from '../apps/web/src/shared/analytics/latestRows.ts';
 import { quarterlyRows } from '../apps/web/src/shared/analytics/quarterlyRows.ts';
 import { aiFiles } from './ai-data.ts';
 import {
@@ -390,6 +392,80 @@ export function sectorDataset(marketInput: unknown, trailingInput: unknown, annu
   };
 }
 
+const latestFields = {
+  empresa: 'Nome oficial na CVM',
+  codigo: 'Código da classe mais negociada na B3',
+  entregue_em: 'Data em que a CVM recebeu a primeira versão do balanço',
+  trimestre: 'Trimestre do balanço novo, como 3T26. O 4T é o balanço anual',
+  trimestre_anterior: 'Trimestre do balanço usado como antes',
+  lucro_trimestre: 'Lucro dos controladores só no trimestre, em reais',
+  lucro_trimestre_ano_anterior: 'O mesmo trimestre do ano anterior, em reais',
+  variacao_lucro_trimestre: 'Variação em um ano, em fração. Vazia com prejuízo em um dos lados',
+  lucro_12m: 'Lucro dos controladores em 12 meses, em reais',
+  lucro_12m_antes: 'O mesmo valor no balanço anterior',
+  indicador: 'ROIC (empresas) ou ROE (bancos e seguradoras)',
+  roic_ou_roe_12m: 'Rentabilidade de 12 meses, em fração (0,15 = 15%)',
+  roic_ou_roe_12m_antes: 'O mesmo indicador no balanço anterior',
+  divida_liquida_ebitda_12m: 'Dívida líquida dividida pelo EBITDA de 12 meses',
+  divida_liquida_ebitda_12m_antes: 'O mesmo indicador no balanço anterior',
+  reapresentado_em: 'Data da versão mais recente, quando a empresa entregou o balanço de novo',
+  documento_cvm: 'Endereço do formulário usado',
+  lacunas: 'Motivo de cada campo ausente',
+} as const;
+
+/** Último balanço de cada empresa e o anterior, do mais novo ao mais antigo. */
+export function latestDataset(latestInput: unknown, quarterlyInput: unknown, marketInput: unknown) {
+  const { manifest, companies } = parseLatestResults(latestInput);
+  const codes = new Map(
+    parseMarketYieldsSnapshot(marketInput).companies.map(({ name, ticker }) => [name, ticker]),
+  );
+  return {
+    titulo: 'Moat Analytics: últimos balanços, antes e depois',
+    gerado_em: manifest.generatedAt,
+    recebidos_ate: manifest.cutoffDate,
+    fontes: 'CVM: ITR e DFP.',
+    observacao:
+      'Uma linha por empresa, da entrega mais recente à mais antiga. Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas. Empresa sem balanço para comparar fica em sem_balanco.',
+    campos: latestFields,
+    sem_balanco: Object.fromEntries(
+      companies.flatMap(({ name, gap }) => (gap === null ? [] : [[name, gap]])),
+    ),
+    empresas: latestRows(companies, parseQuarterlyResults(quarterlyInput).companies).map(
+      ({ name, metric, current, label, previousLabel, quarter, measures }) => {
+        const { netIncomeBrl, returnRate, leverage } = measures;
+        const reasons = {
+          lucro_trimestre: quarter.reason,
+          lucro_12m: netIncomeBrl.reason,
+          roic_ou_roe_12m: returnRate.reason,
+          divida_liquida_ebitda_12m: leverage.reason,
+        };
+        return {
+          empresa: name,
+          codigo: codes.get(name) ?? null,
+          entregue_em: current.firstReceivedAt,
+          trimestre: label,
+          trimestre_anterior: previousLabel,
+          lucro_trimestre: quarter.after,
+          lucro_trimestre_ano_anterior: quarter.before,
+          variacao_lucro_trimestre: quarter.change,
+          lucro_12m: netIncomeBrl.after,
+          lucro_12m_antes: netIncomeBrl.before,
+          indicador: metric,
+          roic_ou_roe_12m: returnRate.after,
+          roic_ou_roe_12m_antes: returnRate.before,
+          divida_liquida_ebitda_12m: leverage.after,
+          divida_liquida_ebitda_12m_antes: leverage.before,
+          reapresentado_em: current.version > 1 ? current.receivedAt : null,
+          documento_cvm: current.filingUrl,
+          lacunas: Object.fromEntries(
+            Object.entries(reasons).flatMap(([field, reason]) => (reason ? [[field, reason]] : [])),
+          ),
+        };
+      },
+    ),
+  };
+}
+
 type Cell = string | number | null | Record<string, string>;
 
 export function datasetCsv({
@@ -417,7 +493,7 @@ export function datasetCsv({
 }
 
 async function publicFiles() {
-  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment, quarterly] =
+  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment, quarterly, latest] =
     await Promise.all(
       [
         'cvm-sector-multiples',
@@ -429,12 +505,14 @@ async function publicFiles() {
         'cvm-sector-leverage',
         'cvm-sector-reinvestment',
         'cvm-quarterly-results',
+        'cvm-latest-results',
       ].map(read),
     );
   const dataset = companyDataset(annual, margins);
   const prices = priceDataset(market, trailing, annual);
   const sectors = sectorDataset(market, trailing, annual);
   const quarters = quarterDataset(quarterly, market);
+  const filings = latestDataset(latest, quarterly, market);
   const ranking = { roe, roic, leverage, reinvestment, market, trailing };
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
@@ -445,6 +523,8 @@ async function publicFiles() {
     ['dados/setores.csv', 'text/csv', datasetCsv({ ...sectors, empresas: sectors.setores })],
     ['dados/trimestres.json', 'application/json', JSON.stringify(quarters, null, 1) + '\n'],
     ['dados/trimestres.csv', 'text/csv', datasetCsv(quarters)],
+    ['dados/balancos.json', 'application/json', JSON.stringify(filings, null, 1) + '\n'],
+    ['dados/balancos.csv', 'text/csv', datasetCsv(filings)],
     ...aiFiles({ annual: dataset, prices, sectors, quarters, ranking }),
   ] as const;
 }

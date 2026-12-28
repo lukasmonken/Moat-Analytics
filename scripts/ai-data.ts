@@ -264,6 +264,7 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 
 ## Comparar ou filtrar empresas
 - [Resumo](${siteUrl}ia/resumo.csv) (${size(summary)}): uma linha por empresa com os principais indicadores.
+- [Últimos balanços](${siteUrl}dados/balancos.csv): quem entregou resultado por último, com lucro, ROIC ou ROE e dívida antes e depois. Também em [JSON](${siteUrl}dados/balancos.json)
 - [Medianas por setor](${siteUrl}dados/setores.csv)
 
 ## Dados completos, sem arredondamento

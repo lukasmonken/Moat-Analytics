@@ -99,7 +99,7 @@ describe('Arquivos para IA', () => {
     expect(file('ia/resumo.csv').trimEnd().split('\n')).toHaveLength(rows.length + 1);
     const published = new Set([
       ...files.keys(),
-      ...['empresas', 'multiplos', 'setores', 'trimestres'].flatMap((name) => [
+      ...['empresas', 'multiplos', 'setores', 'trimestres', 'balancos'].flatMap((name) => [
         `dados/${name}.csv`,
         `dados/${name}.json`,
       ]),
