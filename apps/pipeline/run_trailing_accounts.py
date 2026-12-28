@@ -1,4 +1,4 @@
-"""Gera as contas dos últimos 12 meses com a DFP do ano-base e os ITRs da CVM."""
+"""Gera as contas dos últimos 12 meses com a DFP do ano-base e os formulários seguintes da CVM."""
 
 import argparse
 import sys
@@ -68,8 +68,9 @@ def main() -> int:
     except (BadZipFile, KeyError, OSError, TypeError, ValueError) as error:
         print(f"Contas de 12 meses interrompidas. O último lote continua disponível. {error}", file=sys.stderr)
         return 1
-    quarterly = sum((company["filing"] or {}).get("form") == "ITR" for company in snapshot["companies"])
-    print(f"Contas de 12 meses de {quarterly} das {len(snapshot['companies'])} empresas.")
+    dates = [company["filing"]["referenceDate"] for company in snapshot["companies"] if company["filing"]]
+    newer, closed = sum(end > f"{year}-12-31" for end in dates), dates.count(f"{year + 1}-12-31")
+    print(f"Contas depois de {year} em {newer} das {len(snapshot['companies'])} empresas, {closed} com a DFP de {year + 1}.")
     return 0
 
 

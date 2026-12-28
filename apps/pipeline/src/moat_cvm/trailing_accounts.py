@@ -1,6 +1,7 @@
 """Contas dos últimos 12 meses por companhia, usadas nos múltiplos de preço.
 
 Resultado de 12 meses = ano da DFP + período do ano corrente no ITR − mesmo período do ano da DFP.
+A DFP do ano seguinte ao da base já traz os 12 meses e entra assim que chega à CVM, sem soma.
 Patrimônio e dívida líquida vêm do balanço mais recente.
 O capital para o ROIC e o ROE usa esse balanço e o do mesmo trimestre do ano anterior.
 """
@@ -238,10 +239,14 @@ def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decim
     return debt - cash
 
 
-def debt_reviewed(code: str, filing: dict) -> bool:
-    """A nota auditada da DFP já confirmou quais contas são dívida."""
+def debt_reviewed(code: str, filing: dict | None) -> bool:
+    """A nota auditada da DFP já confirmou quais contas são dívida.
+
+    Sem `filing`, a companhia ainda não entregou a DFP da base nova e vale a última nota conferida.
+    """
     return any(
-        key[0] == code and key[1] == filing["referenceDate"] and key[3] == str(filing["version"])
+        key[0] == code
+        and (filing is None or (key[1] == filing["referenceDate"] and key[3] == str(filing["version"])))
         for key in AUDITED_DEBT_REVIEWS
     )
 
@@ -465,7 +470,7 @@ def trailing_company(
         startDate=start.isoformat(), gaps=new_gaps, restated=restated,
         parts={
             field: dict(zip(("annual", "current", "prior"), map(amount, parts[field])))
-            for field in RESULTS if field in parts and result[field] is not None
+            for field in RESULTS if not full_year and field in parts and result[field] is not None
         },
         filing={
             "form": "DFP" if full_year else "ITR", "referenceDate": end, "receivedAt": interim["DT_RECEB"],
@@ -473,6 +478,35 @@ def trailing_company(
         },
     )
     return result
+
+
+def newest_company(
+    company: dict, code: str, archives: dict[tuple[str, int], Archive], year: int, cutoff: str,
+) -> dict:
+    """Contas do formulário mais recente: a DFP do ano seguinte ao da base, o ITR ou a DFP da base.
+
+    A DFP em branco, ou sem lucro e patrimônio legíveis, não substitui o ITR que já tem os dois.
+    """
+    annual, closing, end = archives["dfp", year], archives.get(("dfp", year + 1)), f"{year + 1}-12-31"
+    if closing and closing.latest(code, cutoff, end):
+        row = trailing_company(company, code, annual, annual, closing, cutoff, end)
+        if row["filing"] and row["filing"]["referenceDate"] == end and None not in (row["netIncomeBrl"], row["equityBrl"]):
+            return row
+    return trailing_company(
+        company, code, annual, archives.get(("itr", year)), archives.get(("itr", year + 1)), cutoff,
+    )
+
+
+def keep_newer(company: dict, published: dict | None, year: int, cutoff: str) -> dict:
+    """Vale o balanço já publicado quando o desta coleta é mais antigo ou ainda não existe.
+
+    Acontece quando a base avança de ano, para quem não entregou a DFP nova, e quando falta um arquivo da CVM.
+    """
+    old = published and published["metric"] == company["metric"] and published["filing"]
+    if not old or old["referenceDate"] < f"{year - 1}-12-31" or old["receivedAt"] > cutoff:
+        return company
+    filing = company["filing"]
+    return published if filing is None or filing["referenceDate"] < old["referenceDate"] else company
 
 
 def create_trailing_accounts(
@@ -486,7 +520,7 @@ def create_trailing_accounts(
     year = manifest["year"]
     read: dict[tuple[str, int], Archive] = {}
     sources = []
-    for key in (("dfp", year), ("itr", year), ("itr", year + 1)):
+    for key in (("dfp", year), ("itr", year), ("itr", year + 1), ("dfp", year + 1)):
         path = archives.get(key)
         if path is None:
             continue
@@ -499,21 +533,12 @@ def create_trailing_accounts(
     if ("dfp", year) not in read:
         raise ValueError("DFP do ano-base indisponível para as contas de 12 meses.")
     companies = [
-        trailing_company(
-            company, codes[company["name"]], read["dfp", year], read.get(("itr", year)),
-            read.get(("itr", year + 1)), cutoff.isoformat(),
-        )
-        for company in base["companies"]
+        newest_company(company, codes[company["name"]], read, year, cutoff.isoformat()) for company in base["companies"]
     ]
-    # Quando a base avança de ano, quem ainda não entregou a DFP nova mantém os últimos 12 meses publicados.
     if published and published["manifest"]["asOf"] == manifest["asOf"]:
-        kept = {
-            company["name"]: company for company in published["companies"]
-            if company["filing"] and company["filing"]["referenceDate"] >= f"{year - 1}-12-31"
-            and company["filing"]["receivedAt"] <= cutoff.isoformat()
-        }
+        last = {company["name"]: company for company in published["companies"]}
         companies = [
-            company if company["filing"] else kept.get(company["name"], company) for company in companies
+            keep_newer(company, last.get(company["name"]), year, cutoff.isoformat()) for company in companies
         ]
     return {
         "manifest": {

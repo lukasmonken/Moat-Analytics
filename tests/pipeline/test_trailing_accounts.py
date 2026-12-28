@@ -9,7 +9,7 @@ from pathlib import Path
 import test_sector_comparison  # noqa: F401  Prepara o caminho do motor financeiro.
 
 from apps.pipeline.src.moat_cvm.sector_multiples import METHOD as BASE_METHOD
-from apps.pipeline.src.moat_cvm.trailing_accounts import create_trailing_accounts
+from apps.pipeline.src.moat_cvm.trailing_accounts import create_trailing_accounts, debt_reviewed
 
 CODE, BANK = "000111", "000222"
 LINK = "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?NumeroSequencialDocumento="
@@ -108,10 +108,10 @@ def annual(**changes):
 class TrailingAccountsTest(unittest.TestCase):
     def build(
         self, company=None, *, code=CODE, year=None, now=None, before=None, original=None,
-        cutoff=date(2026, 12, 23), published=None,
+        cutoff=date(2026, 12, 23), published=None, closing=None,
     ):
         company = company or annual()
-        dfp, old, new = Bundle("dfp", 2025), Bundle("itr", 2025), Bundle("itr", 2026)
+        dfp, old, new, late = Bundle("dfp", 2025), Bundle("itr", 2025), Bundle("itr", 2026), Bundle("dfp", 2026)
         dfp.filing(code, "2025-12-31", "2026-03-01", {YEAR: year or results(1000, 200, 100, 40, -50)})
         if original:
             old.filing(code, "2025-09-30", "2025-11-10", {ORIGINAL: original})
@@ -119,12 +119,17 @@ class TrailingAccountsTest(unittest.TestCase):
             new.filing(code, "2026-09-30", "2026-11-10", {
                 NOW: now, BEFORE: before or original, QUARTER: results(9, 9, 9, 9, -9),
             })
+        if closing:
+            late.filing(code, "2026-12-31", "2027-02-10", {
+                ("ÚLTIMO", "2026-01-01", "2026-12-31"): closing,
+                ("PENÚLTIMO", "2025-01-01", "2025-12-31"): {**results(1000, 200, 100, 40, -50), **BALANCE},
+            })
         base = {
             "manifest": {"methodologyVersion": BASE_METHOD, "asOf": "2026-11-18", "year": 2025},
             "companies": [company],
         }
         with tempfile.TemporaryDirectory() as directory:
-            archives = {(item.kind, item.year): item.write(directory) for item in (dfp, old, new)}
+            archives = {(item.kind, item.year): item.write(directory) for item in (dfp, old, new, late) if item.index}
             snapshot = create_trailing_accounts(base, {"A": code}, archives, cutoff, published)
         return snapshot["companies"][0]
 
@@ -282,6 +287,59 @@ class TrailingAccountsTest(unittest.TestCase):
         self.assertIsNone(self.build(missing)["filing"])
         other = {**published, "manifest": {"asOf": "2025-11-18"}}
         self.assertIsNone(self.build(missing, published=other)["filing"])
+
+    def test_the_new_annual_report_enters_without_waiting_and_without_a_sum(self):
+        quarter = {"now": {**results(900, 210, 120, 33, -60), **BALANCE}, "original": results(700, 150, 80, 30, -20)}
+        closing = {**results(1500, 300, 160, 60, -50), **BALANCE}
+        row = self.build(**quarter, closing=closing, cutoff=date(2027, 3, 1))
+        self.assertEqual(
+            (row["filing"]["form"], row["startDate"], row["filing"]["referenceDate"]),
+            ("DFP", "2026-01-01", "2026-12-31"),
+        )
+        self.assertEqual(
+            [row[field] for field in ("revenueBrl", "ebitBrl", "ebitdaBrl", "netIncomeBrl", "dividendsJcpBrl")],
+            [1_500_000, 300_000, 360_000, 160_000, 50_000],
+        )
+        self.assertEqual((row["equityBrl"], row["netDebtBrl"], row["parts"]), (450_000, 400_000, {}))
+        # A abertura vem da coluna comparativa do mesmo formulário.
+        self.assertEqual(
+            (row["capital"]["openingDate"], row["capital"]["openingBrl"], row["capital"]["closingBrl"]),
+            ("2025-12-31", 900_000, 900_000),
+        )
+        # Antes de chegar à CVM, continua o ITR.
+        early = self.build(**quarter, closing=closing, cutoff=date(2027, 2, 9))
+        self.assertEqual(early["filing"]["referenceDate"], "2026-09-30")
+
+    def test_a_blank_annual_report_does_not_replace_the_quarterly_accounts(self):
+        quarter = {"now": {**results(900, 210, 120, 33, -60), **BALANCE}, "original": results(700, 150, 80, 30, -20)}
+        zeros = {key: [(*row[:2], 0) for row in rows] for key, rows in BALANCE.items()}
+        without_equity = {key: rows for key, rows in BALANCE.items() if key != ("BPP", "con")}
+        for closing in (
+            {**results(0, 0, 0, 0, 0), **zeros}, {**results(1500, 300, 160, 60, -50), **without_equity},
+            # Só o balanço individual, que a base anual aceita apenas depois de conferido.
+            {("DRE", "ind"): [("3.11", "Lucro/Prejuízo do Período", 160)]},
+        ):
+            row = self.build(**quarter, closing=closing, cutoff=date(2027, 3, 1))
+            self.assertEqual((row["filing"]["referenceDate"], row["netIncomeBrl"]), ("2026-09-30", 140_000))
+
+    def test_a_missing_file_does_not_bring_back_older_accounts(self):
+        quarter = {"now": {**results(900, 210, 120, 33, -60), **BALANCE}, "original": results(700, 150, 80, 30, -20)}
+        closing = {**results(1500, 300, 160, 60, -50), **BALANCE}
+        newest = self.build(**quarter, closing=closing, cutoff=date(2027, 3, 1))
+        published = {"manifest": {"asOf": "2026-11-18"}, "companies": [newest]}
+        self.assertEqual(self.build(**quarter, published=published, cutoff=date(2027, 3, 1)), newest)
+        # Um lote com balanço posterior ao pregão não vale.
+        self.assertEqual(
+            self.build(**quarter, published=published, cutoff=date(2027, 2, 9))["filing"]["form"], "ITR",
+        )
+
+    def test_reviewed_debt_does_not_need_the_new_annual_report(self):
+        reviewed = {"referenceDate": "2025-12-31", "version": 1}
+        self.assertTrue(debt_reviewed("022357", reviewed))
+        self.assertFalse(debt_reviewed("022357", {**reviewed, "version": 2}))
+        # Quem ainda não entregou a DFP da base nova fica sem formulário anual.
+        self.assertTrue(debt_reviewed("022357", None))
+        self.assertFalse(debt_reviewed(CODE, None))
 
 
 if __name__ == "__main__":
