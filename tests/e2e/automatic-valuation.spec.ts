@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { ipcaRateUrl } from '../../apps/web/src/shared/data-client/inflationRate';
 import { cdiRateUrl } from '../../apps/web/src/shared/data-client/riskFreeRate';
 import { recentRateUrl } from '../../apps/web/src/shared/data-client/sgsRate';
+import { readCvm2025 } from '../fixtures/annual-cvm-2025';
 import { serveCvm2025 } from './annual-fixtures';
 
 const ipca = [{ data: '01/10/2025', valor: '4.63' }];
@@ -217,4 +218,58 @@ test('mantém o Valuation pelo CDI quando o custo do capital não carrega', asyn
   const panel = page.getByRole('region', { name: 'Valuation automático' });
   await expect(panel.getByText('Valor estimado do patrimônio', { exact: true })).toBeVisible();
   await expect(panel.getByText('Com o WACC: Custo do capital indisponível.')).toBeVisible();
+});
+
+test('mostra o crescimento embutido no preço, da lista à companhia', async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  const { manifest, companies } = readCvm2025('cvm-sector-multiples') as {
+    manifest: { asOf: string };
+    companies: { name: string; metric: string }[];
+  };
+  await page.route('**/market-prices-*.json', (route) =>
+    route.fulfill({
+      json: {
+        manifest: {
+          schemaVersion: '1.0.0',
+          valuationMethodologyVersion: 'market-yields-dfp.v1',
+          tradeDate: '2026-12-23',
+          selectionAsOf: manifest.asOf,
+        },
+        companies: companies.map(({ name, metric }) => ({
+          name,
+          marketCapBrl: 197_580_000_000,
+          valuation: {
+            metric: metric === 'ROIC' ? 'operatingYield' : 'earningsYield',
+            value: 0.05,
+            accounting: { referenceDate: '2025-12-31' },
+            reason: null,
+          },
+        })),
+      },
+    }),
+  );
+  await page.goto('./#/valuation');
+  const panel = page.getByRole('region', { name: 'Crescimento embutido no preço', exact: true });
+  const table = panel.getByRole('table', { name: 'Crescimento embutido no preço' });
+  await expect(table.getByRole('row', { name: /^WEG S\.A\./ })).toContainText('15,25%');
+  await panel.getByText(/^Sem cálculo/).click();
+  await expect(
+    panel.getByText('O fluxo de caixa do exercício não é positivo.').first(),
+  ).toBeVisible();
+
+  await table.getByRole('link', { name: 'WEG S.A.' }).click();
+  await expect(page).toHaveURL(/empresa=WEG\+S\.A\.$/);
+  await expect(panel.getByText(/precisaria crescer 15,25% ao ano, para sempre/)).toBeVisible();
+  await expect(panel.getByText(/^CAPEX alto\./)).toBeVisible();
+  await expect(panel.getByText(/acima da inflação$/)).toBeVisible();
+  await expect(table).toBeHidden();
+});
+
+test('mantém a estimativa quando faltam os valores de mercado', async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  await page.goto('./#/valuation?empresa=WEG+S.A.');
+  await expect(page.getByText('Os valores de mercado não estão disponíveis agora.')).toBeVisible();
+  await expect(page.getByText('Valor estimado do patrimônio', { exact: true })).toBeVisible();
 });

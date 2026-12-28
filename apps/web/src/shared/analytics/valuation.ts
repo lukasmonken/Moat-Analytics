@@ -28,6 +28,16 @@ export function valuePerpetuity(
   return { terminal, presentTerminal };
 }
 
+/** Crescimento perpétuo que iguala o valor presente dos fluxos ao valor informado. */
+export function impliedGrowth(value: number, flow: number, discount: number) {
+  if (!(value > 0) || !(flow > 0) || !(discount > -1)) return null;
+  const growth = (value * discount - flow) / (value + flow);
+  return Number.isFinite(growth) ? growth : null;
+}
+
+export const realGrowth = (nominal: number, inflation: number) =>
+  (1 + nominal) / (1 + inflation) - 1;
+
 export function valueScenario(input: ValuationInput) {
   const { flows, discount, growth, shares } = input;
   const finalFlow = flows.at(-1);

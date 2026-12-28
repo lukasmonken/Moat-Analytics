@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   parseCostOfCapital,
+  parseSectorComparison,
   parseSectorLeverage,
   parseSectorReinvestment,
   parseSectorRoicComparison,
@@ -8,6 +9,7 @@ import {
 import { describe, expect, it } from 'vitest';
 import {
   buildAutomaticDcfBase,
+  baseFlow,
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from '../apps/web/src/features/valuation/automaticValuation';
@@ -17,6 +19,14 @@ import {
   valuationMeasures,
   valuationNotes,
 } from '../apps/web/src/features/valuation/automaticValuationSummary';
+import {
+  buildGrowthRows,
+  growthReport,
+  growthText,
+  realGrowthText,
+} from '../apps/web/src/features/valuation/impliedGrowth';
+import { combineSnapshots } from '../apps/web/src/features/company/companyQualityData';
+import { impliedGrowth } from '../apps/web/src/shared/analytics/valuation';
 import { readCvm2025 } from './fixtures/annual-cvm-2025';
 
 const reference = { referenceDate: '2025-12-31', filingUrl: 'https://example.test/dfp' };
@@ -438,5 +448,105 @@ describe('Valuation pelo custo do capital', () => {
     ]);
     expect(rates[1]?.[1]).toBe(0.16297);
     expect(JSON.stringify(notes)).not.toContain('CDI');
+  });
+});
+
+describe('Crescimento embutido no preço', () => {
+  const costs = parseCostOfCapital(
+    JSON.parse(readFileSync('tests/fixtures/cost-of-capital-2026-12.json', 'utf8')),
+  );
+  const data = {
+    comparison: combineSnapshots(
+      parseSectorComparison(readCvm2025('cvm-sector-comparison')),
+      parseSectorRoicComparison(readCvm2025('cvm-sector-roic')),
+    ),
+    leverage: parseSectorLeverage(readCvm2025('cvm-sector-leverage')),
+    reinvestment: parseSectorReinvestment(readCvm2025('cvm-sector-reinvestment')),
+    costs,
+  };
+  const { asOf } = data.comparison.roic;
+  const market = (caps: Record<string, number | null>, selectionAsOf = asOf) => ({
+    tradeDate: '2026-12-23',
+    selectionAsOf,
+    companies: Object.entries(caps).map(([name, marketCapBrl]) => ({
+      name,
+      ticker: 'TEST3',
+      marketCapBrl,
+      valuation: {
+        metric: 'operatingYield' as const,
+        value: null,
+        accounting: null,
+        reason: 'Sem uso no teste.',
+      },
+    })),
+  });
+
+  it.each([dcf, ddm])('volta ao valor de mercado quando o modelo usa o crescimento', (base) => {
+    const debt = base.model === 'dcf' ? base.netDebtBrl : 0;
+    for (const cap of [500, 1100, 9000]) {
+      const growth = impliedGrowth(cap + debt, baseFlow(base), 0.16);
+      if (growth === null) throw new Error('Crescimento ausente.');
+      expect(ready(base, growth, 0.16).equityValue).toBeCloseTo(cap, 6);
+    }
+  });
+
+  it('recusa valor ou fluxo que não seja positivo', () => {
+    expect(impliedGrowth(1000, 0, 0.16)).toBeNull();
+    expect(impliedGrowth(1000, -10, 0.16)).toBeNull();
+    expect(impliedGrowth(0, 10, 0.16)).toBeNull();
+    expect(impliedGrowth(1000, 200, 0.16)).toBeCloseTo(-0.04 / 1.2, 12);
+  });
+
+  it('usa o custo do capital e mantém quem fica fora com o motivo', () => {
+    const { rows, gaps } = buildGrowthRows(
+      data,
+      market({
+        'WEG S.A.': 197_580_000_000,
+        'ITAU UNIBANCO HOLDING S.A.': 450_000_000_000,
+        'NATURA COSMÉTICOS S.A.': 10_000_000_000,
+        'TUPY S.A.': 2_000_000_000,
+        'PETROLEO BRASILEIRO S.A. PETROBRAS': null,
+      }),
+      0.1365,
+    );
+    expect(rows.map(({ name }) => name)).toEqual(['WEG S.A.', 'ITAU UNIBANCO HOLDING S.A.']);
+    expect(rows.length + gaps.length).toBe(data.comparison.companies.length);
+    const [weg, itau] = rows;
+    if (!weg || !itau) throw new Error('Linha ausente.');
+    const value = weg.marketCapBrl + (weg.netDebtBrl ?? 0);
+    expect(weg.rate).toEqual({ name: 'WACC', value: 0.16297 });
+    expect((weg.flowBrl * (1 + weg.growth)) / (0.16297 - weg.growth) / value).toBeCloseTo(1, 9);
+    expect(weg.growthWithCdi).toBeLessThan(weg.growth);
+    expect(weg.warnings.map(({ label }) => label)).toEqual(['CAPEX alto']);
+    expect(itau).toMatchObject({ netDebtBrl: null, flowBrl: 48_299_000_000, warnings: [] });
+    expect(itau.rate.name).toBe('Custo do capital próprio');
+    const reason = (name: string) => gaps.find((gap) => gap.name === name)?.reason;
+    expect(reason('TUPY S.A.')).toBe('O fluxo de caixa do exercício não é positivo.');
+    expect(reason('PETROLEO BRASILEIRO S.A. PETROBRAS')).toBe('Valor de mercado indisponível.');
+    expect(reason('BRADSAÚDE S.A.')).toContain('outro perímetro');
+  });
+
+  it('não calcula com preços de outra seleção', () => {
+    const { rows } = buildGrowthRows(data, market({ 'WEG S.A.': 1e11 }, '2020-01-01'), 0.1365);
+    expect(rows).toEqual([]);
+  });
+
+  it('leva os números e os avisos para o texto e o Excel', () => {
+    const { rows, gaps } = buildGrowthRows(data, market({ 'WEG S.A.': 197_580_000_000 }), null);
+    const context = { tradeDate: '2026-12-23', ipca: 0.0482, source: 'Fonte: teste.' };
+    const text = growthText(rows, { ...context, url: 'https://example.test' });
+    expect(text).toMatch(/WEG S\.A\. \(TEST3\): 15,\d\d% \| WACC 16,30% \| Atenção: CAPEX alto/);
+    const { sheets } = growthReport(rows, gaps, context);
+    expect(sheets[0]?.rows[0]?.slice(0, 5)).toEqual([
+      'WEG S.A.',
+      'TEST3',
+      rows[0]?.growth,
+      expect.closeTo((1 + (rows[0]?.growth ?? 0)) / 1.0482 - 1, 12),
+      null,
+    ]);
+    expect(sheets[1]?.rows).toHaveLength(gaps.length);
+    expect(realGrowthText(0.0482, 0.0482)).toBe('0,00% ao ano acima da inflação');
+    expect(realGrowthText(0.01, 0.0482)).toBe('3,64% ao ano abaixo da inflação');
+    expect(realGrowthText(0.01, null)).toBeNull();
   });
 });

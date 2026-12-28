@@ -1,9 +1,4 @@
-import type {
-  CostOfCapitalSnapshot,
-  SectorLeverageSnapshot,
-  SectorReinvestmentSnapshot,
-} from '@moat/data-contracts';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { capitalLabel } from '../../shared/analytics/capitalMeasures';
 import { loadCostOfCapital } from '../../shared/data-client/costOfCapital';
@@ -12,6 +7,7 @@ import { loadSectorComparison } from '../../shared/data-client/sectorComparison'
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
+import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { useInflationRate } from '../../shared/data-client/useInflationRate';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
@@ -19,12 +15,7 @@ import { companySheetPath } from '../../shared/navigation/companySheet';
 import { valuationCompanyParam, valuationDiscountParam } from '../../shared/navigation/valuation';
 import { Button, Input, Panel, Select, Table } from '../../shared/ui';
 import { RiskFreeRatePanel } from '../../shared/ui/RiskFreeRatePanel';
-import {
-  annualComparisonContext,
-  combineSnapshots,
-  type Company,
-  type ComparisonData,
-} from '../company/companyQualityData';
+import { annualComparisonContext, combineSnapshots } from '../company/companyQualityData';
 import { CurrencyValue } from '../company/CurrencyValue';
 import {
   formatCompactCurrency,
@@ -33,9 +24,10 @@ import {
 } from '../company/financialPresentation';
 import { normalizeSearch } from '../screener/presentation';
 import {
-  buildAutomaticDcfBase,
+  buildValuationBase,
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
+  type ValuationData,
 } from './automaticValuation';
 import { buildAutomaticValuationReport } from './automaticValuationReport';
 import {
@@ -54,6 +46,8 @@ import {
   type DiscountChoice,
   type DiscountState,
 } from './discount';
+import { ImpliedGrowth } from './ImpliedGrowth';
+import { buildGrowthRows } from './impliedGrowth';
 
 const month = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 const percent = new Intl.NumberFormat('pt-BR', {
@@ -61,13 +55,6 @@ const percent = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
-
-interface ValuationData {
-  comparison: ComparisonData;
-  leverage: SectorLeverageSnapshot | null;
-  reinvestment: SectorReinvestmentSnapshot | null;
-  costs: CostOfCapitalSnapshot | null;
-}
 
 function useValuationData() {
   const [data, setData] = useState<ValuationData | null | undefined>();
@@ -97,36 +84,6 @@ function useValuationData() {
   }, []);
 
   return data;
-}
-
-function buildBase(company: Company, year: number, data: ValuationData) {
-  if (company.metric === 'ROIC') {
-    return buildAutomaticDcfBase(
-      company,
-      year,
-      data.comparison.roic,
-      data.leverage,
-      data.reinvestment,
-    );
-  }
-
-  const distributions = company.dividends;
-  const filing = company.observations.find((observation) => observation.year === year)?.filing;
-  if (distributions?.paidBrl == null || distributions.year !== year || !filing) {
-    return {
-      status: 'unavailable',
-      reason: distributions?.reason ?? 'Dividendos e JCP pagos indisponíveis na DFP do exercício.',
-    } as const;
-  }
-  return {
-    status: 'ready',
-    base: {
-      model: 'ddm',
-      dividendsJcpBrl: distributions.paidBrl,
-      referenceDate: filing.referenceDate,
-      filingUrl: filing.filingUrl,
-    },
-  } as const;
 }
 
 function Measures({ values }: { values: ValuationMeasure[] }) {
@@ -279,6 +236,12 @@ export function AutomaticValuation({
 }) {
   const { state: ipca, reload: reloadIpca } = useInflationRate();
   const data = useValuationData();
+  const { batch: market, status: marketStatus } = useMarketYields();
+  const cdiValue = cdi.status === 'ready' ? cdi.rate.value : null;
+  const growth = useMemo(
+    () => (data ? buildGrowthRows(data, market, cdiValue) : null),
+    [data, market, cdiValue],
+  );
   const [query, setQuery] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
   const name = searchParams.get(valuationCompanyParam);
@@ -289,7 +252,7 @@ export function AutomaticValuation({
     (entry) => entry === company || normalizeSearch(entry.name).includes(search),
   );
   const year = data?.comparison.roic.years.at(-1);
-  const source = company && year && data ? buildBase(company, year, data) : null;
+  const source = company && year && data ? buildValuationBase(company, year, data) : null;
   const choice: DiscountChoice =
     searchParams.get(valuationDiscountParam) === 'wacc' ? 'wacc' : 'cdi';
   const capitalName = capitalLabel(company?.metric ?? 'ROIC');
@@ -443,6 +406,15 @@ export function AutomaticValuation({
           </>
         )}
       </Panel>
+      {growth && data && (
+        <ImpliedGrowth
+          {...growth}
+          selected={company?.name ?? null}
+          tradeDate={market?.selectionAsOf === data.comparison.roic.asOf ? market.tradeDate : null}
+          ipca={ipca.status === 'ready' ? ipca.rate.value : null}
+          loading={marketStatus === 'loading'}
+        />
+      )}
     </>
   );
 }

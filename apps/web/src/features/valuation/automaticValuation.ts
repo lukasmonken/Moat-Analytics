@@ -1,4 +1,5 @@
 import type {
+  CostOfCapitalSnapshot,
   DfpAccountReview,
   SectorLeverageSnapshot,
   SectorReinvestmentSnapshot,
@@ -8,7 +9,7 @@ import type {
 import { discountValuationFlows, valuePerpetuity } from '../../shared/analytics/valuation';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import { separateCapex } from '../../shared/analytics/capexCoverage';
-import type { Company } from '../company/companyQualityData';
+import type { Company, ComparisonData } from '../company/companyQualityData';
 
 interface ValuationReference {
   referenceDate: string;
@@ -37,6 +38,13 @@ interface DcfBase extends ValuationReference {
 
 export type AutomaticValuationBase =
   DcfBase | (ValuationReference & { model: 'ddm'; dividendsJcpBrl: number });
+
+export interface ValuationData {
+  comparison: ComparisonData;
+  leverage: SectorLeverageSnapshot | null;
+  reinvestment: SectorReinvestmentSnapshot | null;
+  costs: CostOfCapitalSnapshot | null;
+}
 
 type Unavailable = { status: 'unavailable'; reason: string };
 
@@ -160,6 +168,43 @@ export function buildAutomaticDcfBase(
   };
 }
 
+/** Fluxo do último exercício: DCF em empresas de ROIC, DDM nas de ROE. */
+export function buildValuationBase(company: Company, year: number, data: ValuationData) {
+  if (company.metric === 'ROIC') {
+    return buildAutomaticDcfBase(
+      company,
+      year,
+      data.comparison.roic,
+      data.leverage,
+      data.reinvestment,
+    );
+  }
+
+  const distributions = company.dividends;
+  const filing = company.observations.find((observation) => observation.year === year)?.filing;
+  if (distributions?.paidBrl == null || distributions.year !== year || !filing) {
+    return {
+      status: 'unavailable',
+      reason: distributions?.reason ?? 'Dividendos e JCP pagos indisponíveis na DFP do exercício.',
+    } as const;
+  }
+  return {
+    status: 'ready',
+    base: {
+      model: 'ddm',
+      dividendsJcpBrl: distributions.paidBrl,
+      referenceDate: filing.referenceDate,
+      filingUrl: filing.filingUrl,
+    },
+  } as const;
+}
+
+export function baseFlow(base: AutomaticValuationBase) {
+  return base.model === 'dcf'
+    ? base.nopatBrl + base.depreciationBrl - base.capexBrl - base.workingCapitalChangeBrl
+    : base.dividendsJcpBrl;
+}
+
 const projectionYears = 10;
 
 export type AutomaticValuationResult =
@@ -189,27 +234,24 @@ export function evaluateAutomaticValuation(
   if (discount === null || !Number.isFinite(discount) || discount <= -1) {
     return unavailable(`${discountName} indisponível ou inválido.`);
   }
-  const baseFlow =
-    base.model === 'dcf'
-      ? base.nopatBrl + base.depreciationBrl - base.capexBrl - base.workingCapitalChangeBrl
-      : base.dividendsJcpBrl;
-  if (!Number.isFinite(baseFlow) || (base.model === 'ddm' && baseFlow < 0)) {
+  const flow = baseFlow(base);
+  if (!Number.isFinite(flow) || (base.model === 'ddm' && flow < 0)) {
     return unavailable('Fluxo de caixa do exercício inválido.');
   }
   const flows = Array.from(
     { length: projectionYears },
-    (_, index) => baseFlow * (1 + inflation) ** (index + 1),
+    (_, index) => flow * (1 + inflation) ** (index + 1),
   );
   const { years, presentYears } = discountValuationFlows(flows, discount);
   if (
     !Number.isFinite(presentYears) ||
-    years.some(({ flow, presentValue }) => !Number.isFinite(flow) || !Number.isFinite(presentValue))
+    years.some((row) => !Number.isFinite(row.flow) || !Number.isFinite(row.presentValue))
   ) {
     return unavailable('Os fluxos projetados estão fora da faixa suportada.');
   }
   const result: AutomaticValuationResult = {
     status: 'ready',
-    baseFlow,
+    baseFlow: flow,
     years: years.map((row, index) => ({ year: index + 1, ...row })),
     presentYears,
     terminal: null,
@@ -218,7 +260,7 @@ export function evaluateAutomaticValuation(
     equityValue: null,
     terminalReason: null,
   };
-  if (baseFlow <= 0) {
+  if (flow <= 0) {
     return { ...result, terminalReason: 'A perpetuidade exige um fluxo do exercício positivo.' };
   }
   if (discount <= inflation) {

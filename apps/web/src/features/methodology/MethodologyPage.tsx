@@ -236,6 +236,11 @@ export function MethodologyPage() {
             anos.
           </p>
           <p>
+            O crescimento embutido no preço faz a conta inversa. Ele parte do valor de mercado e
+            mostra quanto o fluxo precisaria crescer por ano, para sempre, com o custo do capital da
+            companhia no desconto.
+          </p>
+          <p>
             Nas premissas manuais, você informa as projeções, a taxa de desconto e o crescimento.
           </p>
           <ButtonLink to="/valuation" className="methodology-link">
