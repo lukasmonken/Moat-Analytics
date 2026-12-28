@@ -82,11 +82,11 @@ O crescimento é o CAGR do NOPAT para o grupo de ROIC e do lucro líquido atribu
 
 O ranking usa os últimos 12 meses em três fatores, com as contas de `cvm-trailing-accounts.json`:
 
-- **Rentabilidade.** NOPAT ou lucro de 12 meses sobre a média do capital no balanço mais recente e no mesmo trimestre do ano anterior. A definição do capital investido e do patrimônio é a mesma do indicador anual.
+- **Rentabilidade.** NOPAT ou lucro de 12 meses sobre a média do capital no balanço mais recente e no da mesma data do ano anterior. A definição do capital investido e do patrimônio é a mesma do indicador anual.
 - **Dívida líquida/EBITDA.** Dívida do balanço mais recente sobre o EBITDA de 12 meses.
 - **Preço.** NOPAT ou lucro de 12 meses sobre o valor da firma ou de mercado do pregão. Um balanço recebido depois do pregão não entra.
 
-NOPAT/reinvestimento usa o último exercício. Crescimento e drawdown usam cinco exercícios fechados. Quem não tem ITR posterior à DFP continua com o exercício, identificado na linha. Uma conta de 12 meses ausente deixa o fator sem valor, com o motivo, e não volta ao ano. Empresas, Valuation, modelos de carteira e o ranking de maior drawdown continuam no exercício anual.
+NOPAT/reinvestimento usa o último exercício. Crescimento e drawdown usam cinco exercícios fechados. Entre fevereiro e março, os 12 meses de uma empresa podem terminar em dezembro e os de outra em setembro; a data aparece em cada linha. Quem não tem balanço posterior ao da base continua com o exercício, identificado na linha. Uma conta de 12 meses ausente deixa o fator sem valor, com o motivo, e não volta ao ano. Empresas, Valuation, modelos de carteira e o ranking de maior drawdown continuam no exercício anual.
 
 Cada indicador recebe um Z-score no grupo de ROIC ou de ROE, calculado com a média e o desvio-padrão populacional dos valores disponíveis para aquele fator. Um fator constante contribui com zero. São necessárias duas empresas com dados para padronizar o fator. Rentabilidade, NOPAT/reinvestimento, crescimento e rendimento implícito favorecem valores maiores. Dívida líquida/EBITDA e drawdown favorecem valores menores. Os filtros alteram o recorte exibido e a padronização usa o grupo inteiro.
 
@@ -119,7 +119,8 @@ A soma vale para receita, EBIT, EBITDA, lucro e dividendos. Patrimônio e dívid
 Denominador ou valor da firma zero ou negativo resulta em "Não se aplica". Bancos e seguradoras têm só P/L, P/VP e dividend yield. O valor da firma não soma a participação dos não controladores.
 
 - **Período anterior.** Vale o número publicado na época, no ITR do ano da DFP. O comparativo reapresentado no ITR novo pode excluir um negócio que a DFP ainda soma. Ele só entra quando falta o original. O site avisa quando a diferença passa de 2% em receita, EBIT ou lucro.
-- **Sem trimestre posterior.** Valem as contas da DFP. Quando a base anual avança, quem ainda não entregou a DFP nova mantém os 12 meses já publicados.
+- **DFP nova.** O balanço anual já traz os 12 meses e substitui a soma assim que chega à CVM, empresa por empresa. A abertura do capital vem da coluna comparativa do mesmo formulário. Se o lucro ou o patrimônio não puderem ser lidos, como em um formulário em branco, a empresa continua no ITR, com a data dele.
+- **Sem balanço posterior.** Valem as contas da DFP da base. Quando a base anual avança, quem ainda não entregou a DFP nova mantém os 12 meses já publicados.
 - **Depreciação.** Segue a leitura da DFC usada no ano. Se a conta mudar de nome no ITR, vale a DVA ou o total da DFC, desde que repita no ano a depreciação já aceita e que o resto do ano não seja negativo nem maior que o dobro do ritmo médio.
 - **Dividendos ausentes no trimestre.** Contam como zero só quando o grupo de financiamento da DFC individual fecha com o total sem nenhuma saída aos sócios.
 - **Bancos.** Se a atribuição da DRE não soma o lucro consolidado, vale o lucro individual da controladora ou a DMPL do mesmo formulário, quando fecham com o total.

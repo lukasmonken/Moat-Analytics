@@ -1,5 +1,12 @@
 # Changelog
 
+## Balanço anual sem espera
+
+- Ficha, Múltiplos, Empresas, Ranking, custo do capital e os arquivos usam o balanço anual de cada empresa assim que a CVM o recebe. Antes, esperavam 80% das empresas.
+- Cada empresa mostra até quando vão as contas usadas. Valuation, crescimento e os outros indicadores de anos fechados continuam na base anual comum.
+- Um balanço em branco, ou sem lucro e patrimônio legíveis, não apaga os 12 meses que a empresa já tinha.
+- Um arquivo ausente na CVM não faz a empresa voltar a um balanço mais antigo.
+
 ## Crescimento embutido no preço
 
 - O Valuation ganhou a conta inversa: quanto o caixa da companhia precisaria crescer por ano, para sempre, para justificar o valor de mercado. Usa o custo do capital de cada companhia e mostra também o resultado pelo CDI.
