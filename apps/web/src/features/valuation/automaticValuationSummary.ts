@@ -4,11 +4,7 @@ import {
   worksOutsideCapexNotice,
 } from '../../shared/analytics/capexCoverage';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
-import {
-  leaseNotice,
-  type AutomaticValuationBase,
-  type AutomaticValuationResult,
-} from './automaticValuation';
+import type { AutomaticValuationBase, AutomaticValuationResult } from './automaticValuation';
 import type { Discount } from './discount';
 
 export type ReadyValuation = Extract<AutomaticValuationResult, { status: 'ready' }>;
@@ -167,11 +163,6 @@ export function valuationNotes(
       : []),
     ...terminalNote,
   );
-  if (base.leaseDepreciationBrl) {
-    alerts.push(
-      `${leaseNotice} São ${formatCurrency(base.leaseDepreciationBrl)} por ano, e a estimativa pode estar alta demais.`,
-    );
-  }
   if (base.depreciationAdjustment === 'separate-right-of-use') {
     notes.push('A D&A do fluxo exclui a parcela de direito de uso apresentada em separado na DFC.');
   }

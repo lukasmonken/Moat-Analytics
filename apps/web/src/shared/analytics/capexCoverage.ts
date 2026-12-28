@@ -3,6 +3,21 @@ export const lowCapexShare = 0.35;
 export const highCapexShare = 1.5;
 
 // Os cortes só acionam avisos na tela. Nenhum cálculo usa estes resultados.
+const leaseLabel = /direitos? de uso|arrendamento|ifrs/i;
+
+/**
+ * Depreciação sem os aluguéis publicados em linha própria. Eles são pagos em dinheiro e não são
+ * repostos com CAPEX. A linha que mistura aluguel e intangível fica inteira.
+ */
+export function ownedDepreciation(inputs: {
+  depreciationBrl: number;
+  depreciationAccounts?: { label: string; amountBrl: number }[] | undefined;
+}): number {
+  return (inputs.depreciationAccounts ?? [])
+    .filter(({ label }) => leaseLabel.test(label) && !/intang/i.test(label))
+    .reduce((rest, { amountBrl }) => rest - amountBrl, inputs.depreciationBrl);
+}
+
 export function isLowCapexCoverage(capexBrl: number, depreciationBrl: number): boolean {
   return depreciationBrl > 0 && capexBrl < lowCapexShare * depreciationBrl;
 }

@@ -4,7 +4,7 @@ import type {
   SectorReinvestmentSnapshot,
   TrailingAccountsSnapshot,
 } from '@moat/data-contracts';
-import { isLowCapexCoverage } from '../../shared/analytics/capexCoverage';
+import { isLowCapexCoverage, ownedDepreciation } from '../../shared/analytics/capexCoverage';
 import { debtNotice, investmentsBesideDebt } from '../../shared/analytics/debtNotes';
 import {
   annualComparisonContext,
@@ -283,7 +283,7 @@ export function buildFundamentalRanks(
       accountsDate: recent?.referenceDate ?? null,
       lowCapex:
         moatRow?.inputs && leverageRow?.inputs
-          ? isLowCapexCoverage(moatRow.inputs.capexBrl, leverageRow.inputs.depreciationBrl)
+          ? isLowCapexCoverage(moatRow.inputs.capexBrl, ownedDepreciation(leverageRow.inputs))
           : false,
       worksOutsideCapex: Boolean(moatRow?.inputs?.infrastructureRevenue),
       debtNotice: debtNotice(name),

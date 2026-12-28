@@ -8,7 +8,7 @@
 - Dividendos da Axia nos cinco anos e da Guararapes em 2025.
 - TIM em 2024, Armac em 2023 e Pague Menos e Três Tentos em 2021 usam o balanço individual, confirmado pelo do ano seguinte.
 - **Correção.** Formulários entregues em branco contavam como saldo zero de capital de giro na TIM, na Sabesp e na Boa Safra. Isso distorcia a média usada no Valuation. Esses anos agora ficam sem dado.
-- O Valuation avisa quando o fluxo soma a depreciação dos aluguéis sem descontar o pagamento deles.
+- O fluxo do Valuation deixa de fora os aluguéis publicados em linha própria, porque eles são pagos em dinheiro.
 
 ## Lista de dividendos
 

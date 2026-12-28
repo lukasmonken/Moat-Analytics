@@ -3,6 +3,7 @@ import {
   isHighCapex,
   isLowCapexCoverage,
   lowCapexShare,
+  ownedDepreciation,
   separateCapex,
 } from '../apps/web/src/shared/analytics/capexCoverage';
 
@@ -19,6 +20,20 @@ describe('Cobertura do CAPEX', () => {
         { key: 'fleetDisposals', amountBrl: 21 },
       ]),
     ).toEqual([{ label: expect.stringContaining('frota'), amountBrl: 9 }]);
+  });
+
+  it('separa os aluguéis publicados em linha própria da depreciação do fluxo', () => {
+    expect(ownedDepreciation({ depreciationBrl: 100 })).toBe(100);
+    expect(
+      ownedDepreciation({
+        depreciationBrl: 100,
+        depreciationAccounts: [
+          { label: 'Depreciação e amortização', amountBrl: 50 },
+          { label: 'Depreciação de direito de uso', amountBrl: 30 },
+          { label: 'Amortização de intangível e de ativo de direito de uso', amountBrl: 20 },
+        ],
+      }),
+    ).toBe(70);
   });
 
   it('destaca só o CAPEX abaixo de 35% da depreciação e amortização', () => {
