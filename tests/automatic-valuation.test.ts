@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import {
+  parseCostOfCapital,
   parseSectorLeverage,
   parseSectorReinvestment,
   parseSectorRoicComparison,
@@ -9,6 +11,7 @@ import {
   evaluateAutomaticValuation,
   type AutomaticValuationBase,
 } from '../apps/web/src/features/valuation/automaticValuation';
+import { capitalDiscount, type Discount } from '../apps/web/src/features/valuation/discount';
 import { buildAutomaticValuationReport } from '../apps/web/src/features/valuation/automaticValuationReport';
 import {
   valuationMeasures,
@@ -317,7 +320,7 @@ describe('Excel do Valuation automático', () => {
       base,
       ready(base, ipca, cdi),
       { value: ipca, provenance },
-      { value: cdi, provenance },
+      { kind: 'cdi', name: 'CDI', value: cdi, rate: { value: cdi, provenance } },
     );
 
   it('grava os números sem arredondar, com taxas, fonte, data-base e avisos', () => {
@@ -358,5 +361,82 @@ describe('Excel do Valuation automático', () => {
       null,
       'Dívida líquida indisponível na DFP.',
     ]);
+  });
+});
+
+describe('Valuation pelo custo do capital', () => {
+  const costs = parseCostOfCapital(
+    JSON.parse(readFileSync('tests/fixtures/cost-of-capital-2026-12.json', 'utf8')),
+  );
+  const { asOf } = costs.manifest;
+  const chosen = (name: string, metric: 'ROIC' | 'ROE' = 'ROIC'): Discount => {
+    const discount = capitalDiscount({ name, metric }, costs, asOf);
+    if (discount.value === null) throw new Error(discount.reason);
+    return discount;
+  };
+
+  it('usa o WACC no DCF e o custo do capital próprio no DDM', () => {
+    expect(chosen('WEG S.A.')).toMatchObject({ kind: 'wacc', name: 'WACC', value: 0.16297 });
+    expect(chosen('ITAU UNIBANCO HOLDING S.A.', 'ROE')).toMatchObject({
+      name: 'Custo do capital próprio',
+      value: 0.197943,
+    });
+  });
+
+  it('informa o motivo quando falta o custo, sem usar outra taxa', () => {
+    const natura = { name: 'NATURA COSMÉTICOS S.A.', metric: 'ROIC' } as const;
+    expect(capitalDiscount(natura, costs, asOf)).toEqual({
+      name: 'WACC',
+      value: null,
+      reason: 'Menos de 104 semanas de negociação para medir o beta.',
+    });
+    const weg = { name: 'WEG S.A.', metric: 'ROIC' } as const;
+    for (const missing of [
+      capitalDiscount(weg, null, asOf),
+      capitalDiscount(weg, costs, '2020-01-01'),
+      capitalDiscount({ ...weg, name: 'Outra' }, costs, asOf),
+      capitalDiscount({ ...weg, metric: 'ROE' }, costs, asOf),
+    ])
+      expect(missing).toMatchObject({ value: null, reason: 'Custo do capital indisponível.' });
+  });
+
+  it('nomeia a taxa escolhida nos motivos, nas notas e no Excel', () => {
+    const blocked = evaluateAutomaticValuation(dcf, 0.17, 0.16, 'WACC');
+    expect(blocked).toMatchObject({
+      terminalReason: 'A perpetuidade exige WACC superior ao IPCA.',
+    });
+
+    const discount = chosen('WEG S.A.');
+    const result = ready(dcf, 0.04, discount.value);
+    expect(valuationNotes(dcf, result, discount).notes.join(' ')).toContain(
+      'depende só do IPCA e do WACC da companhia',
+    );
+    const provenance = {
+      source: 'Banco Central do Brasil',
+      referenceDate: '2025-11-26',
+      retrievedAt: '2025-11-27T12:00:00.000Z',
+      publishedAt: null,
+      methodologyVersion: 'teste.v1',
+      qualityStatus: 'validated',
+    } as const;
+    const { sheets, notes } = buildAutomaticValuationReport(
+      'WEG S.A.',
+      dcf,
+      result,
+      { value: 0.04, provenance },
+      discount,
+    );
+    const rates = sheets.find(({ name }) => name === 'Taxas')?.rows ?? [];
+    expect(rates.map(([label]) => label)).toEqual([
+      'IPCA de 12 meses',
+      'WACC',
+      'Custo do capital próprio',
+      'Tesouro Prefixado',
+      'Risco do país',
+      'Prêmio de risco',
+      'Custo da dívida após imposto',
+    ]);
+    expect(rates[1]?.[1]).toBe(0.16297);
+    expect(JSON.stringify(notes)).not.toContain('CDI');
   });
 });

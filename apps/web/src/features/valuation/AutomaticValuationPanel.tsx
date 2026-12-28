@@ -1,8 +1,13 @@
-import type { SectorLeverageSnapshot, SectorReinvestmentSnapshot } from '@moat/data-contracts';
+import type {
+  CostOfCapitalSnapshot,
+  SectorLeverageSnapshot,
+  SectorReinvestmentSnapshot,
+} from '@moat/data-contracts';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { capitalLabel } from '../../shared/analytics/capitalMeasures';
+import { loadCostOfCapital } from '../../shared/data-client/costOfCapital';
 import { ipcaRateUrl, type InflationRate } from '../../shared/data-client/inflationRate';
-import type { RiskFreeRate } from '../../shared/data-client/riskFreeRate';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
@@ -10,7 +15,8 @@ import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicCom
 import { useInflationRate } from '../../shared/data-client/useInflationRate';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
-import { valuationCompanyParam } from '../../shared/navigation/valuation';
+import { companySheetPath } from '../../shared/navigation/companySheet';
+import { valuationCompanyParam, valuationDiscountParam } from '../../shared/navigation/valuation';
 import { Button, Input, Panel, Select, Table } from '../../shared/ui';
 import { RiskFreeRatePanel } from '../../shared/ui/RiskFreeRatePanel';
 import {
@@ -20,7 +26,11 @@ import {
   type ComparisonData,
 } from '../company/companyQualityData';
 import { CurrencyValue } from '../company/CurrencyValue';
-import { formatCurrency, formatDate } from '../company/financialPresentation';
+import {
+  formatCompactCurrency,
+  formatCurrency,
+  formatDate,
+} from '../company/financialPresentation';
 import { normalizeSearch } from '../screener/presentation';
 import {
   buildAutomaticDcfBase,
@@ -31,11 +41,19 @@ import { buildAutomaticValuationReport } from './automaticValuationReport';
 import {
   baseFlowLabel,
   dcfAccounts,
+  discountText,
   valuationMeasures,
   valuationNotes,
   type ReadyValuation,
   type ValuationMeasure,
 } from './automaticValuationSummary';
+import {
+  capitalDiscount,
+  cdiDiscount,
+  type Discount,
+  type DiscountChoice,
+  type DiscountState,
+} from './discount';
 
 const month = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 const percent = new Intl.NumberFormat('pt-BR', {
@@ -48,6 +66,7 @@ interface ValuationData {
   comparison: ComparisonData;
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
+  costs: CostOfCapitalSnapshot | null;
 }
 
 function useValuationData() {
@@ -59,14 +78,15 @@ function useValuationData() {
 
     async function load() {
       try {
-        const [roe, roic, leverage, reinvestment] = await Promise.all([
+        const [roe, roic, leverage, reinvestment, costs] = await Promise.all([
           loadSectorComparison(signal),
           loadSectorRoicComparison(signal),
           loadSectorLeverage(signal).catch(() => null),
           loadSectorReinvestment(signal).catch(() => null),
+          loadCostOfCapital(signal).catch(() => null),
         ]);
         if (!signal.aborted)
-          setData({ comparison: combineSnapshots(roe, roic), leverage, reinvestment });
+          setData({ comparison: combineSnapshots(roe, roic), leverage, reinvestment, costs });
       } catch {
         if (!signal.aborted) setData(null);
       }
@@ -130,24 +150,50 @@ function Measures({ values }: { values: ValuationMeasure[] }) {
   );
 }
 
+/** Valor que a mesma companhia teria com a outra taxa. */
+function otherDiscountText(base: AutomaticValuationBase, ipca: number, other: DiscountState) {
+  if (other.value === null) return `Com o ${lowerName(other.name)}: ${other.reason}`;
+  const result = evaluateAutomaticValuation(base, ipca, other.value, other.name);
+  const rate = `Com o ${lowerName(other.name)} de ${percent.format(other.value)}`;
+  if (result.status === 'unavailable') return `${rate}: ${result.reason}`;
+  return result.equityValue === null
+    ? null
+    : `${rate}, o valor estimado do patrimônio seria ${formatCompactCurrency(result.equityValue)}.`;
+}
+
+const lowerName = (name: string) => name.replace('Custo', 'custo');
+
 function AutomaticResults({
   company,
   base,
   result,
   ipca,
-  cdi,
+  discount,
+  other,
 }: {
   company: string;
   base: AutomaticValuationBase;
   result: ReadyValuation;
   ipca: InflationRate;
-  cdi: RiskFreeRate;
+  discount: Discount;
+  other: DiscountState;
 }) {
   const isDcf = base.model === 'dcf';
-  const { alerts, notes } = valuationNotes(base, result);
+  const { alerts, notes } = valuationNotes(base, result, discount);
+  const otherText = otherDiscountText(base, ipca.value, other);
 
   return (
     <>
+      <p>
+        <strong>
+          {discount.name}: {percent.format(discount.value)} a.a.
+        </strong>{' '}
+        {discountText(discount)}{' '}
+        {discount.kind === 'wacc' && (
+          <Link to={companySheetPath(company)}>Ver a conta do custo do capital</Link>
+        )}
+      </p>
+      {otherText && <p>{otherText}</p>}
       <Measures values={valuationMeasures(base, result)} />
       {result.terminalReason && <p role="status">{result.terminalReason}</p>}
       {isDcf && base.netDebtBrl === null && (
@@ -216,8 +262,8 @@ function AutomaticResults({
       <div className="valuation-actions">
         <ExportWorkbookButton
           label="Exportar estimativa em Excel"
-          filename={`moat-valuation-automatico-${base.model}.xlsx`}
-          build={() => buildAutomaticValuationReport(company, base, result, ipca, cdi)}
+          filename={`moat-valuation-automatico-${base.model}${discount.kind === 'wacc' ? '-wacc' : ''}.xlsx`}
+          build={() => buildAutomaticValuationReport(company, base, result, ipca, discount)}
         />
       </div>
     </>
@@ -244,16 +290,32 @@ export function AutomaticValuation({
   );
   const year = data?.comparison.roic.years.at(-1);
   const source = company && year && data ? buildBase(company, year, data) : null;
+  const choice: DiscountChoice =
+    searchParams.get(valuationDiscountParam) === 'wacc' ? 'wacc' : 'cdi';
+  const capitalName = capitalLabel(company?.metric ?? 'ROIC');
+  const discounts = company &&
+    data && {
+      cdi: cdiDiscount(cdi.status === 'ready' ? cdi.rate : null),
+      wacc: capitalDiscount(company, data.costs, data.comparison.roic.asOf),
+    };
+  const discount = discounts?.[choice];
   const context = company && year ? annualComparisonContext(company, year) : null;
   const result =
-    source?.status === 'ready' && ipca.status === 'ready' && cdi.status === 'ready' && !context
-      ? evaluateAutomaticValuation(source.base, ipca.rate.value, cdi.rate.value)
+    source?.status === 'ready' && ipca.status === 'ready' && discount?.value != null && !context
+      ? evaluateAutomaticValuation(source.base, ipca.rate.value, discount.value, discount.name)
       : null;
 
   function selectCompany(value: string) {
     const params = new URLSearchParams(searchParams);
     if (value) params.set(valuationCompanyParam, value);
     else params.delete(valuationCompanyParam);
+    setSearchParams(params, { replace: true });
+  }
+
+  function selectDiscount(value: string) {
+    const params = new URLSearchParams(searchParams);
+    if (value === 'wacc') params.set(valuationDiscountParam, value);
+    else params.delete(valuationDiscountParam);
     setSearchParams(params, { replace: true });
   }
 
@@ -293,7 +355,8 @@ export function AutomaticValuation({
         <h2 id="valuation-automatic">Valuation automático</h2>
         <p>
           Estimativa simplificada com dez anos de projeção. O IPCA corrige os fluxos e a
-          perpetuidade, e o CDI anualizado desconta os valores sem prêmio de risco.
+          perpetuidade. O desconto usa o CDI, igual para todas, ou o custo do capital de cada
+          companhia.
         </p>
         {data === undefined && <p role="status">Carregando as companhias e os balanços da CVM…</p>}
         {data === null && <p role="status">Comparativos anuais da CVM indisponíveis.</p>}
@@ -328,6 +391,15 @@ export function AutomaticValuation({
                 </option>
               ))}
             </Select>
+            <Select
+              id="valuation-automatic-discount"
+              label="Taxa de desconto"
+              value={choice}
+              onChange={(event) => selectDiscount(event.currentTarget.value)}
+            >
+              <option value="cdi">CDI</option>
+              <option value="wacc">{capitalName}</option>
+            </Select>
           </div>
         )}
         {company && (
@@ -346,20 +418,26 @@ export function AutomaticValuation({
           <>
             {source?.status === 'unavailable' && <p role="status">{source.reason}</p>}
             {source?.status === 'ready' && !result && (
-              <p role="status">O cálculo aguarda o IPCA e o CDI do Banco Central.</p>
+              <p role="status">
+                {ipca.status !== 'ready'
+                  ? 'O cálculo aguarda o IPCA do Banco Central.'
+                  : discount?.value === null && discount.reason}
+              </p>
             )}
             {result?.status === 'unavailable' && <p role="status">{result.reason}</p>}
             {company &&
               source?.status === 'ready' &&
               result?.status === 'ready' &&
               ipca.status === 'ready' &&
-              cdi.status === 'ready' && (
+              discounts &&
+              discount?.value != null && (
                 <AutomaticResults
                   company={company.name}
                   base={source.base}
                   result={result}
                   ipca={ipca.rate}
-                  cdi={cdi.rate}
+                  discount={discount}
+                  other={discounts[choice === 'cdi' ? 'wacc' : 'cdi']}
                 />
               )}
           </>

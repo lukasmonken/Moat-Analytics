@@ -229,9 +229,11 @@ export function MethodologyPage() {
           </ul>
           <p>
             O fluxo do último exercício cresce pelo IPCA de 12 meses durante dez anos e é trazido a
-            valor presente pelo CDI. A perpetuidade começa depois do ano 10 e mantém o mesmo
-            crescimento. Ela só é calculada quando o fluxo é positivo e o CDI supera o IPCA. Nos
-            demais casos, a tela mostra apenas o valor presente dos dez anos.
+            valor presente pelo CDI ou, se você escolher, pelo WACC da companhia. Em bancos e
+            seguradoras, a segunda opção é o custo do capital próprio. A perpetuidade começa depois
+            do ano 10 e mantém o mesmo crescimento. Ela só é calculada quando o fluxo é positivo e a
+            taxa supera o IPCA. Nos demais casos, a tela mostra apenas o valor presente dos dez
+            anos.
           </p>
           <p>
             Nas premissas manuais, você informa as projeções, a taxa de desconto e o crescimento.
@@ -255,8 +257,9 @@ export function MethodologyPage() {
               Aquisições e fusões do período também entram na média.
             </li>
             <li>
-              <strong>Taxa de desconto.</strong> O CDI não inclui prêmio de risco. O valor pode
-              ficar acima de uma estimativa com esse prêmio.
+              <strong>Taxa de desconto.</strong> O CDI não inclui prêmio de risco, e o valor pode
+              ficar alto demais. O WACC inclui o risco de cada companhia, mas depende do beta e das
+              premissas do custo do capital.
             </li>
             <li>
               <strong>Dívida.</strong> A conta usa os empréstimos e financiamentos da DFP e desconta

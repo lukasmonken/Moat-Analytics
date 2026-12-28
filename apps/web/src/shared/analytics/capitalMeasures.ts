@@ -6,6 +6,9 @@ export type CapitalKey = 'beta' | 'costOfCapital' | 'excessReturn';
 /** Diferença menor do que a incerteza da conta: pequenas mudanças nas premissas trocam o sinal. */
 export const narrowGap = 0.02;
 
+export const capitalLabel = (metric: 'ROIC' | 'ROE') =>
+  metric === 'ROIC' ? 'WACC' : 'Custo do capital próprio';
+
 const measure = (value: number | null, gap: string | null): Measure =>
   value === null ? unavailable(gap ?? undefined) : { status: 'ok', value, reason: null };
 

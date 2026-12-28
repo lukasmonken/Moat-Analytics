@@ -1,5 +1,5 @@
 import type { CompanyCostOfCapital, CostOfCapitalSnapshot } from '@moat/data-contracts';
-import { narrowGap } from '../../shared/analytics/capitalMeasures';
+import { capitalLabel, narrowGap } from '../../shared/analytics/capitalMeasures';
 import type { Measure } from '../../shared/analytics/multiples';
 import { formatNumber } from '../../shared/analytics/ratios';
 import { Panel, Table } from '../../shared/ui';
@@ -10,9 +10,6 @@ import { formatDate } from '../screener/presentation';
 import type { SheetFigure } from './sheetText';
 
 export type CapitalParameters = CostOfCapitalSnapshot['manifest'];
-
-export const capitalLabel = (metric: 'ROIC' | 'ROE') =>
-  metric === 'ROIC' ? 'WACC' : 'Custo do capital próprio';
 
 /** Os números do painel e do texto copiado. */
 export function capitalFigures(

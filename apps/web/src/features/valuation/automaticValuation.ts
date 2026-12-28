@@ -180,13 +180,14 @@ export function evaluateAutomaticValuation(
   base: AutomaticValuationBase | null,
   inflation: number | null,
   discount: number | null,
+  discountName = 'CDI',
 ): AutomaticValuationResult {
   if (!base) return unavailable('Fluxo de caixa do exercício indisponível.');
   if (inflation === null || !Number.isFinite(inflation) || inflation <= -1) {
     return unavailable('IPCA acumulado em 12 meses indisponível ou inválido.');
   }
   if (discount === null || !Number.isFinite(discount) || discount <= -1) {
-    return unavailable('CDI anualizado indisponível ou inválido.');
+    return unavailable(`${discountName} indisponível ou inválido.`);
   }
   const baseFlow =
     base.model === 'dcf'
@@ -221,7 +222,7 @@ export function evaluateAutomaticValuation(
     return { ...result, terminalReason: 'A perpetuidade exige um fluxo do exercício positivo.' };
   }
   if (discount <= inflation) {
-    return { ...result, terminalReason: 'A perpetuidade exige CDI superior ao IPCA.' };
+    return { ...result, terminalReason: `A perpetuidade exige ${discountName} superior ao IPCA.` };
   }
   const last = flows[projectionYears - 1]!;
   const { terminal, presentTerminal } = valuePerpetuity(last, discount, inflation, projectionYears);

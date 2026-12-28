@@ -172,3 +172,49 @@ test('avisa sobre CAPEX, capital de giro e patrimônio negativo sem esconder em 
   await open('TUPY S.A.');
   await expect(panel.getByText('Peso da perpetuidade no valor da firma')).toHaveCount(0);
 });
+
+test('troca o CDI pelo custo do capital da companhia e volta', async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  await page.goto('./#/valuation?empresa=WEG+S.A.');
+  const panel = page.getByRole('region', { name: 'Valuation automático' });
+  const rate = panel.getByRole('combobox', { name: 'Taxa de desconto' });
+  const value = panel.locator('dt:text-is("Valor estimado do patrimônio") + dd');
+  await expect(rate).toHaveValue('cdi');
+  await expect(panel.getByText('CDI: 14,15% a.a.')).toBeVisible();
+  const withCdi = (await value.textContent()) ?? '';
+  await expect(panel.getByText(/^Com o WACC de 16,30%/)).toBeVisible();
+
+  await rate.selectOption('wacc');
+  await expect(page).toHaveURL(/empresa=WEG\+S\.A\.&desconto=wacc$/);
+  await expect(panel.getByText('WACC: 16,30% a.a.')).toBeVisible();
+  await expect(value).not.toHaveText(withCdi);
+  await expect(panel.getByText(/^Com o CDI de 14,15%/)).toBeVisible();
+  await expect(
+    panel.getByRole('link', { name: 'Ver a conta do custo do capital' }),
+  ).toHaveAttribute('href', /ficha\?empresa=WEG/);
+
+  const company = panel.getByRole('combobox', { name: 'Companhia', exact: true });
+  await company.selectOption('ITAU UNIBANCO HOLDING S.A.');
+  await expect(panel.getByText('Custo do capital próprio: 19,79% a.a.')).toBeVisible();
+  await company.selectOption('NATURA COSMÉTICOS S.A.');
+  await expect(
+    panel.getByText('Menos de 104 semanas de negociação para medir o beta.'),
+  ).toBeVisible();
+  await expect(panel.getByText('Valor estimado do patrimônio')).toHaveCount(0);
+
+  await company.selectOption('WEG S.A.');
+  await rate.selectOption('cdi');
+  await expect(page).toHaveURL(/empresa=WEG\+S\.A\.$/);
+  await expect(value).toHaveText(withCdi);
+});
+
+test('mantém o Valuation pelo CDI quando o custo do capital não carrega', async ({ page }) => {
+  await page.route(ipcaRateUrl, (route) => route.fulfill({ json: ipca }));
+  await page.route(cdiRateUrl, (route) => route.fulfill({ json: cdi }));
+  await page.route('**/cost-of-capital-*.json', (route) => route.fulfill({ status: 500 }));
+  await page.goto('./#/valuation?empresa=WEG+S.A.');
+  const panel = page.getByRole('region', { name: 'Valuation automático' });
+  await expect(panel.getByText('Valor estimado do patrimônio', { exact: true })).toBeVisible();
+  await expect(panel.getByText('Com o WACC: Custo do capital indisponível.')).toBeVisible();
+});

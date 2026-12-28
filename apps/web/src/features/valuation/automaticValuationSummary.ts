@@ -5,6 +5,7 @@ import {
 } from '../../shared/analytics/capexCoverage';
 import { formatCurrency, formatDate } from '../company/financialPresentation';
 import type { AutomaticValuationBase, AutomaticValuationResult } from './automaticValuation';
+import type { Discount } from './discount';
 
 export type ReadyValuation = Extract<AutomaticValuationResult, { status: 'ready' }>;
 
@@ -80,14 +81,27 @@ export function dcfAccounts(base: AutomaticValuationBase): ValuationMeasure[] {
   ];
 }
 
+/** Frase sobre a taxa usada, igual na tela e no Excel. */
+export function discountText({ kind, name }: Pick<Discount, 'kind' | 'name'>) {
+  return kind === 'cdi'
+    ? 'O CDI anualizado desconta os valores sem prêmio de risco.'
+    : `O desconto usa o ${name.replace('Custo', 'custo')}, que inclui o risco da companhia.`;
+}
+
 /** Alertas dependem dos números da companhia. Observações valem para o modelo. */
-export function valuationNotes(base: AutomaticValuationBase, result: ReadyValuation) {
+export function valuationNotes(
+  base: AutomaticValuationBase,
+  result: ReadyValuation,
+  discount?: Pick<Discount, 'kind' | 'name'>,
+) {
   const date = formatDate(base.referenceDate);
   const terminalNote =
     result.presentTerminal === null
       ? []
       : [
-          'O peso da perpetuidade depende só do IPCA e do CDI. Por isso é igual em todas as companhias.',
+          discount?.kind === 'wacc'
+            ? `O peso da perpetuidade depende só do IPCA e do ${discount.name.replace('Custo', 'custo')} da companhia.`
+            : 'O peso da perpetuidade depende só do IPCA e do CDI. Por isso é igual em todas as companhias.',
         ];
   if (base.model === 'ddm') {
     return {
