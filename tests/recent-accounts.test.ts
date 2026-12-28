@@ -120,6 +120,10 @@ describe('Texto copiado da ficha', () => {
           ],
         },
       ],
+      capital: {
+        verdict: 'A empresa rende mais do que o custo do capital.',
+        figures: [{ label: 'Beta', value: '1,07', note: '260 semanas até 18/12/2026' }],
+      },
       metric: 'ROE',
       returns: [{ year: 2025, value: '21,59%', reason: null }],
       growth: null,
@@ -131,6 +135,7 @@ describe('Texto copiado da ficha', () => {
         'Preço da ação: R$ 10,00 (Pregão de 23/12/2026)',
         'Múltiplos\nP/L: 9,00× (mediana do setor: 6,00×, 10 empresas)\nP/VP: Indisponível (Sem patrimônio.)',
         'Contas de 12 meses até 30/09/2026\nLucro: R$ 2 bi | em 2025: Indisponível (Sem DFP.)',
+        'Custo do capital\nBeta: 1,07 (260 semanas até 18/12/2026)\nA empresa rende mais do que o custo do capital.',
         'Trimestres, com a variação sobre o mesmo trimestre do ano anterior\n3T26: EBIT Indisponível (Sem conta.) | Lucro R$ 1 bi (+8,1%)',
         'ROE por exercício\n2025: 21,59%',
         'Fontes\nPreço: fonte de teste',

@@ -76,6 +76,11 @@
   font-weight: 400;
 }
 
+.company-sheet__steps :is(th, td):nth-child(2) {
+  width: 60%;
+}
+
+.company-sheet__sources,
 .company-sheet__columns .company-source-links {
   margin-top: 0.75rem;
 }

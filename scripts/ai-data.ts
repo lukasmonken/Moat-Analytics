@@ -166,6 +166,9 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
             `divida_liquida_ebitda: ${text(ratio(price.divida_liquida_ebitda_12m))}`,
           ]
         : []),
+      `beta: ${text(ratio(price.beta))}`,
+      `${isRoic ? 'wacc' : 'custo_capital_proprio'}: ${text(percent(isRoic ? price.wacc : price.custo_capital_proprio), '%')}`,
+      `${metric}_menos_custo_pp: ${text(percent(price.retorno_menos_custo_capital))}`,
       '',
       '## Múltiplos: empresa | mediana do setor | empresas na mediana',
       ...multiples.filter(applies).map((field) => {
@@ -238,6 +241,9 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
         margem_ebit_pct: percent(price.margem_ebit_12m),
         divida_liquida_ebitda: ratio(price.divida_liquida_ebitda_12m),
         posicao_ranking: place?.place ?? null,
+        beta: ratio(price.beta),
+        custo_capital_pct: percent(isRoic ? price.wacc : price.custo_capital_proprio),
+        retorno_menos_custo_pp: percent(price.retorno_menos_custo_capital),
       },
     };
   });
@@ -253,7 +259,7 @@ export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput)
   );
   const guide = `# Moat Analytics
 
-> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, dívida, contas, trimestres e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
+> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, custo do capital, dívida, contas, trimestres e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
 
 Pregão: ${prices.pregao}. Contas: 12 meses até ${accountsDate} na maioria das empresas; cada arquivo traz a data exata.
 O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que a pergunta pede.
@@ -276,12 +282,13 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 - Decimal com ponto. O sufixo _mi é R$ milhões e _pct é por cento. Em dados/, as taxas vêm em fração (0.15 = 15%).
 - Traço ou campo vazio é dado ausente ou sem aplicação, não zero. O arquivo da empresa traz o motivo.
 - ROIC é estimado: EBIT com alíquota de 34% sobre o capital investido médio. Bancos e seguradoras usam ROE.
+- Custo do capital é estimado: WACC nas empresas e custo do capital próprio em bancos e seguradoras. O sufixo _pp é ponto percentual. Diferença menor que 2 p.p. é empate.
 - A CVM não publica o 4º trimestre. Ele é o ano menos os nove meses.
 - Dívida líquida negativa indica mais caixa do que empréstimos.
 - O ranking é uma pontuação do Moat Analytics, separada para empresas e para bancos e seguradoras. Não é recomendação de investimento.
 
 ## Fontes e uso
-- Contas: Comissão de Valores Mobiliários (CVM), sob ODbL 1.0, com atribuição. Preços: Yahoo Finance.
+- Contas: Comissão de Valores Mobiliários (CVM), sob ODbL 1.0, com atribuição. Preços: Yahoo Finance. Custo do capital: Tesouro, Banco Central e Damodaran.
 - Ao usar um número, informe a data do pregão ou das contas.
 - [Metodologia](https://github.com/lukasmonken/Moat-Analytics/blob/main/docs/METHODOLOGY.md)
 `;

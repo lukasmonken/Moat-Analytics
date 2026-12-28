@@ -6,9 +6,10 @@ import type { WorkbookReport } from '../../shared/export/report';
 import { companySheetPath } from '../../shared/navigation/companySheet';
 import { privateHostEnabled } from '../../shared/privateHost';
 import { Button, CopyButton, EmptyState, InfoNote, Input, Select, Table } from '../../shared/ui';
-import { formatCompanyCount } from '../screener/presentation';
+import { formatCompanyCount, formatDate } from '../screener/presentation';
 import {
   activeRules,
+  capitalRules,
   filterColumn,
   filterColumns,
   filterCompanies,
@@ -18,6 +19,7 @@ import {
   readRules,
   ruleNumber,
   ruleText,
+  shownKeys,
   writeRules,
   type FilterKey,
   type FilterRule,
@@ -26,6 +28,7 @@ import { sortMultiplesRows, type MultiplesRow, type MultiplesSort } from './mult
 
 const ruleParam = 'condicao';
 const sectorParam = 'setor';
+const capitalKeys = new Set<FilterKey>(['beta', 'costOfCapital', 'excessReturn']);
 const withoutUse = new Set<FilterKey>([
   'operatingMargin',
   'leverage',
@@ -34,6 +37,8 @@ const withoutUse = new Set<FilterKey>([
   'evEbit',
   'evSales',
 ]);
+
+const listText = new Intl.ListFormat('pt-BR');
 
 function Rule({
   rule,
@@ -45,6 +50,7 @@ function Rule({
   onRemove: () => void;
 }) {
   const id = useId();
+  const unit = filterColumn(rule.key).unit.trim();
   const invalid = rule.text.trim() !== '' && ruleNumber(rule.text) === null;
   return (
     <li className="multiples-rule">
@@ -73,7 +79,7 @@ function Rule({
       </Select>
       <Input
         id={`${id}-value`}
-        label={`Valor (${filterColumn(rule.key).unit})`}
+        label={['Valor', unit && `(${unit})`].filter(Boolean).join(' ')}
         inputMode="decimal"
         autoComplete="off"
         value={rule.text}
@@ -102,6 +108,7 @@ export function MultiplesFilter({
   sectors,
   dates,
   accountsDate,
+  capitalDate,
   priced,
   loadingPrice,
   report,
@@ -112,6 +119,8 @@ export function MultiplesFilter({
   dates: string;
   /** Fim de período mais comum entre as empresas. */
   accountsDate: string | null;
+  /** Pregão do custo do capital. Null sem o lote. */
+  capitalDate: string | null;
   priced: boolean;
   loadingPrice: boolean;
   report: (rows: MultiplesRow[], filters: (readonly [string, string])[]) => WorkbookReport;
@@ -121,7 +130,15 @@ export function MultiplesFilter({
   const rules = readRules(searchParams.getAll(ruleParam));
   const sector = sectors.find((name) => name === searchParams.get(sectorParam)) ?? '';
   const active = activeRules(rules);
-  const keys = [...new Set(active.map(({ key }) => key))];
+  const keys = shownKeys(rules);
+  const usesCapital = active.some(({ key }) => capitalKeys.has(key));
+  const conditions = active.map(ruleText).join(', ');
+  const allDates = [
+    dates,
+    ...(usesCapital && capitalDate
+      ? [`Custo do capital com dados até ${formatDate(capitalDate)}.`]
+      : []),
+  ].join(' ');
   const { matches, unknown } = filterCompanies(rows, rules, sector);
 
   // A primeira condição define a ordem: o maior ROIC ou o menor P/L no topo.
@@ -164,10 +181,16 @@ export function MultiplesFilter({
   }
 
   const needsPrice = active.some(
-    ({ key }) => !['returnRate', 'operatingMargin', 'leverage'].includes(key),
+    ({ key }) =>
+      !capitalKeys.has(key) && !['returnRate', 'operatingMargin', 'leverage'].includes(key),
   );
   const withoutBanks = keys.filter((key) => withoutUse.has(key));
-  const source = `Fonte: CVM${needsPrice && !privateHostEnabled ? ' e Yahoo Finance' : ''}. Cálculos do Moat Analytics.`;
+  const origins = [
+    'CVM',
+    ...((needsPrice && !privateHostEnabled) || usesCapital ? ['Yahoo Finance'] : []),
+    ...(usesCapital ? ['Tesouro', 'Banco Central', 'Damodaran'] : []),
+  ];
+  const source = `Fonte: ${listText.format(origins)}. Cálculos do Moat Analytics.`;
 
   return (
     <>
@@ -175,6 +198,11 @@ export function MultiplesFilter({
         A empresa precisa cumprir todas as condições. O exemplo é só um começo: troque os números,
         remova ou adicione condições. Condição sem número não conta. O endereço da página guarda a
         busca.
+      </p>
+      <p>
+        <Link to={`/multiplos?${query(capitalRules, '')}`}>
+          Ver quem rende mais do que o custo do capital
+        </Link>
       </p>
       <ul className="multiples-rules" aria-label="Condições">
         {rules.map((rule, index) => (
@@ -221,7 +249,9 @@ export function MultiplesFilter({
           <div className="multiples-filter__summary">
             <p role="status">
               <strong>{formatCompanyCount(matches.length, rows.length)}</strong>
-              {active.length > 0 && ` com ${active.map(ruleText).join(', ')}`}. {dates}
+              {active.length > 0 && ` com ${conditions}`}
+              {conditions.endsWith('.') ? ' ' : '. '}
+              {allDates}
             </p>
             {matches.length > 0 && (
               <div className="multiples-filter__actions">
@@ -233,7 +263,7 @@ export function MultiplesFilter({
                     filterText(sorted, rules, {
                       sector,
                       accountsDate,
-                      dates,
+                      dates: allDates,
                       source,
                       url: `${window.location.href.split('#')[0]}#/multiplos?${query(rules, sector)}`,
                     })

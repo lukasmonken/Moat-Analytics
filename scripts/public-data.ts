@@ -1,6 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import type { Plugin } from 'vite';
 import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
+import {
+  parseCostOfCapital,
+  type CostOfCapitalSnapshot,
+} from '../packages/data-contracts/src/cost-of-capital.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
 import { parseLatestResults } from '../packages/data-contracts/src/latest-results.ts';
@@ -10,9 +14,11 @@ import {
   type TrailingCompany,
 } from '../packages/data-contracts/src/trailing-accounts.ts';
 import { currentMeasures } from '../apps/web/src/features/multiples/currentMeasures.ts';
+import { capitalMeasures } from '../apps/web/src/shared/analytics/capitalMeasures.ts';
 import { debtNotice } from '../apps/web/src/shared/analytics/debtNotes.ts';
 import {
   accountingMeasures,
+  financialGap,
   outstandingShares,
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
@@ -164,6 +170,11 @@ const priceFields = {
   roe_12m: 'ROE de 12 meses, em fração. Só em bancos e seguradoras',
   margem_ebit_12m: 'EBIT de 12 meses dividido pela receita, em fração',
   divida_liquida_ebitda_12m: 'Dívida líquida dividida pelo EBITDA de 12 meses',
+  beta: 'Beta de 5 anos contra o Ibovespa, com o ajuste de dois terços mais um terço',
+  custo_capital_proprio: 'Juro sem risco mais beta vezes o prêmio de risco do Brasil, em fração',
+  wacc: 'Custo médio de ações e dívida, em fração. Vazio em bancos e seguradoras',
+  retorno_menos_custo_capital:
+    'ROIC menos WACC, ou ROE menos custo do capital próprio, em fração (0,01 = 1 p.p.)',
 } as const;
 
 const trailingGapNames = {
@@ -193,11 +204,44 @@ const knownCap = (
   tradeDate: string,
 ) => (filing && filing.receivedAt <= tradeDate ? (marketCap ?? null) : null);
 
+/** Premissas iguais para todas as empresas, com data e fonte. */
+const capitalParameters = ({
+  tradeDate,
+  riskFree,
+  equityRiskPremium,
+  debt,
+  beta,
+}: CostOfCapitalSnapshot['manifest']) => ({
+  pregao: tradeDate,
+  juro_sem_risco: riskFree.rate,
+  tesouro_prefixado: riskFree.bondRate,
+  tesouro_vencimento: riskFree.bondMaturity,
+  tesouro_data: riskFree.date,
+  risco_do_pais: riskFree.defaultSpread,
+  premio_de_risco: equityRiskPremium.rate,
+  premio_data: equityRiskPremium.date,
+  cdi: debt.cdi,
+  cdi_data: debt.date,
+  acrescimo_da_divida: debt.spread,
+  imposto: debt.taxRate,
+  custo_da_divida: debt.rate,
+  beta_ate: beta.through,
+});
+
 /** Preço, valor de mercado e múltiplos do último pregão, uma linha por empresa. */
-export function priceDataset(marketInput: unknown, trailingInput: unknown, annualInput: unknown) {
+export function priceDataset(
+  marketInput: unknown,
+  trailingInput: unknown,
+  annualInput: unknown,
+  costsInput: unknown,
+) {
+  const costs = parseCostOfCapital(costsInput);
   const sectorOf = companySectors(annualInput);
   const market = parseMarketYieldsSnapshot(marketInput);
   const { manifest, companies } = parseTrailingAccounts(trailingInput);
+  if (costs.manifest.asOf !== manifest.asOf)
+    throw new Error('O custo do capital e as contas têm seleções diferentes.');
+  const costsByName = new Map(costs.companies.map((company) => [company.name, company]));
   if (market.selectionAsOf !== manifest.asOf)
     throw new Error('Os preços e as contas têm seleções diferentes.');
   const annual = new Map(
@@ -208,8 +252,10 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
     titulo: 'Moat Analytics: preços e múltiplos por empresa',
     pregao: market.tradeDate,
     contas: 'Últimos 12 meses, com patrimônio e dívida do balanço mais recente.',
-    fontes: 'Preços: Yahoo Finance. Contas e quantidade de ações: CVM.',
+    fontes:
+      'Preços: Yahoo Finance. Contas e quantidade de ações: CVM. Custo do capital: Tesouro, Banco Central e Damodaran.',
     observacao: 'Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas.',
+    custo_do_capital: capitalParameters(costs.manifest),
     campos: priceFields,
     empresas: companies.map((company) => {
       const quote = quotes.get(company.name);
@@ -242,6 +288,15 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
         ['divida_liquida_ebitda_12m', leverage],
       ] as const)
         if (reason) lacunas[name] = reason;
+      const cost = costsByName.get(company.name);
+      const { beta, costOfCapital, excessReturn } = capitalMeasures(cost, returnRate);
+      for (const [name, reason] of [
+        ['beta', beta.reason],
+        ['custo_capital_proprio', beta.reason],
+        ['wacc', isRoic ? costOfCapital.reason : financialGap],
+        ['retorno_menos_custo_capital', excessReturn.reason],
+      ] as const)
+        if (reason) lacunas[name] = reason;
       return {
         empresa: company.name,
         codigo: quote?.ticker ?? null,
@@ -270,6 +325,10 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
         roe_12m: isRoic ? null : returnRate.value,
         margem_ebit_12m: operatingMargin.value,
         divida_liquida_ebitda_12m: leverage.value,
+        beta: beta.value,
+        custo_capital_proprio: cost?.costOfEquity ?? null,
+        wacc: isRoic ? costOfCapital.value : null,
+        retorno_menos_custo_capital: excessReturn.value,
       };
     }),
   };
@@ -493,23 +552,35 @@ export function datasetCsv({
 }
 
 async function publicFiles() {
-  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment, quarterly, latest] =
-    await Promise.all(
-      [
-        'cvm-sector-multiples',
-        'cvm-sector-margins',
-        'market-prices',
-        'cvm-trailing-accounts',
-        'cvm-sector-comparison',
-        'cvm-sector-roic',
-        'cvm-sector-leverage',
-        'cvm-sector-reinvestment',
-        'cvm-quarterly-results',
-        'cvm-latest-results',
-      ].map(read),
-    );
+  const [
+    annual,
+    margins,
+    market,
+    trailing,
+    roe,
+    roic,
+    leverage,
+    reinvestment,
+    quarterly,
+    latest,
+    costs,
+  ] = await Promise.all(
+    [
+      'cvm-sector-multiples',
+      'cvm-sector-margins',
+      'market-prices',
+      'cvm-trailing-accounts',
+      'cvm-sector-comparison',
+      'cvm-sector-roic',
+      'cvm-sector-leverage',
+      'cvm-sector-reinvestment',
+      'cvm-quarterly-results',
+      'cvm-latest-results',
+      'cost-of-capital',
+    ].map(read),
+  );
   const dataset = companyDataset(annual, margins);
-  const prices = priceDataset(market, trailing, annual);
+  const prices = priceDataset(market, trailing, annual, costs);
   const sectors = sectorDataset(market, trailing, annual);
   const quarters = quarterDataset(quarterly, market);
   const filings = latestDataset(latest, quarterly, market);

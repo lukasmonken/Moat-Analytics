@@ -311,6 +311,11 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
             rows={rows}
             sectors={sectors}
             accountsDate={accountsDate}
+            capitalDate={
+              accounts.costs?.manifest.asOf === manifest.asOf
+                ? accounts.costs.manifest.tradeDate
+                : null
+            }
             priced={batch !== undefined}
             loadingPrice={marketStatus === 'loading'}
             dates={[

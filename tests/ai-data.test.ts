@@ -31,10 +31,13 @@ const trailing = trailingWithWeg();
 const quarterly: unknown = JSON.parse(
   readFileSync('tests/fixtures/quarterly-results-2026-09.json', 'utf8'),
 );
+const costs: unknown = JSON.parse(
+  readFileSync('tests/fixtures/cost-of-capital-2026-12.json', 'utf8'),
+);
 const files = new Map(
   aiFiles({
     annual: companyDataset(annualInput, readCvm2025('cvm-sector-margins')),
-    prices: priceDataset(market, trailing, annualInput),
+    prices: priceDataset(market, trailing, annualInput, costs),
     sectors: sectorDataset(market, trailing, annualInput),
     quarters: quarterDataset(quarterly, market),
     ranking: {
@@ -64,6 +67,9 @@ describe('Arquivos para IA', () => {
       'valor_de_mercado_mi: 100000',
       'roic: 25.7%',
       'divida_liquida_ebitda: -0.19',
+      'beta: 0.62',
+      'wacc: 16.3%',
+      'roic_menos_custo_pp: 9.41',
       'lucro_controladores: 6268.8 | 6376.2',
       '2025: 29.15%',
       '4T25: 10246.8 | 1996.6 | 19.48% | 1587.8',
@@ -81,6 +87,8 @@ describe('Arquivos para IA', () => {
     const bank = file('ia/empresa/ITAU-UNIBANCO-HOLDING-S-A.md');
     expect(bank).toContain('preco: -\n');
     expect(bank).toContain('ranking: sem nota');
+    expect(bank).toMatch(/^custo_capital_proprio: 19\.79%$/m);
+    expect(bank).not.toContain('wacc');
     expect(bank).toContain(': Sem preço no teste.');
     expect(bank).not.toMatch(/ev_ebitda|margem_ebit|Yahoo/);
     expect(file('ia/empresa/HAPVIDA-PARTICIPACOES-E-INVESTIMENTOS-S-A.md')).toMatch(

@@ -34,6 +34,12 @@ import {
 } from '../ranking/fundamentalRanks';
 import { accountsNote, formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
+import {
+  CostOfCapital,
+  capitalFigures,
+  capitalVerdict,
+  type CapitalParameters,
+} from './CostOfCapital';
 import { QuarterlyEvolution, quarterlyMeasures, quarterlyText } from './QuarterlyEvolution';
 import { sheetText, type SheetFigure } from './sheetText';
 
@@ -109,6 +115,7 @@ export function CompanySheet({
   marketGap,
   loadingPrice,
   quarterlyResults,
+  capitalParameters,
   actions,
 }: {
   row: MultiplesRow;
@@ -121,6 +128,8 @@ export function CompanySheet({
   loadingPrice: boolean;
   /** Null quando o lote trimestral não carregou. */
   quarterlyResults: QuarterlyCompany | null;
+  /** Null quando o lote do custo do capital não carregou. */
+  capitalParameters: CapitalParameters | null;
   actions: ReactNode;
 }) {
   const { name, accounts, quote, marketCap, measures } = row;
@@ -230,6 +239,12 @@ export function CompanySheet({
                         })),
                       }))
                     : [],
+                  capital: capitalParameters
+                    ? {
+                        verdict: capitalVerdict(row),
+                        figures: capitalFigures(row, capitalParameters),
+                      }
+                    : null,
                   metric: company.metric,
                   returns: years.map((entry) => {
                     const observation = annualObservation(company, entry);
@@ -359,6 +374,8 @@ export function CompanySheet({
           </p>
         </Panel>
       </div>
+
+      {capitalParameters && <CostOfCapital row={row} parameters={capitalParameters} />}
 
       {quarterlyResults && (
         <QuarterlyEvolution title={title} company={quarterlyResults} restatedYear={restatedYear} />

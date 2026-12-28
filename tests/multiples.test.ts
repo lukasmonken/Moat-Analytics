@@ -69,6 +69,10 @@ function marketFile(caps: Record<string, number | null>, tradeDate = '2026-12-11
   };
 }
 
+const costs: unknown = JSON.parse(
+  readFileSync('tests/fixtures/cost-of-capital-2026-12.json', 'utf8'),
+);
+
 const marketBatch = (...input: Parameters<typeof marketFile>) =>
   parseMarketYieldsSnapshot(marketFile(...input));
 
@@ -410,7 +414,7 @@ describe('Mediana por setor', () => {
     );
     for (const row of dataset.setores)
       expect(Object.keys(row)).toEqual(Object.keys(dataset.campos));
-    const prices = priceDataset(marketFile(caps), trailingFrom2025(), readBase());
+    const prices = priceDataset(marketFile(caps), trailingFrom2025(), readBase(), costs);
     const sectors = new Set(dataset.setores.map(({ setor }) => setor));
     expect(prices.empresas.every(({ setor }) => sectors.has(setor))).toBe(true);
   });
@@ -477,7 +481,7 @@ describe('Arquivo público de preços', () => {
   };
 
   it('traz preço, múltiplos e o motivo de cada lacuna', () => {
-    const dataset = priceDataset(market, trailingFrom2025(), readBase());
+    const dataset = priceDataset(market, trailingFrom2025(), readBase(), costs);
     expect(dataset.pregao).toBe('2026-12-23');
     const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
     expect(row('WEG S.A.')).toMatchObject({
@@ -499,7 +503,7 @@ describe('Arquivo público de preços', () => {
   });
 
   it('traz os indicadores de 12 meses da página, no fim das colunas', () => {
-    const dataset = priceDataset(market, trailingWithWeg(), readBase());
+    const dataset = priceDataset(market, trailingWithWeg(), readBase(), costs);
     const row = (name: string) => dataset.empresas.find(({ empresa }) => empresa === name);
     const weg = row('WEG S.A.');
     expect(weg?.contas_ate).toBe('2026-09-30');
@@ -514,12 +518,20 @@ describe('Arquivo público de preços', () => {
     expect(bank?.roe_12m).toBe(company('ITAU UNIBANCO HOLDING S.A.').returnRate);
     expect(bank?.lacunas.margem_ebit_12m).toBe('Sem uso em bancos e seguradoras.');
     const [header = ''] = datasetCsv(dataset).split('\n');
-    expect(header).toMatch(/,lacunas,roic_12m,roe_12m,margem_ebit_12m,divida_liquida_ebitda_12m$/);
+    expect(header).toMatch(
+      /,lacunas,roic_12m,roe_12m,margem_ebit_12m,divida_liquida_ebitda_12m,beta,custo_capital_proprio,wacc,retorno_menos_custo_capital$/,
+    );
+    expect(weg?.wacc).toBeCloseTo(0.16297, 6);
+    expect(weg?.retorno_menos_custo_capital).toBeCloseTo((weg?.roic_12m ?? 0) - 0.16297, 6);
+    expect(bank).toMatchObject({ wacc: null, custo_capital_proprio: 0.197943 });
+    expect(bank?.lacunas.wacc).toBe('Sem uso em bancos e seguradoras.');
+    expect(row('NATURA COSMÉTICOS S.A.')?.lacunas.beta).toContain('104 semanas');
+    expect(dataset.custo_do_capital).toMatchObject({ premio_de_risco: 0.0747, cdi: 0.1365 });
   });
 
   it('recusa preços de outra seleção', () => {
     const other = { ...market, manifest: { ...market.manifest, selectionAsOf: '2025-11-18' } };
-    expect(() => priceDataset(other, trailingFrom2025(), readBase())).toThrow(
+    expect(() => priceDataset(other, trailingFrom2025(), readBase(), costs)).toThrow(
       'seleções diferentes',
     );
   });

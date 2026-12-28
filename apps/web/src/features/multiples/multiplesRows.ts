@@ -1,10 +1,13 @@
 import type {
+  CompanyCostOfCapital,
+  CostOfCapitalSnapshot,
   MarketYieldsSnapshot,
   SectorMultiplesCompany,
   SectorMultiplesSnapshot,
   TrailingAccountsSnapshot,
   TrailingCompany,
 } from '@moat/data-contracts';
+import { capitalMeasures, type CapitalKey } from '../../shared/analytics/capitalMeasures';
 import { debtNotice } from '../../shared/analytics/debtNotes';
 import {
   outstandingShares,
@@ -15,17 +18,17 @@ import {
   type MultipleKey,
 } from '../../shared/analytics/multiples';
 import { sectorGroup, solidPeers, type SectorSummary } from '../../shared/analytics/sectorMedians';
-import { formatRatio } from '../../shared/analytics/ratios';
+import { formatNumber, formatRatio } from '../../shared/analytics/ratios';
 import type { ReportFormat } from '../../shared/export/report';
 import { formatCurrency } from '../company/financialPresentation';
-import { formatRate } from '../company/QualityHistory';
+import { formatPoints, formatRate } from '../company/QualityHistory';
 import { compareNames, formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
 import { accountsAlerts } from './accountsAlerts';
 import { currentMeasures } from './currentMeasures';
 
-export type MeasureKey = MultipleKey | AccountingKey;
-type MeasureKind = 'ratio' | 'rate' | 'currency';
+export type MeasureKey = MultipleKey | AccountingKey | CapitalKey;
+export type MeasureKind = 'ratio' | 'rate' | 'currency' | 'number' | 'points';
 export type MeasureColumn = { key: MeasureKey; label: string; hint: string; kind: MeasureKind };
 
 export const multipleColumns: readonly (MeasureColumn & { key: MultipleKey })[] = [
@@ -81,6 +84,28 @@ export const accountingColumns: readonly MeasureColumn[] = [
   },
 ];
 
+/** Custo do capital, com lote e data próprios. */
+export const capitalColumns: readonly (MeasureColumn & { key: CapitalKey })[] = [
+  {
+    key: 'beta',
+    label: 'Beta',
+    hint: 'Quanto a ação costuma acompanhar o Ibovespa, com ajuste',
+    kind: 'number',
+  },
+  {
+    key: 'costOfCapital',
+    label: 'Custo do capital',
+    hint: 'WACC. Em bancos e seguradoras, o custo do capital próprio',
+    kind: 'rate',
+  },
+  {
+    key: 'excessReturn',
+    label: 'Retorno menos custo',
+    hint: 'ROIC ou ROE de 12 meses menos o custo do capital',
+    kind: 'points',
+  },
+];
+
 /** Usam as ações confirmadas de 31/12 e por isso ficam no exercício. */
 const perShare = new Set<MeasureKey>(['earningsPerShare', 'bookPerShare']);
 
@@ -98,6 +123,8 @@ export const reportFormats: Record<MeasureKind, ReportFormat> = {
   ratio: 'number',
   rate: 'percent',
   currency: 'currency',
+  number: 'number',
+  points: 'percent',
 };
 
 /** O visitante informa o preço da ação ou o valor de mercado em milhões. */
@@ -108,6 +135,7 @@ export type Entries = Record<string, Partial<Record<EntryUnit, string>>>;
 export interface AccountsBatch {
   annual: SectorMultiplesSnapshot;
   trailing: TrailingAccountsSnapshot;
+  costs?: CostOfCapitalSnapshot | null;
 }
 
 export interface MultiplesRow {
@@ -126,6 +154,8 @@ export interface MultiplesRow {
   notice: string | null;
   /** Ressalvas sobre as contas de 12 meses. */
   alerts: { short: string | null; text: string }[];
+  /** Null quando o lote do custo do capital não carregou ou é de outra seleção. */
+  capital: CompanyCostOfCapital | null;
   measures: Record<MeasureKey, Measure>;
 }
 
@@ -141,7 +171,7 @@ export function hasMarketCaps(batch: MarketYieldsSnapshot | null, asOf: string) 
 }
 
 export function buildMultiplesRows(
-  { annual, trailing }: AccountsBatch,
+  { annual, trailing, costs }: AccountsBatch,
   source: MarketSource,
   entries: Entries,
 ): MultiplesRow[] {
@@ -150,6 +180,11 @@ export function buildMultiplesRows(
       ? new Map(source.batch.companies.map((entry) => [entry.name, entry]))
       : null;
   const trailingByName = new Map(trailing.companies.map((entry) => [entry.name, entry]));
+  const costsByName = new Map(
+    costs?.manifest.asOf === annual.manifest.asOf
+      ? costs.companies.map((entry) => [entry.name, entry])
+      : [],
+  );
   return annual.companies.map((company) => {
     const { name } = company;
     const accounts = trailingByName.get(name);
@@ -178,6 +213,8 @@ export function buildMultiplesRows(
       else invalidEntry = entry.trim() !== '';
     }
     const multiples = priceMultiples(accounts, marketCap);
+    const current = currentMeasures(company, accounts);
+    const capital = costsByName.get(name);
     return {
       company,
       accounts,
@@ -189,7 +226,8 @@ export function buildMultiplesRows(
       invalidEntry,
       notice: debtNotice(name),
       alerts: accountsAlerts(multiples.priceEarnings.value, accounts.restated),
-      measures: { ...multiples, ...currentMeasures(company, accounts) },
+      capital: capital ?? null,
+      measures: { ...multiples, ...current, ...capitalMeasures(capital, current.returnRate) },
     };
   });
 }
@@ -217,6 +255,8 @@ export function formatMeasure(measure: Measure, kind: MeasureKind) {
 
 export function formatValue(value: number, kind: MeasureKind) {
   if (kind === 'ratio') return formatRatio(value);
+  if (kind === 'number') return formatNumber(value);
+  if (kind === 'points') return formatPoints(value * 100, true);
   return kind === 'rate' ? formatRate(value) : formatCurrency(value);
 }
 

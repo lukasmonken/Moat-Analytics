@@ -4,6 +4,7 @@ import {
   accountingColumns,
   accountingPeriod,
   accountsPeriod,
+  capitalColumns,
   hasTrailing,
   multipleColumns,
   reportFormats,
@@ -23,7 +24,7 @@ const accounts = [
 
 export function multiplesReport(
   rows: MultiplesRow[],
-  { annual, trailing: recent }: AccountsBatch,
+  { annual, trailing: recent, costs }: AccountsBatch,
   medians: Map<string, SectorSummary> | null,
   marketNote: string,
   filters: readonly (readonly [string, string])[],
@@ -36,6 +37,7 @@ export function multiplesReport(
       ...column,
       label: `${column.label} (${accountingPeriod(column, year, trailing)})`,
     })),
+    ...capitalColumns,
   ];
   return {
     sheets: [
@@ -125,6 +127,15 @@ export function multiplesReport(
         ? ([['Mediana do setor', 'Só com pelo menos 3 empresas com o múltiplo']] as const)
         : []),
       ['Valor da firma', 'Valor de mercado mais dívida líquida'],
+      ...(costs?.manifest.asOf === asOf
+        ? ([
+            [
+              'Custo do capital',
+              'WACC. Em bancos e seguradoras, custo do capital próprio. A conta está na ficha de cada empresa',
+            ],
+            ['Data do custo do capital', new Date(costs.manifest.tradeDate)],
+          ] as const)
+        : []),
       ...filters,
       ['Fonte das contas', source.name],
       ['Endereço da fonte', source.datasetUrl],

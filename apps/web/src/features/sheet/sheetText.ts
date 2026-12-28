@@ -23,6 +23,8 @@ export interface SheetTextData {
     label: string;
     values: { label: string; text: string; reason: string | null; change: string | null }[];
   }[];
+  /** Null sem o lote do custo do capital. */
+  capital: { verdict: string | null; figures: SheetFigure[] } | null;
   metric: string;
   returns: { year: number; value: string; reason: string | null }[];
   growth: SheetFigure | null;
@@ -61,6 +63,13 @@ export function sheetText(data: SheetTextData): string {
           : `${label}: ${cell(annual)}`,
       ),
     ],
+    data.capital && data.capital.figures.length > 0
+      ? [
+          'Custo do capital',
+          ...data.capital.figures.map(line),
+          ...(data.capital.verdict ? [data.capital.verdict] : []),
+        ]
+      : [],
     data.quarters.length > 0
       ? [
           'Trimestres, com a variação sobre o mesmo trimestre do ano anterior',

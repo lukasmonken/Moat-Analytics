@@ -37,8 +37,10 @@ export function matchesRatioRange(value: number | null | undefined, range: Ratio
   return available && value >= lower && value < upper;
 }
 
+export const formatNumber = (value: number) => multipleFormatter.format(unsignedZero(value));
+
 /** Com insumos completos e sem valor, a razão não se aplica; sem insumos, falta dado. */
 export function formatRatio(value: number | null, inputs: unknown = null): string {
   if (value === null) return inputs ? 'Não se aplica' : 'Indisponível';
-  return `${multipleFormatter.format(unsignedZero(value))}×`;
+  return `${formatNumber(value)}×`;
 }

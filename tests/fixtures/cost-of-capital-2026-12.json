@@ -1,0 +1,174 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "cost-of-capital.v1",
+    "asOf": "2026-11-18",
+    "tradeDate": "2026-12-23",
+    "generatedAt": "2026-12-28T02:19:54+00:00",
+    "riskFree": {
+      "rate": 0.1178,
+      "bondRate": 0.1391,
+      "bondMaturity": "2037-01-01",
+      "date": "2026-12-23",
+      "defaultSpread": 0.0213,
+      "source": {
+        "name": "Tesouro Transparente",
+        "url": "https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto"
+      }
+    },
+    "equityRiskPremium": {
+      "rate": 0.0747,
+      "date": "2026-01-05",
+      "source": {
+        "name": "Aswath Damodaran, NYU Stern",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+      }
+    },
+    "debt": {
+      "cdi": 0.1365,
+      "date": "2026-12-23",
+      "spread": 0.02,
+      "taxRate": 0.34,
+      "rate": 0.10329,
+      "source": {
+        "name": "Banco Central do Brasil, SGS 4389",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados"
+      }
+    },
+    "beta": {
+      "index": "Ibovespa",
+      "weeks": 260,
+      "minimumWeeks": 104,
+      "through": "2026-12-18",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/"
+      }
+    }
+  },
+  "companies": [
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "ticker": "ITUB4",
+      "beta": {
+        "raw": 1.1093,
+        "adjusted": 1.072867,
+        "standardError": 0.0459,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.197943,
+      "costOfCapital": 0.197943,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ALLOS S.A.",
+      "metric": "ROIC",
+      "ticker": "ALOS3",
+      "beta": {
+        "raw": 1.3367,
+        "adjusted": 1.224467,
+        "standardError": 0.0707,
+        "weeks": 260
+      },
+      "marketCapBrl": 13628797505.5,
+      "grossDebtBrl": 6806450000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.666926,
+      "costOfEquity": 0.209268,
+      "costOfCapital": 0.173969,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BRADESPAR S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "NATURA COSMÉTICOS S.A.",
+      "metric": "ROIC",
+      "ticker": "NATU3",
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Menos de 104 semanas de negociação para medir o beta.",
+      "gap": "Menos de 104 semanas de negociação para medir o beta."
+    },
+    {
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "metric": "ROIC",
+      "ticker": "PETR4",
+      "beta": {
+        "raw": 0.8501,
+        "adjusted": 0.900067,
+        "standardError": 0.0942,
+        "weeks": 260
+      },
+      "marketCapBrl": 568471841149.86,
+      "grossDebtBrl": 362505000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.610619,
+      "costOfEquity": 0.185035,
+      "costOfCapital": 0.153205,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VALE S.A.",
+      "metric": "ROIC",
+      "ticker": "VALE3",
+      "beta": {
+        "raw": 0.5821,
+        "adjusted": 0.7214,
+        "standardError": 0.085,
+        "weeks": 260
+      },
+      "marketCapBrl": 224387366600.0,
+      "grossDebtBrl": 93944000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.704886,
+      "costOfEquity": 0.171689,
+      "costOfCapital": 0.151503,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "ticker": "WEGE3",
+      "beta": {
+        "raw": 0.4298,
+        "adjusted": 0.619867,
+        "standardError": 0.093,
+        "weeks": 260
+      },
+      "marketCapBrl": 197581620149.19,
+      "grossDebtBrl": 3754445000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.981352,
+      "costOfEquity": 0.164104,
+      "costOfCapital": 0.16297,
+      "betaGap": null,
+      "gap": null
+    }
+  ]
+}

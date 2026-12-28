@@ -176,6 +176,9 @@ function SheetContent({ source }: { source: SheetSource }) {
               ? (quarterly.companies.find(({ name }) => name === row.name) ?? null)
               : null
           }
+          capitalParameters={
+            accounts.costs?.manifest.asOf === asOf ? accounts.costs.manifest : null
+          }
           actions={
             <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
               Abrir Valuation

@@ -4,9 +4,11 @@ import { formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
 import {
   accountingColumns,
+  capitalColumns,
   formatMeasure,
   multipleColumns,
   type MeasureKey,
+  type MeasureKind,
   type MultiplesRow,
 } from './multiplesRows';
 
@@ -23,22 +25,33 @@ interface FilterColumn {
   unit: string;
   /** Converte o número digitado para a unidade dos dados. */
   scale: number;
+  kind: MeasureKind;
   /** Casas da unidade digitada que a tabela mostra. */
   digits: number;
 }
 
+const units = { rate: '%', ratio: '×', points: ' p.p.', number: '', currency: '' } as const;
+
 export const filterColumns: readonly FilterColumn[] = [
-  ...[...accountingColumns, ...multipleColumns]
+  ...[...accountingColumns, ...multipleColumns, ...capitalColumns]
     // Lucro e patrimônio por ação dependem da quantidade de ações e não servem para comparar empresas.
     .filter(({ kind }) => kind !== 'currency')
     .map(({ key, label, kind }) => ({
       key,
       label,
-      unit: kind === 'rate' ? '%' : '×',
-      scale: kind === 'rate' ? 0.01 : 1,
+      unit: units[kind],
+      kind,
+      scale: kind === 'rate' || kind === 'points' ? 0.01 : 1,
       digits: 2,
     })),
-  { key: 'marketCap', label: 'Valor de mercado', unit: 'R$ bi', scale: 1e9, digits: 2 },
+  {
+    key: 'marketCap',
+    label: 'Valor de mercado',
+    unit: 'R$ bi',
+    kind: 'currency',
+    scale: 1e9,
+    digits: 2,
+  },
 ];
 
 export const filterColumn = (key: FilterKey) =>
@@ -51,6 +64,9 @@ export const exampleRules: FilterRule[] = [
   { key: 'priceEarnings', bound: 'max', text: '10' },
   { key: 'leverage', bound: 'max', text: '2' },
 ];
+
+/** Quem rende mais do que custa o dinheiro. */
+export const capitalRules: FilterRule[] = [{ key: 'excessReturn', bound: 'min', text: '0' }];
 
 /** As condições ficam no endereço, para salvar ou enviar a busca. */
 export const writeRules = (rules: FilterRule[]) =>
@@ -74,6 +90,17 @@ export const ruleNumber = (text: string) => parseDecimal(trimmed(text));
 export const activeRules = (rules: FilterRule[]) =>
   rules.filter(({ text }) => ruleNumber(text) !== null);
 
+/** Colunas da lista. A diferença para o custo do capital aparece com os dois lados da conta. */
+export function shownKeys(rules: FilterRule[]) {
+  return [
+    ...new Set(
+      activeRules(rules).flatMap(({ key }): FilterKey[] =>
+        key === 'excessReturn' ? ['returnRate', 'costOfCapital', key] : [key],
+      ),
+    ),
+  ];
+}
+
 export const ruleText = ({ key, bound, text }: FilterRule) => {
   const { label, unit } = filterColumn(key);
   const value = trimmed(text).replace('.', ',');
@@ -90,8 +117,7 @@ const measureOf = (row: MultiplesRow, key: FilterKey) =>
     : row.measures[key];
 
 export function filterValue(row: MultiplesRow, key: FilterKey) {
-  if (key !== 'marketCap')
-    return formatMeasure(row.measures[key], filterColumn(key).unit === '%' ? 'rate' : 'ratio');
+  if (key !== 'marketCap') return formatMeasure(row.measures[key], filterColumn(key).kind);
   return row.marketCap === null ? 'Indisponível' : formatCompactCurrency(row.marketCap);
 }
 
@@ -149,7 +175,7 @@ export function filterText(
     url,
   }: { sector: string; accountsDate: string | null; dates: string; source: string; url: string },
 ) {
-  const keys = [...new Set(activeRules(rules).map(({ key }) => key))];
+  const keys = shownKeys(rules);
   return [
     [
       'Empresas que cumprem todas as condições',
