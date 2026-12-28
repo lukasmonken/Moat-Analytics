@@ -143,10 +143,14 @@ export function comparisonGroups(
             ? found(formatCurrency(row.quote.closePriceBrl))
             : gap('Indisponível', marketGap ?? noPrice),
         ),
-        line('marketCap', 'Valor de mercado', 'Preço × todas as ações', ({ row, marketGap }) =>
-          row.marketCap === null
-            ? gap('Indisponível', marketGap ?? noPrice)
-            : found(formatCompactCurrency(row.marketCap)),
+        line(
+          'marketCap',
+          'Valor de mercado',
+          'Preço de cada classe × ações',
+          ({ row, marketGap }) =>
+            row.marketCap === null
+              ? gap('Indisponível', marketGap ?? noPrice)
+              : found(formatCompactCurrency(row.marketCap)),
         ),
         measured('priceEarnings', 'P/L', 'Preço ÷ lucro de 12 meses', 'ratio'),
         measured('priceBook', 'P/VP', 'Preço ÷ patrimônio', 'ratio'),

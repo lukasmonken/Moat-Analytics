@@ -112,6 +112,51 @@ class YahooPricesTest(unittest.TestCase):
                 "documentUrl": "https://www.rad.cvm.gov.br/120",
             }})
 
+    def collect_one(self, company, charts, units, trade_date=DAY):
+        others = [{"name": name, "common": [f"TES{name}3"], "preferred": []} for name in "BCDE"]
+        reference = {"asOf": "2026-11-18", "companies": [company, *others]}
+        names = [row["name"] for row in reference["companies"]]
+        accounts = {"manifest": {"asOf": "2026-11-18"}, "companies": [{"name": name, "equityBrl": 1_000} for name in names]}
+        found = {item["meta"]["symbol"][:-3]: item for item in charts}
+        batch = collect_yahoo_caps(
+            reference, accounts, {name: shares(100, 100) for name in names}, trade_date,
+            lambda ticker: found.get(ticker) or (chart(ticker) if ticker[3] in "BCDE" else None), units,
+        )
+        return batch["companies"][0]
+
+    def test_shows_the_most_traded_unit_without_changing_the_market_value(self):
+        # A unit troca menos papéis e movimenta mais dinheiro: 90 × R$ 30 contra 200 × R$ 10.
+        charts = [
+            chart(closes=((DAY, 10.0, 200),)), chart("TEST4", closes=((DAY, 9.0, 1),)),
+            chart("TEST11", closes=((DAY, 30.0, 90),)),
+        ]
+        company = {"name": "A", "common": ["TEST3"], "preferred": ["TEST4"]}
+        plain = self.collect_one(company, charts, {})
+        unit = self.collect_one(company, charts, {"A": "TEST11"})
+        self.assertEqual((plain["ticker"], plain["closePriceBrl"]), ("TEST3", 10.0))
+        self.assertEqual((unit["ticker"], unit["closePriceBrl"]), ("TEST11", 30.0))
+        self.assertEqual((plain["marketCapBrl"], unit["marketCapBrl"]), (1_900, 1_900))
+        charts[2] = chart("TEST11", closes=((DAY, 30.0, 10),))
+        self.assertEqual(self.collect_one(company, charts, {"A": "TEST11"})["ticker"], "TEST3")
+        with self.assertRaisesRegex(ValueError, "units"):
+            self.collect_one(company, charts, {"Z": "TEST11"})
+
+    def test_shows_the_real_unit_price_when_only_the_unit_trades(self):
+        company = {"name": "A", "common": [], "preferred": [], "unit": {"ticker": "TEST11", "shares": 3}}
+        row = self.collect_one(company, [chart("TEST11", closes=((DAY, 9.0, 10),))], {})
+        self.assertEqual((row["ticker"], row["closePriceBrl"], row["marketCapBrl"]), ("TEST11", 9.0, 600))
+
+    def test_keeps_code_and_price_without_market_value(self):
+        company = {**COMPANY, "review": "Em revisão."}
+        row = self.collect_one(company, [chart()], {})
+        self.assertEqual(
+            (row["ticker"], row["closePriceBrl"], row["marketCapBrl"], row["sharesDate"]), ("TEST3", 10.0, None, None),
+        )
+        self.assertIn("Em revisão.", row["reason"])
+        old = self.collect_one(COMPANY, [chart(closes=((date(2026, 12, 22), 10.0, 1),))], {})
+        self.assertEqual((old["ticker"], old["closePriceBrl"], old["closeDate"], old["marketCapBrl"]), ("TEST3", None, None, None))
+        self.assertIsNone(self.collect_one(COMPANY, [], {})["ticker"])
+
     def test_refuses_a_batch_with_low_coverage(self):
         names = ["A", "B", "C", "D", "E"]
         reference = {"asOf": "2026-11-18", "companies": [
@@ -122,7 +167,7 @@ class YahooPricesTest(unittest.TestCase):
 
         def collect(missing):
             return collect_yahoo_caps(
-                reference, accounts, known, DAY, lambda ticker: None if ticker in missing else chart(ticker),
+                reference, accounts, known, DAY, lambda ticker: None if ticker in missing else chart(ticker), {},
             )
 
         batch = collect({"TESA3"})

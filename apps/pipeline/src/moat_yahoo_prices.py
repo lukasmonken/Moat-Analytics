@@ -162,19 +162,41 @@ def market_cap(company: dict, shares: dict | None, equity: float | None, quotes:
     }, ""
 
 
+def listed_quote(main: str | None, unit: str | None, quotes: dict[str, dict]) -> dict | None:
+    """Cotação que identifica a empresa no site. Não entra no valor de mercado.
+
+    `main` é a classe escolhida no valor de mercado. A unit só a substitui quando movimenta mais
+    dinheiro. A comparação é em reais porque uma unit reúne várias ações.
+    """
+    quote = quotes.get(main) if main else max(
+        (quote for ticker, quote in quotes.items() if ticker != unit),
+        key=lambda quote: quote["recentVolume"], default=None,
+    )
+    other = quotes.get(unit) if unit else None
+    return max(
+        filter(None, (quote, other)), key=lambda quote: quote["recentVolume"] * quote["closePriceBrl"], default=None,
+    )
+
+
 def collect_yahoo_caps(
     reference: dict, accounts: dict, shares: dict[str, dict], trade_date: date,
-    read_chart: Callable[[str], dict | None],
+    read_chart: Callable[[str], dict | None], units: dict[str, str],
 ) -> dict:
     equity = {company["name"]: company["equityBrl"] for company in accounts["companies"]}
     if accounts["manifest"]["asOf"] != reference["asOf"] or set(equity) != {
         company["name"] for company in reference["companies"]
     }:
         raise ValueError("O mapa de códigos não corresponde à seleção das contas.")
+    # `unit` no mapa de códigos marca a empresa que só negocia a unit. `units`, as que negociam os dois.
+    units = {
+        **units, **{company["name"]: company["unit"]["ticker"] for company in reference["companies"] if company.get("unit")},
+    }
+    if units.keys() - equity.keys():
+        raise ValueError("O mapa de units tem empresa fora da seleção.")
     codes = {
         company["name"]: [
             *company["common"], *company["preferred"],
-            *([company["unit"]["ticker"]] if company.get("unit") else []),
+            *([units[company["name"]]] if company["name"] in units else []),
         ]
         for company in reference["companies"]
     }
@@ -190,15 +212,23 @@ def collect_yahoo_caps(
                 quotes[ticker] = quote
             else:
                 problems.append(problem)
-        result, reason = market_cap(company, shares.get(company["name"]), equity[company["name"]], quotes)
+        name = company["name"]
+        result, reason = market_cap(company, shares.get(name), equity[name], quotes)
+        listed = listed_quote(result and result["ticker"], units.get(name), quotes)
         if result and result["closeDate"] != trade_date.isoformat():
             result, reason = None, "Sem fechamento no pregão esperado."
         rows.append({
-            "name": company["name"],
-            **(result or {
-                "marketCapBrl": None, "ticker": None, "closePriceBrl": None,
-                "closeDate": None, "sharesDate": None, "sharesUrl": None,
-            }),
+            "name": name,
+            "marketCapBrl": result and result["marketCapBrl"],
+            # Código e preço existem mesmo sem valor de mercado. Preço de outro dia não entra.
+            "ticker": listed and listed["ticker"],
+            **(
+                {"closePriceBrl": listed["closePriceBrl"], "closeDate": listed["closeDate"]}
+                if listed and listed["closeDate"] == trade_date.isoformat()
+                else {"closePriceBrl": None, "closeDate": None}
+            ),
+            "sharesDate": result and result["sharesDate"],
+            "sharesUrl": result and result["sharesUrl"],
             "reason": None if result else " ".join([reason, *problems]),
         })
     available = sum(row["marketCapBrl"] is not None for row in rows)

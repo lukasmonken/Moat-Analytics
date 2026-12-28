@@ -4,7 +4,7 @@ interface CompanyYield {
   name: string;
   /** Lotes antigos não trazem o campo. */
   marketCapBrl?: number | null;
-  /** Código e fechamento da classe mais negociada. Só no lote público. */
+  /** Código e fechamento da ação ou unit mais negociada. Existem mesmo sem valor de mercado. */
   ticker?: string | null;
   closePriceBrl?: number | null;
   valuation: {

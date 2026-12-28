@@ -269,7 +269,7 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 
 ## Uma empresa
 - ${siteUrl}ia/empresa/CODIGO.md (até ${size(largest)}), com o código em maiúsculas. Exemplo: [WEGE3](${siteUrl}ia/empresa/WEGE3.md)
-- Se o código não abrir, procure o nome na [lista de empresas](${siteUrl}ia/empresas.csv) (${size(index)}). Cada empresa tem um só arquivo, com o código da ação mais negociada.
+- Se o código não abrir, procure o nome na [lista de empresas](${siteUrl}ia/empresas.csv) (${size(index)}). Cada empresa tem um só arquivo, com o código da ação ou unit mais negociada.
 
 ## Comparar ou filtrar empresas
 - [Resumo](${siteUrl}ia/resumo.csv) (${size(summary)}): uma linha por empresa com os principais indicadores.

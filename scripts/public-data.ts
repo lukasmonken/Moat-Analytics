@@ -143,7 +143,7 @@ export function companyDataset(multiplesInput: unknown, marginsInput: unknown) {
 
 const priceFields = {
   empresa: 'Nome oficial na CVM',
-  codigo: 'Código da classe mais negociada na B3',
+  codigo: 'Código da ação ou unit mais negociada na B3',
   preco: 'Preço de fechamento do código, em reais',
   valor_de_mercado: 'Preço vezes ações do último balanço, por classe, em reais',
   p_l: 'Valor de mercado dividido pelo lucro dos controladores',
@@ -336,7 +336,7 @@ export function priceDataset(
 
 const quarterFields = {
   empresa: 'Nome oficial na CVM',
-  codigo: 'Código da classe mais negociada na B3',
+  codigo: 'Código da ação ou unit mais negociada na B3',
   trimestre: 'Trimestre e ano, como 3T26',
   data_final: 'Último dia do trimestre',
   receita_liquida: 'Receita líquida do trimestre, em reais. Vazia em bancos e seguradoras',
@@ -453,7 +453,7 @@ export function sectorDataset(marketInput: unknown, trailingInput: unknown, annu
 
 const latestFields = {
   empresa: 'Nome oficial na CVM',
-  codigo: 'Código da classe mais negociada na B3',
+  codigo: 'Código da ação ou unit mais negociada na B3',
   entregue_em: 'Data em que a CVM recebeu a primeira versão do balanço',
   trimestre: 'Trimestre do balanço novo, como 3T26. O 4T é o balanço anual',
   trimestre_anterior: 'Trimestre do balanço usado como antes',

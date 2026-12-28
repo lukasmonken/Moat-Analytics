@@ -72,7 +72,7 @@ Uma via contratual para a atualização diária é solicitar fechamento D−1 se
 
 `run_market_prices.py` lê no Yahoo Finance o fechamento e os desdobramentos de cada código e grava [o lote de preços](../data/public/market-prices.json). A quantidade de ações vem da composição do capital no ITR ou DFP mais recente da CVM, sem tesouraria. O valor de mercado soma preço vezes ações por classe. Em 23/12/2026, 138 de 144 empresas têm valor. No pregão de 11/12/2026, 114 de 130 valores comparáveis ficaram a até 5% da brapi.
 
-Os códigos de cada empresa estão em `data/reference/market-tickers.json`, com o FCA da CVM como origem. A Track & Field fica sem valor porque só a preferencial é negociada e a ordinária tem outro direito econômico. Os termos do Yahoo restringem coleta automatizada e redistribuição. [Decisão registrada](DECISIONS.md#preços-diários-no-site-público) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+Os códigos de cada empresa estão em `data/reference/market-tickers.json`, com o FCA da CVM como origem. As units com mais negócios estão em `data/reference/beta-units.json` e só definem o código e o preço exibidos. A Track & Field mostra o preço da TFCO4 e fica sem valor de mercado porque só a preferencial é negociada e a ordinária tem outro direito econômico. Os termos do Yahoo restringem coleta automatizada e redistribuição. [Decisão registrada](DECISIONS.md#preços-diários-no-site-público) · [Termos do Yahoo](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
 
 ### Valor de mercado na versão privada
 

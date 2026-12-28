@@ -150,7 +150,10 @@ export function CompanySheet({
     {
       label: 'Preço da ação',
       value: quote ? formatCurrency(quote.closePriceBrl) : 'Indisponível',
-      note: quote && tradeDate ? `Pregão de ${formatDate(tradeDate)}` : withoutPrice,
+      note:
+        quote && tradeDate
+          ? `Pregão de ${formatDate(tradeDate)}${quote.ticker.endsWith('11') ? `. ${quote.ticker} é uma unit, que reúne mais de uma ação` : ''}`
+          : withoutPrice,
     },
     {
       label: 'Valor de mercado',

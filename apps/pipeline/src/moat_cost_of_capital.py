@@ -199,8 +199,8 @@ def create_cost_of_capital(
     trade_date = date.fromisoformat(market["manifest"]["tradeDate"])
     last = last_full_week(trade_date)
     quotes = {company["name"]: company for company in market["companies"]}
-    # A unit entra quando negocia mais. Ação parada repete o preço e deixa o beta menor do que é.
-    tickers = {name: units.get(name, quote["ticker"]) if quote["ticker"] else None for name, quote in quotes.items()}
+    # Sem valor de mercado, o beta continua ausente. A unit entra quando negocia mais. Ação parada repete o preço e deixa o beta menor do que é.
+    tickers = {name: units.get(name, quote["ticker"]) if quote["marketCapBrl"] else None for name, quote in quotes.items()}
     charts = read_charts([INDEX, *filter(None, tickers.values())])
     index = weekly_closes(charts[INDEX], last)
     if len(index) <= WEEKS or max(index) != last:

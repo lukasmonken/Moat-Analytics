@@ -15,6 +15,7 @@ from src.moat_yahoo_prices import collect_yahoo_caps, outstanding_shares, yahoo_
 REPO = Path(__file__).resolve().parents[2]
 PUBLIC = REPO / "data/public"
 RAW = REPO / "data/raw/cvm"
+UNITS = REPO / "data/reference/beta-units.json"
 TICKERS = REPO / "data/reference/market-tickers.json"
 CVM = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC"
 
@@ -53,7 +54,9 @@ def collect_batch(trade_date: date, *, raw_dir: Path, accounts_dir: Path, ticker
     # Cobre os desdobramentos desde o balanço mais antigo que pode ser usado.
     start = date(trade_date.year - 1, 9, 1)
     snapshot = attach_market_yields(
-        collect_yahoo_caps(reference, accounts, shares, trade_date, yahoo_reader(start)),
+        collect_yahoo_caps(
+            reference, accounts, shares, trade_date, yahoo_reader(start), read_json(UNITS)["units"],
+        ),
         roic=read_json(accounts_dir / "cvm-sector-roic.json"),
         roe=read_json(accounts_dir / "cvm-sector-comparison.json"),
     )
