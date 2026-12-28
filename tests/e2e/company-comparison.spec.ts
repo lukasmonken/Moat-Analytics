@@ -19,28 +19,28 @@ test('compara empresas a partir da ficha, guarda no endereço e copia', async ({
   const value = (
     await multiples.getByRole('row', { name: /^P\/L/ }).getByRole('cell').first().innerText()
   ).trim();
-  await expect(page.locator('datalist option', { hasText: 'BPAC3' }).first()).toHaveCount(1);
+  // O código da ação menos negociada também acha a empresa.
   await page.getByLabel('Comparar com').fill('bpac3');
   await page.getByRole('button', { name: 'Comparar', exact: true }).click();
   await expect(page).toHaveURL(/empresa=ITAU.*&empresa=BCO/);
-  await expect(page.getByRole('heading', { level: 2, name: 'ITUB4 x BPAC3' })).toBeVisible();
-  const table = page.getByRole('table', { name: 'Comparação: ITUB4 x BPAC3' });
+  await expect(page.getByRole('heading', { level: 2, name: 'ITUB4 x BPAC11' })).toBeVisible();
+  const table = page.getByRole('table', { name: 'Comparação: ITUB4 x BPAC11' });
   await expect(table.getByRole('row', { name: /P\/L/ })).toContainText(value);
   await expect(table.getByRole('row', { name: /EBITDA/ })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Copiar comparação' }).click();
   await expect(page.getByText('Comparação copiada.')).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toMatch(/^ITUB4 x BPAC3\n/);
-  expect(text).toContain(`P/L: ITUB4 ${value} | BPAC3 `);
+  expect(text).toMatch(/^ITUB4 x BPAC11\n/);
+  expect(text).toContain(`P/L: ITUB4 ${value} | BPAC11 `);
 
   await page.getByLabel('Adicionar a terceira empresa').fill('wege3');
   await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'ITUB4 x BPAC3 x WEGE3' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ITUB4 x BPAC11 x WEGE3' })).toBeVisible();
   await expect(page.getByText('São contas diferentes')).toBeVisible();
   await expect(page.getByRole('search')).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'ITUB4 x BPAC3 x WEGE3' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ITUB4 x BPAC11 x WEGE3' })).toBeVisible();
 
   await page.getByRole('button', { name: `Remover ${btg}` }).click();
   await expect(page.getByRole('heading', { name: 'ITUB4 x WEGE3' })).toBeVisible();
@@ -65,9 +65,9 @@ test('baixa a imagem com as linhas marcadas', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: 'Preço da ação na imagem' })).toBeDisabled();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Baixar imagem para vídeo: ITUB4 x BPAC3' }).click(),
+    page.getByRole('button', { name: 'Baixar imagem para vídeo: ITUB4 x BPAC11' }).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^moat-itub4-bpac3-\d{4}-\d{2}-\d{2}\.png$/);
+  expect(download.suggestedFilename()).toMatch(/^moat-itub4-bpac11-\d{4}-\d{2}-\d{2}\.png$/);
   const png = readFileSync(await download.path());
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1920, 1080]);
   expect(png.length).toBeGreaterThan(40_000);

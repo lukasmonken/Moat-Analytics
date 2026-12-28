@@ -1,9 +1,10 @@
 import type { LatestField } from '@moat/data-contracts';
+import { matchCompanies } from '../../shared/search/companySearch';
 import type { LatestRow } from '../../shared/analytics/latestRows';
 import { formatRatio } from '../../shared/analytics/ratios';
 import { formatPoints, formatRate } from '../company/QualityHistory';
 import { formatCompactCurrency } from '../company/financialPresentation';
-import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';
+import { compareNames, formatDate } from '../screener/presentation';
 
 const change = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
@@ -45,13 +46,16 @@ const sortValue = (row: LatestRow, order: Order) => {
 
 /** Sem comparação, a empresa vai para o fim nas duas direções. */
 export function selectRows(rows: LatestRow[], filters: Filters, cutoffDate: string) {
-  const query = normalizeSearch(filters.search);
+  const found = matchCompanies(
+    rows.map(({ name }) => name),
+    filters.search,
+  );
   const start = new Date(`${cutoffDate}T00:00:00Z`);
   start.setUTCDate(start.getUTCDate() - Number(filters.days || 0));
   const since = filters.days ? start.toISOString().slice(0, 10) : '';
   const selected = rows.filter(
     ({ name, metric, current }) =>
-      normalizeSearch(name).includes(query) &&
+      found.has(name) &&
       (!filters.metric || metric === filters.metric) &&
       current.firstReceivedAt >= since,
   );

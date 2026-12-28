@@ -1,0 +1,53 @@
+.company-search {
+  position: relative;
+  min-width: 0;
+}
+
+.company-search__popup {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  width: max(100%, min(26rem, 85vw));
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.company-search__popup ul {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.company-search__popup li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.company-search__popup li:is(:hover, [aria-selected='true']) {
+  background: var(--surface-active);
+}
+
+.company-search__popup small,
+.company-search__popup p {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.company-search__popup small {
+  flex-shrink: 0;
+}
+
+.company-search__popup p {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-top: 1px solid var(--border);
+}

@@ -4,13 +4,14 @@ import {
   companyDirectoryUrl,
   loadCompanyDirectory,
 } from '../../shared/data-client/companyDirectory';
-import { Button, EmptyState, Input, Panel, Select, Table } from '../../shared/ui';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
+import { Button, EmptyState, Panel, Select, Table } from '../../shared/ui';
 import {
   compareNames,
   defaultPageSize,
   formatCompanyCount,
   formatDate,
-  normalizeSearch,
   pageSizes,
 } from './presentation';
 import { ScreenerExport } from './ScreenerExport';
@@ -60,10 +61,7 @@ function DirectoryTable({ snapshot }: { snapshot: CompanyDirectorySnapshot }) {
   const [search, setSearch] = useState('');
   const [pageSize, setPageSize] = useState<string>(defaultPageSize);
   const [page, setPage] = useState(1);
-  const searchKey = normalizeSearch(search);
-  const matches = snapshot.companies
-    .filter((name) => !searchKey || normalizeSearch(name).includes(searchKey))
-    .sort(compareNames);
+  const matches = [...matchCompanies(snapshot.companies, search)].sort(compareNames);
   const rowsPerPage = Number(pageSize);
   const totalPages = Math.ceil(matches.length / rowsPerPage);
   const first = (page - 1) * rowsPerPage;
@@ -76,14 +74,13 @@ function DirectoryTable({ snapshot }: { snapshot: CompanyDirectorySnapshot }) {
         aria-label="Filtros do diretório"
         className="screener-filters screener-directory-filters"
       >
-        <Input
+        <CompanySearchField
           id="directory-search"
           label="Companhia"
-          placeholder="Buscar pelo nome"
-          type="search"
+          names={snapshot.companies}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             setPage(1);
           }}
         />

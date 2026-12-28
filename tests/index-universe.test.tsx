@@ -91,7 +91,7 @@ describe('Composição anual dos índices', () => {
     expect(within(table).getByText('TEST3')).toBeTruthy();
     expect(within(table).getByText('TEST4')).toBeTruthy();
 
-    const search = screen.getByRole('searchbox', { name: 'Empresa ou ticker' });
+    const search = screen.getByRole('combobox', { name: 'Empresa ou ticker' });
     await user.type(search, 'arvore');
     expect(within(table).getByRole('rowheader', { name: 'Árvore de teste' })).toBeTruthy();
     await user.clear(search);

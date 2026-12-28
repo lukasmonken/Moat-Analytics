@@ -13,7 +13,9 @@ import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
 import { companySheetPath } from '../../shared/navigation/companySheet';
 import { valuationCompanyParam, valuationDiscountParam } from '../../shared/navigation/valuation';
-import { Button, Input, Panel, Select, Table } from '../../shared/ui';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
+import { Button, Panel, Select, Table } from '../../shared/ui';
 import { RiskFreeRatePanel } from '../../shared/ui/RiskFreeRatePanel';
 import { annualComparisonContext, combineSnapshots } from '../company/companyQualityData';
 import { CurrencyValue } from '../company/CurrencyValue';
@@ -22,7 +24,6 @@ import {
   formatCurrency,
   formatDate,
 } from '../company/financialPresentation';
-import { normalizeSearch } from '../screener/presentation';
 import {
   buildValuationBase,
   evaluateAutomaticValuation,
@@ -247,10 +248,9 @@ export function AutomaticValuation({
   const name = searchParams.get(valuationCompanyParam);
   const companies = data?.comparison.companies;
   const company = companies?.find((entry) => entry.name === name);
-  const search = normalizeSearch(query);
-  const matches = companies?.filter(
-    (entry) => entry === company || normalizeSearch(entry.name).includes(search),
-  );
+  const names = companies?.map((entry) => entry.name) ?? [];
+  const found = matchCompanies(names, query);
+  const matches = companies?.filter((entry) => entry === company || found.has(entry.name));
   const year = data?.comparison.roic.years.at(-1);
   const source = company && year && data ? buildValuationBase(company, year, data) : null;
   const choice: DiscountChoice =
@@ -328,14 +328,18 @@ export function AutomaticValuation({
         )}
         {matches && (
           <div className="valuation-premises-grid">
-            <Input
+            <CompanySearchField
               id="valuation-search"
               label="Buscar companhia"
-              type="search"
+              names={names}
               value={query}
-              onChange={(event) => {
-                setQuery(event.currentTarget.value);
+              onChange={(text) => {
+                setQuery(text);
                 if (name) selectCompany('');
+              }}
+              onSelect={(selected) => {
+                setQuery('');
+                selectCompany(selected);
               }}
             />
             <Select

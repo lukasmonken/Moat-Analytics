@@ -34,7 +34,7 @@ test('navega, atualiza a rota e mantém o tema sem erros no navegador', async ({
   const directory = page.getByRole('table', { name: 'Companhias selecionadas' });
   await expect(directory.getByRole('columnheader')).toHaveText(['Companhia']);
   await expect(page.getByRole('combobox', { name: 'Índice' })).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Companhia' }).fill('WEG S.A.');
+  await page.getByRole('combobox', { name: 'Companhia' }).fill('WEG S.A.');
   await expect(directory.getByText('WEG S.A.', { exact: true })).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Linhas por página' })).toHaveValue('10');
 
@@ -266,7 +266,7 @@ test('salva uma carteira e exige meses completos para calcular a retrospectiva',
   await expect(page.getByRole('combobox', { name: 'Quantidade de companhias' })).toHaveValue('10');
   await page.getByRole('combobox', { name: 'Quantidade de companhias' }).selectOption('custom');
   await page.getByLabel('Quantidade personalizada (1 a 50)').fill('1');
-  await page.getByRole('searchbox', { name: 'Buscar companhia' }).fill('WEG S.A.');
+  await page.getByRole('combobox', { name: 'Buscar companhia' }).fill('WEG S.A.');
   await page.getByRole('combobox', { name: 'Companhia para adicionar' }).selectOption('WEG S.A.');
   await page.getByRole('button', { name: 'Adicionar companhia' }).click();
   await page.getByRole('combobox', { name: 'Distribuição de pesos' }).selectOption('custom');

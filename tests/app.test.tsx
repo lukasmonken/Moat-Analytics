@@ -86,7 +86,7 @@ describe('Moat Analytics', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const search = await screen.findByRole('searchbox', { name: 'Companhia' });
+    const search = await screen.findByRole('combobox', { name: 'Companhia' });
     const rows = screen.getByRole('combobox', { name: 'Linhas por página' });
     expect(rows).toHaveProperty('value', '10');
     expect(

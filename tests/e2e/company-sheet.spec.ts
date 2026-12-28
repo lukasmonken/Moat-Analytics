@@ -14,8 +14,6 @@ test('reúne os números da empresa com o preço do pregão e abre pela busca', 
   };
   const close = prices.companies.find(({ name }) => name === 'WEG S.A.')?.closePriceBrl ?? 0;
 
-  // O código só existe no lote de preços, que carrega depois das contas.
-  await expect(page.locator('datalist option', { hasText: 'WEGE3' })).toHaveCount(1);
   await search.fill('wege3');
   await open.click();
   await expect(page).toHaveURL(/#\/ficha\?empresa=WEG\+S\.A\.$/);
@@ -41,7 +39,7 @@ test('reúne os números da empresa com o preço do pregão e abre pela busca', 
 
   // O mesmo número da página Múltiplos, que leva de volta à ficha.
   await page.goto('./#/multiplos');
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   const row = page.getByRole('row', { name: /WEG S\.A\./ });
   await expect(row).toContainText(value);
   await row.getByRole('link', { name: 'WEG S.A.' }).click();
@@ -129,15 +127,15 @@ test('mostra o balanço anual novo antes de a base mudar de ano', async ({ page 
   await expect(
     page.getByText('Contas de 12 meses até 31/12/2025 na maioria das empresas.'),
   ).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   await expect(page.getByRole('row', { name: /WEG S\.A\./ })).not.toContainText('Contas de 2025');
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('gerdau');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('gerdau');
   await expect(page.getByRole('row', { name: /METALURGICA GERDAU/ })).toContainText(
     'Contas de 2025',
   );
 
   await page.goto('./#/multiplos');
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   await expect(page.getByRole('row', { name: /WEG S\.A\./ })).toContainText(
     'Contas até 31/12/2026',
   );

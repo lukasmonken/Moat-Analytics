@@ -1,14 +1,17 @@
 import { parseCompanyDirectory } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
-import { normalizeSearch } from '../apps/web/src/features/screener/presentation';
+import {
+  companyCodes,
+  matchCompanies,
+  suggestCompanies,
+} from '../apps/web/src/shared/search/companySearch';
+import aliases from '../data/reference/company-aliases.json';
+import units from '../data/reference/beta-units.json';
 import { readCvm2025 } from './fixtures/annual-cvm-2025';
 
 const { companies } = parseCompanyDirectory(readCvm2025('cvm-company-selection'));
 
-function find(query: string) {
-  const key = normalizeSearch(query);
-  return companies.filter((name) => normalizeSearch(name).includes(key));
-}
+const find = (query: string) => [...matchCompanies(companies, query)];
 
 describe('Busca de companhias', () => {
   it.each([
@@ -33,5 +36,54 @@ describe('Busca de companhias', () => {
 
   it('mantém todos os nomes localizáveis pelo próprio nome', () => {
     for (const name of companies) expect(find(name)).toContain(name);
+  });
+
+  it('abre pelo código ou pelo nome exato, sem trazer nomes que o contêm', () => {
+    expect(find('itub4')).toEqual(['ITAU UNIBANCO HOLDING S.A.']);
+    expect(find(' Gerdau S.A. ')).toEqual(['GERDAU S.A.']);
+    expect(find('bradsaude')).toEqual(['BRADSAÚDE S.A.']);
+  });
+
+  it('lista todas as empresas quando o trecho é ambíguo', () => {
+    expect(suggestCompanies(companies, 'gerdau')).toEqual([
+      'GERDAU S.A.',
+      'METALURGICA GERDAU S.A.',
+    ]);
+    expect(find('itau')).toHaveLength(2);
+    expect(suggestCompanies(companies, '  ')).toEqual([]);
+    expect(find('')).toHaveLength(companies.length);
+    expect(find('xyz')).toEqual([]);
+  });
+
+  it('acha cada empresa por qualquer um dos seus códigos', () => {
+    for (const name of companies) {
+      expect(companyCodes(name).length, name).toBeGreaterThan(0);
+      for (const code of companyCodes(name)) expect(find(code), code).toEqual([name]);
+    }
+    expect(companyCodes('BCO BTG PACTUAL S.A.')).toEqual(['BPAC11', 'BPAC3', 'BPAC5']);
+    for (const name of Object.keys(units.units)) expect(companies).toContain(name);
+  });
+
+  it('acha pelo nome conhecido', () => {
+    for (const [name, known] of Object.entries(aliases.aliases)) {
+      expect(companies).toContain(name);
+      for (const alias of known) expect(suggestCompanies(companies, alias), alias).toContain(name);
+    }
+    expect(suggestCompanies(companies, 'vivo')).toEqual(['TELEFÔNICA BRASIL S.A']);
+    expect(suggestCompanies(companies, 'csn')).toHaveLength(2);
+    // O trecho não junta o fim de uma palavra com o começo de outra: "INTELBRAS S.A. IND".
+    expect(find('assai')).toEqual(['SENDAS DISTRIBUIDORA S.A.']);
+    expect(find('petrobras')).toEqual(['PETROLEO BRASILEIRO S.A. PETROBRAS']);
+  });
+
+  it.each([
+    ['veg', 'WEG S.A.'],
+    ['we', 'WEG S.A.'],
+    ['banco itau', 'ITAU UNIBANCO HOLDING S.A.'],
+    ['petrobraz', 'PETROLEO BRASILEIRO S.A. PETROBRAS'],
+    ['localisa', 'LOCALIZA RENT A CAR S.A.'],
+    ['cirela', 'CYRELA BRAZIL REALTY S.A.EMPREEND E PART'],
+  ])('sugere primeiro a empresa certa para "%s"', (query, name) => {
+    expect(suggestCompanies(companies, query)[0]).toBe(name);
   });
 });

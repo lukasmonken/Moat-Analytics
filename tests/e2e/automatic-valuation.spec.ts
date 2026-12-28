@@ -18,7 +18,7 @@ test('abre o Valuation pela ficha e mantém a companhia ao reabrir o endereço',
   await page.goto('./#/empresas');
 
   const companies = page.getByRole('region', { name: 'Comparar empresas' });
-  await companies.getByRole('searchbox', { name: 'Buscar empresa' }).fill('C&A MODAS');
+  await companies.getByRole('combobox', { name: 'Buscar empresa' }).fill('C&A MODAS');
   await companies.getByRole('button', { name: 'Ver cálculo de C&A MODAS S.A.' }).click();
   await companies.getByRole('link', { name: 'Abrir Valuation' }).click();
 
@@ -59,7 +59,7 @@ test('projeta DCF e DDM da DFP com taxas datadas e sem preencher premissas', asy
   await expect(page.getByRole('button', { name: 'Calcular valuation' })).toBeHidden();
   await expect(page.locator('time[datetime="2025-10"]')).toHaveText('outubro de 2025');
   await expect(page.locator('time[datetime="2025-11-26"]')).toBeVisible();
-  await panel.getByRole('searchbox', { name: 'Buscar companhia' }).fill('petroleo brasileiro');
+  await panel.getByRole('combobox', { name: 'Buscar companhia' }).fill('petroleo brasileiro');
   await select.selectOption('PETROLEO BRASILEIRO S.A. PETROBRAS');
   await expect(panel.getByRole('heading', { name: /PETROBRAS · DCF/ })).toBeVisible();
   await expect(panel.getByText(/R\$\s*69\.539\.080\.000/)).toBeVisible();
@@ -70,7 +70,7 @@ test('projeta DCF e DDM da DFP com taxas datadas e sem preencher premissas', asy
   await expect(flows.getByRole('row')).toHaveCount(11);
   await expect(flows.getByRole('row', { name: /^1 / })).toContainText(/72\.758\.739\.404/);
 
-  await panel.getByRole('searchbox', { name: 'Buscar companhia' }).clear();
+  await panel.getByRole('combobox', { name: 'Buscar companhia' }).clear();
   await select.selectOption('AMBEV S.A.');
   await expect(panel.getByText(/D&A do fluxo separa a perda de valor/)).toBeVisible();
   await expect(panel.getByText(/R\$\s*17\.156\.177\.560/)).toBeVisible();

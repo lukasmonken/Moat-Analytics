@@ -15,7 +15,9 @@ import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicCom
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { sheetCompanyParam } from '../../shared/navigation/companySheet';
 import { companyValuationPath } from '../../shared/navigation/valuation';
-import { Button, ButtonLink, EmptyState, Input, PageHeader, Panel } from '../../shared/ui';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { suggestCompanies } from '../../shared/search/companySearch';
+import { Button, ButtonLink, EmptyState, PageHeader, Panel } from '../../shared/ui';
 import { combineSnapshots, type ComparisonData } from '../company/companyQualityData';
 import {
   buildMultiplesRows,
@@ -24,12 +26,10 @@ import {
   type MarketSource,
 } from '../multiples/multiplesRows';
 import { buildFundamentalRanks } from '../ranking/fundamentalRanks';
-import { compareNames } from '../screener/presentation';
 import { buildGrowthRows } from '../valuation/impliedGrowth';
 import { CompanyComparison } from './CompanyComparison';
 import { maxCompanies, type ComparedCompany } from './companyComparison';
 import { CompanySheet } from './CompanySheet';
-import { findCompanies, type SheetCompany } from './companySearch';
 import './company-sheet.css';
 
 interface SheetSource {
@@ -44,13 +44,13 @@ type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: Sh
 const matchLimit = 8;
 
 function CompanySearch({
-  companies,
+  names,
   label,
   action,
   placeholder,
   onSelect,
 }: {
-  companies: SheetCompany[];
+  names: readonly string[];
   label: string;
   action: string;
   placeholder: string;
@@ -58,7 +58,7 @@ function CompanySearch({
 }) {
   const id = useId();
   const [text, setText] = useState('');
-  const [matches, setMatches] = useState<SheetCompany[] | null>(null);
+  const [matches, setMatches] = useState<string[] | null>(null);
 
   function open(name: string) {
     setText('');
@@ -69,37 +69,26 @@ function CompanySearch({
   function submit(event: FormEvent) {
     event.preventDefault();
     if (!text.trim()) return;
-    const found = findCompanies(companies, text);
+    const found = suggestCompanies(names, text);
     const [first] = found;
-    if (first && found.length === 1) open(first.name);
+    if (first && found.length === 1) open(first);
     else setMatches(found);
   }
 
   return (
     <form className="company-sheet-search" role="search" onSubmit={submit}>
-      <Input
+      <CompanySearchField
         id={`${id}-company`}
         label={label}
-        type="search"
+        names={names}
         placeholder={placeholder}
-        list={`${id}-companies`}
-        autoComplete="off"
         value={text}
-        onChange={(event) => {
-          const { value } = event.currentTarget;
+        onChange={(value) => {
           setText(value);
           setMatches(null);
-          // Escolher na lista de sugestões já escolhe a empresa.
-          if (companies.some(({ name }) => name === value)) open(value);
         }}
+        onSelect={open}
       />
-      <datalist id={`${id}-companies`}>
-        {companies.map(({ name, ticker }) => (
-          <option key={name} value={name}>
-            {ticker}
-          </option>
-        ))}
-      </datalist>
       <Button type="submit" variant="primary">
         {action}
       </Button>
@@ -110,7 +99,7 @@ function CompanySearch({
               ? 'Nenhuma empresa da seleção tem esse nome ou código.'
               : `${matches.length} empresas encontradas.${matches.length > matchLimit ? ' Escreva mais do nome para reduzir a lista.' : ''}`}
           </p>
-          {matches.slice(0, matchLimit).map(({ name }) => (
+          {matches.slice(0, matchLimit).map((name) => (
             <Button key={name} onClick={() => open(name)}>
               {name}
             </Button>
@@ -146,13 +135,7 @@ function SheetContent({ source }: { source: SheetSource }) {
         : null,
     [priced, rows],
   );
-  const companies = useMemo(
-    () =>
-      rows
-        .map(({ name, quote }) => ({ name, ticker: quote?.ticker ?? null }))
-        .sort((left, right) => compareNames(left.name, right.name)),
-    [rows],
-  );
+  const available = useMemo(() => rows.map(({ name }) => name), [rows]);
 
   const requested = searchParams.getAll(sheetCompanyParam);
   const compared: ComparedCompany[] = [...new Set(requested)]
@@ -199,7 +182,7 @@ function SheetContent({ source }: { source: SheetSource }) {
         <div className="company-sheet-searches">
           {!comparing && (
             <CompanySearch
-              companies={companies}
+              names={available}
               label="Nome ou código da ação"
               action="Abrir ficha"
               placeholder="WEG ou WEGE3"
@@ -208,7 +191,7 @@ function SheetContent({ source }: { source: SheetSource }) {
           )}
           {compared.length > 0 && compared.length < maxCompanies && (
             <CompanySearch
-              companies={companies.filter(({ name }) => !names.includes(name))}
+              names={available.filter((name) => !names.includes(name))}
               label={comparing ? 'Adicionar a terceira empresa' : 'Comparar com'}
               action={comparing ? 'Adicionar' : 'Comparar'}
               placeholder="Nome ou código"

@@ -1,5 +1,13 @@
 # Changelog
 
+## Busca de empresa e código mais conhecido
+
+- Toda busca de empresa sugere nomes e códigos enquanto a pessoa digita. Aceita o nome conhecido, como Assaí, Vivo e Sabesp, qualquer código da empresa e grafias próximas, como "veg" para WEG.
+- No **Valuation**, a busca já escolhe a empresa. Em **Carteiras**, já adiciona.
+- Oito empresas aparecem com o código e o preço da unit, que negocia mais: BPAC11, SANB11, ALUP11, SAPR11, ENGI11, IGTI11, KLBN11 e TAEE11. O valor de mercado e os múltiplos não mudaram.
+- Track & Field, Bradsaúde, Bradespar, Camil, São Martinho e Sendas mostram código e preço. O valor de mercado delas continua indisponível, com o motivo.
+- O preço da BR Partners era o da unit dividido por três. Agora é o fechamento da BRBI11.
+
 ## Imagem do ranking para vídeo
 
 - **Rankings de fundamentos** e o **filtro de Múltiplos** baixam as 5 ou 10 primeiras empresas da lista em imagem, com posição, código, valor, datas, filtros, fontes e ressalvas.

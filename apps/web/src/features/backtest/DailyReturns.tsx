@@ -1,10 +1,12 @@
 import type { DailyBacktestHistory } from '@moat/data-contracts';
 import { useMemo, useState } from 'react';
 import { unsignedZero } from '../../shared/analytics/unsignedZero';
-import { Input, Panel, Select, Table } from '../../shared/ui';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies, normalizeSearch } from '../../shared/search/companySearch';
+import { Panel, Select, Table } from '../../shared/ui';
 import { formatRate } from '../company/QualityHistory';
 import { totalWeightUnits, type SavedPortfolio } from '../portfolio/portfolio';
-import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';
+import { compareNames, formatDate } from '../screener/presentation';
 import { dailyAssetReturn, dailyReturnPeriods } from './dailyHistory';
 
 export function DailyReturns({
@@ -38,10 +40,11 @@ export function DailyReturns({
     ? positionReturns.reduce((sum, rate) => sum + rate, 0)
     : null;
   const searchTerm = normalizeSearch(search);
+  const names = rows.map(({ company }) => company);
+  const found = matchCompanies(names, search);
   const matches = rows.filter(
     ({ company, instrument }) =>
-      normalizeSearch(company).includes(searchTerm) ||
-      normalizeSearch(instrument).includes(searchTerm),
+      found.has(company) || normalizeSearch(instrument).includes(searchTerm),
   );
   const dateRange =
     period?.start && period.end && period.start < period.end
@@ -64,12 +67,12 @@ export function DailyReturns({
             </option>
           ))}
         </Select>
-        <Input
+        <CompanySearchField
           id="daily-return-search"
-          type="search"
           label="Buscar companhia ou ticker"
+          names={names}
           value={search}
-          onChange={(event) => setSearch(event.currentTarget.value)}
+          onChange={setSearch}
         />
       </div>
       {dateRange ? (

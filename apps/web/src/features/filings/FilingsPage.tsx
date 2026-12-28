@@ -6,12 +6,12 @@ import { debtNotice, adjustedDebtLabel } from '../../shared/analytics/debtNotes'
 import { loadLatestResults } from '../../shared/data-client/latestResults';
 import { loadQuarterlyResults } from '../../shared/data-client/quarterlyResults';
 import { companySheetPath } from '../../shared/navigation/companySheet';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
 import {
   Button,
   CopyButton,
   EmptyState,
   InfoNote,
-  Input,
   PageHeader,
   Panel,
   Select,
@@ -88,6 +88,7 @@ function Filings({ latest, quarterly }: Extract<LoadState, { status: 'ready' }>)
     [latest, quarterly],
   );
   const matches = selectRows(rows, filters, cutoffDate);
+  const names = rows.map(({ name }) => name);
   const missing = latest.companies.filter(({ gap }) => gap !== null);
   const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
   const currentPage = Math.min(page, totalPages);
@@ -108,12 +109,12 @@ function Filings({ latest, quarterly }: Extract<LoadState, { status: 'ready' }>)
           {!quarterly && ' O lucro do trimestre não pôde ser carregado agora.'}
         </p>
         <div className="filings-filters">
-          <Input
+          <CompanySearchField
             id="filings-search"
             label="Buscar empresa"
-            type="search"
+            names={names}
             value={filters.search}
-            onChange={(event) => change({ search: event.currentTarget.value })}
+            onChange={(search) => change({ search })}
           />
           <Select
             id="filings-days"

@@ -26,6 +26,8 @@ import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicCom
 import { DownloadListImage } from '../../shared/export/DownloadListImage';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { privateHostEnabled } from '../../shared/privateHost';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
 import {
   Button,
   EmptyState,
@@ -50,7 +52,6 @@ import {
   defaultPageSize,
   formatCompanyCount,
   formatDate,
-  normalizeSearch,
 } from '../screener/presentation';
 import { FundamentalComparison } from './FundamentalComparison';
 import { GrowthDetail } from './GrowthDetail';
@@ -219,14 +220,15 @@ function RankingResults({
   const sectorOptions = [...new Set(groupRows.map((row) => row.sector))].sort(compareNames);
   const requiredFactors = (isRoic ? 5 : 2) + (includePrice ? 1 : 0);
   const scoreSampleSize = groupRows.filter((row) => row[factor] !== null).length;
-  const query = normalizeSearch(search);
+  const query = search.trim();
+  const names = [...rows, ...data.excluded].map(({ name }) => name);
+  const found = matchCompanies(names, search);
   const otherGroup = isRoic ? 'ROE' : 'ROIC';
   const otherMatches = query
-    ? rows.filter((row) => row.metric === otherGroup && normalizeSearch(row.name).includes(query))
+    ? rows.filter((row) => row.metric === otherGroup && found.has(row.name))
     : [];
   const excluded = data.excluded.filter(
-    ({ name, metric }) =>
-      metric === group || (query !== '' && normalizeSearch(name).includes(query)),
+    ({ name, metric }) => metric === group || (query !== '' && found.has(name)),
   );
   const hasFilters = Boolean(
     query ||
@@ -251,7 +253,7 @@ function RankingResults({
   );
   // A busca por nome não muda a posição. Os demais filtros definem o recorte ordenado.
   const rankByValue = rankPositions(ranked, factor);
-  const matches = ranked.filter((row) => normalizeSearch(row.name).includes(query));
+  const matches = ranked.filter((row) => found.has(row.name));
   const pageSize = Number(defaultPageSize);
   const offset = (page - 1) * pageSize;
   const tableLabel = `Ranking de ${criterion.toLowerCase()}`;
@@ -396,13 +398,13 @@ function RankingResults({
             </option>
           ))}
         </Select>
-        <Input
+        <CompanySearchField
           id="fundamental-ranking-search"
           label="Buscar companhia"
-          type="search"
+          names={names}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             showPage(1);
           }}
         />

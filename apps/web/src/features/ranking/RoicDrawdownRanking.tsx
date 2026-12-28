@@ -8,23 +8,19 @@ import {
 } from '../../shared/analytics/ratios';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
 import {
   Button,
   EmptyState,
   FilterGroup,
-  Input,
   Panel,
   RatioRangeSelect,
   Select,
   Table,
 } from '../../shared/ui';
 import { formatPoints } from '../company/QualityHistory';
-import {
-  compareNames,
-  defaultPageSize,
-  formatCompanyCount,
-  normalizeSearch,
-} from '../screener/presentation';
+import { compareNames, defaultPageSize, formatCompanyCount } from '../screener/presentation';
 import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerPages } from '../screener/ScreenerPages';
 import { RankingDataFilters } from './RankingDataFilters';
@@ -58,7 +54,8 @@ function RankingResults({
   const [requireHistory, setRequireHistory] = useState(false);
   const [hideUnavailable, setHideUnavailable] = useState(false);
   const [page, setPage] = useState(1);
-  const query = normalizeSearch(search);
+  const names = rows.map(({ name }) => name);
+  const found = matchCompanies(names, search);
   const lastYear = years.at(-1);
   const leverage =
     leverageState.status === 'ready' &&
@@ -74,7 +71,7 @@ function RankingResults({
     const ratio = leverageByName.get(row.name)?.value;
     return (
       (!sector || row.sector === sector) &&
-      normalizeSearch(row.name).includes(query) &&
+      found.has(row.name) &&
       (!requireHistory || row.validYears === years.length) &&
       (!hideUnavailable || (row.drawdownPp !== null && ratio != null)) &&
       matchesRatioRange(ratio, activeLeverageRange)
@@ -108,13 +105,13 @@ function RankingResults({
         a {lastYear}. <a href={source.datasetUrl}>Demonstrações da CVM</a>.
       </p>
       <div className="roic-ranking-filters">
-        <Input
+        <CompanySearchField
           id="roic-ranking-search"
           label="Buscar companhia no ranking"
-          type="search"
+          names={names}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             setPage(1);
           }}
         />

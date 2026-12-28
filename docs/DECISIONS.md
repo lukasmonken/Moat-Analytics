@@ -104,7 +104,7 @@
 - **Separador de milhar.** As premissas do Valuation recusam ponto seguido de três dígitos e pedem o número sem separador. `0.125` continua válido.
 - **Avisos do Valuation automático.** Os avisos de CAPEX, capital de giro e patrimônio negativo não mudam a conta. Tela e Excel usam a mesma lista de valores e textos.
 - **Formato de números.** Valores em reais usam duas casas. O que arredonda para zero aparece sem sinal, também em taxas e múltiplos.
-- **Busca por nome.** Nome e busca passam pela mesma regra, sem acento, espaço, pontuação e ligações como "de" e "do". BCO equivale a Banco. Apelidos e tickers não entram.
+- **Busca por nome.** Nome e busca passam pela mesma regra, sem acento, espaço, pontuação e ligações como "de" e "do". BCO equivale a Banco. Desde 28/12/2026, a pedido, todas as buscas sugerem empresas durante a digitação e aceitam códigos e nomes conhecidos, de `data/reference/company-aliases.json`. Sem resultado direto, valem as palavras em outra ordem e a grafia pelo som. O trecho não pode juntar o fim de uma palavra com o começo de outra.
 - **Preço sem lote.** Sem lote de mercado, Preço e Pontuação final ficam desativados, com o motivo na opção.
 - **Rascunho da carteira.** O rascunho fica no `sessionStorage`, separado da carteira salva no `localStorage`. O Simulador lê só a carteira salva. Descartar volta à última versão salva.
 - **Setor na carteira.** O peso usa o setor cadastral do FCA, sem os grupos de comparação de ROE.
@@ -159,5 +159,6 @@
 - **Uma coleta por dia útil.** A rotina das 20h37 confere os preços e a CVM no mesmo lote. Se os preços falharem, o site continua com o último pregão e mostra a data.
 - **Ações do último balanço.** A contagem de dezembro errava em empresas que emitiram ações durante o ano. O ITR mais recente e os desdobramentos posteriores a ele corrigem a maior parte. Emissões depois do ITR ficam fora.
 - **Escala pelo patrimônio.** O campo da CVM vem em unidades ou milhares sem aviso. Vale a única escala que deixa o preço sobre o patrimônio entre 1/31,6 e 31,6. Sem patrimônio positivo, o valor fica indisponível.
+- **Código exibido.** Pedido de 28/12/2026. A unit identifica a empresa quando movimenta mais dinheiro que a ação escolhida no valor de mercado. A comparação é em reais porque uma unit reúne várias ações. Ela não entra no valor de mercado, que segue somando cada classe. Código e fechamento aparecem mesmo sem valor de mercado; fechamento de outro dia fica de fora.
 - **Cobertura mínima.** Um lote com menos de 80% das empresas é recusado, para uma falha da fonte não apagar os preços publicados.
 - **Mesma fonte na versão privada.** Decisão do Lukas em 24/12/2026, depois de três coletas da brapi recusadas por limite de uso. A coleta privada roda em dias úteis às 21h23, com nova tentativa às 6h37, e dispensa chave. A brapi continua disponível com `--source brapi`.

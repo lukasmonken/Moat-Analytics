@@ -15,7 +15,7 @@ test('calcula os múltiplos com o preço digitado e compara até quatro empresas
   await expect(table.getByRole('row')).toHaveCount(21);
   await expect(table.getByText(/\d×/)).toHaveCount(0);
 
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   await page.getByRole('textbox', { name: 'Preço da ação de WEG S.A.' }).fill('40,00');
   const weg = table.getByRole('row', { name: /WEG S\.A\./ });
   await expect(weg).toContainText('26,32×');
@@ -44,7 +44,7 @@ test('calcula os múltiplos com o preço digitado e compara até quatro empresas
 
   await page.reload();
   await expect(page.getByRole('textbox', { name: 'Preço da ação de WEG S.A.' })).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   await expect(page.getByRole('textbox', { name: 'Preço da ação de WEG S.A.' })).toHaveValue(
     '40,00',
   );
@@ -76,14 +76,14 @@ test('usa 12 meses nos indicadores sem preço quando há ITR', async ({ page }) 
   const table = page.getByRole('table', { name: 'Indicadores sem preço por empresa' });
   await expect(table.getByRole('columnheader', { name: /ROIC ou ROE \(12 meses\)/ })).toBeVisible();
   await expect(table.getByRole('columnheader', { name: /Lucro por ação \(2025\)/ })).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   const weg = table.getByRole('row', { name: /WEG S\.A\./ });
   await expect(weg).toContainText('25,70%');
   await expect(weg).toContainText('19,36%');
   await expect(weg).toContainText('-0,19×');
   await expect(weg).toContainText(/1,52/);
   await expect(weg).not.toContainText('Contas de 2025');
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('vale s.a.');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('vale s.a.');
   await expect(table.getByRole('row', { name: /VALE S\.A\./ }).first()).toContainText(
     'Contas de 2025',
   );
@@ -135,7 +135,7 @@ test('mostra o preço do dia sem digitação e usa o fator Preço no ranking', a
   await page.goto('./#/multiplos');
   await expect(page.getByText('Valor de mercado do pregão de 23/12/2026')).toBeVisible();
   await expect(page.getByRole('textbox', { name: /^Preço da ação/ })).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Buscar empresa' }).fill('weg');
+  await page.getByRole('combobox', { name: 'Buscar empresa' }).fill('weg');
   const weg = page
     .getByRole('table', { name: 'Múltiplos por empresa' })
     .getByRole('row', { name: /WEG S\.A\./ });

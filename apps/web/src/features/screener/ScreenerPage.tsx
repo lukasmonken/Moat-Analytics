@@ -1,7 +1,9 @@
 import { INDEX_CODES, type IndexCode } from '@moat/data-contracts';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button, EmptyState, Input, PageHeader, Panel, Select } from '../../shared/ui';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies, normalizeSearch } from '../../shared/search/companySearch';
+import { Button, EmptyState, PageHeader, Panel, Select } from '../../shared/ui';
 import { FundamentalRanking } from '../ranking/FundamentalRanking';
 import { RoicDrawdownRanking } from '../ranking/RoicDrawdownRanking';
 import { CompanyDirectory } from './CompanyDirectory';
@@ -12,7 +14,7 @@ import {
   sortDescription,
   type Sort,
 } from './IndexUniverseResults';
-import { defaultPageSize, normalizeSearch, pageSizes } from './presentation';
+import { defaultPageSize, pageSizes } from './presentation';
 import './screener.css';
 import { ScreenerExport } from './ScreenerExport';
 import { compositionReport } from './screenerReport';
@@ -41,11 +43,12 @@ function CompanyScreener() {
   const hasFilters = search !== '' || index !== '' || pageSize !== defaultPageSize;
   const snapshot = state.status === 'ready' ? state.snapshot : undefined;
   const searchKey = normalizeSearch(search);
+  const names = (snapshot?.companies ?? []).map(({ name }) => name);
+  const found = matchCompanies(names, search);
   const matches = (snapshot?.companies ?? []).filter(
     (company) =>
       (!index || company.indexMemberships.includes(index)) &&
-      (!searchKey ||
-        normalizeSearch(company.name).includes(searchKey) ||
+      (found.has(company.name) ||
         company.securities.some(({ ticker }) => ticker.toLowerCase().includes(searchKey))),
   );
   const sorted = orderCompanies(matches, sort);
@@ -71,14 +74,13 @@ function CompanyScreener() {
       {snapshot && <IndexUniverseSource snapshot={snapshot} />}
 
       <Panel aria-label="Filtros do screener" className="screener-filters">
-        <Input
+        <CompanySearchField
           id="screener-search"
           label="Empresa ou ticker"
-          placeholder="Buscar empresa ou ticker"
-          type="search"
+          names={names}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             setPage(1);
           }}
         />

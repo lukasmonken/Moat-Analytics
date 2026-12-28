@@ -3,10 +3,12 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, type ChangeEvent 
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loadCompanyDirectory } from '../../shared/data-client/companyDirectory';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
 import { Button, ButtonLink, Input, PageHeader, Panel, Select, Table } from '../../shared/ui';
 import { ComparisonNote } from '../company/AnnualReturns';
 import { annualComparisonContext, type ComparisonData } from '../company/companyQualityData';
-import { compareNames, formatDate, normalizeSearch } from '../screener/presentation';
+import { compareNames, formatDate } from '../screener/presentation';
 import {
   equalWeightUnits,
   parsePortfolio,
@@ -149,33 +151,34 @@ function PortfolioSelection({
   }
 
   const selected = new Set(draft.positions.map(({ name }) => name));
-  const searchTerm = normalizeSearch(search);
-  const options = state.snapshot.companies
-    .filter((name) => !selected.has(name) && normalizeSearch(name).includes(searchTerm))
-    .sort(compareNames);
+  const available = state.snapshot.companies.filter((name) => !selected.has(name));
+  const options = [...matchCompanies(available, search)].sort(compareNames);
   const selectedName = options.includes(selection) ? selection : '';
 
-  function addCompany() {
-    if (!selectedName || target === null || draft.positions.length >= target) return;
-    onChange({
-      ...draft,
-      positions: [...draft.positions, { name: selectedName, weight: '' }],
-    });
+  const full = target === null || draft.positions.length >= target;
+
+  function addCompany(name: string) {
+    if (!name || full) return;
+    onChange({ ...draft, positions: [...draft.positions, { name, weight: '' }] });
     setSelection('');
   }
 
   return (
     <>
       <div className="portfolio-add">
-        <Input
+        <CompanySearchField
           id="portfolio-search"
           label="Buscar companhia"
-          placeholder="Buscar pelo nome"
-          type="search"
+          names={available}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             setSelection('');
+          }}
+          onSelect={(name) => {
+            setSearch('');
+            if (full) setSelection(name);
+            else addCompany(name);
           }}
         />
         <Select
@@ -192,10 +195,7 @@ function PortfolioSelection({
             </option>
           ))}
         </Select>
-        <Button
-          onClick={addCompany}
-          disabled={!selectedName || target === null || draft.positions.length >= target}
-        >
+        <Button onClick={() => addCompany(selectedName)} disabled={!selectedName || full}>
           Adicionar companhia
         </Button>
       </div>

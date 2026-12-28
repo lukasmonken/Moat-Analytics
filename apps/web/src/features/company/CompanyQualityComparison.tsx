@@ -22,13 +22,14 @@ import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestm
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import type { RiskFreeRateState } from '../../shared/data-client/useRiskFreeRate';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
 import {
   Button,
   EmptyState,
   Icon,
   FilterGroup,
   InfoNote,
-  Input,
   Panel,
   RatioRangeSelect,
   Select,
@@ -40,7 +41,6 @@ import {
   compareNames,
   defaultPageSize,
   formatCompanyCount,
-  normalizeSearch,
   pageSizes,
 } from '../screener/presentation';
 import { AnnualReturns, ComparisonNote } from './AnnualReturns';
@@ -240,12 +240,13 @@ function ComparisonResults({
   const activeLeverageRange = showLeverageFilter ? leverageRange : 'all';
   const activeReinvestmentRange = showReinvestmentFilter ? reinvestmentRange : 'all';
   const byReturn = metric !== '' && order === 'return';
-  const searchKey = normalizeSearch(search);
+  const names = companies.map(({ name }) => name);
+  const found = matchCompanies(names, search);
   const filtered = companies.filter((company) => {
     if (
       (sector && comparisonSector(company) !== sector) ||
       (metric && company.metric !== metric) ||
-      !normalizeSearch(company.name).includes(searchKey)
+      !found.has(company.name)
     ) {
       return false;
     }
@@ -386,14 +387,13 @@ function ComparisonResults({
         </p>
       )}
       <div className="sector-comparison-filters">
-        <Input
+        <CompanySearchField
           id="company-quality-search"
           label="Buscar empresa"
-          placeholder="Nome da empresa"
-          type="search"
+          names={names}
           value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value);
+          onChange={(text) => {
+            setSearch(text);
             showPage(1);
           }}
         />

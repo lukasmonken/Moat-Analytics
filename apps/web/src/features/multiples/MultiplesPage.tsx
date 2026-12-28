@@ -12,24 +12,19 @@ import { loadSectorMultiples } from '../../shared/data-client/sectorMultiples';
 import { companySheetPath } from '../../shared/navigation/companySheet';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { privateHostEnabled } from '../../shared/privateHost';
+import { CompanySearchField } from '../../shared/search/CompanySearchField';
+import { matchCompanies } from '../../shared/search/companySearch';
 import {
   Button,
   EmptyState,
   FilterGroup,
   InfoNote,
-  Input,
   PageHeader,
   Panel,
   Select,
   Table,
 } from '../../shared/ui';
-import {
-  compareNames,
-  formatCompanyCount,
-  formatDate,
-  normalizeSearch,
-  pageSizes,
-} from '../screener/presentation';
+import { compareNames, formatCompanyCount, formatDate, pageSizes } from '../screener/presentation';
 import '../screener/screener.css';
 import { ScreenerExport } from '../screener/ScreenerExport';
 import { ScreenerPages } from '../screener/ScreenerPages';
@@ -149,11 +144,12 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
     sort.column === 'name' ||
     (sort.column === 'marketCap' ? !accounting : columns.some(({ key }) => key === sort.column));
   const activeSort: MultiplesSort = sortVisible ? sort : { column: 'name', direction: 'ascending' };
-  const query = normalizeSearch(search);
+  const names = rows.map(({ name }) => name);
+  const found = matchCompanies(names, search);
   const matches = sortMultiplesRows(
     rows.filter(
       ({ name, company }) =>
-        normalizeSearch(name).includes(query) &&
+        found.has(name) &&
         (!group || company.metric === group) &&
         (!sector || sectorGroup(company.sector) === sector),
     ),
@@ -343,13 +339,13 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
         ) : (
           <>
             <div className="multiples-filters">
-              <Input
+              <CompanySearchField
                 id="multiples-search"
                 label="Buscar empresa"
-                type="search"
+                names={names}
                 value={search}
-                onChange={(event) => {
-                  setSearch(event.currentTarget.value);
+                onChange={(text) => {
+                  setSearch(text);
                   setPage(1);
                 }}
               />

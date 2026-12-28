@@ -10,7 +10,7 @@ test('ordena a maior queda de ROIC, filtra o ranking e identifica cobertura parc
   await expect(page).toHaveURL(/ranking=drawdown-roic/);
   const ranking = page.getByRole('region', { name: 'Maiores quedas do ROIC' });
   const table = ranking.getByRole('table', { name: 'Drawdown do ROIC em cinco exercícios' });
-  const search = ranking.getByRole('searchbox', { name: 'Buscar companhia no ranking' });
+  const search = ranking.getByRole('combobox', { name: 'Buscar companhia no ranking' });
   const sector = ranking.getByRole('combobox', { name: 'Setor do ranking' });
 
   await expect(ranking.getByText(/114 de 129 companhias.*2021 a 2025/)).toBeVisible();
@@ -66,6 +66,8 @@ test('ordena a maior queda de ROIC, filtra o ranking e identifica cobertura parc
     /^Indisponível\s*4 de 5 exercícios\. 2021: A conta BPA 1 diverge de seus subtotais\.$/,
   );
   await search.fill('camil');
+  // Fecha as sugestões, que ficam sobre os filtros enquanto a pessoa digita.
+  await search.press('Escape');
   const requireHistory = ranking.getByRole('checkbox', {
     name: 'Somente empresas com 5 anos de histórico',
   });
