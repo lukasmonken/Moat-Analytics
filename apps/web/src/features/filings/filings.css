@@ -27,7 +27,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 0.75rem;
 }
 
@@ -94,4 +94,9 @@
   .filings-filters {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* O aviso de cópia vem antes no texto e vazio empurraria o botão. */
+.filings-copy [role='status'] {
+  order: 1;
 }

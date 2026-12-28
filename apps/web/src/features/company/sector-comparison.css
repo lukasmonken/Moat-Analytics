@@ -116,6 +116,10 @@
   font-weight: 650;
 }
 
+.annual-returns-table {
+  table-layout: fixed;
+}
+
 .company-history-table.annual-returns-table thead th {
   white-space: normal;
 }
@@ -123,4 +127,8 @@
 .company-history-table.annual-returns-table tbody th,
 .company-history-table.annual-returns-table thead th:first-child {
   min-width: 5rem;
+}
+
+.company-history-table td > .ui-info-note {
+  margin-left: auto;
 }

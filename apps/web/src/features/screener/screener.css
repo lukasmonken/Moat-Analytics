@@ -98,9 +98,18 @@
   gap: 0.75rem;
 }
 
+/* Excel e imagem na mesma linha quando cabem. */
+.screener-exports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 2.5rem;
+}
+
 .screener-export .ui-field {
-  width: min(100%, 15rem);
-  min-width: min(12rem, 100%);
+  flex: 0 1 15rem;
+  width: 15rem;
+  max-width: 100%;
 }
 
 .screener-results__scroll {
@@ -138,14 +147,17 @@
 }
 
 .screener-sort {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  display: inline-block;
   padding: 0;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+/* A seta acompanha a última palavra, mesmo quando o título quebra em duas linhas. */
+.screener-sort span {
+  margin-left: 0.35rem;
 }
 
 .screener-sort:hover {

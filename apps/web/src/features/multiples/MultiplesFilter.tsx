@@ -323,7 +323,7 @@ export function MultiplesFilter({
             />
           ) : (
             <div
-              className="screener-results__scroll multiples-results"
+              className="screener-results__scroll multiples-results multiples-filter__results"
               role="region"
               aria-label="Tabela do filtro"
               tabIndex={0}

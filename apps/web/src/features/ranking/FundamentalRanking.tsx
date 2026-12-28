@@ -548,17 +548,19 @@ function RankingResults({
             {portfolioNames.length === 1 ? 'companhia' : 'companhias'} do ranking, com pesos iguais.
           </p>
         )}
+      </div>
+      <div className="screener-exports">
         <ScreenerExport
           filename={`moat-ranking-${group.toLowerCase()}.xlsx`}
           filteredCount={matches.length}
           build={buildReport}
         />
+        <DownloadListImage
+          count={matches.filter((row) => inRankingImage(row, factor)).length}
+          build={buildImage}
+          filename={['ranking', group, factor === 'price' ? priceLabel : criterion, sector]}
+        />
       </div>
-      <DownloadListImage
-        count={matches.filter((row) => inRankingImage(row, factor)).length}
-        build={buildImage}
-        filename={['ranking', group, factor === 'price' ? priceLabel : criterion, sector]}
-      />
       {matches.length === 0 ? (
         <EmptyState
           icon="search"

@@ -52,7 +52,12 @@
 }
 
 .multiples-results .ui-table :is(th, td):first-child {
-  width: 1%;
+  width: 5.5rem;
+}
+
+/* Sem isso, a sobra de largura iria para a caixa de marcar. */
+.multiples-results .ui-table tbody th[scope='row'] {
+  width: auto;
 }
 
 .multiples-sectors .ui-table :is(th, td):first-child {
@@ -188,11 +193,11 @@
   font-size: 0.875rem;
 }
 
-.multiples-table > .multiples-results .ui-table {
+.multiples-filter__results .ui-table {
   min-width: 40rem;
 }
 
-.multiples-table > .multiples-results .ui-table :is(th, td):first-child {
+.multiples-filter__results .ui-table :is(th, td):first-child {
   width: 45%;
 }
 
