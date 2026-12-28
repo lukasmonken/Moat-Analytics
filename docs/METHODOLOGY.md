@@ -170,6 +170,14 @@ O trimestre fica ausente, com o motivo, nestes casos:
 - **Conta zerada.** Receita, EBIT ou lucro igual a zero é formulário sem preenchimento.
 - **Receita do ano menor que a dos nove meses.**
 
+## Últimos balanços
+
+`latest-results.v1` guarda o balanço mais recente de cada empresa e o anterior. Lucro, ROIC ou ROE e dívida líquida/EBITDA usam as contas de 12 meses descritas acima, refeitas para cada data. O lucro do trimestre vem de `quarterly-results.v1` e é comparado com o mesmo trimestre do ano anterior.
+
+- **Balanço anual.** A DFP já traz o ano inteiro, sem soma de trimestres. O capital de abertura vem da coluna comparativa, como no ROIC e no ROE anuais. No teste com as DFPs de 2025, lucro, rentabilidade e dívida saíram iguais aos anuais publicados. BCO ABC, TIM e Cyrela tiveram lacuna em pelo menos um indicador, por exigirem leitura revisada.
+- **Formulário em branco.** Receita, EBIT ou lucro iguais a zero contam como dado ausente.
+- **Reapresentação.** Os números são os da versão mais recente. A data de entrega é a da primeira.
+
 ## Resultados dos últimos 12 meses e preço
 
 A amostra encerra os 12 meses em 30/09/2026. O cálculo soma o resultado de todo o exercício de 2025 ao acumulado de janeiro a setembro de 2026 e subtrai o acumulado equivalente de 2025. Os dois períodos de nove meses vêm da mesma versão do ITR consolidado de 2026. O cálculo usa contas conciliadas e preserva datas, versões e fontes. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp) · [Catálogo ITR](https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr)

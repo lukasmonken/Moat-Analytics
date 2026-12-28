@@ -46,6 +46,8 @@ O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes pú
 
 [O lote trimestral](../data/public/cvm-quarterly-results.json) usa a DFP e os dois ITRs do lote de 12 meses, com o endereço do formulário de cada trimestre. O build gera `dados/trimestres.json` e `.csv`, com uma linha por empresa e trimestre.
 
+[O lote dos últimos balanços](../data/public/cvm-latest-results.json) usa os mesmos arquivos e a DFP do ano corrente, quando a CVM já a publica. `run_latest_results.py` grava o balanço atual e o anterior de cada empresa. O build gera `dados/balancos.json` e `.csv`, com uma linha por empresa.
+
 Para agentes de IA, o build gera também `llms.txt`, `ia/empresas.csv`, `ia/resumo.csv` e um `ia/empresa/CODIGO.md` por companhia. Os valores são os mesmos, arredondados para duas casas ou em R$ milhões.
 
 ## CDI atual

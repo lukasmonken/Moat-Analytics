@@ -146,6 +146,8 @@
 - **Ranking com 12 meses.** Decisão do Lukas em 25/12/2026, com a simulação das posições. Rentabilidade, dívida e preço usam os últimos 12 meses; reinvestimento, crescimento e drawdown seguem nos exercícios fechados. Metade das empresas com nota muda quatro posições ou mais, e sete das dez primeiras continuam no topo. A Cyrela fica sem nota, por falta do EBITDA de 12 meses.
 - **Dívida sem mudança.** Debêntures participativas da Vale, cessão de recebíveis, risco sacado e cotas de FIDC de outras companhias continuam fora. A extensão às demais será avaliada depois.
 - **Filtro combinado.** Usa as mesmas linhas da página Múltiplos, sem cálculo próprio. A comparação usa as casas mostradas na tabela, para 15,00% cumprir "no mínimo 15%". Múltiplo que não se aplica, como o P/L de quem tem prejuízo, não cumpre a condição. Dado ausente não reprova nem aprova: a empresa sai em lista à parte. Só funciona com o preço do lote automático.
+- **Balanços novos.** O balanço anterior é recalculado com os arquivos da CVM quando eles ainda estão na coleta. Na virada da base, vem do lote já publicado. A ordem usa a data da primeira entrega, para uma reapresentação não parecer resultado novo.
+- **DFP nova sem espera.** Balanços e trimestres leem a DFP do ano seguinte ao da base assim que ela chega. O resto do site continua no ITR mais recente até a cobertura de 80%, porque ranking, medianas e exercícios fechados comparam as empresas no mesmo ano.
 
 ## Preços diários no site público
 

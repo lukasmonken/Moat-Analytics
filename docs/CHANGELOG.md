@@ -1,5 +1,12 @@
 # Changelog
 
+## Balanços novos
+
+- A página **Balanços** lista quem entregou resultado por último, com lucro do trimestre, lucro de 12 meses, ROIC ou ROE e dívida líquida/EBITDA antes e depois. Filtra por prazo de entrega e grupo, ordena pelas maiores altas e quedas e copia a lista em texto.
+- O balanço anual entra na página e na evolução trimestral assim que a CVM o recebe, sem esperar as outras empresas.
+- Os novos `dados/balancos.json` e `.csv` trazem a lista. A coleta diária a atualiza e avisa se falhar.
+- O menu mostra **Valuation** e **Simulador**, para caber com a página nova. Os títulos das páginas não mudam.
+
 ## Filtro combinado
 
 - A página Múltiplos ganhou o **Filtro combinado**: várias condições ao mesmo tempo, com mínimo ou máximo, sobre ROIC ou ROE, margem, dívida, múltiplos, dividend yield e valor de mercado. A lista pode ser copiada em texto ou baixada em Excel, e o endereço guarda a busca.
