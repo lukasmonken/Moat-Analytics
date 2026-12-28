@@ -1,5 +1,15 @@
 # Changelog
 
+## Mais empresas com EBITDA
+
+- 19 empresas ganharam o EBITDA de 2025, entre elas Klabin, Ultrapar, Auren, Guararapes e Cury. O site agora soma a depreciação publicada em várias linhas quando a DVA do mesmo balanço confirma o total.
+- Os aluguéis entram no EBITDA de todas as empresas. C&A, SLC e Tegma, que os deixavam de fora, têm EBITDA maior.
+- A lista de caixa em cinco anos passou de 94 para 113 empresas.
+- Dividendos da Axia nos cinco anos e da Guararapes em 2025.
+- TIM em 2024, Armac em 2023 e Pague Menos e Três Tentos em 2021 usam o balanço individual, confirmado pelo do ano seguinte.
+- **Correção.** Formulários entregues em branco contavam como saldo zero de capital de giro na TIM, na Sabesp e na Boa Safra. Isso distorcia a média usada no Valuation. Esses anos agora ficam sem dado.
+- O Valuation avisa quando o fluxo soma a depreciação dos aluguéis sem descontar o pagamento deles.
+
 ## Lista de dividendos
 
 - O **Screener** ganhou a aba **Dividendos**, com cinco exercícios somados: quem mais distribuiu o lucro e quem pagou mais do que gerou de caixa. Filtra quem pagou em todos os anos, por setor e por empresa, exporta em Excel e baixa a imagem deitada ou em pé.
