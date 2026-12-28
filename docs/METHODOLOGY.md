@@ -155,6 +155,21 @@ O lote privado associa um valor de mercado em reais a cada companhia da seleçã
 
 Para as empresas de ROE, o earnings yield divide o lucro líquido atribuível à controladora pelo valor de mercado. Em ambos os casos, o numerador usa a DFP anual mais recente com dados disponíveis até o pregão. O lote registra a data do pregão e a referência contábil. Em desenvolvimento local, o exercício contábil aparece ao lado do indicador. O ranking troca esse rendimento pelo de 12 meses quando o lote traz o valor de mercado. Sem ele, informa o exercício do balanço usado no preço quando difere do último ano comum.
 
+## Resultados por trimestre
+
+`quarterly-results.v1` separa receita, EBIT e lucro dos controladores de cada trimestre. Do 1º ao 3º, vale a coluna de três meses do ITR ou, sem ela, a diferença entre dois acumulados. A CVM não publica o 4º:
+
+`4º trimestre = ano da DFP − nove meses do ITR`
+
+A margem EBIT divide o EBIT pela receita do trimestre. A variação compara com o mesmo trimestre do ano anterior. Ela fica vazia com prejuízo em um dos dois trimestres e quando a empresa mudou depois os números do ano-base.
+
+O trimestre fica ausente, com o motivo, nestes casos:
+
+- **Trimestres que não somam os nove meses.** Diferença acima de 10% retira os dois primeiros trimestres daquela conta, como na receita da Hapvida. No ano seguinte, eles esperam os nove meses.
+- **Negócio que saiu do ano.** Se o resultado de operações descontinuadas da DFP passa do dobro do valor dos nove meses, a receita e o EBIT do 4º trimestre ficam ausentes, como na Motiva. O lucro continua.
+- **Conta zerada.** Receita, EBIT ou lucro igual a zero é formulário sem preenchimento.
+- **Receita do ano menor que a dos nove meses.**
+
 ## Resultados dos últimos 12 meses e preço
 
 A amostra encerra os 12 meses em 30/09/2026. O cálculo soma o resultado de todo o exercício de 2025 ao acumulado de janeiro a setembro de 2026 e subtrai o acumulado equivalente de 2025. Os dois períodos de nove meses vêm da mesma versão do ITR consolidado de 2026. O cálculo usa contas conciliadas e preserva datas, versões e fontes. [Catálogo DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp) · [Catálogo ITR](https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr)

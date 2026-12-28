@@ -44,6 +44,8 @@ Uma falha na coleta, nos testes ou na publicação agendada abre uma issue no re
 
 O build gera `dados/empresas.json` e `dados/empresas.csv` a partir dos lotes públicos, no endereço do site publicado. O CSV usa vírgula entre colunas, ponto decimal e UTF-8. Os dois arquivos têm só dados da CVM, sob ODbL 1.0 com atribuição. Preço, valor de mercado, múltiplos e os indicadores de 12 meses ficam em `dados/multiplos.json` e `.csv`.
 
+[O lote trimestral](../data/public/cvm-quarterly-results.json) usa a DFP e os dois ITRs do lote de 12 meses, com o endereço do formulário de cada trimestre. O build gera `dados/trimestres.json` e `.csv`, com uma linha por empresa e trimestre.
+
 Para agentes de IA, o build gera também `llms.txt`, `ia/empresas.csv`, `ia/resumo.csv` e um `ia/empresa/CODIGO.md` por companhia. Os valores são os mesmos, arredondados para duas casas ou em R$ milhões.
 
 ## CDI atual

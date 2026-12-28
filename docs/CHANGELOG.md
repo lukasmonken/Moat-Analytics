@@ -1,5 +1,10 @@
 # Changelog
 
+## Evolução trimestral
+
+- A ficha mostra receita, EBIT, margem EBIT e lucro por trimestre desde o ano anterior ao da base, com gráfico, variação sobre o mesmo trimestre do ano anterior e link do formulário. Bancos e seguradoras mostram o lucro.
+- **Copiar números**, os arquivos para IA e os novos `dados/trimestres.json` e `.csv` trazem a série. A coleta diária a atualiza e avisa se falhar.
+
 ## Dados para IA
 
 - `llms.txt` orienta agentes de IA. `ia/empresa/CODIGO.md` traz cada empresa em até 3 KB, `ia/resumo.csv` traz uma linha por empresa e `ia/empresas.csv` traz os códigos. Todos são refeitos a cada publicação.
