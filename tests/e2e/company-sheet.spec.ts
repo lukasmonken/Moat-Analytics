@@ -118,3 +118,53 @@ test('oferece o texto quando o navegador recusa a cópia', async ({ page }) => {
   await page.getByRole('button', { name: 'Copiar números' }).click();
   await expect(page.getByLabel(/O navegador não deixou copiar/)).toHaveValue(/^BRADSAÚDE S\.A\./);
 });
+
+test('mostra a evolução trimestral com variação, lacunas e fonte', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  const panel = page.getByRole('region', { name: 'Evolução trimestral', exact: true });
+  const table = panel.getByRole('table', { name: 'Resultados trimestrais de WEG S.A.' });
+  await expect(table.getByRole('row')).toHaveCount(12);
+  const latest = table.getByRole('row', { name: /^3T26/ });
+  await expect(latest).toContainText(/10,86\sbi/);
+  await expect(latest).toContainText('+5,7%');
+  await expect(latest).toContainText('19,17%');
+  await expect(latest.getByRole('link', { name: 'ITR do 3T26 na CVM' })).toBeVisible();
+  await expect(table.getByRole('link', { name: 'DFP do 4T25 na CVM' })).toBeVisible();
+  const chart = panel.locator('.quarterly__chart');
+  await expect(chart).toContainText(/10,86\sbi/);
+  await panel.getByRole('button', { name: 'Margem EBIT' }).click();
+  await expect(panel.getByRole('button', { name: 'Margem EBIT' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(chart).toContainText('19,17%');
+
+  await page.goto('./#/ficha?empresa=HAPVIDA+PARTICIPA%C3%87%C3%95ES+E+INVESTIMENTOS+S.A.');
+  await expect(panel.getByRole('row', { name: /^2T26/ })).toContainText('não somam os nove meses');
+  await expect(chart).toContainText('sem dado');
+
+  await page.goto('./#/ficha?empresa=ITAU+UNIBANCO+HOLDING+S.A.');
+  const bank = page.getByRole('region', { name: 'Lucro por trimestre', exact: true });
+  await expect(bank.getByRole('columnheader')).toHaveText(['Trimestre', 'Lucro', 'Fonte']);
+  await expect(bank.getByRole('button')).toHaveCount(0);
+
+  await page.goto('./#/ficha?empresa=BRADSA%C3%9ADE+S.A.');
+  await expect(bank).toContainText('Odontoprev');
+  await expect(bank.getByRole('table')).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  await expect(panel).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+
+test('abre a ficha sem o lote trimestral', async ({ page }) => {
+  await serveCvm2025(page);
+  await page.route('**/cvm-quarterly-results-*.json', (route) => route.fulfill({ status: 404 }));
+  await page.goto('./#/ficha?empresa=WEG+S.A.');
+  await expect(page.getByRole('table', { name: 'Contas de WEG S.A.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Evolução trimestral' })).toHaveCount(0);
+});

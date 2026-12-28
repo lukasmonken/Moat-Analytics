@@ -1,7 +1,12 @@
-import type { SectorLeverageSnapshot, SectorReinvestmentSnapshot } from '@moat/data-contracts';
+import type {
+  QuarterlyResultsSnapshot,
+  SectorLeverageSnapshot,
+  SectorReinvestmentSnapshot,
+} from '@moat/data-contracts';
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { sectorMedians } from '../../shared/analytics/sectorMedians';
+import { loadQuarterlyResults } from '../../shared/data-client/quarterlyResults';
 import { loadSectorComparison } from '../../shared/data-client/sectorComparison';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorMultiples } from '../../shared/data-client/sectorMultiples';
@@ -29,6 +34,7 @@ interface SheetSource {
   accounts: AccountsBatch;
   leverage: SectorLeverageSnapshot | null;
   reinvestment: SectorReinvestmentSnapshot | null;
+  quarterly: QuarterlyResultsSnapshot | null;
 }
 type LoadState = { status: 'loading' | 'error' } | { status: 'ready'; source: SheetSource };
 
@@ -107,7 +113,7 @@ function CompanySearch({
 }
 
 function SheetContent({ source }: { source: SheetSource }) {
-  const { comparison, accounts, leverage, reinvestment } = source;
+  const { comparison, accounts, leverage, reinvestment, quarterly } = source;
   const [searchParams, setSearchParams] = useSearchParams();
   const { batch, status } = useMarketYields();
   const asOf = accounts.annual.manifest.asOf;
@@ -165,6 +171,11 @@ function SheetContent({ source }: { source: SheetSource }) {
               : null
           }
           loadingPrice={status === 'loading'}
+          quarterlyResults={
+            quarterly?.manifest.asOf === asOf
+              ? (quarterly.companies.find(({ name }) => name === row.name) ?? null)
+              : null
+          }
           actions={
             <ButtonLink to={companyValuationPath(row.name)} variant="quiet">
               Abrir Valuation
@@ -199,13 +210,17 @@ export function CompanySheetPage() {
       loadSectorMultiples(signal),
       loadSectorLeverage(signal).catch(() => null),
       loadSectorReinvestment(signal).catch(() => null),
+      loadQuarterlyResults(signal).catch(() => null),
     ])
-      .then(([roe, roic, accounts, leverage, reinvestment]) => {
+      .then(([roe, roic, accounts, leverage, reinvestment, quarterly]) => {
         const comparison = combineSnapshots(roe, roic);
         if (comparison.roic.asOf !== accounts.annual.manifest.asOf)
           throw new Error('Os lotes da ficha têm seleções diferentes.');
         if (!signal.aborted)
-          setState({ status: 'ready', source: { comparison, accounts, leverage, reinvestment } });
+          setState({
+            status: 'ready',
+            source: { comparison, accounts, leverage, reinvestment, quarterly },
+          });
       })
       .catch(() => {
         if (!signal.aborted) setState({ status: 'error' });

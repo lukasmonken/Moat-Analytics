@@ -19,6 +19,10 @@ export interface SheetTextData {
   accounts: { label: string; recent: Cell | null; annual: Cell }[];
   /** Fim dos 12 meses. Null quando a empresa só tem o balanço anual. */
   recentDate: string | null;
+  quarters: {
+    label: string;
+    values: { label: string; text: string; reason: string | null; change: string | null }[];
+  }[];
   metric: string;
   returns: { year: number; value: string; reason: string | null }[];
   growth: SheetFigure | null;
@@ -57,6 +61,15 @@ export function sheetText(data: SheetTextData): string {
           : `${label}: ${cell(annual)}`,
       ),
     ],
+    data.quarters.length > 0
+      ? [
+          'Trimestres, com a variação sobre o mesmo trimestre do ano anterior',
+          ...data.quarters.map(
+            ({ label, values }) =>
+              `${label}: ${values.map((entry) => `${entry.label} ${withNote(entry.text, entry.reason ?? entry.change)}`).join(' | ')}`,
+          ),
+        ]
+      : [],
     [
       `${data.metric} por exercício`,
       ...data.returns.map((entry) => `${entry.year}: ${withNote(entry.value, entry.reason)}`),

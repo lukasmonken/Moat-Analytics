@@ -1,6 +1,8 @@
+import type { QuarterlyCompany } from '@moat/data-contracts';
 import type { ReactNode } from 'react';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { privateHostEnabled } from '../../shared/privateHost';
+import { quarterlyRows } from '../../shared/analytics/quarterlyRows';
 import { withoutCap } from '../../shared/analytics/multiples';
 import { sectorGroup, type SectorSummary } from '../../shared/analytics/sectorMedians';
 import { InfoNote, Panel, Table } from '../../shared/ui';
@@ -31,6 +33,7 @@ import {
 import { accountsNote, formatRankingValue, rankingGapReason } from '../ranking/rankingPresentation';
 import { formatDate } from '../screener/presentation';
 import { CopySheet } from './CopySheet';
+import { QuarterlyEvolution, quarterlyMeasures, quarterlyText } from './QuarterlyEvolution';
 import { sheetText, type SheetFigure } from './sheetText';
 
 const accountRows = [
@@ -104,6 +107,7 @@ export function CompanySheet({
   tradeDate,
   marketGap,
   loadingPrice,
+  quarterlyResults,
   actions,
 }: {
   row: MultiplesRow;
@@ -114,6 +118,8 @@ export function CompanySheet({
   /** Motivo do lote para a empresa sem valor de mercado. */
   marketGap: string | null;
   loadingPrice: boolean;
+  /** Null quando o lote trimestral não carregou. */
+  quarterlyResults: QuarterlyCompany | null;
   actions: ReactNode;
 }) {
   const { name, accounts, quote, marketCap, measures } = row;
@@ -127,6 +133,7 @@ export function CompanySheet({
     isRoic && marketTradeDate === null ? 'accountingScore' : 'score';
   const place = ranked && position(ranks.rows, ranked, scoreKey);
   const quarterly = accounts.filing?.form === 'ITR';
+  const restatedYear = (accounts.restated && year) || null;
   const withoutPrice = loadingPrice ? 'Carregando o preço…' : 'Sem preço do último pregão.';
   const capGap = marketGap ?? withoutPrice;
 
@@ -209,6 +216,15 @@ export function CompanySheet({
                   })),
                   recentDate:
                     quarterly && accounts.filing ? formatDate(accounts.filing.referenceDate) : null,
+                  quarters: quarterlyResults
+                    ? quarterlyRows(quarterlyResults, restatedYear).map((entry) => ({
+                        label: entry.label,
+                        values: quarterlyMeasures(company.metric).map(({ key, label }) => ({
+                          label,
+                          ...quarterlyText(entry, key),
+                        })),
+                      }))
+                    : [],
                   metric: company.metric,
                   returns: years.map((entry) => {
                     const observation = annualObservation(company, entry);
@@ -338,6 +354,10 @@ export function CompanySheet({
           </p>
         </Panel>
       </div>
+
+      {quarterlyResults && (
+        <QuarterlyEvolution company={quarterlyResults} restatedYear={restatedYear} />
+      )}
 
       <Panel className="company-sheet__history" aria-labelledby="company-sheet-history">
         <h2 id="company-sheet-history">{company.metric} por exercício</h2>

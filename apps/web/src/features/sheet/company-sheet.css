@@ -109,3 +109,49 @@
 .company-sheet__history h2 {
   grid-column: 1 / -1;
 }
+
+.quarterly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.quarterly__header,
+.quarterly__measures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quarterly__header {
+  justify-content: space-between;
+}
+
+.quarterly__header h2 {
+  margin: 0;
+}
+
+.quarterly__chart {
+  overflow-x: auto;
+}
+
+.quarterly__chart .annual-chart {
+  min-width: 52rem;
+  max-width: none;
+}
+
+.quarterly__table {
+  min-width: 40rem;
+}
+
+.quarterly__table a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.quarterly__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
