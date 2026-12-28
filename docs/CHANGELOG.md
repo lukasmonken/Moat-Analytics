@@ -1,5 +1,9 @@
 # Changelog
 
+## Gráfico para vídeo
+
+- A ficha ganhou o botão **Baixar gráfico para vídeo** na evolução trimestral e no ROIC ou ROE por exercício. A imagem é um PNG de 1920 × 1080, com fonte, data e as ressalvas da empresa, nas cores do tema em uso.
+
 ## Evolução trimestral
 
 - A ficha mostra receita, EBIT, margem EBIT e lucro por trimestre desde o ano anterior ao da base, com gráfico, variação sobre o mesmo trimestre do ano anterior e link do formulário. Bancos e seguradoras mostram o lucro.
