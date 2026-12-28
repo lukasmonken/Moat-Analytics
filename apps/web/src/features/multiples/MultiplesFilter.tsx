@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
+import { DownloadListImage } from '../../shared/export/DownloadListImage';
 import { ExportWorkbookButton } from '../../shared/export/ExportWorkbookButton';
 import type { WorkbookReport } from '../../shared/export/report';
 import { companySheetPath } from '../../shared/navigation/companySheet';
@@ -13,6 +14,7 @@ import {
   filterColumn,
   filterColumns,
   filterCompanies,
+  filterImage,
   filterNotes,
   filterText,
   filterValue,
@@ -109,6 +111,7 @@ export function MultiplesFilter({
   dates,
   accountsDate,
   capitalDate,
+  tradeDate,
   priced,
   loadingPrice,
   report,
@@ -121,6 +124,8 @@ export function MultiplesFilter({
   accountsDate: string | null;
   /** Pregão do custo do capital. Null sem o lote. */
   capitalDate: string | null;
+  /** Pregão dos múltiplos. */
+  tradeDate: string | null;
   priced: boolean;
   loadingPrice: boolean;
   report: (rows: MultiplesRow[], filters: (readonly [string, string])[]) => WorkbookReport;
@@ -149,6 +154,10 @@ export function MultiplesFilter({
   const order =
     sort && (sort.column === 'name' || keys.some((key) => key === sort.column)) ? sort : initial;
   const sorted = sortMultiplesRows(matches, order);
+
+  // Em ordem alfabética não há posição. A imagem volta para a ordem da primeira condição.
+  const imageOrder = order.column === 'name' ? initial : order;
+  const imageKey = imageOrder.column === 'name' ? null : imageOrder.column;
 
   function query(next: FilterRule[], nextSector: string) {
     const params = new URLSearchParams({ visao: 'filtro' });
@@ -283,6 +292,23 @@ export function MultiplesFilter({
               </div>
             )}
           </div>
+          {imageKey && matches.length > 0 && (
+            <DownloadListImage
+              count={matches.length}
+              build={(size) =>
+                filterImage(sortMultiplesRows(matches, imageOrder), rules, {
+                  key: imageKey,
+                  ascending: imageOrder.direction === 'ascending',
+                  sector,
+                  tradeDate: needsPrice ? tradeDate : null,
+                  capitalDate: usesCapital ? capitalDate : null,
+                  source,
+                  size,
+                })
+              }
+              filename={['filtro', filterColumn(imageKey).label, sector]}
+            />
+          )}
           {withoutBanks.length > 0 && (
             <p>
               Bancos e seguradoras ficam fora desta busca. Não se aplica a eles:{' '}

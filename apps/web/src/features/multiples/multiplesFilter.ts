@@ -1,4 +1,7 @@
+import { adjustedDebtLabel } from '../../shared/analytics/debtNotes';
 import { sectorGroup } from '../../shared/analytics/sectorMedians';
+import type { ListImage } from '../../shared/export/chartImage';
+import { groupedNotes, netCashNote } from '../../shared/export/imageNotes';
 import { formatCompactCurrency } from '../company/financialPresentation';
 import { formatDate } from '../screener/presentation';
 import { parseDecimal } from '../valuation/scenario';
@@ -121,6 +124,17 @@ export function filterValue(row: MultiplesRow, key: FilterKey) {
   return row.marketCap === null ? 'Indisponível' : formatCompactCurrency(row.marketCap);
 }
 
+/** Contas que somam a dívida da empresa. */
+const debtKeys = new Set<FilterKey>([
+  'leverage',
+  'evEbitda',
+  'evEbit',
+  'evSales',
+  'returnRate',
+  'costOfCapital',
+  'excessReturn',
+]);
+
 /** Compara com as casas mostradas na tabela: 15,00% cumpre "no mínimo 15". */
 function passes(value: number, { key, bound, text }: FilterRule) {
   const { scale, digits } = filterColumn(key);
@@ -198,4 +212,73 @@ export function filterText(
     .map((lines) => lines.join('\n'))
     .join('\n\n')
     .replace(/[\u00a0\u202f]/g, ' ');
+}
+
+/** As primeiras empresas do filtro pela coluna em ordem, com as posições e os valores da tabela. */
+export function filterImage(
+  sorted: readonly MultiplesRow[],
+  rules: FilterRule[],
+  {
+    key,
+    ascending,
+    sector,
+    tradeDate,
+    capitalDate,
+    source,
+    size,
+  }: {
+    key: FilterKey;
+    ascending: boolean;
+    sector: string;
+    /** Nulo quando nenhuma condição usa preço. */
+    tradeDate: string | null;
+    /** Pregão do custo do capital, quando ele está nas condições. */
+    capitalDate: string | null;
+    source: string;
+    size: number;
+  },
+): ListImage {
+  const { label } = filterColumn(key);
+  const conditions = activeRules(rules).map(ruleText);
+  const valueOf = (row: MultiplesRow) => measureOf(row, key).value;
+  const rows = sorted.slice(0, size);
+  const nameOf = (row: MultiplesRow) => row.quote?.ticker ?? row.name;
+  const adjusted = rows.filter(({ notice }) => notice).map(nameOf);
+  const usesDebt = shownKeys(rules).some((shown) => debtKeys.has(shown));
+  return {
+    title: `${ascending ? 'Menor' : 'Maior'} ${/^[A-ZÀ-Ú][a-zà-ú]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label}`,
+    subtitle: [
+      sector || 'Empresas que cumprem as condições',
+      ...(tradeDate ? [`pregão de ${formatDate(tradeDate)}`] : []),
+    ].join(' · '),
+    rows: rows.map((row) => ({
+      place: sorted.findIndex((other) => valueOf(other) === valueOf(row)) + 1,
+      label: nameOf(row),
+      detail: row.quote ? row.name : null,
+      text: filterValue(row, key),
+    })),
+    notes: [
+      `Condições: ${conditions.join('; ')}.`,
+      `${sorted.length} ${sorted.length === 1 ? 'empresa cumpre' : 'empresas cumprem'}.`,
+      ...groupedNotes(
+        'Contas',
+        rows.map((row) => {
+          const { filing } = row.accounts;
+          return {
+            name: nameOf(row),
+            text: filing ? `até ${formatDate(filing.referenceDate)}` : null,
+          };
+        }),
+      ),
+      ...(capitalDate ? [`Custo do capital com dados até ${formatDate(capitalDate)}.`] : []),
+      ...rows.flatMap((row) =>
+        row.alerts.flatMap(({ short }) =>
+          short ? [`${nameOf(row)}: ${short.toLowerCase()}.`] : [],
+        ),
+      ),
+      ...(key === 'leverage' && rows.some((row) => (valueOf(row) ?? 0) < 0) ? [netCashNote] : []),
+      ...(usesDebt && adjusted.length > 0 ? [`${adjustedDebtLabel}: ${adjusted.join(', ')}.`] : []),
+      source,
+    ],
+  };
 }

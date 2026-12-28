@@ -11,9 +11,20 @@ export interface ChartImage {
   notes: string[];
 }
 
-const width = 1920;
-const height = 1080;
-const margin = 120;
+interface Layout {
+  width: number;
+  height: number;
+  margin: number;
+  /** Linhas de base do título e da última linha do rodapé. */
+  title: number;
+  footer: number;
+}
+
+const wide: Layout = { width: 1920, height: 1080, margin: 120, title: 150, footer: 1020 };
+/** Em Shorts e Reels, botões e legendas cobrem o topo e a parte de baixo. Ali fica vazio. */
+const tall: Layout = { width: 1080, height: 1920, margin: 90, title: 270, footer: 1560 };
+export type ImageShape = 'wide' | 'tall';
+const { margin } = wide;
 const plot = { top: 390, bottom: 830 };
 export const missing = 'sem dado';
 
@@ -81,6 +92,7 @@ function fit(context: CanvasRenderingContext2D, text: string, limit: number) {
 function drawFrame(
   context: CanvasRenderingContext2D,
   { title, subtitle, notes }: Pick<ChartImage, 'title' | 'subtitle' | 'notes'>,
+  { width, height, margin, ...baseline }: Layout = wide,
 ) {
   const styles = getComputedStyle(document.documentElement);
   const color = (name: string) => styles.getPropertyValue(`--${name}`).trim();
@@ -98,23 +110,26 @@ function drawFrame(
   context.textAlign = 'left';
   context.fillStyle = color('text-strong');
   setFont(700, 68, title, inner);
-  context.fillText(title, margin, 150);
+  context.fillText(title, margin, baseline.title);
   context.fillStyle = color('muted');
   setFont(400, 40, subtitle, inner);
-  context.fillText(subtitle, margin, 214);
+  context.fillText(subtitle, margin, baseline.title + 64);
 
   context.textAlign = 'right';
   context.fillStyle = color('text-strong');
   setFont(700, 30);
-  context.fillText('Moat Analytics', width - margin, 1020);
+  context.fillText('Moat Analytics', width - margin, baseline.footer);
   context.textAlign = 'left';
   context.fillStyle = color('muted');
   setFont(400, 26);
-  const lines = wrap(context, notes.join(' '), inner - 320);
+  // Em pé, a marca fica sozinha na última linha. Ao lado dela, as notas ficariam estreitas.
+  const upright = height > width;
+  const lines = wrap(context, notes.join(' '), upright ? inner : inner - 320);
+  const end = upright ? baseline.footer - 60 : baseline.footer;
   lines.forEach((line, index) => {
-    context.fillText(line, margin, 1020 - (lines.length - 1 - index) * 36);
+    context.fillText(line, margin, end - (lines.length - 1 - index) * 36);
   });
-  return { color, setFont, inner, bottom: 1020 - lines.length * 36 };
+  return { color, setFont, inner, bottom: end - lines.length * 36 };
 }
 
 function drawChart(context: CanvasRenderingContext2D, image: ChartImage) {
@@ -229,8 +244,66 @@ function drawTable(context: CanvasRenderingContext2D, image: TableImage) {
   });
 }
 
-/** Imagem em PNG de 1920 × 1080, com as cores do tema em uso. */
-async function downloadImage(draw: (context: CanvasRenderingContext2D) => void, filename: string) {
+export interface ListImage {
+  title: string;
+  subtitle: string;
+  /** Código em destaque e nome embaixo. Sem código, o nome vai em destaque. */
+  rows: { place: number; label: string; detail: string | null; text: string }[];
+  notes: string[];
+}
+
+export const listSizes = [10, 5] as const;
+
+function drawList(context: CanvasRenderingContext2D, image: ListImage, layout: Layout) {
+  const { color, setFont, inner, bottom } = drawFrame(context, image, layout);
+  const upright = layout.height > layout.width;
+  const columns = !upright && image.rows.length > 5 ? 2 : 1;
+  const perColumn = Math.ceil(image.rows.length / columns);
+  const gap = 100;
+  const column = (inner - gap * (columns - 1)) / columns;
+  const top = layout.title + 110;
+  const rowHeight = Math.min(upright ? 170 : 130, (bottom - 20 - top) / perColumn);
+  const placeWidth = 90;
+  // O mesmo tamanho em todos os números, para nenhuma empresa parecer maior.
+  let size = 52;
+  for (const { text } of image.rows) {
+    do setFont(700, size);
+    while (context.measureText(text).width > column * 0.45 && (size -= 2) > 24);
+  }
+  setFont(700, size);
+  const values = Math.max(...image.rows.map(({ text }) => context.measureText(text).width));
+  const labels = column - placeWidth - values - 30;
+  image.rows.forEach(({ place, label, detail, text }, index) => {
+    const left = layout.margin + Math.floor(index / perColumn) * (column + gap);
+    const start = top + (index % perColumn) * rowHeight;
+    const middle = start + rowHeight / 2;
+    context.fillStyle = color(index % perColumn === 0 ? 'rule' : 'border');
+    context.fillRect(left, start, column, 2);
+    context.textAlign = 'left';
+    context.fillStyle = color('accent');
+    setFont(700, 44);
+    context.fillText(`${place}ª`, left, middle + 16);
+    context.fillStyle = color('text-strong');
+    setFont(700, detail ? 42 : 34);
+    context.fillText(fit(context, label, labels), left + placeWidth, middle + (detail ? 4 : 14));
+    if (detail) {
+      context.fillStyle = color('muted');
+      setFont(400, 24);
+      context.fillText(fit(context, detail, labels), left + placeWidth, middle + 36);
+    }
+    context.textAlign = 'right';
+    context.fillStyle = color('text-strong');
+    setFont(700, size);
+    context.fillText(text, left + column, middle + 18);
+  });
+}
+
+/** Imagem em PNG com as cores do tema em uso. */
+async function downloadImage(
+  draw: (context: CanvasRenderingContext2D) => void,
+  filename: string,
+  { width, height }: Layout = wide,
+) {
   const { fontFamily } = getComputedStyle(document.body);
   await Promise.all(
     [400, 600, 700].map((weight) => document.fonts.load(`${weight} 40px ${fontFamily}`)),
@@ -251,3 +324,8 @@ export const downloadChartImage = (image: ChartImage, filename: string) =>
 
 export const downloadTableImage = (image: TableImage, filename: string) =>
   downloadImage((context) => drawTable(context, image), filename);
+
+export const downloadListImage = (image: ListImage, filename: string, shape: ImageShape) => {
+  const layout = shape === 'tall' ? tall : wide;
+  return downloadImage((context) => drawList(context, image, layout), filename, layout);
+};

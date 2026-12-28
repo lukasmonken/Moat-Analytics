@@ -23,6 +23,7 @@ import { loadTrailingAccounts } from '../../shared/data-client/sectorMultiples';
 import { loadSectorLeverage } from '../../shared/data-client/sectorLeverage';
 import { loadSectorReinvestment } from '../../shared/data-client/sectorReinvestment';
 import { loadSectorRoicComparison } from '../../shared/data-client/sectorRoicComparison';
+import { DownloadListImage } from '../../shared/export/DownloadListImage';
 import { useMarketYields } from '../../shared/data-client/useMarketYields';
 import { privateHostEnabled } from '../../shared/privateHost';
 import {
@@ -76,6 +77,7 @@ import {
   rankingGapReason,
   trailingNote,
 } from './rankingPresentation';
+import { inRankingImage, rankingImage } from './rankingImage';
 import { fundamentalRankingReport } from './rankingReport';
 import './ranking.css';
 
@@ -166,7 +168,15 @@ function RankingShortcuts({
   );
 }
 
-function RankingResults({ data }: { data: RankingData }) {
+function RankingResults({
+  data,
+  tickers,
+  priceOrigin,
+}: {
+  data: RankingData;
+  tickers: ReadonlyMap<string, string>;
+  priceOrigin: string;
+}) {
   const navigate = useNavigate();
   const [group, setGroup] = useState<FundamentalRow['metric']>('ROIC');
   const [selectedFactor, setSelectedFactor] = useState<FundamentalFactor | null>(null);
@@ -289,16 +299,47 @@ function RankingResults({ data }: { data: RankingData }) {
     detailTrigger.current?.focus();
   }
 
-  function buildReport(scope: 'filtered' | 'all') {
+  /** Filtros além da busca e do setor. */
+  function dataFilters() {
     const filters: [string, string][] = [];
-    if (search.trim()) filters.push(['Busca aplicada', search.trim()]);
-    if (sector) filters.push(['Setor filtrado', sector]);
     if (isRoic && leverageRange !== 'all')
       filters.push(['Faixa de dívida líquida/EBITDA', ratioRangeLabel(leverageRange)]);
     if (isRoic && reinvestmentRange !== 'all')
       filters.push(['Faixa de NOPAT/reinvestimento', ratioRangeLabel(reinvestmentRange)]);
     if (requireHistory) filters.push(['Filtro de histórico', 'Somente 5 anos de histórico']);
     if (hideUnavailable) filters.push(['Filtro de dados', 'Sem indicadores indisponíveis']);
+    return filters;
+  }
+
+  function buildImage(size: number) {
+    return rankingImage({
+      ranked,
+      matches,
+      factor,
+      metric: group,
+      sector,
+      filters: [
+        ...(search.trim() ? [`busca por “${search.trim()}”`] : []),
+        ...dataFilters().map(([label, value]) =>
+          label.startsWith('Filtro')
+            ? value.toLowerCase()
+            : `${label.replace(/^Faixa de /, '')} ${value.toLowerCase()}`,
+        ),
+      ],
+      years,
+      trailing: data.trailing,
+      tradeDate: marketTradeDate,
+      tickers,
+      priceOrigin,
+      size,
+    });
+  }
+
+  function buildReport(scope: 'filtered' | 'all') {
+    const filters: [string, string][] = [];
+    if (search.trim()) filters.push(['Busca aplicada', search.trim()]);
+    if (sector) filters.push(['Setor filtrado', sector]);
+    filters.push(...dataFilters());
     const all = orderFundamentalRanks(groupRows, factor);
     return fundamentalRankingReport(data, scope === 'filtered' ? matches : all, factor, {
       scope,
@@ -511,6 +552,11 @@ function RankingResults({ data }: { data: RankingData }) {
           build={buildReport}
         />
       </div>
+      <DownloadListImage
+        count={matches.filter((row) => inRankingImage(row, factor)).length}
+        build={buildImage}
+        filename={['ranking', group, factor === 'price' ? priceLabel : criterion, sector]}
+      />
       {matches.length === 0 ? (
         <EmptyState
           icon="search"
@@ -704,6 +750,16 @@ export function FundamentalRanking() {
     [source, market],
   );
 
+  const tickers = useMemo(
+    () =>
+      new Map(
+        (automaticBatch ?? market)?.companies.flatMap(({ name, ticker }) =>
+          ticker ? [[name, ticker] as const] : [],
+        ),
+      ),
+    [automaticBatch, market],
+  );
+
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -851,7 +907,15 @@ export function FundamentalRanking() {
           )}
           {fileError && <p role="alert">{fileError}</p>}
           {fileStatus && <p role="status">{fileStatus}</p>}
-          <RankingResults data={data} />
+          <RankingResults
+            data={data}
+            tickers={tickers}
+            priceOrigin={
+              market === automaticMarket && !privateHostEnabled
+                ? 'Yahoo Finance'
+                : 'lote de mercado'
+            }
+          />
         </>
       )}
     </Panel>

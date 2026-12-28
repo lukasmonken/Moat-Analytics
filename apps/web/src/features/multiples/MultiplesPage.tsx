@@ -325,6 +325,7 @@ function MultiplesResults({ accounts }: { accounts: AccountsBatch }) {
                 ? accounts.costs.manifest.tradeDate
                 : null
             }
+            tradeDate={batch?.tradeDate ?? null}
             priced={batch !== undefined}
             loadingPrice={marketStatus === 'loading'}
             dates={[
