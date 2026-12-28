@@ -1,0 +1,2747 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "methodologyVersion": "cost-of-capital.v1",
+    "asOf": "2026-11-18",
+    "tradeDate": "2026-12-23",
+    "generatedAt": "2026-12-28T02:19:54+00:00",
+    "riskFree": {
+      "rate": 0.1178,
+      "bondRate": 0.1391,
+      "bondMaturity": "2037-01-01",
+      "date": "2026-12-23",
+      "defaultSpread": 0.0213,
+      "source": {
+        "name": "Tesouro Transparente",
+        "url": "https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto"
+      }
+    },
+    "equityRiskPremium": {
+      "rate": 0.0747,
+      "date": "2026-01-05",
+      "source": {
+        "name": "Aswath Damodaran, NYU Stern",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+      }
+    },
+    "debt": {
+      "cdi": 0.1365,
+      "date": "2026-12-23",
+      "spread": 0.02,
+      "taxRate": 0.34,
+      "rate": 0.10329,
+      "source": {
+        "name": "Banco Central do Brasil, SGS 4389",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados"
+      }
+    },
+    "beta": {
+      "index": "Ibovespa",
+      "weeks": 260,
+      "minimumWeeks": 104,
+      "through": "2026-12-18",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/"
+      }
+    }
+  },
+  "companies": [
+    {
+      "name": "BANCO BMG S/A",
+      "metric": "ROE",
+      "ticker": "BMGB4",
+      "beta": {
+        "raw": 0.9571,
+        "adjusted": 0.9714,
+        "standardError": 0.0951,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.190364,
+      "costOfCapital": 0.190364,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "metric": "ROE",
+      "ticker": "BRSR6",
+      "beta": {
+        "raw": 1.163,
+        "adjusted": 1.108667,
+        "standardError": 0.0728,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.200617,
+      "costOfCapital": 0.200617,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "ticker": "BBSE3",
+      "beta": {
+        "raw": 0.402,
+        "adjusted": 0.601333,
+        "standardError": 0.0618,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.16272,
+      "costOfCapital": 0.16272,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO ABC BRASIL S.A.",
+      "metric": "ROE",
+      "ticker": "ABCB4",
+      "beta": {
+        "raw": 0.9858,
+        "adjusted": 0.990533,
+        "standardError": 0.0643,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.191793,
+      "costOfCapital": 0.191793,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO BRADESCO S.A.",
+      "metric": "ROE",
+      "ticker": "BBDC4",
+      "beta": {
+        "raw": 1.3188,
+        "adjusted": 1.212533,
+        "standardError": 0.0712,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.208376,
+      "costOfCapital": 0.208376,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO BRASIL S.A.",
+      "metric": "ROE",
+      "ticker": "BBAS3",
+      "beta": {
+        "raw": 1.2896,
+        "adjusted": 1.193067,
+        "standardError": 0.0765,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.206922,
+      "costOfCapital": 0.206922,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO BTG PACTUAL S.A.",
+      "metric": "ROE",
+      "ticker": "BPAC11",
+      "beta": {
+        "raw": 1.6224,
+        "adjusted": 1.414933,
+        "standardError": 0.0742,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.223495,
+      "costOfCapital": 0.223495,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO PINE S.A",
+      "metric": "ROE",
+      "ticker": "PINE4",
+      "beta": {
+        "raw": 1.2359,
+        "adjusted": 1.157267,
+        "standardError": 0.1377,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.204248,
+      "costOfCapital": 0.204248,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BCO SANTANDER (BRASIL) S.A.",
+      "metric": "ROE",
+      "ticker": "SANB11",
+      "beta": {
+        "raw": 0.8125,
+        "adjusted": 0.875,
+        "standardError": 0.063,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.183163,
+      "costOfCapital": 0.183163,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BRADSAÚDE S.A.",
+      "metric": "ROE",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "BRBI BR PARTNERS S.A",
+      "metric": "ROE",
+      "ticker": "BRBI11",
+      "beta": {
+        "raw": 1.5455,
+        "adjusted": 1.363667,
+        "standardError": 0.0885,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.219666,
+      "costOfCapital": 0.219666,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+      "metric": "ROE",
+      "ticker": "CXSE3",
+      "beta": {
+        "raw": 0.5452,
+        "adjusted": 0.6968,
+        "standardError": 0.0679,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.169851,
+      "costOfCapital": 0.169851,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "metric": "ROE",
+      "ticker": "IRBR3",
+      "beta": {
+        "raw": 1.1887,
+        "adjusted": 1.1258,
+        "standardError": 0.1608,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.201897,
+      "costOfCapital": 0.201897,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ITAU UNIBANCO HOLDING S.A.",
+      "metric": "ROE",
+      "ticker": "ITUB4",
+      "beta": {
+        "raw": 1.1093,
+        "adjusted": 1.072867,
+        "standardError": 0.0459,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.197943,
+      "costOfCapital": 0.197943,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PORTO SEGURO S.A.",
+      "metric": "ROE",
+      "ticker": "PSSA3",
+      "beta": {
+        "raw": 0.7832,
+        "adjusted": 0.855467,
+        "standardError": 0.0718,
+        "weeks": 260
+      },
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": 0.181703,
+      "costOfCapital": 0.181703,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ALLOS S.A.",
+      "metric": "ROIC",
+      "ticker": "ALOS3",
+      "beta": {
+        "raw": 1.3367,
+        "adjusted": 1.224467,
+        "standardError": 0.0707,
+        "weeks": 260
+      },
+      "marketCapBrl": 13628797505.5,
+      "grossDebtBrl": 6806450000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.666926,
+      "costOfEquity": 0.209268,
+      "costOfCapital": 0.173969,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ALPARGATAS S.A.",
+      "metric": "ROIC",
+      "ticker": "ALPA4",
+      "beta": {
+        "raw": 1.2059,
+        "adjusted": 1.137267,
+        "standardError": 0.1302,
+        "weeks": 260
+      },
+      "marketCapBrl": 6151574719.21,
+      "grossDebtBrl": 1547473000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.799005,
+      "costOfEquity": 0.202754,
+      "costOfCapital": 0.182762,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "metric": "ROIC",
+      "ticker": "ALUP11",
+      "beta": {
+        "raw": 0.7587,
+        "adjusted": 0.839133,
+        "standardError": 0.0475,
+        "weeks": 260
+      },
+      "marketCapBrl": 11259362735.13,
+      "grossDebtBrl": 15191041000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.425678,
+      "costOfEquity": 0.180483,
+      "costOfCapital": 0.136149,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "AMBEV S.A.",
+      "metric": "ROIC",
+      "ticker": "ABEV3",
+      "beta": {
+        "raw": 0.598,
+        "adjusted": 0.732,
+        "standardError": 0.0663,
+        "weeks": 260
+      },
+      "marketCapBrl": 231093140130.0,
+      "grossDebtBrl": 2714759000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.988389,
+      "costOfEquity": 0.17248,
+      "costOfCapital": 0.171677,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ANIMA HOLDING S.A.",
+      "metric": "ROIC",
+      "ticker": "ANIM3",
+      "beta": {
+        "raw": 2.5381,
+        "adjusted": 2.0254,
+        "standardError": 0.1795,
+        "weeks": 260
+      },
+      "marketCapBrl": 988822716.05,
+      "grossDebtBrl": 6053288000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.140416,
+      "costOfEquity": 0.269097,
+      "costOfCapital": 0.126572,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "metric": "ROIC",
+      "ticker": "ARML3",
+      "beta": {
+        "raw": 2.318,
+        "adjusted": 1.878667,
+        "standardError": 0.1675,
+        "weeks": 260
+      },
+      "marketCapBrl": 1421657195.34,
+      "grossDebtBrl": 3364708000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.297022,
+      "costOfEquity": 0.258136,
+      "costOfCapital": 0.149283,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "AUREN ENERGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "AURE3",
+      "beta": {
+        "raw": 0.8981,
+        "adjusted": 0.932067,
+        "standardError": 0.0737,
+        "weeks": 246
+      },
+      "marketCapBrl": 12514727300.0,
+      "grossDebtBrl": 23487723000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.347608,
+      "costOfEquity": 0.187425,
+      "costOfCapital": 0.132536,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "AXIA ENERGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "AXIA3",
+      "beta": {
+        "raw": 1.0171,
+        "adjusted": 1.0114,
+        "standardError": 0.0767,
+        "weeks": 260
+      },
+      "marketCapBrl": 140931037130.0,
+      "grossDebtBrl": 80230113000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.637232,
+      "costOfEquity": 0.193352,
+      "costOfCapital": 0.16068,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "AZZAS 2154 S.A.",
+      "metric": "ROIC",
+      "ticker": "AZZA3",
+      "beta": {
+        "raw": 1.5613,
+        "adjusted": 1.3742,
+        "standardError": 0.1365,
+        "weeks": 260
+      },
+      "marketCapBrl": 2808237738.27,
+      "grossDebtBrl": 3147496000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.471518,
+      "costOfEquity": 0.220453,
+      "costOfCapital": 0.158534,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "metric": "ROIC",
+      "ticker": "B3SA3",
+      "beta": {
+        "raw": 1.7911,
+        "adjusted": 1.5274,
+        "standardError": 0.0839,
+        "weeks": 260
+      },
+      "marketCapBrl": 76383570986.05,
+      "grossDebtBrl": 14962321000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.836201,
+      "costOfEquity": 0.231897,
+      "costOfCapital": 0.210831,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BEMOBI MOBILE TECH S.A.",
+      "metric": "ROIC",
+      "ticker": "BMOB3",
+      "beta": {
+        "raw": 1.2969,
+        "adjusted": 1.197933,
+        "standardError": 0.0898,
+        "weeks": 260
+      },
+      "marketCapBrl": 2082358610.86,
+      "grossDebtBrl": 41449000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.980484,
+      "costOfEquity": 0.207286,
+      "costOfCapital": 0.205256,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BOA SAFRA SEMENTES S.A.",
+      "metric": "ROIC",
+      "ticker": "SOJA3",
+      "beta": {
+        "raw": 0.9906,
+        "adjusted": 0.993733,
+        "standardError": 0.1096,
+        "weeks": 260
+      },
+      "marketCapBrl": 588228114.66,
+      "grossDebtBrl": 1927608000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.23381,
+      "costOfEquity": 0.192032,
+      "costOfCapital": 0.124039,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "BRADESPAR S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "BRAVA ENERGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "BRAV3",
+      "beta": {
+        "raw": 1.2464,
+        "adjusted": 1.164267,
+        "standardError": 0.1465,
+        "weeks": 260
+      },
+      "marketCapBrl": 4993838346.5,
+      "grossDebtBrl": 15022965000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.249482,
+      "costOfEquity": 0.204771,
+      "costOfCapital": 0.128608,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "C&A MODAS S.A.",
+      "metric": "ROIC",
+      "ticker": "CEAB3",
+      "beta": {
+        "raw": 2.1771,
+        "adjusted": 1.784733,
+        "standardError": 0.1767,
+        "weeks": 260
+      },
+      "marketCapBrl": 2072441861.0,
+      "grossDebtBrl": 924385000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.691545,
+      "costOfEquity": 0.25112,
+      "costOfCapital": 0.205521,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CAMIL ALIMENTOS S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+      "metric": "ROIC",
+      "ticker": "CMIG4",
+      "beta": {
+        "raw": 0.8894,
+        "adjusted": 0.926267,
+        "standardError": 0.0686,
+        "weeks": 260
+      },
+      "marketCapBrl": 37036111760.0,
+      "grossDebtBrl": 25065074000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.596383,
+      "costOfEquity": 0.186992,
+      "costOfCapital": 0.153209,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+      "metric": "ROIC",
+      "ticker": "FESA4",
+      "beta": {
+        "raw": 1.0604,
+        "adjusted": 1.040267,
+        "standardError": 0.0927,
+        "weeks": 260
+      },
+      "marketCapBrl": 1971907016.0,
+      "grossDebtBrl": 360784000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.845336,
+      "costOfEquity": 0.195508,
+      "costOfCapital": 0.181245,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+      "metric": "ROIC",
+      "ticker": "CPLE3",
+      "beta": {
+        "raw": 0.8798,
+        "adjusted": 0.919867,
+        "standardError": 0.0667,
+        "weeks": 260
+      },
+      "marketCapBrl": 45145820762.4,
+      "grossDebtBrl": 25389778000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.640043,
+      "costOfEquity": 0.186514,
+      "costOfCapital": 0.156557,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
+      "metric": "ROIC",
+      "ticker": "SBSP3",
+      "beta": {
+        "raw": 1.1105,
+        "adjusted": 1.073667,
+        "standardError": 0.0791,
+        "weeks": 260
+      },
+      "marketCapBrl": 96680214625.89,
+      "grossDebtBrl": 46436909000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.675532,
+      "costOfEquity": 0.198003,
+      "costOfCapital": 0.167272,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+      "metric": "ROIC",
+      "ticker": "CSMG3",
+      "beta": {
+        "raw": 1.0515,
+        "adjusted": 1.034333,
+        "standardError": 0.0886,
+        "weeks": 260
+      },
+      "marketCapBrl": 21863576460.0,
+      "grossDebtBrl": 9010720000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.708148,
+      "costOfEquity": 0.195065,
+      "costOfCapital": 0.16828,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+      "metric": "ROIC",
+      "ticker": "SAPR11",
+      "beta": {
+        "raw": 0.8459,
+        "adjusted": 0.897267,
+        "standardError": 0.0872,
+        "weeks": 260
+      },
+      "marketCapBrl": 10467616989.54,
+      "grossDebtBrl": 7306149000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.588936,
+      "costOfEquity": 0.184826,
+      "costOfCapital": 0.151309,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CIA SIDERURGICA NACIONAL",
+      "metric": "ROIC",
+      "ticker": "CSNA3",
+      "beta": {
+        "raw": 1.6283,
+        "adjusted": 1.418867,
+        "standardError": 0.1354,
+        "weeks": 260
+      },
+      "marketCapBrl": 3938499022.59,
+      "grossDebtBrl": 52388529000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.069922,
+      "costOfEquity": 0.223789,
+      "costOfCapital": 0.111716,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "ticker": "COGN3",
+      "beta": {
+        "raw": 1.9735,
+        "adjusted": 1.649,
+        "standardError": 0.1359,
+        "weeks": 260
+      },
+      "marketCapBrl": 3427668913.95,
+      "grossDebtBrl": 6599260000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.341846,
+      "costOfEquity": 0.24098,
+      "costOfCapital": 0.150359,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "metric": "ROIC",
+      "ticker": "CBAV3",
+      "beta": {
+        "raw": 0.9911,
+        "adjusted": 0.994067,
+        "standardError": 0.1737,
+        "weeks": 260
+      },
+      "marketCapBrl": 7474318040.0,
+      "grossDebtBrl": 4768087000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.610527,
+      "costOfEquity": 0.192057,
+      "costOfCapital": 0.157485,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CONSTRUTORA TENDA S.A.",
+      "metric": "ROIC",
+      "ticker": "TEND3",
+      "beta": {
+        "raw": 1.4374,
+        "adjusted": 1.2916,
+        "standardError": 0.2057,
+        "weeks": 260
+      },
+      "marketCapBrl": 1969828460.0,
+      "grossDebtBrl": 1226422000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.616294,
+      "costOfEquity": 0.214283,
+      "costOfCapital": 0.171694,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "COSAN S.A.",
+      "metric": "ROIC",
+      "ticker": "CSAN3",
+      "beta": {
+        "raw": 1.9322,
+        "adjusted": 1.621467,
+        "standardError": 0.1054,
+        "weeks": 260
+      },
+      "marketCapBrl": 12269033609.24,
+      "grossDebtBrl": 62504885000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.164082,
+      "costOfEquity": 0.238924,
+      "costOfCapital": 0.125545,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CPFL ENERGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "CPFE3",
+      "beta": {
+        "raw": 0.7609,
+        "adjusted": 0.8406,
+        "standardError": 0.0622,
+        "weeks": 260
+      },
+      "marketCapBrl": 48717317723.2,
+      "grossDebtBrl": 31466750000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.607569,
+      "costOfEquity": 0.180593,
+      "costOfCapital": 0.150257,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CSN MINERAÇÃO S.A.",
+      "metric": "ROIC",
+      "ticker": "CMIN3",
+      "beta": {
+        "raw": 0.8497,
+        "adjusted": 0.8998,
+        "standardError": 0.1126,
+        "weeks": 260
+      },
+      "marketCapBrl": 25978838123.92,
+      "grossDebtBrl": 8853649000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.745822,
+      "costOfEquity": 0.185015,
+      "costOfCapital": 0.164242,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "ticker": "CURY3",
+      "beta": {
+        "raw": 1.2255,
+        "adjusted": 1.150333,
+        "standardError": 0.1054,
+        "weeks": 260
+      },
+      "marketCapBrl": 8240273139.5,
+      "grossDebtBrl": 1778977000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.822444,
+      "costOfEquity": 0.20373,
+      "costOfCapital": 0.185896,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.",
+      "metric": "ROIC",
+      "ticker": "CVCB3",
+      "beta": {
+        "raw": 2.0309,
+        "adjusted": 1.687267,
+        "standardError": 0.1891,
+        "weeks": 260
+      },
+      "marketCapBrl": 322895124.56,
+      "grossDebtBrl": 402169000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.445333,
+      "costOfEquity": 0.243839,
+      "costOfCapital": 0.165881,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "CYRELA BRAZIL REALTY S.A.EMPREEND E PART",
+      "metric": "ROIC",
+      "ticker": "CYRE3",
+      "beta": {
+        "raw": 1.7625,
+        "adjusted": 1.508333,
+        "standardError": 0.113,
+        "weeks": 260
+      },
+      "marketCapBrl": 8668222590.0,
+      "grossDebtBrl": 9308160000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.482201,
+      "costOfEquity": 0.230472,
+      "costOfCapital": 0.164617,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "DESKTOP S.A.",
+      "metric": "ROIC",
+      "ticker": "DESK3",
+      "beta": {
+        "raw": 0.6279,
+        "adjusted": 0.751933,
+        "standardError": 0.1583,
+        "weeks": 260
+      },
+      "marketCapBrl": 2371807530.0,
+      "grossDebtBrl": 1699996000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.582496,
+      "costOfEquity": 0.173969,
+      "costOfCapital": 0.14446,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "DEXCO S.A.",
+      "metric": "ROIC",
+      "ticker": "DXCO3",
+      "beta": {
+        "raw": 1.5608,
+        "adjusted": 1.373867,
+        "standardError": 0.1065,
+        "weeks": 260
+      },
+      "marketCapBrl": 3767660500.0,
+      "grossDebtBrl": 7553431000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.3328,
+      "costOfEquity": 0.220428,
+      "costOfCapital": 0.142273,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "DIAGNOSTICOS DA AMERICA S.A.",
+      "metric": "ROIC",
+      "ticker": "DASA3",
+      "beta": {
+        "raw": 1.7187,
+        "adjusted": 1.479133,
+        "standardError": 0.2066,
+        "weeks": 260
+      },
+      "marketCapBrl": 3460183812.08,
+      "grossDebtBrl": 6233934000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.356936,
+      "costOfEquity": 0.228291,
+      "costOfCapital": 0.147907,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS",
+      "metric": "ROIC",
+      "ticker": "PNVL3",
+      "beta": {
+        "raw": 1.4061,
+        "adjusted": 1.270733,
+        "standardError": 0.0901,
+        "weeks": 260
+      },
+      "marketCapBrl": 1696524817.62,
+      "grossDebtBrl": 1344414000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.557895,
+      "costOfEquity": 0.212724,
+      "costOfCapital": 0.164343,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "DIRECIONAL ENGENHARIA S.A.",
+      "metric": "ROIC",
+      "ticker": "DIRR3",
+      "beta": {
+        "raw": 1.3577,
+        "adjusted": 1.238467,
+        "standardError": 0.1114,
+        "weeks": 260
+      },
+      "marketCapBrl": 4867269712.2,
+      "grossDebtBrl": 3062018000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.613834,
+      "costOfEquity": 0.210313,
+      "costOfCapital": 0.168985,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "ticker": "ECOR3",
+      "beta": {
+        "raw": 2.2611,
+        "adjusted": 1.840733,
+        "standardError": 0.1289,
+        "weeks": 260
+      },
+      "marketCapBrl": 4771960060.0,
+      "grossDebtBrl": 30817882000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.134082,
+      "costOfEquity": 0.255303,
+      "costOfCapital": 0.123672,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "EMBRAER S.A.",
+      "metric": "ROIC",
+      "ticker": "EMBJ3",
+      "beta": {
+        "raw": 0.2875,
+        "adjusted": 0.525,
+        "standardError": 0.131,
+        "weeks": 260
+      },
+      "marketCapBrl": 82195356510.0,
+      "grossDebtBrl": 11936433000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.873194,
+      "costOfEquity": 0.157018,
+      "costOfCapital": 0.150205,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+      "metric": "ROIC",
+      "ticker": "PGMN3",
+      "beta": {
+        "raw": 2.0151,
+        "adjusted": 1.676733,
+        "standardError": 0.1445,
+        "weeks": 260
+      },
+      "marketCapBrl": 1720960389.6,
+      "grossDebtBrl": 1607890000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.516983,
+      "costOfEquity": 0.243052,
+      "costOfCapital": 0.175545,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ENERGISA S.A.",
+      "metric": "ROIC",
+      "ticker": "ENGI11",
+      "beta": {
+        "raw": 1.1984,
+        "adjusted": 1.132267,
+        "standardError": 0.0716,
+        "weeks": 260
+      },
+      "marketCapBrl": 26007538653.1,
+      "grossDebtBrl": 41691252000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.384165,
+      "costOfEquity": 0.20238,
+      "costOfCapital": 0.141357,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ENEVA S.A",
+      "metric": "ROIC",
+      "ticker": "ENEV3",
+      "beta": {
+        "raw": 1.0043,
+        "adjusted": 1.002867,
+        "standardError": 0.0807,
+        "weeks": 260
+      },
+      "marketCapBrl": 51965103960.0,
+      "grossDebtBrl": 24106221000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.68311,
+      "costOfEquity": 0.192714,
+      "costOfCapital": 0.164377,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ENGIE BRASIL ENERGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "EGIE3",
+      "beta": {
+        "raw": 0.6701,
+        "adjusted": 0.780067,
+        "standardError": 0.0547,
+        "weeks": 260
+      },
+      "marketCapBrl": 37095032008.8,
+      "grossDebtBrl": 29844136000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.55416,
+      "costOfEquity": 0.176071,
+      "costOfCapital": 0.143622,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "EQUATORIAL S.A.",
+      "metric": "ROIC",
+      "ticker": "EQTL3",
+      "beta": {
+        "raw": 1.1508,
+        "adjusted": 1.100533,
+        "standardError": 0.0648,
+        "weeks": 260
+      },
+      "marketCapBrl": 43840503994.98,
+      "grossDebtBrl": 64120886000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.406076,
+      "costOfEquity": 0.20001,
+      "costOfCapital": 0.142566,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+      "metric": "ROIC",
+      "ticker": "EVEN3",
+      "beta": {
+        "raw": 1.59,
+        "adjusted": 1.393333,
+        "standardError": 0.118,
+        "weeks": 260
+      },
+      "marketCapBrl": 541644607.14,
+      "grossDebtBrl": 1471234000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.26909,
+      "costOfEquity": 0.221882,
+      "costOfCapital": 0.135202,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "ticker": "EZTC3",
+      "beta": {
+        "raw": 1.7727,
+        "adjusted": 1.515133,
+        "standardError": 0.1252,
+        "weeks": 260
+      },
+      "marketCapBrl": 2643231527.31,
+      "grossDebtBrl": 1864411000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.586389,
+      "costOfEquity": 0.23098,
+      "costOfCapital": 0.178166,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "FLEURY S.A.",
+      "metric": "ROIC",
+      "ticker": "FLRY3",
+      "beta": {
+        "raw": 1.0561,
+        "adjusted": 1.0374,
+        "standardError": 0.0753,
+        "weeks": 260
+      },
+      "marketCapBrl": 11889105168.96,
+      "grossDebtBrl": 6421965000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.649285,
+      "costOfEquity": 0.195294,
+      "costOfCapital": 0.163027,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "FRASLE MOBILITY S.A.",
+      "metric": "ROIC",
+      "ticker": "FRAS3",
+      "beta": {
+        "raw": 1.0148,
+        "adjusted": 1.009867,
+        "standardError": 0.0915,
+        "weeks": 260
+      },
+      "marketCapBrl": 5429089650.0,
+      "grossDebtBrl": 2614286000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.674977,
+      "costOfEquity": 0.193237,
+      "costOfCapital": 0.164002,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GERDAU S.A.",
+      "metric": "ROIC",
+      "ticker": "GGBR4",
+      "beta": {
+        "raw": 0.5994,
+        "adjusted": 0.732933,
+        "standardError": 0.0918,
+        "weeks": 260
+      },
+      "marketCapBrl": 45867055310.18,
+      "grossDebtBrl": 13729226000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.769629,
+      "costOfEquity": 0.17255,
+      "costOfCapital": 0.156595,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "metric": "ROIC",
+      "ticker": "GGPS3",
+      "beta": {
+        "raw": 1.4917,
+        "adjusted": 1.3278,
+        "standardError": 0.0994,
+        "weeks": 260
+      },
+      "marketCapBrl": 8163002783.95,
+      "grossDebtBrl": 6163560000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.569781,
+      "costOfEquity": 0.216987,
+      "costOfCapital": 0.168072,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GRENDENE S.A.",
+      "metric": "ROIC",
+      "ticker": "GRND3",
+      "beta": {
+        "raw": 1.0755,
+        "adjusted": 1.050333,
+        "standardError": 0.0796,
+        "weeks": 260
+      },
+      "marketCapBrl": 3184624800.0,
+      "grossDebtBrl": 293603000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.915588,
+      "costOfEquity": 0.19626,
+      "costOfCapital": 0.188412,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GRUPO MATEUS S.A.",
+      "metric": "ROIC",
+      "ticker": "GMAT3",
+      "beta": {
+        "raw": 1.4125,
+        "adjusted": 1.275,
+        "standardError": 0.1145,
+        "weeks": 260
+      },
+      "marketCapBrl": 9807258456.8,
+      "grossDebtBrl": 2727153000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.782427,
+      "costOfEquity": 0.213042,
+      "costOfCapital": 0.189163,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GRUPO SBF S.A.",
+      "metric": "ROIC",
+      "ticker": "SBFG3",
+      "beta": {
+        "raw": 2.2206,
+        "adjusted": 1.813733,
+        "standardError": 0.1539,
+        "weeks": 260
+      },
+      "marketCapBrl": 862683337.56,
+      "grossDebtBrl": 3182139000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.213281,
+      "costOfEquity": 0.253286,
+      "costOfCapital": 0.135281,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "metric": "ROIC",
+      "ticker": "RIAA3",
+      "beta": {
+        "raw": 2.2905,
+        "adjusted": 1.860333,
+        "standardError": 0.1498,
+        "weeks": 260
+      },
+      "marketCapBrl": 2643703977.94,
+      "grossDebtBrl": 2477964000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.51618,
+      "costOfEquity": 0.256767,
+      "costOfCapital": 0.182512,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "metric": "ROIC",
+      "ticker": "HAPV3",
+      "beta": {
+        "raw": 1.8997,
+        "adjusted": 1.5998,
+        "standardError": 0.1791,
+        "weeks": 260
+      },
+      "marketCapBrl": 2451537568.8,
+      "grossDebtBrl": 13009350000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.158564,
+      "costOfEquity": 0.237305,
+      "costOfCapital": 0.12454,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "metric": "ROIC",
+      "ticker": "HBSA3",
+      "beta": {
+        "raw": 1.3076,
+        "adjusted": 1.205067,
+        "standardError": 0.1307,
+        "weeks": 260
+      },
+      "marketCapBrl": 4720525540.0,
+      "grossDebtBrl": 3194346000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.596412,
+      "costOfEquity": 0.207819,
+      "costOfCapital": 0.165632,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "HYPERA S.A.",
+      "metric": "ROIC",
+      "ticker": "HYPE3",
+      "beta": {
+        "raw": 0.9163,
+        "adjusted": 0.9442,
+        "standardError": 0.0821,
+        "weeks": 260
+      },
+      "marketCapBrl": 15727269634.7,
+      "grossDebtBrl": 7638623000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.673087,
+      "costOfEquity": 0.188332,
+      "costOfCapital": 0.16053,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "IGUATEMI S.A.",
+      "metric": "ROIC",
+      "ticker": "IGTI11",
+      "beta": {
+        "raw": 1.3261,
+        "adjusted": 1.2174,
+        "standardError": 0.0717,
+        "weeks": 260
+      },
+      "marketCapBrl": 6736143208.32,
+      "grossDebtBrl": 3990386000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.627989,
+      "costOfEquity": 0.20874,
+      "costOfCapital": 0.169511,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "INTELBRAS S.A. IND. DE TELECOMUNICAÇÃO ELETRÔNICA BRASILEIRA",
+      "metric": "ROIC",
+      "ticker": "INTB3",
+      "beta": {
+        "raw": 1.1156,
+        "adjusted": 1.077067,
+        "standardError": 0.1127,
+        "weeks": 260
+      },
+      "marketCapBrl": 5169935538.0,
+      "grossDebtBrl": 889217000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.853244,
+      "costOfEquity": 0.198257,
+      "costOfCapital": 0.18432,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "IOCHPE MAXION S.A.",
+      "metric": "ROIC",
+      "ticker": "MYPK3",
+      "beta": {
+        "raw": 0.8302,
+        "adjusted": 0.8868,
+        "standardError": 0.103,
+        "weeks": 260
+      },
+      "marketCapBrl": 1545626400.0,
+      "grossDebtBrl": 5630272000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.215391,
+      "costOfEquity": 0.184044,
+      "costOfCapital": 0.120684,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "IRANI PAPEL E EMBALAGEM S.A.",
+      "metric": "ROIC",
+      "ticker": "RANI3",
+      "beta": {
+        "raw": 0.4568,
+        "adjusted": 0.637867,
+        "standardError": 0.0795,
+        "weeks": 260
+      },
+      "marketCapBrl": 1633026680.0,
+      "grossDebtBrl": 2502640000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.394864,
+      "costOfEquity": 0.165449,
+      "costOfCapital": 0.127834,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ISA ENERGIA BRASIL",
+      "metric": "ROIC",
+      "ticker": "ISAE4",
+      "beta": {
+        "raw": 0.6595,
+        "adjusted": 0.773,
+        "standardError": 0.0514,
+        "weeks": 260
+      },
+      "marketCapBrl": 21095664021.56,
+      "grossDebtBrl": 19805387000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.515773,
+      "costOfEquity": 0.175543,
+      "costOfCapital": 0.140556,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ITAÚSA S.A.",
+      "metric": "ROIC",
+      "ticker": "ITSA4",
+      "beta": {
+        "raw": 1.0709,
+        "adjusted": 1.047267,
+        "standardError": 0.0392,
+        "weeks": 260
+      },
+      "marketCapBrl": 144949926220.0,
+      "grossDebtBrl": 10632000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.931663,
+      "costOfEquity": 0.196031,
+      "costOfCapital": 0.189693,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "JHSF PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "ticker": "JHSF3",
+      "beta": {
+        "raw": 1.6477,
+        "adjusted": 1.4318,
+        "standardError": 0.1067,
+        "weeks": 260
+      },
+      "marketCapBrl": 6455180675.44,
+      "grossDebtBrl": 6486986000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.498771,
+      "costOfEquity": 0.224755,
+      "costOfCapital": 0.163873,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "JSL S.A.",
+      "metric": "ROIC",
+      "ticker": "JSLG3",
+      "beta": {
+        "raw": 2.1253,
+        "adjusted": 1.7502,
+        "standardError": 0.1442,
+        "weeks": 260
+      },
+      "marketCapBrl": 1755018839.55,
+      "grossDebtBrl": 8019498000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.17955,
+      "costOfEquity": 0.24854,
+      "costOfCapital": 0.12937,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "KEPLER WEBER S.A.",
+      "metric": "ROIC",
+      "ticker": "KEPL3",
+      "beta": {
+        "raw": 1.0985,
+        "adjusted": 1.065667,
+        "standardError": 0.1105,
+        "weeks": 260
+      },
+      "marketCapBrl": 1297699805.99,
+      "grossDebtBrl": 350094000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.787538,
+      "costOfEquity": 0.197405,
+      "costOfCapital": 0.177409,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "KLABIN S.A.",
+      "metric": "ROIC",
+      "ticker": "KLBN11",
+      "beta": {
+        "raw": 0.3632,
+        "adjusted": 0.575467,
+        "standardError": 0.0722,
+        "weeks": 260
+      },
+      "marketCapBrl": 17187861900.73,
+      "grossDebtBrl": 34993433000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.329387,
+      "costOfEquity": 0.160787,
+      "costOfCapital": 0.122229,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+      "metric": "ROIC",
+      "ticker": "LAVV3",
+      "beta": {
+        "raw": 1.6477,
+        "adjusted": 1.4318,
+        "standardError": 0.1063,
+        "weeks": 260
+      },
+      "marketCapBrl": 1666874366.08,
+      "grossDebtBrl": 1544712000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.519019,
+      "costOfEquity": 0.224755,
+      "costOfCapital": 0.166333,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LOCALIZA RENT A CAR S.A.",
+      "metric": "ROIC",
+      "ticker": "RENT3",
+      "beta": {
+        "raw": 1.7182,
+        "adjusted": 1.4788,
+        "standardError": 0.0967,
+        "weeks": 260
+      },
+      "marketCapBrl": 32308506265.21,
+      "grossDebtBrl": 45315707000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.416217,
+      "costOfEquity": 0.228266,
+      "costOfCapital": 0.155307,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES",
+      "metric": "ROIC",
+      "ticker": "LOGG3",
+      "beta": {
+        "raw": 1.2946,
+        "adjusted": 1.1964,
+        "standardError": 0.106,
+        "weeks": 260
+      },
+      "marketCapBrl": 1681786680.0,
+      "grossDebtBrl": 2157235000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.438077,
+      "costOfEquity": 0.207171,
+      "costOfCapital": 0.148798,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LOJAS QUERO QUERO S.A.",
+      "metric": "ROIC",
+      "ticker": "LJQQ3",
+      "beta": {
+        "raw": 2.7905,
+        "adjusted": 2.193667,
+        "standardError": 0.1932,
+        "weeks": 260
+      },
+      "marketCapBrl": 221401190.0,
+      "grossDebtBrl": 1732958000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.113286,
+      "costOfEquity": 0.281667,
+      "costOfCapital": 0.123498,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LOJAS RENNER S.A.",
+      "metric": "ROIC",
+      "ticker": "LREN3",
+      "beta": {
+        "raw": 1.6151,
+        "adjusted": 1.410067,
+        "standardError": 0.1091,
+        "weeks": 260
+      },
+      "marketCapBrl": 8149796240.0,
+      "grossDebtBrl": 847129000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.905842,
+      "costOfEquity": 0.223132,
+      "costOfCapital": 0.211848,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "LWSA S/A",
+      "metric": "ROIC",
+      "ticker": "LWSA3",
+      "beta": {
+        "raw": 1.8947,
+        "adjusted": 1.596467,
+        "standardError": 0.162,
+        "weeks": 260
+      },
+      "marketCapBrl": 1707264944.67,
+      "grossDebtBrl": 83552000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.953344,
+      "costOfEquity": 0.237056,
+      "costOfCapital": 0.230815,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+      "metric": "ROIC",
+      "ticker": "MDIA3",
+      "beta": {
+        "raw": 0.8572,
+        "adjusted": 0.9048,
+        "standardError": 0.12,
+        "weeks": 260
+      },
+      "marketCapBrl": 5157918302.78,
+      "grossDebtBrl": 1480484000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.776982,
+      "costOfEquity": 0.185389,
+      "costOfCapital": 0.167079,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MAGAZINE LUIZA S.A.",
+      "metric": "ROIC",
+      "ticker": "MGLU3",
+      "beta": {
+        "raw": 2.6603,
+        "adjusted": 2.106867,
+        "standardError": 0.1955,
+        "weeks": 260
+      },
+      "marketCapBrl": 6950155322.88,
+      "grossDebtBrl": 5161013000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.573863,
+      "costOfEquity": 0.275183,
+      "costOfCapital": 0.201933,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MAHLE METAL LEVE S.A.",
+      "metric": "ROIC",
+      "ticker": "LEVE3",
+      "beta": {
+        "raw": 0.7341,
+        "adjusted": 0.822733,
+        "standardError": 0.088,
+        "weeks": 260
+      },
+      "marketCapBrl": 4345380340.0,
+      "grossDebtBrl": 1380685000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.758877,
+      "costOfEquity": 0.179258,
+      "costOfCapital": 0.16094,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MARCOPOLO S.A.",
+      "metric": "ROIC",
+      "ticker": "POMO4",
+      "beta": {
+        "raw": 0.9617,
+        "adjusted": 0.974467,
+        "standardError": 0.1059,
+        "weeks": 260
+      },
+      "marketCapBrl": 3780243724.83,
+      "grossDebtBrl": 3465732000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.521703,
+      "costOfEquity": 0.190593,
+      "costOfCapital": 0.148836,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MARFRIG GLOBAL FOODS S.A.",
+      "metric": "ROIC",
+      "ticker": "MBRF3",
+      "beta": {
+        "raw": 0.996,
+        "adjusted": 0.997333,
+        "standardError": 0.1615,
+        "weeks": 260
+      },
+      "marketCapBrl": 25319593111.97,
+      "grossDebtBrl": 72622232000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.258517,
+      "costOfEquity": 0.192301,
+      "costOfCapital": 0.126301,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "METALURGICA GERDAU S.A.",
+      "metric": "ROIC",
+      "ticker": "GOAU4",
+      "beta": {
+        "raw": 0.6293,
+        "adjusted": 0.752867,
+        "standardError": 0.0886,
+        "weeks": 260
+      },
+      "marketCapBrl": 14089187601.36,
+      "grossDebtBrl": 13729226000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.50647,
+      "costOfEquity": 0.174039,
+      "costOfCapital": 0.139122,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "metric": "ROIC",
+      "ticker": "MILS3",
+      "beta": {
+        "raw": 0.896,
+        "adjusted": 0.930667,
+        "standardError": 0.1007,
+        "weeks": 260
+      },
+      "marketCapBrl": 3791939840.0,
+      "grossDebtBrl": 1879926000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.668552,
+      "costOfEquity": 0.187321,
+      "costOfCapital": 0.159469,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MINERVA S.A.",
+      "metric": "ROIC",
+      "ticker": "BEEF3",
+      "beta": {
+        "raw": 1.0845,
+        "adjusted": 1.056333,
+        "standardError": 0.1436,
+        "weeks": 260
+      },
+      "marketCapBrl": 3778445149.47,
+      "grossDebtBrl": 29061592000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.115056,
+      "costOfEquity": 0.196708,
+      "costOfCapital": 0.114038,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+      "metric": "ROIC",
+      "ticker": "MOTV3",
+      "beta": {
+        "raw": 1.2664,
+        "adjusted": 1.1776,
+        "standardError": 0.0659,
+        "weeks": 260
+      },
+      "marketCapBrl": 31877638598.52,
+      "grossDebtBrl": 40382000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.441154,
+      "costOfEquity": 0.205767,
+      "costOfCapital": 0.148498,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MOURA DUBEUX ENGENHARIA S/A",
+      "metric": "ROIC",
+      "ticker": "MDNE3",
+      "beta": {
+        "raw": 1.891,
+        "adjusted": 1.594,
+        "standardError": 0.1238,
+        "weeks": 260
+      },
+      "marketCapBrl": 1669422038.86,
+      "grossDebtBrl": 975645000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.631145,
+      "costOfEquity": 0.236872,
+      "costOfCapital": 0.1876,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MOVIDA PARTICIPACOES SA",
+      "metric": "ROIC",
+      "ticker": "MOVI3",
+      "beta": {
+        "raw": 2.7381,
+        "adjusted": 2.158733,
+        "standardError": 0.1794,
+        "weeks": 260
+      },
+      "marketCapBrl": 2700661056.73,
+      "grossDebtBrl": 24123879000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.100679,
+      "costOfEquity": 0.279057,
+      "costOfCapital": 0.120986,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MRV ENGENHARIA E PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "ticker": "MRVE3",
+      "beta": {
+        "raw": 1.8889,
+        "adjusted": 1.5926,
+        "standardError": 0.1532,
+        "weeks": 260
+      },
+      "marketCapBrl": 2662209550.0,
+      "grossDebtBrl": 8543782000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.23757,
+      "costOfEquity": 0.236767,
+      "costOfCapital": 0.135,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "metric": "ROIC",
+      "ticker": "MULT3",
+      "beta": {
+        "raw": 1.2725,
+        "adjusted": 1.181667,
+        "standardError": 0.072,
+        "weeks": 260
+      },
+      "marketCapBrl": 13775922350.08,
+      "grossDebtBrl": 5371393000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.71947,
+      "costOfEquity": 0.206071,
+      "costOfCapital": 0.177238,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "MÉLIUZ S.A.",
+      "metric": "ROIC",
+      "ticker": "CASH3",
+      "beta": {
+        "raw": 1.148,
+        "adjusted": 1.098667,
+        "standardError": 0.2072,
+        "weeks": 260
+      },
+      "marketCapBrl": 377865446.4,
+      "grossDebtBrl": 0,
+      "debtDate": "2026-09-30",
+      "equityWeight": 1.0,
+      "costOfEquity": 0.19987,
+      "costOfCapital": 0.19987,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "NATURA COSMÉTICOS S.A.",
+      "metric": "ROIC",
+      "ticker": "NATU3",
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Menos de 104 semanas de negociação para medir o beta.",
+      "gap": "Menos de 104 semanas de negociação para medir o beta."
+    },
+    {
+      "name": "OCEANPACT SERVIÇOS MARITIMOS S.A.",
+      "metric": "ROIC",
+      "ticker": "OPCT3",
+      "beta": {
+        "raw": 1.0399,
+        "adjusted": 1.0266,
+        "standardError": 0.1397,
+        "weeks": 260
+      },
+      "marketCapBrl": 3917670089.76,
+      "grossDebtBrl": 5732578000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.405966,
+      "costOfEquity": 0.194487,
+      "costOfCapital": 0.140313,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+      "metric": "ROIC",
+      "ticker": "ORVR3",
+      "beta": {
+        "raw": 1.2222,
+        "adjusted": 1.148133,
+        "standardError": 0.093,
+        "weeks": 260
+      },
+      "marketCapBrl": 9843391559.68,
+      "grossDebtBrl": 4145840000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.703641,
+      "costOfEquity": 0.203566,
+      "costOfCapital": 0.173848,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "metric": "ROIC",
+      "ticker": "PETR4",
+      "beta": {
+        "raw": 0.8501,
+        "adjusted": 0.900067,
+        "standardError": 0.0942,
+        "weeks": 260
+      },
+      "marketCapBrl": 568471841149.86,
+      "grossDebtBrl": 362505000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.610619,
+      "costOfEquity": 0.185035,
+      "costOfCapital": 0.153205,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PETRORECÔNCAVO S.A.",
+      "metric": "ROIC",
+      "ticker": "RECV3",
+      "beta": {
+        "raw": 1.0149,
+        "adjusted": 1.009933,
+        "standardError": 0.1123,
+        "weeks": 260
+      },
+      "marketCapBrl": 2920147153.7,
+      "grossDebtBrl": 3214428000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.476015,
+      "costOfEquity": 0.193242,
+      "costOfCapital": 0.146108,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+      "metric": "ROIC",
+      "ticker": "PLPL3",
+      "beta": {
+        "raw": 1.5996,
+        "adjusted": 1.399733,
+        "standardError": 0.1469,
+        "weeks": 260
+      },
+      "marketCapBrl": 879205547.4,
+      "grossDebtBrl": 1105901000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.442901,
+      "costOfEquity": 0.22236,
+      "costOfCapital": 0.156026,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "POSITIVO TECNOLOGIA S.A.",
+      "metric": "ROIC",
+      "ticker": "POSI3",
+      "beta": {
+        "raw": 1.6975,
+        "adjusted": 1.465,
+        "standardError": 0.1436,
+        "weeks": 260
+      },
+      "marketCapBrl": 461108430.0,
+      "grossDebtBrl": 1243240000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.270548,
+      "costOfEquity": 0.227236,
+      "costOfCapital": 0.136823,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "metric": "ROIC",
+      "ticker": "PRNR3",
+      "beta": {
+        "raw": 1.3198,
+        "adjusted": 1.2132,
+        "standardError": 0.1239,
+        "weeks": 260
+      },
+      "marketCapBrl": 608394394.52,
+      "grossDebtBrl": 1006253000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.376797,
+      "costOfEquity": 0.208426,
+      "costOfCapital": 0.142905,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "PRIO S.A.",
+      "metric": "ROIC",
+      "ticker": "PRIO3",
+      "beta": {
+        "raw": 0.6792,
+        "adjusted": 0.786133,
+        "standardError": 0.1138,
+        "weeks": 260
+      },
+      "marketCapBrl": 44778046475.18,
+      "grossDebtBrl": 24931289000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.642354,
+      "costOfEquity": 0.176524,
+      "costOfCapital": 0.150332,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "metric": "ROIC",
+      "ticker": "QUAL3",
+      "beta": {
+        "raw": 1.7084,
+        "adjusted": 1.472267,
+        "standardError": 0.1857,
+        "weeks": 260
+      },
+      "marketCapBrl": 473760330.96,
+      "grossDebtBrl": 1211071000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.281192,
+      "costOfEquity": 0.227778,
+      "costOfCapital": 0.138295,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "RAIA DROGASIL S.A.",
+      "metric": "ROIC",
+      "ticker": "RADL3",
+      "beta": {
+        "raw": 1.0923,
+        "adjusted": 1.061533,
+        "standardError": 0.1044,
+        "weeks": 260
+      },
+      "marketCapBrl": 28029035879.11,
+      "grossDebtBrl": 3505881000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.888825,
+      "costOfEquity": 0.197097,
+      "costOfCapital": 0.186668,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "RANDONCORP S.A.",
+      "metric": "ROIC",
+      "ticker": "RAPT4",
+      "beta": {
+        "raw": 1.6153,
+        "adjusted": 1.4102,
+        "standardError": 0.1208,
+        "weeks": 260
+      },
+      "marketCapBrl": 1376399820.0,
+      "grossDebtBrl": 8959698000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.133164,
+      "costOfEquity": 0.223142,
+      "costOfCapital": 0.11925,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "REDE D'OR SÃO LUIZ S.A.",
+      "metric": "ROIC",
+      "ticker": "RDOR3",
+      "beta": {
+        "raw": 1.4252,
+        "adjusted": 1.283467,
+        "standardError": 0.0879,
+        "weeks": 260
+      },
+      "marketCapBrl": 79605117363.36,
+      "grossDebtBrl": 49660736000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.615825,
+      "costOfEquity": 0.213675,
+      "costOfCapital": 0.171268,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "RUMO S.A.",
+      "metric": "ROIC",
+      "ticker": "RAIL3",
+      "beta": {
+        "raw": 1.0746,
+        "adjusted": 1.049733,
+        "standardError": 0.0826,
+        "weeks": 260
+      },
+      "marketCapBrl": 29390522457.02,
+      "grossDebtBrl": 24440846000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.545974,
+      "costOfEquity": 0.196215,
+      "costOfCapital": 0.154025,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "SAO MARTINHO S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "SENDAS DISTRIBUIDORA S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações.",
+      "gap": "Sem patrimônio positivo no balanço para confirmar a escala da quantidade de ações."
+    },
+    {
+      "name": "SER EDUCACIONAL S.A.",
+      "metric": "ROIC",
+      "ticker": "SEER3",
+      "beta": {
+        "raw": 1.674,
+        "adjusted": 1.449333,
+        "standardError": 0.1622,
+        "weeks": 260
+      },
+      "marketCapBrl": 1522510730.87,
+      "grossDebtBrl": 648303000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.701355,
+      "costOfEquity": 0.226065,
+      "costOfCapital": 0.189399,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "SIMPAR S.A.",
+      "metric": "ROIC",
+      "ticker": "SIMH3",
+      "beta": {
+        "raw": 2.782,
+        "adjusted": 2.188,
+        "standardError": 0.1637,
+        "weeks": 260
+      },
+      "marketCapBrl": 3321590365.79,
+      "grossDebtBrl": 58380754000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.053832,
+      "costOfEquity": 0.281244,
+      "costOfCapital": 0.11287,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "SLC AGRICOLA S.A.",
+      "metric": "ROIC",
+      "ticker": "SLCE3",
+      "beta": {
+        "raw": 0.4197,
+        "adjusted": 0.613133,
+        "standardError": 0.0946,
+        "weeks": 260
+      },
+      "marketCapBrl": 8481723701.4,
+      "grossDebtBrl": 8463210000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.500546,
+      "costOfEquity": 0.163601,
+      "costOfCapital": 0.133478,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "metric": "ROIC",
+      "ticker": "SMFT3",
+      "beta": {
+        "raw": 1.6335,
+        "adjusted": 1.422333,
+        "standardError": 0.114,
+        "weeks": 260
+      },
+      "marketCapBrl": 12162008498.06,
+      "grossDebtBrl": 8127001000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.599438,
+      "costOfEquity": 0.224048,
+      "costOfCapital": 0.175677,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "SUZANO S.A.",
+      "metric": "ROIC",
+      "ticker": "SUZB3",
+      "beta": {
+        "raw": -0.0415,
+        "adjusted": 0.305667,
+        "standardError": 0.096,
+        "weeks": 260
+      },
+      "marketCapBrl": 59570592123.14,
+      "grossDebtBrl": 97842847000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.378434,
+      "costOfEquity": 0.140633,
+      "costOfCapital": 0.117422,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TEGMA GESTAO LOGISTICA S.A.",
+      "metric": "ROIC",
+      "ticker": "TGMA3",
+      "beta": {
+        "raw": 1.171,
+        "adjusted": 1.114,
+        "standardError": 0.0959,
+        "weeks": 260
+      },
+      "marketCapBrl": 2042092798.84,
+      "grossDebtBrl": 236076000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.896375,
+      "costOfEquity": 0.201016,
+      "costOfCapital": 0.190889,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TELEFÔNICA BRASIL S.A",
+      "metric": "ROIC",
+      "ticker": "VIVT3",
+      "beta": {
+        "raw": 0.5206,
+        "adjusted": 0.6804,
+        "standardError": 0.0655,
+        "weeks": 260
+      },
+      "marketCapBrl": 115361389307.2,
+      "grossDebtBrl": 20998689000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.846006,
+      "costOfEquity": 0.168626,
+      "costOfCapital": 0.158565,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TIM S.A.",
+      "metric": "ROIC",
+      "ticker": "TIMS3",
+      "beta": {
+        "raw": 0.5179,
+        "adjusted": 0.6786,
+        "standardError": 0.0764,
+        "weeks": 260
+      },
+      "marketCapBrl": 51884991242.57,
+      "grossDebtBrl": 1975228000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.963327,
+      "costOfEquity": 0.168491,
+      "costOfCapital": 0.1661,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TOTVS S.A.",
+      "metric": "ROIC",
+      "ticker": "TOTS3",
+      "beta": {
+        "raw": 1.1924,
+        "adjusted": 1.128267,
+        "standardError": 0.1013,
+        "weeks": 260
+      },
+      "marketCapBrl": 17499125636.88,
+      "grossDebtBrl": 4826459000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.783815,
+      "costOfEquity": 0.202082,
+      "costOfCapital": 0.180724,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TRACK & FIELD CO S.A.",
+      "metric": "ROIC",
+      "ticker": null,
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Só a ação preferencial é negociada, e a ordinária tem outro direito econômico. Valor de mercado em revisão.",
+      "gap": "Só a ação preferencial é negociada, e a ordinária tem outro direito econômico. Valor de mercado em revisão."
+    },
+    {
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "metric": "ROIC",
+      "ticker": "TAEE11",
+      "beta": {
+        "raw": 0.6129,
+        "adjusted": 0.741933,
+        "standardError": 0.0476,
+        "weeks": 260
+      },
+      "marketCapBrl": 13404456090.0,
+      "grossDebtBrl": 13586328000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.496631,
+      "costOfEquity": 0.173222,
+      "costOfCapital": 0.138021,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TRÊS TENTOS AGROINDUSTRIAL S/A",
+      "metric": "ROIC",
+      "ticker": "TTEN3",
+      "beta": {
+        "raw": 1.1505,
+        "adjusted": 1.100333,
+        "standardError": 0.1216,
+        "weeks": 260
+      },
+      "marketCapBrl": 5731953322.62,
+      "grossDebtBrl": 5430049000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.513524,
+      "costOfEquity": 0.199995,
+      "costOfCapital": 0.15295,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "TUPY S.A.",
+      "metric": "ROIC",
+      "ticker": "TUPY3",
+      "beta": {
+        "raw": 0.9876,
+        "adjusted": 0.991733,
+        "standardError": 0.107,
+        "weeks": 260
+      },
+      "marketCapBrl": 2701875400.0,
+      "grossDebtBrl": 4160552000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.39372,
+      "costOfEquity": 0.191882,
+      "costOfCapital": 0.138171,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "ULTRAPAR PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "ticker": "UGPA3",
+      "beta": {
+        "raw": 1.1022,
+        "adjusted": 1.068133,
+        "standardError": 0.0829,
+        "weeks": 260
+      },
+      "marketCapBrl": 34458848459.88,
+      "grossDebtBrl": 19957857000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.63324,
+      "costOfEquity": 0.19759,
+      "costOfCapital": 0.163004,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "metric": "ROIC",
+      "ticker": "UNIP6",
+      "beta": {
+        "raw": 0.6834,
+        "adjusted": 0.788933,
+        "standardError": 0.0834,
+        "weeks": 260
+      },
+      "marketCapBrl": 4703632328.84,
+      "grossDebtBrl": 3649377000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.563106,
+      "costOfEquity": 0.176733,
+      "costOfCapital": 0.144646,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "UNIÃO PET PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "ticker": "AUAU3",
+      "beta": null,
+      "marketCapBrl": null,
+      "grossDebtBrl": null,
+      "debtDate": null,
+      "equityWeight": null,
+      "costOfEquity": null,
+      "costOfCapital": null,
+      "betaGap": "Menos de 104 semanas de negociação para medir o beta.",
+      "gap": "Menos de 104 semanas de negociação para medir o beta."
+    },
+    {
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "metric": "ROIC",
+      "ticker": "USIM5",
+      "beta": {
+        "raw": 0.9378,
+        "adjusted": 0.958533,
+        "standardError": 0.1214,
+        "weeks": 260
+      },
+      "marketCapBrl": 5477833810.32,
+      "grossDebtBrl": 6181166000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.469837,
+      "costOfEquity": 0.189402,
+      "costOfCapital": 0.143749,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VALE S.A.",
+      "metric": "ROIC",
+      "ticker": "VALE3",
+      "beta": {
+        "raw": 0.5821,
+        "adjusted": 0.7214,
+        "standardError": 0.085,
+        "weeks": 260
+      },
+      "marketCapBrl": 224387366600.0,
+      "grossDebtBrl": 93944000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.704886,
+      "costOfEquity": 0.171689,
+      "costOfCapital": 0.151503,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VALID SOLUÇÕES S.A.",
+      "metric": "ROIC",
+      "ticker": "VLID3",
+      "beta": {
+        "raw": 1.0695,
+        "adjusted": 1.046333,
+        "standardError": 0.1005,
+        "weeks": 260
+      },
+      "marketCapBrl": 1198561401.18,
+      "grossDebtBrl": 727290000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.622354,
+      "costOfEquity": 0.195961,
+      "costOfCapital": 0.160964,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "metric": "ROIC",
+      "ticker": "VAMO3",
+      "beta": {
+        "raw": 2.3552,
+        "adjusted": 1.903467,
+        "standardError": 0.1512,
+        "weeks": 260
+      },
+      "marketCapBrl": 3591917169.96,
+      "grossDebtBrl": 15556696000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.187581,
+      "costOfEquity": 0.259989,
+      "costOfCapital": 0.132684,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VIBRA ENERGIA S/A",
+      "metric": "ROIC",
+      "ticker": "VBBR3",
+      "beta": {
+        "raw": 1.0911,
+        "adjusted": 1.060733,
+        "standardError": 0.0844,
+        "weeks": 260
+      },
+      "marketCapBrl": 38410025400.0,
+      "grossDebtBrl": 19955000000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.6581,
+      "costOfEquity": 0.197037,
+      "costOfCapital": 0.164985,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VITRU EDUCAÇÃO S.A.",
+      "metric": "ROIC",
+      "ticker": "VTRU3",
+      "beta": {
+        "raw": 1.7003,
+        "adjusted": 1.466867,
+        "standardError": 0.178,
+        "weeks": 131
+      },
+      "marketCapBrl": 2050018570.01,
+      "grossDebtBrl": 2244016000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.477411,
+      "costOfEquity": 0.227375,
+      "costOfCapital": 0.16253,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VIVARA PARTICIPAÇÕES S.A.",
+      "metric": "ROIC",
+      "ticker": "VIVA3",
+      "beta": {
+        "raw": 1.4351,
+        "adjusted": 1.290067,
+        "standardError": 0.0997,
+        "weeks": 260
+      },
+      "marketCapBrl": 3345686991.0,
+      "grossDebtBrl": 512715085,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.867117,
+      "costOfEquity": 0.214168,
+      "costOfCapital": 0.199434,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "VULCABRAS S.A.",
+      "metric": "ROIC",
+      "ticker": "VULC3",
+      "beta": {
+        "raw": 1.1559,
+        "adjusted": 1.103933,
+        "standardError": 0.0934,
+        "weeks": 260
+      },
+      "marketCapBrl": 2792464570.0,
+      "grossDebtBrl": 772097000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.783396,
+      "costOfEquity": 0.200264,
+      "costOfCapital": 0.179259,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "WEG S.A.",
+      "metric": "ROIC",
+      "ticker": "WEGE3",
+      "beta": {
+        "raw": 0.4298,
+        "adjusted": 0.619867,
+        "standardError": 0.093,
+        "weeks": 260
+      },
+      "marketCapBrl": 197581620149.19,
+      "grossDebtBrl": 3754445000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.981352,
+      "costOfEquity": 0.164104,
+      "costOfCapital": 0.16297,
+      "betaGap": null,
+      "gap": null
+    },
+    {
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "metric": "ROIC",
+      "ticker": "YDUQ3",
+      "beta": {
+        "raw": 1.6634,
+        "adjusted": 1.442267,
+        "standardError": 0.1608,
+        "weeks": 260
+      },
+      "marketCapBrl": 2534391720.0,
+      "grossDebtBrl": 5557758000,
+      "debtDate": "2026-09-30",
+      "equityWeight": 0.313191,
+      "costOfEquity": 0.225537,
+      "costOfCapital": 0.141577,
+      "betaGap": null,
+      "gap": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "reviewedOn": "2026-12-28",
+  "reason": "A unit negocia mais do que as ações da mesma empresa.",
+  "units": {
+    "BCO BTG PACTUAL S.A.": "BPAC11",
+    "BCO SANTANDER (BRASIL) S.A.": "SANB11",
+    "ALUPAR INVESTIMENTO S/A": "ALUP11",
+    "CIA SANEAMENTO DO PARANA - SANEPAR": "SAPR11",
+    "ENERGISA S.A.": "ENGI11",
+    "IGUATEMI S.A.": "IGTI11",
+    "KLABIN S.A.": "KLBN11",
+    "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.": "TAEE11"
+  }
+}

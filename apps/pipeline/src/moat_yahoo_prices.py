@@ -8,7 +8,7 @@ from datetime import UTC, date, datetime, timedelta
 from math import isfinite
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import quote as encode, urlencode
 from urllib.request import Request, urlopen
 
 from .moat_cvm.archives import csv_rows, read_archive
@@ -32,7 +32,9 @@ def yahoo_reader(start: date, *, pause: float = 0.15) -> Callable[[str], dict | 
         query = urlencode({
             "period1": first, "period2": int(time.time()) + 86_400, "interval": "1d", "events": "split",
         })
-        request = Request(f"{CHART}{ticker}.SA?{query}", headers={"User-Agent": "Mozilla/5.0"})
+        # Índice, como ^BVSP, não leva o sufixo da B3.
+        symbol = encode(ticker) if ticker.startswith("^") else f"{ticker}.SA"
+        request = Request(f"{CHART}{symbol}?{query}", headers={"User-Agent": "Mozilla/5.0"})
         for attempt in range(3):
             time.sleep(pause if attempt == 0 else 5 * attempt)
             try:

@@ -210,7 +210,7 @@ def paid_dividends(period: Statements) -> Decimal:
     return _paid_dividends(payouts)
 
 
-def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decimal:
+def debt_and_cash(period: Statements, basis: str, code: str, reviewed: bool) -> tuple[Decimal, Decimal]:
     assets, liabilities = (by_account(period[statement][basis]) for statement in BALANCES)
     for rows in (assets, liabilities):
         if any(len(entries) != 1 for entries in rows.values()):
@@ -230,7 +230,20 @@ def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decim
         borrowings = [normalize(row)[0] for row in rows if row is not None]
     if not any(borrowings) and code in DEBT_UNDER_REVIEW:
         raise ValueError(DEBT_UNDER_REVIEW[code])
-    return sum(borrowings) + others - normalize(balance["BPA"]["1.01.01"])[0]
+    return sum(borrowings) + others, normalize(balance["BPA"]["1.01.01"])[0]
+
+
+def net_debt(period: Statements, basis: str, code: str, reviewed: bool) -> Decimal:
+    debt, cash = debt_and_cash(period, basis, code, reviewed)
+    return debt - cash
+
+
+def debt_reviewed(code: str, filing: dict) -> bool:
+    """A nota auditada da DFP já confirmou quais contas são dívida."""
+    return any(
+        key[0] == code and key[1] == filing["referenceDate"] and key[3] == str(filing["version"])
+        for key in AUDITED_DEBT_REVIEWS
+    )
 
 
 def attempt(read: Reader) -> tuple[Decimal | None, str]:
@@ -312,10 +325,7 @@ def trailing_company(
             ),
         }
         basis = statement_basis(now, individual)
-        reviewed = any(
-            key[0] == code and key[1] == filing["referenceDate"] and key[3] == str(filing["version"])
-            for key in AUDITED_DEBT_REVIEWS
-        )
+        reviewed = debt_reviewed(code, filing)
         balances = {
             "equityBrl": lambda: _parent_equity(by_account(now["BPP"][basis]), basis == "ind"),
             "netDebtBrl": lambda: net_debt(now, basis, code, reviewed),

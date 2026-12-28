@@ -1,0 +1,10 @@
+{
+  "asOf": "2026-01-05",
+  "source": {
+    "name": "Aswath Damodaran, NYU Stern",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+  },
+  "rating": "Ba1",
+  "defaultSpread": 0.0213,
+  "equityRiskPremium": 0.0747
+}
