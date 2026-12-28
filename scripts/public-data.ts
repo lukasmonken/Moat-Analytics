@@ -3,6 +3,7 @@ import type { Plugin } from 'vite';
 import { parseMarketYieldsSnapshot } from '../packages/data-contracts/src/market-yields.ts';
 import { parseSectorMargins } from '../packages/data-contracts/src/sector-margins.ts';
 import { parseSectorMultiples } from '../packages/data-contracts/src/sector-multiples.ts';
+import { parseQuarterlyResults } from '../packages/data-contracts/src/quarterly-results.ts';
 import {
   parseTrailingAccounts,
   type TrailingCompany,
@@ -14,7 +15,7 @@ import {
   outstandingShares,
   priceMultiples,
 } from '../apps/web/src/shared/analytics/multiples.ts';
-
+import { quarterlyRows } from '../apps/web/src/shared/analytics/quarterlyRows.ts';
 import { aiFiles } from './ai-data.ts';
 import {
   minimumPeers,
@@ -272,6 +273,66 @@ export function priceDataset(marketInput: unknown, trailingInput: unknown, annua
   };
 }
 
+const quarterFields = {
+  empresa: 'Nome oficial na CVM',
+  codigo: 'Código da classe mais negociada na B3',
+  trimestre: 'Trimestre e ano, como 3T26',
+  data_final: 'Último dia do trimestre',
+  receita_liquida: 'Receita líquida do trimestre, em reais. Vazia em bancos e seguradoras',
+  ebit: 'EBIT do trimestre, em reais. Vazio em bancos e seguradoras',
+  margem_ebit: 'EBIT dividido pela receita, em fração (0,15 = 15%)',
+  lucro_controladores: 'Lucro do trimestre atribuído aos sócios da controladora, em reais',
+  documento_cvm: 'Endereço do formulário usado. No 4º trimestre, a DFP',
+  lacunas: 'Motivo de cada campo ausente',
+} as const;
+
+/** Uma linha por empresa e trimestre. */
+export function quarterDataset(quarterlyInput: unknown, marketInput: unknown) {
+  const { manifest, companies } = parseQuarterlyResults(quarterlyInput);
+  const codes = new Map(
+    parseMarketYieldsSnapshot(marketInput).companies.map(({ name, ticker }) => [name, ticker]),
+  );
+  return {
+    titulo: 'Moat Analytics: resultados por trimestre',
+    gerado_em: manifest.generatedAt,
+    fontes: 'CVM: ITR do 1º ao 3º trimestre. O 4º é o ano da DFP menos os nove meses do ITR.',
+    observacao:
+      'Campo vazio é dado ausente ou sem aplicação, com o motivo em lacunas. Empresa sem nenhum trimestre fica em sem_trimestres.',
+    campos: quarterFields,
+    sem_trimestres: Object.fromEntries(
+      companies.flatMap(({ name, gap }) => (gap === null ? [] : [[name, gap]])),
+    ),
+    empresas: companies.flatMap((company) =>
+      quarterlyRows(company, null).map(({ label, endDate, filingUrl, measures }) => {
+        const values = {
+          receita_liquida: measures.revenueBrl,
+          ebit: measures.ebitBrl,
+          margem_ebit: measures.operatingMargin,
+          lucro_controladores: measures.netIncomeBrl,
+        };
+        return {
+          empresa: company.name,
+          codigo: codes.get(company.name) ?? null,
+          trimestre: label,
+          data_final: endDate,
+          receita_liquida: values.receita_liquida.value,
+          ebit: values.ebit.value,
+          margem_ebit: values.margem_ebit.value,
+          lucro_controladores: values.lucro_controladores.value,
+          documento_cvm: filingUrl,
+          lacunas: Object.fromEntries(
+            Object.entries(values).flatMap(([name, { reason }]) =>
+              reason && (company.metric === 'ROIC' || name === 'lucro_controladores')
+                ? [[name, reason]]
+                : [],
+            ),
+          ),
+        };
+      }),
+    ),
+  };
+}
+
 const medianNames = {
   priceEarnings: 'p_l',
   priceBook: 'p_vp',
@@ -356,21 +417,24 @@ export function datasetCsv({
 }
 
 async function publicFiles() {
-  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment] = await Promise.all(
-    [
-      'cvm-sector-multiples',
-      'cvm-sector-margins',
-      'market-prices',
-      'cvm-trailing-accounts',
-      'cvm-sector-comparison',
-      'cvm-sector-roic',
-      'cvm-sector-leverage',
-      'cvm-sector-reinvestment',
-    ].map(read),
-  );
+  const [annual, margins, market, trailing, roe, roic, leverage, reinvestment, quarterly] =
+    await Promise.all(
+      [
+        'cvm-sector-multiples',
+        'cvm-sector-margins',
+        'market-prices',
+        'cvm-trailing-accounts',
+        'cvm-sector-comparison',
+        'cvm-sector-roic',
+        'cvm-sector-leverage',
+        'cvm-sector-reinvestment',
+        'cvm-quarterly-results',
+      ].map(read),
+    );
   const dataset = companyDataset(annual, margins);
   const prices = priceDataset(market, trailing, annual);
   const sectors = sectorDataset(market, trailing, annual);
+  const quarters = quarterDataset(quarterly, market);
   const ranking = { roe, roic, leverage, reinvestment, market, trailing };
   return [
     ['dados/empresas.json', 'application/json', JSON.stringify(dataset, null, 1) + '\n'],
@@ -379,7 +443,9 @@ async function publicFiles() {
     ['dados/multiplos.csv', 'text/csv', datasetCsv(prices)],
     ['dados/setores.json', 'application/json', JSON.stringify(sectors, null, 1) + '\n'],
     ['dados/setores.csv', 'text/csv', datasetCsv({ ...sectors, empresas: sectors.setores })],
-    ...aiFiles({ annual: dataset, prices, sectors, ranking }),
+    ['dados/trimestres.json', 'application/json', JSON.stringify(quarters, null, 1) + '\n'],
+    ['dados/trimestres.csv', 'text/csv', datasetCsv(quarters)],
+    ...aiFiles({ annual: dataset, prices, sectors, quarters, ranking }),
   ] as const;
 }
 

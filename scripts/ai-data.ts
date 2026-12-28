@@ -18,7 +18,7 @@ import {
   orderFundamentalRanks,
   rankPositions,
 } from '../apps/web/src/features/ranking/fundamentalRanks.ts';
-import type { companyDataset, priceDataset, sectorDataset } from './public-data.ts';
+import type { companyDataset, priceDataset, quarterDataset, sectorDataset } from './public-data.ts';
 
 export const siteUrl = 'https://lukasmonken.github.io/Moat-Analytics/';
 
@@ -26,6 +26,7 @@ interface AiInput {
   annual: ReturnType<typeof companyDataset>;
   prices: ReturnType<typeof priceDataset>;
   sectors: ReturnType<typeof sectorDataset>;
+  quarters: ReturnType<typeof quarterDataset>;
   /** Lotes brutos do ranking, na ordem dos parâmetros de `buildFundamentalRanks`. */
   ranking: {
     roe: unknown;
@@ -115,7 +116,7 @@ const accounts = [
 ] as const;
 
 /** Textos curtos para quem lê sem abrir a página. Os números são os dos arquivos e do ranking. */
-export function aiFiles({ annual, prices, sectors, ranking }: AiInput): File[] {
+export function aiFiles({ annual, prices, sectors, quarters, ranking }: AiInput): File[] {
   const ranked = rankingOf(ranking);
   const annualByName = new Map(annual.empresas.map((row) => [row.empresa, row]));
   const sectorByName = new Map(sectors.setores.map((row) => [row.setor, row]));
@@ -137,6 +138,7 @@ export function aiFiles({ annual, prices, sectors, ranking }: AiInput): File[] {
     const applies = (field: string) => lacunas[field] !== financialGap;
     const profitability = isRoic ? price.roic_12m : price.roe_12m;
     const metric = company.metric.toLowerCase();
+    const recent = quarters.empresas.filter((entry) => entry.empresa === name);
     const notices = [
       ...(yearly.aviso ? [yearly.aviso] : []),
       ...(ranked.excluded.has(name) ? [ranked.excluded.get(name)] : []),
@@ -182,6 +184,15 @@ export function aiFiles({ annual, prices, sectors, ranking }: AiInput): File[] {
           ([label, recent, year]) =>
             `${label}: ${text(millions(price[recent]))} | ${text(millions(yearly[year]))}`,
         ),
+      '',
+      isRoic
+        ? '## Trimestres em R$ milhões: receita | EBIT | margem EBIT | lucro'
+        : '## Trimestres em R$ milhões: lucro',
+      ...(quarters.sem_trimestres[name] ? [quarters.sem_trimestres[name]] : []),
+      ...recent.map((entry) => {
+        const income = text(millions(entry.lucro_controladores));
+        return `${entry.trimestre}: ${isRoic ? `${text(millions(entry.receita_liquida))} | ${text(millions(entry.ebit))} | ${text(percent(entry.margem_ebit), '%')} | ` : ''}${income}`;
+      }),
       '',
       `## ${company.metric} por exercício`,
       ...years.map(
@@ -242,7 +253,7 @@ export function aiFiles({ annual, prices, sectors, ranking }: AiInput): File[] {
   );
   const guide = `# Moat Analytics
 
-> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, dívida, contas e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
+> Dados de ${companies.length} empresas da bolsa brasileira em texto pronto para IA: preço, múltiplos, ROIC ou ROE, dívida, contas, trimestres e ranking. Financial data for ${companies.length} Brazilian listed companies in plain text, updated daily. Field names are in Portuguese.
 
 Pregão: ${prices.pregao}. Contas: 12 meses até ${accountsDate} na maioria das empresas; cada arquivo traz a data exata.
 O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que a pergunta pede.
@@ -257,12 +268,14 @@ O site precisa de JavaScript. Os arquivos abaixo não precisam. Baixe só o que 
 
 ## Dados completos, sem arredondamento
 - [Preços, múltiplos e contas de 12 meses](${siteUrl}dados/multiplos.csv), também em [JSON](${siteUrl}dados/multiplos.json)
+- [Resultados por trimestre](${siteUrl}dados/trimestres.csv), também em [JSON](${siteUrl}dados/trimestres.json)
 - [Balanço anual de ${annual.exercicio}](${siteUrl}dados/empresas.csv), também em [JSON](${siteUrl}dados/empresas.json)
 
 ## Como ler
 - Decimal com ponto. O sufixo _mi é R$ milhões e _pct é por cento. Em dados/, as taxas vêm em fração (0.15 = 15%).
 - Traço ou campo vazio é dado ausente ou sem aplicação, não zero. O arquivo da empresa traz o motivo.
 - ROIC é estimado: EBIT com alíquota de 34% sobre o capital investido médio. Bancos e seguradoras usam ROE.
+- A CVM não publica o 4º trimestre. Ele é o ano menos os nove meses.
 - Dívida líquida negativa indica mais caixa do que empréstimos.
 - O ranking é uma pontuação do Moat Analytics, separada para empresas e para bancos e seguradoras. Não é recomendação de investimento.
 

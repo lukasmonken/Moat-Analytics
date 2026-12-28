@@ -3,7 +3,12 @@ import { readFileSync } from 'node:fs';
 import type { SectorMultiplesSnapshot } from '@moat/data-contracts';
 import { describe, expect, it } from 'vitest';
 import { aiFiles } from '../scripts/ai-data';
-import { companyDataset, priceDataset, sectorDataset } from '../scripts/public-data';
+import {
+  companyDataset,
+  priceDataset,
+  quarterDataset,
+  sectorDataset,
+} from '../scripts/public-data';
 import { readCvm2025, trailingWithWeg } from './fixtures/annual-cvm-2025';
 
 const annualInput = readCvm2025('cvm-sector-multiples') as SectorMultiplesSnapshot;
@@ -23,11 +28,15 @@ const market = {
   })),
 };
 const trailing = trailingWithWeg();
+const quarterly: unknown = JSON.parse(
+  readFileSync('tests/fixtures/quarterly-results-2026-09.json', 'utf8'),
+);
 const files = new Map(
   aiFiles({
     annual: companyDataset(annualInput, readCvm2025('cvm-sector-margins')),
     prices: priceDataset(market, trailing, annualInput),
     sectors: sectorDataset(market, trailing, annualInput),
+    quarters: quarterDataset(quarterly, market),
     ranking: {
       roe: readCvm2025('cvm-sector-comparison'),
       roic: readCvm2025('cvm-sector-roic'),
@@ -57,6 +66,8 @@ describe('Arquivos para IA', () => {
       'divida_liquida_ebitda: -0.19',
       'lucro_controladores: 6268.8 | 6376.2',
       '2025: 29.15%',
+      '4T25: 10246.8 | 1996.6 | 19.48% | 1587.8',
+      '3T26: 10860.8 | 2082.5 | 19.17% | 1665.2',
       '- Preço: Yahoo Finance',
     ])
       expect(weg.split('\n')).toContain(line);
@@ -72,6 +83,9 @@ describe('Arquivos para IA', () => {
     expect(bank).toContain('ranking: sem nota');
     expect(bank).toContain(': Sem preço no teste.');
     expect(bank).not.toMatch(/ev_ebitda|margem_ebit|Yahoo/);
+    expect(file('ia/empresa/HAPVIDA-PARTICIPACOES-E-INVESTIMENTOS-S-A.md')).toMatch(
+      /^2T26: - \| /m,
+    );
     expect(file('ia/empresa/BRADSAUDE-S-A.md')).toMatch(/## Avisos\n- .*Odontoprev/);
     for (const content of files.values())
       expect(content).not.toMatch(/NaN|undefined|Infinity|null/);
@@ -85,13 +99,13 @@ describe('Arquivos para IA', () => {
     expect(file('ia/resumo.csv').trimEnd().split('\n')).toHaveLength(rows.length + 1);
     const published = new Set([
       ...files.keys(),
-      ...['empresas', 'multiplos', 'setores'].flatMap((name) => [
+      ...['empresas', 'multiplos', 'setores', 'trimestres'].flatMap((name) => [
         `dados/${name}.csv`,
         `dados/${name}.json`,
       ]),
     ]);
     const links = [...file('llms.txt').matchAll(/\]\(https:\/\/[^/]+\/Moat-Analytics\/([^)]+)\)/g)];
-    expect(links.length).toBeGreaterThan(6);
+    expect(links.length).toBeGreaterThan(8);
     for (const [, path = ''] of links) expect(published.has(path), path).toBe(true);
   });
 
