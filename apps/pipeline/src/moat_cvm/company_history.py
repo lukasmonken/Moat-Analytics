@@ -1,0 +1,220 @@
+"""Contas por ano e por trimestre para os gráficos da ficha.
+
+Os anos vêm da DFP de cada exercício, como foi entregue. Os trimestres trazem as contas que o lote
+trimestral não guarda e usam a mesma separação dele. Dívida é saldo na data: não soma nem subtrai.
+"""
+
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from pathlib import Path
+
+from .archives import read_archive
+from .dfp import SOURCE, CsvRow, amount
+from .quarterly_results import (
+    CASH_FLOW, ENDS, MISSING, STATEMENTS, Read, Value, filled, period, readers, year_results,
+)
+from .sector_multiples import METHOD as BASE_METHOD
+from .sector_roic import INDIVIDUAL_FILINGS, NEWEST, PRIOR, filing_key
+from .trailing_accounts import (
+    BALANCES, DATASET, Archive, Statements, attempt, debt_and_cash, debt_reviewed, exact, single, statement_basis,
+)
+
+METHOD = "company-history.v1"
+HISTORY_YEARS = 5
+DEBTS = ("grossDebtBrl", "netDebtBrl")
+FLOWS = ("grossProfitBrl", "totalIncomeBrl", "operatingCashBrl")
+RESULTS = ("revenueBrl", "ebitBrl", "netIncomeBrl")
+
+NO_BALANCE = "Balanço do trimestre indisponível na coleta."
+ALONE = "A empresa só entregou o balanço individual neste exercício."
+
+
+def operating_cash(statements: Statements, basis: str) -> Decimal:
+    """Caixa líquido das operações. Cada empresa publica a DFC por um dos dois métodos."""
+    found = [
+        single(statements[name][basis], "6.01", ("Caixa Líquido Atividades Operacionais",))
+        for name in CASH_FLOW if any(row["CD_CONTA"] == "6.01" for row in statements[name][basis])
+    ]
+    # Quem usa só um método pode deixar o outro formulário zerado.
+    values = {value for value in found if value} or set(found)
+    if len(values) != 1:
+        raise ValueError("Caixa das operações ausente ou divergente na DFC.")
+    return values.pop()
+
+
+def extra_readers(company: dict) -> dict[str, Read]:
+    if company["metric"] != "ROIC":
+        return {}
+    individual = company["filing"].get("basis") == "individual"
+
+    def basis(rows: Statements) -> str:
+        return statement_basis(rows, individual)
+
+    return {
+        "grossProfitBrl": lambda rows: single(rows["DRE"][basis(rows)], "3.03", ("Resultado Bruto",)),
+        "totalIncomeBrl": lambda rows: single(
+            rows["DRE"][basis(rows)], "3.11",
+            ("Lucro/Prejuízo Consolidado do Período", "Lucro/Prejuízo do Período"),
+        ),
+        "operatingCashBrl": lambda rows: operating_cash(rows, basis(rows)),
+    }
+
+
+def own_only(filing: CsvRow, statements: Statements) -> Statements:
+    """A DFP conferida como individual pode trazer o consolidado em branco, como a da TIM."""
+    if filing_key(filing["CD_CVM"], filing) not in INDIVIDUAL_FILINGS:
+        return statements
+    return {name: {**bases, "con": []} for name, bases in statements.items()}
+
+
+def debts(archive: Archive, filing: CsvRow, order: str, end: str, reviewed: bool, individual: bool) -> tuple[Value, Value]:
+    """Dívida bruta e líquida com as mesmas contas do ROIC."""
+    statements = own_only(filing, archive.period(filing, order, end))
+    basis = "ind" if individual and not statements["BPP"]["con"] else "con"
+    if not statements["BPP"][basis] and statements["BPP"]["ind"]:
+        return (None, ALONE), (None, ALONE)
+    pair, reason = attempt(lambda: debt_and_cash(statements, basis, filing["CD_CVM"], reviewed))  # type: ignore[arg-type,return-value]
+    if pair is None:
+        return (None, reason), (None, reason)
+    debt, cash = pair  # type: ignore[misc]
+    return (debt, ""), (debt - cash, "")
+
+
+def write(entry: dict, field: str, value: Value) -> None:
+    entry[field] = None if value[0] is None else amount(value[0])
+    if value[0] is None:
+        entry["gaps"][field] = value[1].replace("no balanço trimestral", "no formulário da CVM")
+
+
+def annual_results(
+    company: dict, code: str, archives: dict[tuple[str, int], Archive], base: int, cutoff: str,
+    incomes: dict[int, int | float],
+) -> list[dict]:
+    fields = {**readers(company), **extra_readers(company)}
+    individual = company["filing"].get("basis") == "individual"
+    names = (*RESULTS, *FLOWS, *DEBTS)
+    years = []
+    for year in range(base - HISTORY_YEARS + 1, base + 2):
+        archive, end = archives.get(("dfp", year)), f"{year}-12-31"
+        filing = archive.latest(code, cutoff, end) if archive else None
+        entry: dict = {
+            "endDate": end, "form": "DFP", "filingUrl": filing and filing["LINK_DOC"].replace("http://", "https://", 1),
+            **dict.fromkeys(names), "gaps": {},
+        }
+        years.append(entry)
+        if archive is None or filing is None:
+            wanted = (*fields, *(DEBTS if company["metric"] == "ROIC" else ()))
+            entry["gaps"] = dict.fromkeys(wanted, "DFP do exercício indisponível na CVM.")
+            continue
+        statements = own_only(filing, period(archive, filing, NEWEST, f"{year}-01-01", end))
+        # Sem conferir que a empresa não tem controladas, o individual não substitui o consolidado.
+        alone = company["metric"] == "ROIC" and not individual and not statements["DRE"]["con"] and statements["DRE"]["ind"]
+        for field, read in fields.items():
+            # No ano-base vale o número já conferido, o mesmo que a ficha mostra.
+            checked = company.get(field) if end == company["filing"]["referenceDate"] else None
+            if field == "netIncomeBrl" and checked is None:
+                checked = incomes.get(year)
+            value = (None, ALONE) if alone else filled(read, statements)
+            write(entry, field, value if checked is None else (exact(checked), ""))
+        if company["metric"] == "ROIC":
+            reviewed = debt_reviewed(code, {"referenceDate": end, "version": filing["VERSAO"]})
+            for field, value in zip(DEBTS, debts(archive, filing, NEWEST, end, reviewed, individual)):
+                write(entry, field, value)
+    while years and years[-1]["filingUrl"] is None:
+        years.pop()
+    # A empresa que abriu o capital no período começa no primeiro formulário.
+    while years and years[0]["filingUrl"] is None:
+        years.pop(0)
+    return years[-HISTORY_YEARS:]
+
+
+def quarter_extras(company: dict, code: str, archives: dict[tuple[str, int], Archive], base: int, cutoff: str) -> list[dict]:
+    fields = extra_readers(company)
+    if not fields:
+        return []
+    uneven: set[str] = set()
+    reviewed = debt_reviewed(code, company["filing"])
+    individual = company["filing"].get("basis") == "individual"
+    result = []
+    for year, order, filed in ((base - 1, PRIOR, base), (base, NEWEST, base), (base + 1, NEWEST, base + 1)):
+        interim, annual = archives.get(("itr", filed)), archives.get(("dfp", filed))
+        quarters = year_results(company, code, year, order, interim, annual, cutoff, uneven, fields)
+        for index, quarter in enumerate(quarters):
+            archive, when, stage = annual if index == 3 else interim, filed, order
+            if order == PRIOR and index < 3:
+                # O ITR compara o balanço com o de dezembro. O saldo vem do formulário do próprio ano.
+                archive, when, stage = archives.get(("itr", year)), year, NEWEST
+            filing = archive.latest(code, cutoff, f"{when}-{ENDS[index]}") if archive else None
+            if archive is None or filing is None:
+                missing = NO_BALANCE if order == PRIOR and index < 3 else MISSING
+                values: tuple[Value, Value] = (None, missing), (None, missing)
+            else:
+                values = debts(archive, filing, stage, quarter["endDate"], reviewed, individual)
+            for field, value in zip(DEBTS, values):
+                write(quarter, field, value)
+        result.extend(quarters)
+    while result and result[-1]["filingUrl"] is None:
+        result.pop()
+    # O endereço do formulário já está no lote trimestral.
+    return [{key: value for key, value in quarter.items() if key not in ("filingUrl", "form")} for quarter in result]
+
+
+def company_history(
+    company: dict, code: str, archives: dict[tuple[str, int], Archive], base: int, cutoff: str,
+    incomes: dict[int, int | float],
+) -> dict:
+    result = {"name": company["name"], "metric": company["metric"], "years": [], "quarters": [], "gap": None}
+    if company["filing"] is None or all(company[field] is None for field in readers(company)):
+        return {**result, "gap": company["gaps"]["netIncomeBrl"]}
+    years = annual_results(company, code, archives, base, cutoff, incomes)
+    # O 4º trimestre parte do mesmo ano mostrado no gráfico anual.
+    closed = next((year for year in years if year["endDate"] == company["filing"]["referenceDate"]), {})
+    checked = {**{field: closed.get(field) for field in FLOWS}, **company}
+    return {**result, "years": years, "quarters": quarter_extras(checked, code, archives, base, cutoff)}
+
+
+def create_company_history(
+    base: dict, roe: dict, codes: dict[str, str], archives: dict[tuple[str, int], Path], cutoff: date,
+    published: dict | None = None,
+) -> dict:
+    """Um registro por companhia da base anual, com formulários recebidos até a data de corte."""
+    manifest = base["manifest"]
+    if manifest["methodologyVersion"] != BASE_METHOD or codes.keys() != {row["name"] for row in base["companies"]}:
+        raise ValueError("A base anual dos múltiplos não corresponde à seleção.")
+    # O lucro dos bancos já conciliado no ROE, o mesmo que a ficha usa.
+    incomes = {
+        company["name"]: {
+            row["year"]: row["inputs"]["netIncomeBrl"] for row in company["observations"] if row["inputs"]
+        }
+        for company in roe["companies"]
+    }
+    year = manifest["year"]
+    read: dict[tuple[str, int], Archive] = {}
+    sources = []
+    for key, path in sorted(archives.items()):
+        with read_archive(path) as (archive, checksum, collected):
+            read[key] = Archive(archive, *key, set(codes.values()), (*STATEMENTS, *CASH_FLOW, *BALANCES))
+            sources.append({
+                "kind": key[0], "year": key[1], "url": f"{DATASET}/{key[0].upper()}/DADOS/{path.name}",
+                "sha256": checksum, "retrievedAt": collected.isoformat(timespec="seconds"),
+            })
+    companies = [
+        company_history(
+            company, codes[company["name"]], read, year, cutoff.isoformat(), incomes.get(company["name"], {}),
+        )
+        for company in base["companies"]
+    ]
+    # Na virada da base, quem ainda não entregou a DFP nova mantém a série publicada.
+    if published and published["manifest"]["asOf"] == manifest["asOf"]:
+        kept = {company["name"]: company for company in published["companies"] if company["years"]}
+        waiting = {company["name"] for company in base["companies"] if company["filing"] is None}
+        companies = [kept.get(row["name"], row) if row["name"] in waiting else row for row in companies]
+    return {
+        "manifest": {
+            "schemaVersion": "1.0.0", "methodologyVersion": METHOD, "asOf": manifest["asOf"],
+            "baseYear": year, "cutoffDate": cutoff.isoformat(),
+            "generatedAt": datetime.now(UTC).isoformat(timespec="seconds"),
+            "source": SOURCE, "archives": sources,
+        },
+        "companies": companies,
+    }

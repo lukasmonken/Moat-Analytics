@@ -76,6 +76,7 @@ export * from './sector-leverage.ts';
 export * from './sector-reinvestment.ts';
 export * from './sector-margins.ts';
 export * from './sector-multiples.ts';
+export * from './company-history.ts';
 export * from './quarterly-results.ts';
 export * from './trailing-accounts.ts';
 export * from './latest-results.ts';

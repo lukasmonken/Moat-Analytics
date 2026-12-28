@@ -25,6 +25,9 @@ FIELDS = ("revenueBrl", "ebitBrl", "netIncomeBrl")
 ENDS = ("03-31", "06-30", "09-30", "12-31")
 STARTS = ("01-01", "04-01", "07-01")
 STATEMENTS = ("DRE", "DMPL")
+CASH_FLOW = ("DFC_MI", "DFC_MD")
+# O lucro inclui a operação vendida no ano e nos nove meses.
+WITH_DISCONTINUED = ("netIncomeBrl", "totalIncomeBrl")
 TOLERANCE = Decimal("0.1")
 DISCONTINUED = ("Resultado Líquido de Operações Descontinuadas",)
 
@@ -39,7 +42,7 @@ Value = tuple[Decimal | None, str]
 
 def period(archive: Archive, filing: CsvRow, order: str, start: str, end: str) -> Statements:
     result: Statements = {}
-    for statement in STATEMENTS:
+    for statement in (*STATEMENTS, *CASH_FLOW):
         result[statement] = {}
         for basis in ("con", "ind"):
             rows: list[CsvRow] = []
@@ -85,9 +88,10 @@ def readers(company: dict) -> dict[str, Read]:
 
 def year_results(
     company: dict, code: str, year: int, order: str, interim: Archive | None, annual: Archive | None,
-    cutoff: str, uneven: set[str],
+    cutoff: str, uneven: set[str], fields: dict[str, Read] | None = None,
 ) -> list[dict]:
     """Trimestres de um ano. `uneven` guarda as contas que não fecharam, para o ano seguinte."""
+    names = FIELDS if fields is None else tuple(fields)
     individual = company["filing"].get("basis") == "individual"
     filed = year if order == NEWEST else year + 1
     first = f"{year}-01-01"
@@ -97,7 +101,7 @@ def year_results(
         {
             "endDate": f"{year}-{end}", "form": "DFP" if end == ENDS[3] else "ITR",
             "filingUrl": filing and filing["LINK_DOC"].replace("http://", "https://", 1),
-            **dict.fromkeys(FIELDS), "gaps": {},
+            **dict.fromkeys(names), "gaps": {},
         }
         for end, filing in zip(ENDS, filings)
     ]
@@ -105,17 +109,17 @@ def year_results(
     def of(index: int, start: str) -> Statements:
         archive, filing = annual if index == 3 else interim, filings[index]
         if archive is None or filing is None:
-            return {statement: {"con": [], "ind": []} for statement in STATEMENTS}
+            return {statement: {"con": [], "ind": []} for statement in (*STATEMENTS, *CASH_FLOW)}
         return period(archive, filing, order, start, f"{year}-{ENDS[index]}")
 
     to_date = [of(index, first) for index in range(4)]
     alone = [of(index, f"{year}-{start}") for index, start in enumerate(STARTS)]
     sold = [abs(discontinued(statements, individual)) for statements in to_date[2:]]
 
-    for field, read in readers(company).items():
+    for field, read in (readers(company) if fields is None else fields).items():
         totals = [filled(read, statements) for statements in to_date]
         published = f"{year}-{ENDS[3]}" == company["filing"]["referenceDate"]
-        if order == NEWEST and published and company[field] is not None and filings[3]:
+        if order == NEWEST and published and company.get(field) is not None and filings[3]:
             totals[3] = exact(company[field]), ""
         nine, full = totals[2][0], totals[3][0]
         values: list[Value] = []
@@ -141,7 +145,7 @@ def year_results(
 
         if nine is None or full is None:
             values.append((None, totals[3][1] or totals[2][1]))
-        elif field != "netIncomeBrl" and sold[1] > 2 * sold[0]:
+        elif field not in WITH_DISCONTINUED and sold[1] > 2 * sold[0]:
             values.append((None, SCOPE))
         elif field == "revenueBrl" and full <= nine:
             values.append((None, NEGATIVE))

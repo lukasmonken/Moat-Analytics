@@ -34,6 +34,7 @@ function run(changes: Record<string, string> = {}) {
       REFRESH: 'success',
       TRAILING: 'success',
       QUARTERLY: 'success',
+      HISTORY: 'success',
       LATEST: 'success',
       PRICES: 'success',
       CAPITAL: 'success',

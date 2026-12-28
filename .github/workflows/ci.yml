@@ -40,6 +40,7 @@ jobs:
       candidate: ${{ steps.candidate.outputs.artifact-id }}
       trailing: ${{ steps.trailing.outcome }}
       quarterly: ${{ steps.quarterly.outcome }}
+      history: ${{ steps.history.outcome }}
       latest: ${{ steps.latest.outcome }}
       prices: ${{ steps.prices.outcome }}
       capital: ${{ steps.capital.outcome }}
@@ -76,6 +77,15 @@ jobs:
           # Usa os arquivos da CVM que a etapa anterior acabou de baixar.
           python3 apps/pipeline/run_quarterly_results.py --offline --accounts-dir "$candidate" --output "$candidate/cvm-quarterly-results.json" ||
             { echo '::warning::Os resultados trimestrais não foram atualizados. O site continua com os últimos publicados.'; exit 1; }
+      - name: Montar o histórico dos gráficos
+        id: history
+        continue-on-error: true
+        run: |
+          candidate="$RUNNER_TEMP/annual-cvm-candidate"
+          cp -- data/public/cvm-company-history.json "$candidate/"
+          # Baixa só o ITR mais antigo, que as etapas anteriores não usam.
+          python3 apps/pipeline/run_company_history.py --accounts-dir "$candidate" --output "$candidate/cvm-company-history.json" ||
+            { echo '::warning::O histórico dos gráficos não foi atualizado. O site continua com o último publicado.'; exit 1; }
       - name: Comparar o último balanço com o anterior
         id: latest
         continue-on-error: true
@@ -153,7 +163,7 @@ jobs:
             git restore -- data/public/cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json
             exit 1
           fi
-          for snapshot in cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
+          for snapshot in cvm-trailing-accounts.json cvm-quarterly-results.json cvm-company-history.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
             if [[ -s "$candidate/$snapshot" ]]; then
               cp -- "$candidate/$snapshot" data/public/
             fi
@@ -205,6 +215,7 @@ jobs:
             data/public/cvm-sector-multiples.json
             data/public/cvm-trailing-accounts.json
             data/public/cvm-quarterly-results.json
+            data/public/cvm-company-history.json
             data/public/cvm-latest-results.json
             data/public/market-prices.json
             data/public/cost-of-capital.json
@@ -247,7 +258,7 @@ jobs:
             echo '::error::A branch main avançou durante a validação dos indicadores anuais.'
             exit 1
           fi
-          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json cvm-quarterly-results.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
+          for snapshot in cvm-sector-{comparison,roic,margins,leverage,reinvestment,multiples}.json cvm-trailing-accounts.json cvm-quarterly-results.json cvm-company-history.json cvm-latest-results.json market-prices.json cost-of-capital.json; do
             cp -- "$RUNNER_TEMP/annual-cvm-data/$snapshot" "data/public/$snapshot"
             git add -- "data/public/$snapshot"
           done
@@ -301,6 +312,7 @@ jobs:
           REFRESH: ${{ needs.refresh_annual.result }}
           TRAILING: ${{ needs.refresh_annual.outputs.trailing }}
           QUARTERLY: ${{ needs.refresh_annual.outputs.quarterly }}
+          HISTORY: ${{ needs.refresh_annual.outputs.history }}
           LATEST: ${{ needs.refresh_annual.outputs.latest }}
           PRICES: ${{ needs.refresh_annual.outputs.prices }}
           CAPITAL: ${{ needs.refresh_annual.outputs.capital }}
@@ -319,6 +331,7 @@ jobs:
             else
               [[ "$TRAILING" == success ]] || problems+=('As contas de 12 meses não foram atualizadas.')
               [[ "$QUARTERLY" == success ]] || problems+=('Os resultados trimestrais não foram atualizados.')
+              [[ "$HISTORY" == success ]] || problems+=('O histórico dos gráficos não foi atualizado.')
               [[ "$LATEST" == success ]] || problems+=('Os últimos balanços não foram atualizados.')
               [[ "$PRICES" == success ]] || problems+=('Os preços do último pregão não foram atualizados.')
               [[ "$CAPITAL" == success ]] || problems+=('O beta e o custo do capital não foram atualizados.')
