@@ -4,7 +4,7 @@
     "methodologyVersion": "cost-of-capital.v1",
     "asOf": "2026-11-18",
     "tradeDate": "2026-12-23",
-    "generatedAt": "2026-12-28T02:19:54+00:00",
+    "generatedAt": "2026-12-31T03:53:19+00:00",
     "riskFree": {
       "rate": 0.1178,
       "bondRate": 0.1391,
@@ -2321,8 +2321,8 @@
       "metric": "ROIC",
       "ticker": "SMFT3",
       "beta": {
-        "raw": 1.6335,
-        "adjusted": 1.422333,
+        "raw": 1.6334,
+        "adjusted": 1.422267,
         "standardError": 0.114,
         "weeks": 260
       },
@@ -2330,8 +2330,8 @@
       "grossDebtBrl": 8127001000,
       "debtDate": "2026-09-30",
       "equityWeight": 0.599438,
-      "costOfEquity": 0.224048,
-      "costOfCapital": 0.175677,
+      "costOfEquity": 0.224043,
+      "costOfCapital": 0.175674,
       "betaGap": null,
       "gap": null
     },
