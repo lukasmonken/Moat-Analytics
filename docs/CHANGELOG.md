@@ -1,5 +1,10 @@
 # Changelog
 
+## Preços na coleta depois da meia-noite
+
+- **Correção.** As coletas de 28, 29 e 30/12 começaram depois da meia-noite e não acharam o fechamento do dia na série do Yahoo Finance. A coleta agora usa a cotação do cabeçalho da mesma resposta, só quando a data é a do pregão esperado.
+- Quando um lote de preços é recusado, o registro mostra as datas que a fonte devolveu.
+
 ## Mais empresas com EBITDA
 
 - 19 empresas ganharam o EBITDA de 2025, entre elas Klabin, Ultrapar, Auren, Guararapes e Cury. O site agora soma a depreciação publicada em várias linhas quando a DVA do mesmo balanço confirma o total.

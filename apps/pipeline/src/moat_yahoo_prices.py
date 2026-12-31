@@ -2,7 +2,8 @@
 
 import json
 import time
-from collections.abc import Callable
+from collections import Counter
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from math import isfinite
@@ -76,6 +77,14 @@ def closing_quote(chart: dict | None, ticker: str, trade_date: date) -> tuple[di
         )
         if type(close) in (int, float) and isfinite(close) and close > 0 and _session(stamp) <= trade_date
     ]
+    # Depois da meia-noite, o Yahoo pode omitir da série o dia que acabou. A cotação do cabeçalho ainda o traz.
+    price, moment = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if (
+        (not days or days[-1][0] < trade_date)
+        and type(price) in (int, float) and isfinite(price) and price > 0
+        and type(moment) is int and _session(moment) == trade_date
+    ):
+        days.append((trade_date, price, meta.get("regularMarketVolume") or 0))
     # Classe pouco negociada pode ficar alguns dias sem negócio e manter o último preço.
     if not days or days[-1][0] < trade_date - timedelta(days=10):
         return None, f"{ticker} sem fechamento recente."
@@ -90,6 +99,21 @@ def closing_quote(chart: dict | None, ticker: str, trade_date: date) -> tuple[di
         "recentVolume": sum(volume for _, _, volume in days[-20:]),
         "splits": [(day, factor) for day, factor in splits if day <= trade_date],
     }, ""
+
+
+def latest_dates(charts: Iterable[dict | None]) -> str:
+    """Datas que a fonte devolveu, para o registro explicar um lote recusado."""
+    closes, prices = Counter(), Counter()
+    for chart in filter(None, charts):
+        bars = zip(chart.get("timestamp") or [], chart["indicators"]["quote"][0].get("close") or [])
+        closes[max((_session(stamp).isoformat() for stamp, close in bars if close), default="nenhum")] += 1
+        moment = chart["meta"].get("regularMarketTime")
+        prices[_session(moment).isoformat() if moment else "nenhuma"] += 1
+    listed = [
+        ", ".join(f"{day} em {count} códigos" for day, count in counter.most_common(3)) or "nenhum código"
+        for counter in (closes, prices)
+    ]
+    return f"Último fechamento no Yahoo: {listed[0]}. Última cotação: {listed[1]}."
 
 
 def outstanding_shares(paths: list[Path], names: set[str], trade_date: date) -> dict[str, dict]:
@@ -234,7 +258,10 @@ def collect_yahoo_caps(
     available = sum(row["marketCapBrl"] is not None for row in rows)
     # Uma falha geral da fonte não substitui o lote anterior.
     if available < 0.8 * len(rows):
-        raise ValueError(f"Só {available} de {len(rows)} empresas com valor de mercado. O mínimo é 80%.")
+        raise ValueError(
+            f"Só {available} de {len(rows)} empresas com valor de mercado. O mínimo é 80%. "
+            f"{latest_dates(charts.values())}"
+        )
     return {
         "manifest": {
             "schemaVersion": "1.0.0",

@@ -61,6 +61,24 @@ class YahooPricesTest(unittest.TestCase):
                 self.assertIsNone(quote)
                 self.assertIn("TEST3", reason)
 
+    def test_uses_the_header_price_when_the_series_lacks_the_trade_date(self):
+        before = (date(2026, 12, 22), 9.0, 5)
+        for closes in ((before,), (before, (DAY, None, None))):
+            history = chart(closes=closes)
+            history["meta"] |= {"regularMarketPrice": 10.0, "regularMarketTime": stamp(DAY), "regularMarketVolume": 7}
+            quote, _ = closing_quote(history, "TEST3", DAY)
+            self.assertEqual((quote["closePriceBrl"], quote["closeDate"], quote["recentVolume"]), (10.0, "2026-12-23", 12))
+            # Cotação de outro dia, zerada ou ausente não vira fechamento.
+            for change in (
+                {"regularMarketTime": stamp(date(2026, 12, 28))}, {"regularMarketPrice": 0}, {"regularMarketPrice": None},
+                {"regularMarketTime": None},
+            ):
+                other = {**history, "meta": {**history["meta"], **change}}
+                self.assertEqual(closing_quote(other, "TEST3", DAY)[0]["closeDate"], "2026-12-22")
+        full = chart()
+        full["meta"] |= {"regularMarketPrice": 99.0, "regularMarketTime": stamp(DAY)}
+        self.assertEqual(closing_quote(full, "TEST3", DAY)[0]["closePriceBrl"], 10.0)
+
     def test_sums_each_class_and_uses_the_most_traded_preferred(self):
         found = quotes(
             chart(), chart("TEST4", closes=((DAY, 5.0, 1),)), chart("TEST5", closes=((DAY, 20.0, 900),)),
@@ -173,7 +191,7 @@ class YahooPricesTest(unittest.TestCase):
         batch = collect({"TESA3"})
         self.assertEqual(batch["manifest"]["coverage"], {"includedCompanies": 5, "availableCompanies": 4})
         self.assertIn("TESA3 sem cotação", batch["companies"][0]["reason"])
-        with self.assertRaisesRegex(ValueError, "mínimo é 80%"):
+        with self.assertRaisesRegex(ValueError, "mínimo é 80%.*2026-12-23 em 3 códigos.*nenhuma em 3"):
             collect({"TESA3", "TESB3"})
 
     def test_ticker_map_covers_the_published_selection(self):
